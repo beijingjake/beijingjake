@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BJ Drill">
+<meta name="apple-mobile-web-app-title" content="Word Driller">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
@@ -147,6 +147,17 @@ label.vol output { color: var(--muted); font-variant-numeric: tabular-nums; marg
 label.vol input[type="range"] { width: 100%; accent-color: var(--cobalt); }
 label.vol.off { opacity: .5; }
 
+/* Home button back to the Beijing Jake site */
+.home-btn { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px 7px 11px; border-radius: 999px; background: var(--cobalt); color: var(--on-cobalt); font-weight: 700; font-size: 15px; text-decoration: none; }
+.home-btn svg { width: 18px; height: 18px; }
+.home-btn:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+
+/* install as an app */
+.install-box { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; margin-top: 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+.install-btn { display: inline-flex; align-items: center; gap: 10px; }
+.install-btn svg { width: 20px; height: 20px; }
+.install-steps { margin: 0; padding: 12px 14px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; max-width: 46ch; }
+
 /* choices before a test */
 .setup { display: flex; flex-direction: column; gap: 18px; }
 .setup fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -260,7 +271,7 @@ footer .zh { font-family: var(--font-zh); }
 
 <main class="wrap">
   <div class="appbar" id="appbar">
-    <a href="../" class="home-link">← Beijing Jake</a>
+    <a href="../" class="home-btn" aria-label="Beijing Jake home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a>
     <div class="tools">
       <button class="icon-btn" id="help-open" type="button" aria-label="Help and FAQs">?</button>
       <button class="icon-btn" id="settings-open" type="button" aria-label="Settings">
@@ -295,11 +306,22 @@ footer .zh { font-family: var(--font-zh); }
       <p class="intro-lede">Designed carefully to maximise results.</p>
     </header>
     <a class="btn intro-cta" id="modules-btn" href="#modules">Modules <span aria-hidden="true">→</span></a>
+    <div class="install-box" id="install-box" hidden>
+      <button class="btn ghost install-btn" id="install-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>
+        Install the app
+      </button>
+      <p class="hint" id="install-note">Use the Word Driller offline, straight from your Dock or home screen.</p>
+      <p class="install-steps" id="install-steps" role="status" hidden></p>
+    </div>
   </section>
 
   <!-- All the lists -->
   <section id="scr-modules" class="stack" style="gap:20px" hidden>
-    <a class="back" href="#">← Word Driller</a>
+    <div class="row" style="justify-content:space-between">
+      <a class="back" href="#">← Word Driller</a>
+      <a href="../" class="home-btn" aria-label="Beijing Jake home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a>
+    </div>
     <header>
       <div class="title-row">
         <h1>Modules</h1>
@@ -578,7 +600,7 @@ footer .zh { font-family: var(--font-zh); }
     </div>
     <div class="faq">
       <h3>Music and sound effects</h3>
-      <p>Music plays when you open the driller, and Beijing Jake cheers you on as you answer. Mute either one or change its volume in Settings.</p>
+      <p>Music plays while you use the driller, and Beijing Jake cheers you on as you answer. Mute either one or change its volume in Settings.</p>
     </div>
     <div class="faq">
       <h3>No sound?</h3>
@@ -586,7 +608,7 @@ footer .zh { font-family: var(--font-zh); }
     </div>
     <div class="faq">
       <h3>Keep it as an app</h3>
-      <p>On a Mac in Safari choose File then Add to Dock. In Chrome click the install icon in the address bar. On an iPhone tap Share then Add to Home Screen.</p>
+      <p>Press Install the app on the Word Driller's first screen. On a Mac in Safari choose File then Add to Dock. On an iPhone tap Share then Add to Home Screen. Once it's installed it works offline too.</p>
     </div>
     <div class="faq">
       <h3>More questions</h3>
@@ -1269,7 +1291,7 @@ function startMusic(again) {
   loadSound(MUSIC_URL).then(buf => {
     if (!settings.music || musicSrc) return;
     const src = actx.createBufferSource(), fade = actx.createGain();
-    src.buffer = buf; src.connect(fade); fade.connect(musicGain);
+    src.buffer = buf; src.loop = true; src.connect(fade); fade.connect(musicGain);   // repeats until muted
     src.onended = () => { if (musicSrc === src) { musicSrc = null; musicFade = null; } };
     musicSrc = src; musicFade = fade;
     src.start();
@@ -1816,8 +1838,40 @@ document.addEventListener("keydown", (e) => {
   else if (phase === "result" && e.key === "Enter" && document.activeElement !== $("next-btn") && document.activeElement !== $("mean-override")) { next(); e.preventDefault(); }
 });
 
+/* ================= install as an app =================
+   Chrome and Edge let the page show their install prompt from our own button.
+   Safari, iPhone and Firefox don't, so the button shows the steps instead. */
+let installEvent = null;
+const UA = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const isFirefox = /Firefox|FxiOS/.test(UA);
+const isSafari = /Safari/.test(UA) && !/Chrome|Chromium|CriOS|FxiOS|Edg|OPR|Firefox/.test(UA);
+const runningAsApp = () => ["standalone", "window-controls-overlay", "minimal-ui", "fullscreen"].some(m => matchMedia("(display-mode: " + m + ")").matches) || navigator.standalone === true;
+function installSteps() {
+  if (isIOS) return "Tap the Share button, then Add to Home Screen.";
+  if (isSafari) return "In Safari, choose File in the menu bar, then Add to Dock.";
+  if (isFirefox) return "Firefox can't install apps. Open beijingjake.uk/drill in Chrome, Edge or Safari and install it from there.";
+  return "Click the install icon at the right of the address bar. If there isn't one, the app may already be installed: look in your Applications folder or Launchpad.";
+}
+function showSteps(text) { const st = $("install-steps"); st.textContent = text; st.hidden = false; }
+$("install-box").hidden = runningAsApp();
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; $("install-box").hidden = runningAsApp(); });
+window.addEventListener("appinstalled", () => {
+  installEvent = null; $("install-btn").hidden = true; $("install-note").hidden = true;
+  showSteps("Installed. Open Word Driller from your Dock, Launchpad or home screen.");
+});
+$("install-btn").addEventListener("click", async () => {
+  if (!installEvent) return showSteps(installSteps());
+  const e = installEvent; installEvent = null;   // the browser's prompt can only be shown once
+  try {
+    e.prompt();
+    const choice = await e.userChoice;
+    if (choice && choice.outcome === "dismissed") showSteps("No problem. Press the button again any time, or use the install icon in the address bar.");
+  } catch (err) { showSteps(installSteps()); }
+});
+
 route();
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("../sw.js").catch(() => {});
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("../sw.js").catch(() => {});
 </script>
 </body>
 </html>
