@@ -1,6 +1,6 @@
 // Keeps the site working offline. Network first, so updates show straight away.
 // Bump CACHE when you change what's in ASSETS.
-const CACHE = "bj-v5";
+const CACHE = "bj-v6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -15,6 +15,22 @@ const ASSETS = [
   "./drill/",
   "./drill/index.html",
   "./drill/modules.js",
+  "./drill/audio/music.mp3",
+  "./drill/audio/correct/chinese-vocab-king-or-queen.mp3",
+  "./drill/audio/correct/correct.mp3",
+  "./drill/audio/correct/dui.mp3",
+  "./drill/audio/correct/linguistic-superstar.mp3",
+  "./drill/audio/correct/perfect.mp3",
+  "./drill/audio/correct/tai-hao-le.mp3",
+  "./drill/audio/correct/very-good.mp3",
+  "./drill/audio/correct/you-genius.mp3",
+  "./drill/audio/correct/you-got-dis.mp3",
+  "./drill/audio/incorrect/bu-dui.mp3",
+  "./drill/audio/incorrect/incorrect.mp3",
+  "./drill/audio/incorrect/nonono.mp3",
+  "./drill/audio/incorrect/not-quite.mp3",
+  "./drill/audio/incorrect/persevere.mp3",
+  "./drill/audio/incorrect/try-again.mp3",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

@@ -1,14 +1,17 @@
 {
-  "name": "Beijing Jake · HSK Drill",
-  "short_name": "BJ Drill",
-  "description": "Drill 134 everyday Chinese words with pinyin, meanings, example sentences and memory tips.",
+  "id": "./drill/",
+  "name": "Beijing Jake Word Driller",
+  "short_name": "Word Driller",
+  "description": "Chinese vocabulary tests for HSK, GCSE and chengyu, with pinyin and sound. Works offline.",
   "lang": "en",
   "start_url": "./drill/",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#f4f7f5",
   "theme_color": "#1B3A5C",
+  "categories": [
+    "education"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -21,6 +24,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
