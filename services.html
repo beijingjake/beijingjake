@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Services | Beijing Jake</title>
+<link rel="canonical" href="https://beijingjake.uk/services">
+<meta name="theme-color" content="#1B3A5C">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BJ Drill">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="wrap">
+  <div class="fret" aria-hidden="true"></div>
+
+  <nav class="zone-nav" aria-label="Site">
+    <a href="drill/">Word Driller</a>
+    <a href="contact">Contact</a>
+    <a href="about">About</a>
+    <a href="members">Members Zone</a>
+    <a href="resources">Resources</a>
+    <a class="home" href="./">Home</a>
+  </nav>
+
+  <header class="zone-head">
+    <h1>Services</h1>
+  </header>
+
+  <!-- Wording drawn from Jake's About text. Jake to rewrite as he likes. -->
+  <section class="services" aria-label="What Beijing Jake offers">
+    <article class="card service">
+      <h2>Cross-cultural workshops</h2>
+      <p>In person, on Chinese language and culture.</p>
+    </article>
+    <article class="card service">
+      <h2>Musical performances</h2>
+      <p>Live events performing well-loved Chinese songs.</p>
+    </article>
+    <article class="card service">
+      <h2>Voiceover work</h2>
+    </article>
+    <article class="card service">
+      <h2>Brand partnerships</h2>
+    </article>
+  </section>
+
+  <section class="card">
+    <p>To book or ask about any of these, get in touch.</p>
+    <a class="btn" href="contact">Contact</a>
+  </section>
+
+  <footer>© 2026 Beijing Jake</footer>
+</main>
+
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
+</script>
+
+</body>
+</html>

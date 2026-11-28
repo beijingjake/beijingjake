@@ -1,11 +1,12 @@
 // Keeps the site working offline. Network first, so updates show straight away.
 // Bump CACHE when you change what's in ASSETS.
-const CACHE = "bj-v4";
+const CACHE = "bj-v5";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./tester.html",
+  "./services.html",
   "./donate.html",
   "./contact.html",
   "./about.html",
@@ -39,14 +40,17 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  if (e.request.headers.has("range")) return;   // audio and video streaming: leave it to the browser
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
 
   e.respondWith(
     fetch(e.request)
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
+        if (res.ok && res.status === 200 && res.type === "basic") {   // only keep whole, successful files
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+        }
         return res;
       })
       .catch(() =>
