@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vocab Tester · Beijing Jake</title>
+<title>Word Driller · Beijing Jake</title>
 <meta name="theme-color" content="#1d4fa3">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
 <style>
-/* Vocab Tester. Blue-and-white porcelain palette. Word lists live in modules.js. */
+/* Word Driller. Blue-and-white porcelain palette. Word lists live in modules.js. */
 :root {
   --bg: #f3f6fa; --surface: #ffffff; --ink: #13213f; --muted: #56648a; --line: #d6deeb;
   --cobalt: #1d4fa3; --cobalt-soft: #e4ecf8; --on-cobalt: #ffffff;
@@ -120,9 +120,38 @@ a.tile:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
 .tile-sub { font-size: 14px; font-weight: 600; color: var(--muted); }
 .tile-sub.done { color: var(--good); }
 .tile.soon { opacity: .55; }
-#module-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+#module-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 #module-list .tile { padding: 14px 6px; }
 .tile-name { overflow-wrap: anywhere; }
+
+/* intro */
+.intro-hero { display: flex; flex-direction: column; gap: 12px; padding: 18px 0 6px; }
+.intro-title { position: relative; display: inline-block; align-self: flex-start; font-size: clamp(46px, 13vw, 76px); line-height: 1; padding-bottom: 16px; }
+.intro-title .brush { position: absolute; left: -2%; bottom: 0; width: 104%; height: 18px; overflow: visible; }
+.brush path { fill: none; stroke: var(--seal); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.brush path.dry { stroke-width: 1.6; opacity: .55; }
+.intro-lede { margin: 0; font-size: clamp(19px, 4.6vw, 23px); color: var(--muted); max-width: 30ch; }
+.intro-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; font-size: 21px; padding: 15px 34px; text-decoration: none; }
+.intro-tools { margin-bottom: -12px; }
+@media (prefers-reduced-motion: no-preference) {
+  #scr-intro:not([hidden]) .brush path { animation: brush-draw .8s .2s cubic-bezier(.3, .1, .2, 1) both; }
+  #scr-intro:not([hidden]) .brush path.dry { animation-delay: .35s; }
+}
+@media (prefers-color-scheme: dark) { .brush path { stroke: #ee7468; } }
+#new-test { align-self: center; }
+@keyframes brush-draw { from { stroke-dashoffset: 100; stroke-opacity: 0; } 8% { stroke-opacity: 1; } to { stroke-dashoffset: 0; stroke-opacity: 1; } }
+
+/* music and sound effect controls */
+label.vol { display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--ink); }
+label.vol output { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 6px; }
+label.vol input[type="range"] { width: 100%; accent-color: var(--cobalt); }
+label.vol.off { opacity: .5; }
+
+/* choices before a test */
+.setup { display: flex; flex-direction: column; gap: 18px; }
+.setup fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.setup legend { padding: 0; margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.custom-n { font: inherit; font-size: 17px; width: 110px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
 
 /* module screen */
 .big-line { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; }
@@ -241,19 +270,39 @@ footer .zh { font-family: var(--font-zh); }
   </div>
   <div class="fret" aria-hidden="true"></div>
 
-  <!-- All lists -->
-  <section id="scr-modules" class="stack" style="gap:20px">
+  <!-- Intro: the first thing you see -->
+  <section id="scr-intro" class="stack" style="gap:22px" hidden>
     <nav class="zone-nav" aria-label="Site">
       <a class="home" href="../">Home</a>
       <a href="../contact">Contact</a>
       <a href="../about">About</a>
       <a href="../members">Members Zone</a>
       <a href="../resources">Resources</a>
-      <a href="../donate">Donate</a>
+      <a href="../services">Services</a>
     </nav>
+    <div class="title-row intro-tools">
+      <span></span>
+      <div class="tools">
+          <button class="icon-btn" data-open="help" type="button" aria-label="Help and FAQs">?</button>
+          <button class="icon-btn" data-open="settings" type="button" aria-label="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          </button>
+        </div>
+    </div>
+    <header class="intro-hero">
+      <span class="eyebrow">Beijing Jake's</span>
+      <h1 class="intro-title">Word Driller<svg class="brush" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M5 11 C 45 5, 110 4, 195 9"/><path class="dry" pathLength="100" d="M14 14 C 60 10, 120 9, 186 12"/></svg></h1>
+      <p class="intro-lede">Designed carefully to maximise results.</p>
+    </header>
+    <a class="btn intro-cta" id="modules-btn" href="#modules">Modules <span aria-hidden="true">→</span></a>
+  </section>
+
+  <!-- All the lists -->
+  <section id="scr-modules" class="stack" style="gap:20px" hidden>
+    <a class="back" href="#">← Word Driller</a>
     <header>
       <div class="title-row">
-        <h1>Vocab Tester</h1>
+        <h1>Modules</h1>
         <div class="tools">
           <button class="icon-btn" data-open="help" type="button" aria-label="Help and FAQs">?</button>
           <button class="icon-btn" data-open="settings" type="button" aria-label="Settings">
@@ -263,14 +312,13 @@ footer .zh { font-family: var(--font-zh); }
       </div>
       <p class="lede">Pick a list.</p>
     </header>
-    <h2 class="sec-h">Modules</h2>
     <div class="tiles big" id="module-list"></div>
     <p class="hint" id="no-modules" hidden>The word lists didn't load. Check your connection and refresh.</p>
   </section>
 
   <!-- A group of lists or tests, like GCSE or AQA -->
   <section id="scr-group" class="stack" style="gap:20px" hidden>
-    <a class="back" id="g-back" href="#">← All lists</a>
+    <a class="back" id="g-back" href="#modules">← Modules</a>
     <header>
       <span class="eyebrow" id="g-eyebrow"></span>
       <h1 id="g-title"></h1>
@@ -281,7 +329,7 @@ footer .zh { font-family: var(--font-zh); }
 
   <!-- One module: start, pause, results, completion -->
   <section id="scr-module" class="stack" style="gap:20px" hidden>
-    <a class="back" id="m-back" href="#">← All lists</a>
+    <a class="back" id="m-back" href="#modules">← Modules</a>
     <header>
       <span class="eyebrow" id="m-eyebrow"></span>
       <h1 id="m-title"></h1>
@@ -365,6 +413,10 @@ footer .zh { font-family: var(--font-zh); }
       </div>
       <span class="meaning" id="v-meaning"></span>
       <span class="note" id="v-note" hidden></span>
+      <div class="extra" id="v-lit" hidden>
+        <span class="extra-label">Literally</span>
+        <span class="tip" id="lit-text"></span>
+      </div>
       <div class="extra" id="v-example" hidden>
         <span class="extra-label">In a sentence</span>
         <div class="ex-line">
@@ -411,15 +463,6 @@ footer .zh { font-family: var(--font-zh); }
   <form method="dialog" class="dlg">
     <div class="dlg-head"><h2 id="set-h">Settings</h2><button class="icon-btn" value="close" aria-label="Close settings">×</button></div>
 
-    <fieldset>
-      <legend>Test direction</legend>
-      <div class="seg">
-        <input type="radio" name="dir" id="dir-ce" value="ce"><label for="dir-ce">Chinese → English</label>
-        <input type="radio" name="dir" id="dir-ec" value="ec"><label for="dir-ec">English → Chinese</label>
-        <input type="radio" name="dir" id="dir-listen" value="listen"><label for="dir-listen">Listening</label>
-      </div>
-    </fieldset>
-
     <fieldset id="fs-pinyin">
       <legend>Pinyin</legend>
       <div class="seg">
@@ -427,7 +470,7 @@ footer .zh { font-family: var(--font-zh); }
         <input type="radio" name="pinyin" id="py-show" value="show"><label for="py-show">Show it from the start</label>
         <input type="radio" name="pinyin" id="py-hide" value="hide"><label for="py-hide">Hide it until I answer</label>
       </div>
-      <p class="hint" id="py-note" hidden>Pinyin options are for Chinese → English. The other directions show pinyin with the answer.</p>
+      <p class="hint" id="py-note" hidden>Pinyin options are for Chinese → English. The other directions show pinyin with the answer. You choose the direction before each test.</p>
     </fieldset>
 
     <fieldset>
@@ -458,6 +501,15 @@ footer .zh { font-family: var(--font-zh); }
     </fieldset>
 
     <fieldset>
+      <legend>Music and sound effects</legend>
+      <label class="toggle" for="set-music-mute"><input type="checkbox" id="set-music-mute"> Mute music</label>
+      <label class="vol" for="music-vol"><span>Music volume <output id="music-vol-out" for="music-vol"></output></span><input type="range" id="music-vol" min="0" max="100" step="5"></label>
+      <label class="toggle" for="set-sfx-mute"><input type="checkbox" id="set-sfx-mute"> Mute sound effects</label>
+      <label class="vol" for="sfx-vol"><span>Sound effects volume <output id="sfx-vol-out" for="sfx-vol"></output></span><input type="range" id="sfx-vol" min="0" max="100" step="5"></label>
+      <div class="row"><button class="btn ghost small" id="test-sfx" type="button">Play a sound effect</button></div>
+    </fieldset>
+
+    <fieldset>
       <legend>After each word</legend>
       <label class="toggle" for="set-extras"><input type="checkbox" id="set-extras"> Show an example sentence and a memory tip</label>
     </fieldset>
@@ -476,7 +528,7 @@ footer .zh { font-family: var(--font-zh); }
 <dialog id="dlg-confirm" aria-labelledby="cf-h">
   <form method="dialog" class="dlg">
     <div class="dlg-head"><h2 id="cf-h">Reset this module?</h2></div>
-    <p>Are you sure? Progress will be lost.</p>
+    <p id="cf-msg">Are you sure? Progress will be lost.</p>
     <div class="row">
       <button class="btn ghost" value="cancel">Cancel</button>
       <button class="btn danger solid" value="reset" id="cf-yes">Reset module</button>
@@ -488,6 +540,10 @@ footer .zh { font-family: var(--font-zh); }
 <dialog id="dlg-help" aria-labelledby="help-h">
   <form method="dialog" class="dlg">
     <div class="dlg-head"><h2 id="help-h">How it works</h2><button class="icon-btn" value="close" aria-label="Close help">×</button></div>
+    <div class="faq">
+      <h3>Before you start</h3>
+      <p>Pick the direction and how many words. All takes you through the whole module. 10, 100 or your own number gives you a quick random set.</p>
+    </div>
     <div class="faq">
       <h3>A module in three steps</h3>
       <ol>
@@ -502,7 +558,7 @@ footer .zh { font-family: var(--font-zh); }
     </div>
     <div class="faq">
       <h3>Write them down</h3>
-      <p>After each round write the words you missed by hand before you retry. You can also export them as a PDF.</p>
+      <p>After each round write the words you missed by hand before you retry. You can also export them as a PDF, or download your results with the words you got right and wrong.</p>
     </div>
     <div class="faq">
       <h3>Pausing</h3>
@@ -514,11 +570,15 @@ footer .zh { font-family: var(--font-zh); }
     </div>
     <div class="faq">
       <h3>Settings</h3>
-      <p>Choose the test direction, how pinyin shows, simplified or traditional characters, the voice, and typing or marking yourself. Reset a module there too.</p>
+      <p>Choose how pinyin shows, simplified or traditional characters, the voice, and typing or marking yourself. Reset a module there too.</p>
     </div>
     <div class="faq">
       <h3>Keys</h3>
       <p>1 to 6 picks the pinyin. Enter checks and moves on. Y or N marks yourself.</p>
+    </div>
+    <div class="faq">
+      <h3>Music and sound effects</h3>
+      <p>Music plays when you open the driller, and Beijing Jake cheers you on as you answer. Mute either one or change its volume in Settings.</p>
     </div>
     <div class="faq">
       <h3>No sound?</h3>
@@ -584,7 +644,7 @@ function saveBlob(blob, name) {
 const SET_KEY = "bj-tester-settings", PROG_KEY = "bj-tester-progress";
 function readJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
 function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-const DEFAULTS = { dir: "ce", pinyin: "quiz", script: "simp", answer: "type", voice: "female", audio: true, extras: true };
+const DEFAULTS = { dir: "ce", pinyin: "quiz", script: "simp", answer: "type", voice: "female", audio: true, extras: true, size: "all", custom: 20, music: true, musicVol: 0.6, sfx: true, sfxVol: 0.9 };
 let settings = Object.assign({}, DEFAULTS, readJSON(SET_KEY, {}));
 let progress = readJSON(PROG_KEY, {});
 if (!progress || typeof progress !== "object" || Array.isArray(progress)) progress = {};
@@ -631,7 +691,9 @@ MODULES.forEach(m => {
   s.pool = (s.pool || []).filter(k => map.has(k));
   s.results = s.results || {};
   Object.keys(s.results).forEach(k => { if (!map.has(k)) delete s.results[k]; });
-  if (s.last) ["missed", "pyMissed", "hinted"].forEach(f => { s.last[f] = (s.last[f] || []).filter(k => map.has(k)); });
+  if (s.last) ["missed", "pyMissed", "hinted", "got"].forEach(f => { s.last[f] = (s.last[f] || []).filter(k => map.has(k)); });
+  if (s.first) ["missed", "pyMissed", "hinted", "got"].forEach(f => { s.first[f] = (s.first[f] || []).filter(k => map.has(k)); });
+  if (s.set) s.set = s.set.filter(k => map.has(k));
   if (s.stage === "round") {
     if (!s.pool.length) s.stage = s.last ? (s.last.missed.length ? "summary" : "cleared") : "fresh";
     else if (s.kind === "full" && (s.pos > 0 || Object.keys(s.results).length)) s.broken = true;
@@ -653,8 +715,10 @@ function closeRound(s) {
   s.last = {
     kind: s.kind, round: s.round, take: s.takes, total: keys.length, right: keys.length - missed.length,
     missed, pyMissed: keys.filter(k => r(k) && r(k).py === false), hinted: keys.filter(k => r(k) && r(k).hint),
-    broken: !!s.broken, date: Date.now()
+    got: keys.filter(k => r(k) && r(k).mean), dir: settings.dir, broken: !!s.broken, date: Date.now()
   };
+  s.rounds = (s.rounds || []).concat([{ kind: s.kind, round: s.round, total: keys.length, right: keys.length - missed.length }]);
+  if (s.kind !== "retry") s.first = Object.assign({}, s.last);   // the test itself, before any retries
   if (s.kind === "full" && !missed.length && !s.broken) {
     s.stage = "done";
     if (!s.best || s.takes < s.best.takes) s.best = { takes: s.takes, date: Date.now() };
@@ -664,7 +728,14 @@ function closeRound(s) {
 }
 function startFull() {
   ST.takes = (ST.takes || 0) + 1; ST.round = (ST.round || 0) + 1;
-  Object.assign(ST, { kind: "full", pool: shuffle(M.words.map(w => w[0])), pos: 0, results: {}, broken: false, stage: "round" });
+  Object.assign(ST, { kind: "full", scope: "all", pool: shuffle(M.words.map(w => w[0])), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
+  saveProgress(); enterDrill();
+}
+/* A random set of n words from the module: retry the misses until none are left. Sets don't count as takes. */
+function startSet(n) {
+  ST.round = (ST.round || 0) + 1;
+  const pick = shuffle(M.words.map(w => w[0])).slice(0, n);
+  Object.assign(ST, { kind: "set", scope: n, set: pick, pool: pick.slice(), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
   saveProgress(); enterDrill();
 }
 function startRetry() {
@@ -672,9 +743,16 @@ function startRetry() {
   Object.assign(ST, { kind: "retry", pool: shuffle(ST.last.missed), pos: 0, results: {}, broken: false, stage: "round" });
   saveProgress(); enterDrill();
 }
-function practiseAgain() {
-  progress[M.id] = ST = { v: 1, stage: "fresh", takes: 0, round: 0, best: ST.best };
-  startFull();
+/* Back to the choices screen, keeping the best result. */
+function newTest() {
+  stopAudio();
+  progress[M.id] = ST = { v: 1, stage: "fresh", takes: 0, round: 0, best: ST && ST.best };
+  saveProgress(); showModuleScreen();
+}
+function askNewTest() {
+  const s = ST;
+  if (!s || s.stage === "fresh" || s.stage === "done" || (s.stage === "cleared" && s.kind !== "full" && typeof s.scope === "number")) return newTest();
+  openConfirm("new");
 }
 function resetModule() {
   stopAudio();
@@ -698,17 +776,21 @@ function finishRound() {
 
 /* ================= screens ================= */
 function show(id) {
-  ["scr-modules", "scr-group", "scr-module", "scr-drill"].forEach(s => { $(s).hidden = s !== id; });
-  $("appbar").hidden = id === "scr-modules";
+  ["scr-intro", "scr-modules", "scr-group", "scr-module", "scr-drill"].forEach(s => { $(s).hidden = s !== id; });
+  $("appbar").hidden = id === "scr-modules" || id === "scr-intro";
   $("review").hidden = true;
   updateResetZone();
 }
+const isSet = (s) => !!s && typeof s.scope === "number";
+const roundName = (s) => s.kind === "full" ? "Take " + s.takes : s.kind === "set" ? "Set of " + s.pool.length : "Round " + s.round;
+const lastName = (L) => L.kind === "full" ? "Take " + L.take : L.kind === "set" ? "Set of " + L.total : "Round " + L.round;
+const DIR_NAME = { ce: "Chinese → English", ec: "English → Chinese", listen: "Listening" };
 function statusText(m) {
   const s = progress[m.id];
   if (!s || s.stage === "fresh") return s && s.best ? "✓ Completed before in " + takesText(s.best.takes) : "Not started";
-  if (s.stage === "round") return (s.kind === "full" ? "Take " + s.takes : "Round " + s.round) + " in progress · word " + (s.pos + 1) + " of " + s.pool.length;
+  if (s.stage === "round") return roundName(s) + " in progress · word " + (s.pos + 1) + " of " + s.pool.length;
   if (s.stage === "summary") return plural(s.last.missed.length, "word") + " to retry";
-  if (s.stage === "cleared") return "Ready for the entire module";
+  if (s.stage === "cleared") return isSet(s) ? "Practice set cleared" : "Ready for the entire module";
   return "✓ Completed in " + takesText(s.last.take);
 }
 const isDone = (m) => { const s = progress[m.id]; return !!(s && (s.stage === "done" || (s.stage === "fresh" && s.best))); };
@@ -738,6 +820,13 @@ function moduleCard(m, compact) {
   return a;
 }
 function groupCard(g) {
+  const one = g.direct && !g.soon ? groupModules(g.id)[0] : null;
+  if (one) {   /* a group holding one module opens it straight away */
+    const t = el("a", "tile"); t.href = href(one.id);
+    t.appendChild(el("span", "tile-name", g.title));
+    t.appendChild(el("span", "tile-sub" + (isDone(one) ? " done" : ""), (isDone(one) ? "✓ " : "") + plural(one.words.length, "word")));
+    return t;
+  }
   const tests = testsUnder(g.id), done = tests.filter(isDone).length;
   const t = el(g.soon ? "div" : "a", "tile" + (g.soon ? " soon" : ""));
   if (g.soon) t.setAttribute("aria-disabled", "true"); else t.href = href(g.id);
@@ -753,15 +842,22 @@ function showModules() {
   childGroups("").forEach(g => list.appendChild(groupCard(g)));
   MODULES.filter(m => !m.group || !groupById(m.group)).forEach(m => list.appendChild(moduleCard(m, false)));
   $("no-modules").hidden = MODULES.length > 0;
-  document.title = "Vocab Tester · Beijing Jake";
+  document.title = "Modules · Word Driller";
   show("scr-modules");
+  window.scrollTo(0, 0);
+}
+function showIntro() {
+  leaveForList();
+  document.title = "Word Driller · Beijing Jake";
+  show("scr-intro");
+  window.scrollTo(0, 0);
 }
 function showGroup(g) {
   leaveForList();
   const parent = g.parent ? groupById(g.parent) : null;
-  $("g-back").href = parent ? href(parent.id) : "#";
-  $("g-back").textContent = "← " + (parent ? parent.title : "All lists");
-  $("g-eyebrow").textContent = parent ? parent.title : "Vocab Tester";
+  $("g-back").href = parent ? href(parent.id) : "#modules";
+  $("g-back").textContent = "← " + (parent ? parent.title : "Modules");
+  $("g-eyebrow").textContent = parent ? parent.title : "Word Driller";
   $("g-title").textContent = g.title;
   $("g-desc").textContent = g.blurb || ""; $("g-desc").hidden = !g.blurb;
   const body = $("g-body"); body.textContent = "";
@@ -789,7 +885,7 @@ function showGroup(g) {
     body.appendChild(moduleCard(m, tests.length > 1));
   });
   if (mods.length) tileGrid();
-  document.title = g.title + " · Vocab Tester";
+  document.title = g.title + " · Word Driller";
   show("scr-group");
   window.scrollTo(0, 0);
 }
@@ -801,10 +897,11 @@ function openModule(m) {
 function showModuleScreen() {
   const m = M, s = ST;
   if (!$("scr-drill").hidden) pauseRound();
-  document.title = fullTitle(m) + " · Vocab Tester";
-  const g = m.group ? groupById(m.group) : null;
-  $("m-back").href = g ? href(g.id) : "#";
-  $("m-back").textContent = "← " + (g ? g.title : "All lists");
+  document.title = fullTitle(m) + " · Word Driller";
+  let g = m.group ? groupById(m.group) : null;
+  if (g && g.direct) g = g.parent ? groupById(g.parent) : null;   // its group only holds this module, so go back one more
+  $("m-back").href = g ? href(g.id) : "#modules";
+  $("m-back").textContent = "← " + (g ? g.title : "Modules");
   const eb = $("m-eyebrow"); eb.textContent = "";
   if (m.tagZh) { const z = el("span", "zh", m.tagZh); z.lang = "zh-CN"; eb.append(z, " " + (m.tagPy || "") + " · " + (m.tag || "")); }
   else eb.textContent = m.tag || "";
@@ -815,26 +912,35 @@ function showModuleScreen() {
   const addBtn = (text, cls, fn, id) => { const b = el("button", "btn" + (cls ? " " + cls : ""), text); b.type = "button"; if (id) b.id = id; b.addEventListener("click", fn); row.appendChild(b); return b; };
   const n = m.words.length;
 
+  const resultsBtn = () => { if (s.first && s.first.got) addBtn("Download results (PDF)", "ghost", downloadResults, "results-btn"); };
+  const newTestLink = () => { const b = el("button", "linkish", "Start a new test"); b.type = "button"; b.id = "new-test"; b.addEventListener("click", askNewTest); box.append(b); };
+
   if (s.stage === "fresh") {
-    box.append(el("p", "big-line", plural(n, "word")),
-      el("p", "hint", "First go through every word. Then retry the ones you got wrong until none are left. Then try the entire module in one go."));
+    box.append(setupPanel(n));
     if (s.best) box.append(el("p", "mc-status done", "✓ Completed before in " + takesText(s.best.takes)));
-    addBtn("Start", "", startFull, "m-primary");
+    addBtn("Start", "", startSession, "m-primary");
   } else if (s.stage === "round") {
-    box.append(el("p", "big-line", s.kind === "full" ? "Take " + s.takes : "Round " + s.round + " · retrying " + plural(s.pool.length, "word")),
+    box.append(el("p", "big-line", s.kind === "retry" ? "Round " + s.round + " · retrying " + plural(s.pool.length, "word") : roundName(s)),
       el("p", "hint", "Paused at word " + (s.pos + 1) + " of " + s.pool.length + "."));
     if (s.kind === "full" && s.broken) box.append(el("p", "hint", "A paused take can't complete the module. Finish it to see which words to retry."));
     addBtn("Continue", "", enterDrill, "m-primary");
   } else if (s.stage === "summary") {
     const L = s.last;
     const head = el("div", "stack"); head.style.gap = "6px";
-    head.append(el("span", "step-label", (L.kind === "full" ? "Take " + L.take : "Round " + L.round) + " done"),
+    head.append(el("span", "step-label", lastName(L) + " done"),
       el("div", "result-big", L.right + " / " + L.total),
       el("p", "hint", plural(L.missed.length, "word") + " to retry."));
     box.append(head, el("p", "advice", "Write these down by hand before you retry."), wordTable(L.missed, new Set(L.pyMissed), new Set(L.hinted)));
     addBtn("Retry the " + L.missed.length + " you got wrong", "", startRetry, "m-primary");
     addBtn("Export wrong words to PDF", "ghost", () => exportPdf(L.missed, L), "pdf-btn");
     addBtn("Pleco file", "ghost small", () => downloadPleco(L.missed), "pleco-btn");
+    resultsBtn(); box.append(row); newTestLink();
+  } else if (s.stage === "cleared" && isSet(s)) {
+    const total = (s.set || []).length || (s.first && s.first.total) || 0, rounds = (s.rounds || []).length;
+    box.append(el("p", "big-line", "Set cleared"),
+      el("p", "hint", "All " + plural(total, "word") + " right" + (rounds > 1 ? " after " + plural(rounds, "round") + "." : " first time.")));
+    addBtn("Start a new test", "", newTest, "m-primary");
+    resultsBtn();
   } else if (s.stage === "cleared") {
     const L = s.last;
     const perfectButPaused = L && L.kind === "full" && L.broken && !L.missed.length;
@@ -842,6 +948,7 @@ function showModuleScreen() {
       el("p", "hint", perfectButPaused ? "But that take had a pause. Do the entire module in one go to complete it."
                                        : "Now try the entire module in one go. Get every word right without pausing to complete it."));
     addBtn("Try entire module", "", startFull, "m-primary");
+    resultsBtn(); box.append(row); newTestLink();
   } else {
     const L = s.last;
     const w = el("div", "done-widget");
@@ -853,12 +960,72 @@ function showModuleScreen() {
       el("p", "done-sub", "Passed in " + takesText(L.take) + " · " + fmtDate(L.date)), cap);
     w.append(seal, t); box.append(w);
     if (s.best && s.best.takes < L.take) box.append(el("p", "hint", "Your best is " + takesText(s.best.takes) + "."));
-    addBtn("Practise again", "ghost", practiseAgain, "m-primary");
+    addBtn("Practise again", "ghost", newTest, "m-primary");
+    resultsBtn();
   }
-  box.append(row);
+  if (!row.parentNode) box.append(row);
   const status = el("p", "hint"); status.id = "export-status"; status.setAttribute("aria-live", "polite"); box.append(status);
   show("scr-module");
 }
+/* ================= choices before a test ================= */
+function chosenCount(n, root) {
+  const size = ((root || document).querySelector('input[name="setup-size"]:checked') || {}).value || "all";
+  if (size === "all") return n;
+  if (size === "custom") {
+    const v = parseInt(((root || document).querySelector("#setup-custom") || {}).value, 10);
+    return Math.max(1, Math.min(n, isNaN(v) ? (settings.custom || n) : v));
+  }
+  return Math.min(n, +size);
+}
+function setupPanel(n) {
+  const wrap = el("div", "setup");
+  const seg = (name, legend, opts, current) => {
+    const fs = el("fieldset"); fs.appendChild(el("legend", "", legend));
+    const box = el("div", "seg");
+    opts.forEach(([value, label]) => {
+      const i = el("input"); i.type = "radio"; i.name = name; i.id = name + "-" + value; i.value = value; i.checked = value === current;
+      const l = el("label", "", label); l.htmlFor = i.id;
+      box.append(i, l);
+    });
+    fs.appendChild(box);
+    return fs;
+  };
+  wrap.appendChild(seg("setup-dir", "Direction", [["ce", "Chinese → English"], ["ec", "English → Chinese"], ["listen", "Listening"]], settings.dir));
+  const sizes = [["all", "All " + n]];
+  if (n > 10) sizes.push(["10", "10"]);
+  if (n > 100) sizes.push(["100", "100"]);
+  sizes.push(["custom", "Custom"]);
+  const current = sizes.some(x => x[0] === settings.size) ? settings.size : "all";
+  const fs = seg("setup-size", "Number of words", sizes, current);
+  const custom = el("input", "custom-n"); custom.type = "number"; custom.id = "setup-custom"; custom.min = "1"; custom.max = String(n);
+  custom.inputMode = "numeric"; custom.value = String(Math.min(n, Math.max(1, settings.custom || 20))); custom.setAttribute("aria-label", "How many words");
+  const customRow = el("div", "row"); customRow.id = "setup-custom-row"; customRow.append(custom, el("span", "hint", "of " + n));
+  fs.appendChild(customRow);
+  wrap.appendChild(fs);
+  const note = el("p", "hint"); note.id = "setup-note"; wrap.appendChild(note);
+  const update = () => {
+    const size = wrap.querySelector('input[name="setup-size"]:checked').value;
+    customRow.hidden = size !== "custom";
+    const k = chosenCount(n, wrap);
+    note.textContent = k >= n ? "Go through every word, retry the ones you get wrong until none are left, then try the entire module in one go."
+                              : "A random set of " + plural(k, "word") + ". Retry the ones you get wrong until none are left.";
+  };
+  wrap.addEventListener("change", update); custom.addEventListener("input", update);
+  wrap.addEventListener("change", (e) => { if (e.target.id === "setup-size-custom") { custom.focus(); custom.select(); } });
+  update();
+  return wrap;
+}
+function startSession() {
+  const n = M.words.length;
+  const dir = (document.querySelector('input[name="setup-dir"]:checked') || {}).value || settings.dir;
+  const size = (document.querySelector('input[name="setup-size"]:checked') || {}).value || "all";
+  const k = chosenCount(n);
+  settings.dir = dir; settings.size = size;
+  if (size === "custom") settings.custom = k;
+  saveSettings();
+  if (k >= n) startFull(); else startSet(k);
+}
+
 function wordTable(keys, pyMissed, hinted) {
   const wrap = el("div", "table-wrap"), table = el("table"), thead = el("thead"), tr = el("tr"), body = el("tbody");
   ["Chinese", "Pinyin", "English"].forEach(h => tr.appendChild(el("th", "", h)));
@@ -878,7 +1045,10 @@ function route() {
   const id = location.hash.replace(/^#/, "").split("/").map(s => { try { return decodeURIComponent(s); } catch (e) { return s; } }).join("/");
   const m = id ? modById(id) : null;
   const g = !m && id ? groupById(id) : null;
-  if (m) openModule(m);
+  if (!id) showIntro();
+  else if (id === "modules") showModules();
+  else if (m) openModule(m);
+  else if (g && g.direct && !g.soon && groupModules(g.id)[0]) openModule(groupModules(g.id)[0]);
   else if (g && !g.soon) showGroup(g);
   else showModules();
 }
@@ -887,6 +1057,7 @@ window.addEventListener("hashchange", route);
 /* ================= display helpers ================= */
 const zhOf = (w) => (settings.script === "trad" && w[7]) || w[0];
 const exOf = (w) => (settings.script === "trad" && w[8]) || w[3];
+const litOf = (w) => (M && M.lit && w && M.lit[w[0]]) || "";
 const LANG = () => settings.script === "trad" ? "zh-Hant" : "zh-CN";
 function setZh(node, text) { node.textContent = text; node.lang = LANG(); }
 function applyScript() { document.documentElement.dataset.script = settings.script; }
@@ -1050,13 +1221,113 @@ function speak(text, onStart) {
   s.speak(u);
   setTimeout(() => { if (token === speakToken && !started && !s.speaking) audioMsg(noSoundHelp(), true); }, 2000);
 }
-function stopAudio() { speakToken++; if (canSpeak) { try { window.speechSynthesis.cancel(); } catch (e) {} } }
+function stopAudio() { speakToken++; if (canSpeak) { try { window.speechSynthesis.cancel(); } catch (e) {} } if (typeof stopFx === "function") stopFx(); }
+
+
+/* ================= music and sound effects =================
+   Everything plays through one Web Audio context, so the volume sliders work on phones too.
+   Browsers only allow sound after the visitor's first tap or key press, so the music waits for that. */
+const SFX = { correct: ["chinese-vocab-king-or-queen", "correct", "dui", "linguistic-superstar", "perfect", "tai-hao-le", "very-good", "you-genius", "you-got-dis"], incorrect: ["bu-dui", "incorrect", "nonono", "not-quite", "persevere", "try-again"] };
+const MUSIC_URL = "audio/music.mp3";
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let actx = null, musicGain = null, sfxGain = null, musicSrc = null, musicFade = null, musicDone = false, fxSrc = null, fxEnds = 0, lastFx = {}, lastFxUrl = "";
+const audioBufs = new Map(), audioLoads = new Map();
+const curve = (v) => Math.max(0, Math.min(1, v)) ** 2;   // sliders feel even across their range
+function audioCtx() {
+  if (!AudioCtx) return null;
+  if (!actx) {
+    try { actx = new AudioCtx(); } catch (e) { return null; }
+    musicGain = actx.createGain(); sfxGain = actx.createGain();
+    musicGain.connect(actx.destination); sfxGain.connect(actx.destination);
+    applyVolumes(true);
+  }
+  return actx;
+}
+function applyVolumes(now) {
+  if (!actx) return;
+  const t = actx.currentTime;
+  [[musicGain, settings.music ? curve(settings.musicVol) : 0], [sfxGain, settings.sfx ? curve(settings.sfxVol) : 0]].forEach(([g, v]) => {
+    g.gain.cancelScheduledValues(t);
+    if (now) g.gain.setValueAtTime(v, t); else g.gain.setTargetAtTime(v, t, 0.04);
+  });
+}
+function loadSound(url) {
+  if (audioBufs.has(url)) return Promise.resolve(audioBufs.get(url));
+  if (audioLoads.has(url)) return audioLoads.get(url);
+  const p = fetch(url).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
+    .then(data => new Promise((ok, no) => actx.decodeAudioData(data, ok, no)))
+    .then(buf => { audioBufs.set(url, buf); audioLoads.delete(url); return buf; });
+  p.catch(() => audioLoads.delete(url));
+  audioLoads.set(url, p);
+  return p;
+}
+const fxUrl = (kind, name) => "audio/" + kind + "/" + name + ".mp3";
+function preloadFx() { if (!audioCtx()) return; Object.keys(SFX).forEach(kind => SFX[kind].forEach(n => loadSound(fxUrl(kind, n)).catch(() => {}))); }
+function startMusic(again) {
+  if (!settings.music || musicSrc || (musicDone && !again) || !audioCtx() || actx.state !== "running") return;
+  musicDone = true;
+  loadSound(MUSIC_URL).then(buf => {
+    if (!settings.music || musicSrc) return;
+    const src = actx.createBufferSource(), fade = actx.createGain();
+    src.buffer = buf; src.connect(fade); fade.connect(musicGain);
+    src.onended = () => { if (musicSrc === src) { musicSrc = null; musicFade = null; } };
+    musicSrc = src; musicFade = fade;
+    src.start();
+  }).catch(() => { musicDone = false; });
+}
+function stopMusic() {
+  if (!musicSrc) return;
+  const src = musicSrc, fade = musicFade, t = actx.currentTime;
+  musicSrc = null; musicFade = null;
+  fade.gain.setTargetAtTime(0, t, 0.08);
+  try { src.stop(t + 0.5); } catch (e) {}
+}
+function stopFx() {
+  if (!fxSrc) return;
+  try { fxSrc.stop(); } catch (e) {}
+  fxSrc = null; fxEnds = 0;
+}
+/* A random clip from the folder, never the same one twice in a row. Returns at once: a clip not loaded yet is skipped. */
+function playFx(kind) {
+  const list = SFX[kind] || [];
+  if (!settings.sfx || !list.length || !audioCtx() || actx.state !== "running") return;
+  let pick = Math.floor(Math.random() * list.length);
+  if (list.length > 1 && pick === lastFx[kind]) pick = (pick + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+  lastFx[kind] = pick;
+  const url = fxUrl(kind, list[pick]), buf = audioBufs.get(url);
+  if (!buf) { preloadFx(); return; }
+  stopFx();
+  const src = actx.createBufferSource(); src.buffer = buf; src.connect(sfxGain);
+  src.onended = () => { if (fxSrc === src) { fxSrc = null; } };
+  src.start(); fxSrc = src; lastFxUrl = url;
+  fxEnds = performance.now() + buf.duration * 1000;
+}
+/* Say the word once the cheer has finished, unless the learner has moved on. */
+function afterFx(fn) {
+  const wait = fxEnds - performance.now();
+  if (wait <= 0) return fn();
+  const token = ctl;
+  setTimeout(() => { if (token === ctl) fn(); }, wait + 120);
+}
+function unlockAudio() {
+  if (!audioCtx()) return;
+  const go = () => {
+    if (actx.state !== "running") return;
+    ["pointerdown", "keydown", "touchend"].forEach(t => document.removeEventListener(t, unlockAudio, true));
+    startMusic(); preloadFx();
+  };
+  try { const r = actx.resume(); if (r && r.then) r.then(go, () => {}); } catch (e) {}
+  go();
+}
+["pointerdown", "keydown", "touchend"].forEach(t => document.addEventListener(t, unlockAudio, true));
+unlockAudio();   // plays straight away where the browser allows it
 
 /* ================= one card ================= */
 let cur = null, phase = "idle", correctPy = "", cardDir = "ce", cardPy = "quiz", ctl = 0, answerSpoken = false;
 function res() { const k = cur[0]; return ST.results[k] || (ST.results[k] = { py: null, mean: false, typed: "", by: "", hint: false, n: ST.pos }); }
 function enterDrill() {
   if (!M || !ST || ST.stage !== "round") return;
+  preloadFx();
   show("scr-drill");
   if (ST.pos >= ST.pool.length) return finishRound();
   const k = ST.pool[ST.pos];
@@ -1065,10 +1336,11 @@ function enterDrill() {
   window.scrollTo(0, 0);
 }
 function showCard() {
+  stopFx();
   cur = wmap(M).get(ST.pool[ST.pos]);
   cardDir = settings.dir; cardPy = settings.pinyin; ctl++; answerSpoken = false;
   const total = ST.pool.length;
-  $("d-count").textContent = (ST.kind === "full" ? "Take " + ST.takes : "Round " + ST.round + " · retry") + " · word " + (ST.pos + 1) + " of " + total;
+  $("d-count").textContent = (ST.kind === "retry" ? "Round " + ST.round + " · retry" : roundName(ST)) + " · word " + (ST.pos + 1) + " of " + total;
   $("d-bar").style.width = (ST.pos / total * 100) + "%";
   updateStats();
   ["d-char", "d-py-shown", "d-en", "d-listen", "phase-pinyin", "pyline", "phase-answer", "verdict", "hint-box", "audio-warn", "listen-fallback", "py-override"].forEach(id => { $(id).hidden = true; });
@@ -1105,8 +1377,10 @@ function openAnswer() {
   inp.setAttribute("aria-label", cardDir === "ec" ? "Your answer in Chinese" : "English meaning");
   $("type-block").hidden = self; $("self-block").hidden = !self;
   $("self-hint").textContent = cardDir === "ec" ? "Say or write it first." : "Say it in your head first.";
-  $("hint-btn").hidden = cardDir === "ce" && !cur[3];   // no example sentence, no hint
-  $("hint-btn").textContent = cardDir === "ec" ? (cur[5] ? "Hint: see it used in a sentence" : "Hint: how many characters?") : cardDir === "listen" ? "Hint: show the pinyin" : "Hint: show it in a sentence";
+  const lit = litOf(cur);
+  $("hint-btn").hidden = cardDir === "ce" && !cur[3] && !lit;   // nothing to hint with
+  $("hint-btn").textContent = cardDir === "listen" ? "Hint: show the pinyin" : lit ? "Hint: what it literally says"
+    : cardDir === "ec" ? (cur[5] ? "Hint: see it used in a sentence" : "Hint: how many characters?") : "Hint: show it in a sentence";
   if (self) { $("reveal-btn").disabled = false; $("reveal-btn").focus({ preventScroll: true }); }
   else { inp.value = ""; inp.disabled = false; $("submit-btn").disabled = false; $("dunno-btn").disabled = false; inp.focus({ preventScroll: true }); }
 }
@@ -1138,6 +1412,7 @@ function submitAnswer(dunno) {
   else if (cardDir === "ec") { const j = judgeChinese(typed, cur, M); r.mean = j.ok; r.by = j.ok ? "match" : "nomatch"; note = j.note; }
   else { r.mean = judgeEnglish(typed, cur[2] + (M.extra && M.extra[cur[0]] ? "; " + M.extra[cur[0]] : "")); r.by = r.mean ? "match" : "nomatch"; }
   phase = "result"; saveProgress(); updateStats();
+  playFx(r.mean ? "correct" : "incorrect");
   showVerdict(note, false);
 }
 function reveal() {
@@ -1149,6 +1424,7 @@ function selfMark(knew) {
   if (phase !== "reveal") return;
   const r = res(); r.mean = knew; r.by = "self"; r.typed = "";
   phase = "result"; saveProgress(); updateStats();
+  playFx(knew ? "correct" : "incorrect");
   showVerdict("", false);
 }
 function showVerdict(note, waiting) {
@@ -1161,6 +1437,7 @@ function showVerdict(note, waiting) {
   $("v-py").hidden = !needPy; $("v-py").textContent = cur[1];
   $("v-meaning").textContent = cur[2];
   const n = $("v-note"); n.textContent = note || ""; n.hidden = !note;
+  const lit = litOf(cur); $("v-lit").hidden = !lit; $("lit-text").textContent = lit;
   const ex = settings.extras;
   $("v-example").hidden = !(ex && cur[3]); $("v-tip").hidden = !(ex && cur[6]);
   if (ex) {
@@ -1183,7 +1460,7 @@ function showVerdict(note, waiting) {
     $("mean-override").textContent = r.mean ? "Actually, mark it wrong" : "I actually knew it";
     $("next-btn").focus({ preventScroll: true });
   }
-  if (!answerSpoken && settings.audio && (cardDir === "ec" || (cardDir === "ce" && cardPy === "hide"))) speak(cur[0]);
+  if (!answerSpoken && settings.audio && (cardDir === "ec" || (cardDir === "ce" && cardPy === "hide"))) afterFx(() => speak(cur[0]));
   answerSpoken = true;
 }
 function next() {
@@ -1229,28 +1506,54 @@ function downloadPleco(keys) {
   saveBlob(new Blob([text], { type: "text/plain;charset=utf-8" }), cat + ".txt");
   $("export-status").textContent = "Saved. Import it in Pleco and the words land in a category called " + cat + ".";
 }
-async function exportPdf(keys, L) {
-  const btn = $("pdf-btn"), status = $("export-status");
+const fileName = (what) => "Beijing Jake " + fullTitle(M).replace(/[–—·\/]/g, "-").replace(/[^\w\- ]+/g, "").replace(/\s+/g, " ").trim() + " " + what + ".pdf";
+async function makePdf(btnId, build, name) {
+  const btn = $(btnId), status = $("export-status");
   if (btn) btn.disabled = true;
   status.textContent = "Making your PDF…";
   try {
-    const bytes = await wordsPdf(keys, L);
-    const name = "Beijing Jake " + fullTitle(M).replace(/[–—·\/]/g, "-").replace(/[^\w\- ]+/g, "").replace(/\s+/g, " ") + " words to learn.pdf";
+    const bytes = await build();
     saveBlob(new Blob([bytes], { type: "application/pdf" }), name);
     status.textContent = "Done. Check your downloads.";
   } catch (e) {
     status.textContent = "Sorry, the PDF didn't work in this browser.";
   } finally { if (btn) btn.disabled = false; }
 }
+function exportPdf(keys, L) {
+  return makePdf("pdf-btn", () => tablePdf({
+    heading: "Words to learn", sub: fullTitle(M) + " · " + lastName(L) + " · " + plural(keys.length, "word") + " · " + fmtDate(L.date),
+    running: "Words to learn · " + fullTitle(M), sections: [{ keys }], title: "Words to learn · " + fullTitle(M)
+  }), fileName("words to learn"));
+}
+/* Your score on the test itself (before any retries), with the words you got right and wrong. */
+function downloadResults() {
+  const F0 = ST && ST.first;
+  if (!F0 || !F0.got) return;
+  const pct = F0.total ? Math.round(F0.right / F0.total * 100) : 0;
+  const retries = Math.max(0, (ST.rounds || []).length - 1);
+  let after = "";
+  if (ST.stage === "summary" && ST.last && ST.last !== F0 && ST.last.kind === "retry") after = plural(ST.last.missed.length, "word") + " still to retry after " + plural(retries, "retry round");
+  else if (ST.stage === "summary") after = plural(F0.missed.length, "word") + " to retry";
+  else if ((ST.stage === "cleared" || ST.stage === "done") && retries) after = "All cleared after " + plural(retries, "retry round");
+  else if (ST.stage === "done") after = "Module complete";
+  return makePdf("results-btn", () => tablePdf({
+    heading: "Your results", sub: fullTitle(M) + " · " + lastName(F0) + " · " + fmtDate(F0.date),
+    score: { big: F0.right + " / " + F0.total, line: pct + "% right first time" + (DIR_NAME[F0.dir] ? " · " + DIR_NAME[F0.dir] : ""), after },
+    running: "Your results · " + fullTitle(M),
+    sections: [{ title: "Wrong · " + F0.missed.length, keys: F0.missed, empty: "None. Every word right." },
+               { title: "Right · " + F0.got.length, keys: F0.got, empty: "None this time." }],
+    title: "Results · " + fullTitle(M)
+  }), fileName("results " + new Date(F0.date).toISOString().slice(0, 10)));
+}
 /* Draws each A4 page on a canvas and wraps the pictures in a small PDF, so Chinese prints with whatever font this device has. */
-async function wordsPdf(keys, L) {
+async function tablePdf(o) {
   const PW = 595.28, PH = 841.89, S = 2.5;
   const W = Math.round(PW * S), H = Math.round(PH * S), MX = 140, MTOP = 140, MBOT = 150;
   const css = getComputedStyle(document.documentElement);
   const ZH = css.getPropertyValue("--font-zh").trim() || "serif";
   const UI = css.getPropertyValue("--font-ui").trim() || "sans-serif";
   try { await Promise.all([document.fonts.load("500 44px " + ZH, "汉字"), document.fonts.load("400 30px " + UI), document.fonts.load("700 30px " + UI)]); } catch (e) {}
-  const ink = "#13213f", muted = "#56648a", cobalt = "#1d4fa3", line = "#d6deeb";
+  const ink = "#13213f", muted = "#56648a", cobalt = "#1d4fa3", line = "#d6deeb", bad = "#b2362e", good = "#1d7548";
   const cw = W - MX * 2, colZh = Math.round(cw * 0.3), colPy = Math.round(cw * 0.25), colEn = cw - colZh - colPy, PAD = 22;
   const F = { zh: "500 44px " + ZH, py: "600 30px " + UI, en: "400 30px " + UI };
   const LH = { zh: 58, py: 40, en: 40 };
@@ -1271,17 +1574,29 @@ async function wordsPdf(keys, L) {
     if (lineText) out.push(lineText);
     return out.length ? out : [""];
   }
-  const rows = keys.map(k => wmap(M).get(k)).filter(Boolean).map(w => {
+  const rowOf = (w) => {
     const zh = wrap(zhOf(w), F.zh, colZh - 24), py = wrap(w[1], F.py, colPy - 24), en = wrap(w[2], F.en, colEn);
-    return { zh, py, en, h: Math.max(zh.length * LH.zh, py.length * LH.py, en.length * LH.en) + PAD * 2 };
+    return { type: "row", zh, py, en, h: Math.max(zh.length * LH.zh, py.length * LH.py, en.length * LH.en) + PAD * 2 };
+  };
+  /* everything to draw, top to bottom: a section heading with its column labels, then its rows */
+  const blocks = [];
+  o.sections.forEach(sec => {
+    const rows = sec.keys.map(k => wmap(M).get(k)).filter(Boolean).map(rowOf);
+    blocks.push({ type: "sec", title: sec.title || "", h: sec.title ? (blocks.length ? 150 : 120) : 40 });
+    if (rows.length) rows.forEach(r => blocks.push(r));
+    else blocks.push({ type: "empty", text: sec.empty || "None", h: 80 });
   });
-  const what = (L.kind === "full" ? "Take " + L.take : "Round " + L.round) + " · " + plural(rows.length, "word") + " · " + fmtDate(L.date);
-  const subLines = wrap(fullTitle(M) + " · " + what, "400 32px " + UI, cw).slice(0, 3);
-  const firstTop = MTOP + 250 + (subLines.length - 1) * 42, otherTop = MTOP + 110, bottom = H - MBOT;
+  const subLines = wrap(o.sub, "400 32px " + UI, cw).slice(0, 3);
+  const scoreH = o.score ? (o.score.after ? 210 : 165) : 0;
+  const firstTop = MTOP + 226 + (subLines.length - 1) * 42 + scoreH, otherTop = MTOP + 70, bottom = H - MBOT;
   const pages = []; let pg = [], y = firstTop;
-  rows.forEach(r => {
-    if (y + r.h > bottom && pg.length) { pages.push(pg); pg = []; y = otherTop; }
-    pg.push(r); y += r.h;
+  blocks.forEach((b, i) => {
+    const need = b.h + (b.type === "sec" && blocks[i + 1] ? blocks[i + 1].h : 0);   // keep a heading with its first row
+    if (y + need > bottom && pg.length) {
+      pages.push(pg); pg = []; y = otherTop;
+      if (b.type !== "sec") { const cont = { type: "sec", title: "", h: 40 }; pg.push(cont); y += cont.h; }
+    }
+    pg.push(b); y += b.h;
   });
   pages.push(pg);
   const images = [];
@@ -1290,26 +1605,43 @@ async function wordsPdf(keys, L) {
     const c = cv.getContext("2d");
     c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
     c.textBaseline = "alphabetic";
-    let top;
+    let yy;
     if (p === 0) {
-      c.fillStyle = cobalt; c.font = "700 26px " + UI; c.fillText("BEIJING JAKE  ·  VOCAB TESTER", MX, MTOP);
-      c.fillStyle = ink; c.font = "700 66px " + UI; c.fillText("Words to learn", MX, MTOP + 88);
+      c.fillStyle = cobalt; c.font = "700 26px " + UI; c.fillText("BEIJING JAKE  ·  WORD DRILLER", MX, MTOP);
+      c.fillStyle = ink; c.font = "700 66px " + UI; c.fillText(o.heading, MX, MTOP + 88);
       c.fillStyle = muted; c.font = "400 32px " + UI; subLines.forEach((t, i) => c.fillText(t, MX, MTOP + 145 + i * 42));
-      top = firstTop;
+      if (o.score) {
+        const top = MTOP + 145 + (subLines.length - 1) * 42 + 40;
+        c.fillStyle = ink; c.font = "700 96px " + UI; c.fillText(o.score.big, MX, top + 92);
+        c.fillStyle = cobalt; c.font = "600 32px " + UI; c.fillText(o.score.line, MX, top + 142);
+        if (o.score.after) { c.fillStyle = muted; c.font = "400 30px " + UI; c.fillText(o.score.after, MX, top + 186); }
+      }
+      yy = firstTop;
     } else {
-      c.fillStyle = muted; c.font = "600 26px " + UI; c.fillText(wrap("Words to learn · " + fullTitle(M), "600 26px " + UI, cw)[0], MX, MTOP);
-      top = otherTop;
+      c.fillStyle = muted; c.font = "600 26px " + UI; c.fillText(wrap(o.running, "600 26px " + UI, cw)[0], MX, MTOP);
+      yy = otherTop;
     }
-    c.fillStyle = muted; c.font = "700 22px " + UI;
-    c.fillText("CHINESE", MX, top - 24); c.fillText("PINYIN", MX + colZh, top - 24); c.fillText("ENGLISH", MX + colZh + colPy, top - 24);
-    c.fillStyle = ink; c.fillRect(MX, top - 8, cw, 3);
-    let yy = top;
-    pages[p].forEach(r => {
-      c.fillStyle = ink; c.font = F.zh; r.zh.forEach((t, i) => c.fillText(t, MX, yy + PAD + 44 + i * LH.zh));
-      c.fillStyle = cobalt; c.font = F.py; r.py.forEach((t, i) => c.fillText(t, MX + colZh, yy + PAD + 38 + i * LH.py));
-      c.fillStyle = ink; c.font = F.en; r.en.forEach((t, i) => c.fillText(t, MX + colZh + colPy, yy + PAD + 38 + i * LH.en));
-      yy += r.h;
-      c.fillStyle = line; c.fillRect(MX, yy - 1, cw, 2);
+    pages[p].forEach(b => {
+      if (b.type === "sec") {
+        let labelsY = yy + 16;
+        if (b.title) {
+          const ty = yy + b.h - 74;
+          c.fillStyle = /^Wrong/.test(b.title) ? bad : /^Right/.test(b.title) ? good : ink; c.font = "700 38px " + UI; c.fillText(b.title, MX, ty);
+          labelsY = yy + b.h - 24;
+        }
+        c.fillStyle = muted; c.font = "700 22px " + UI;
+        c.fillText("CHINESE", MX, labelsY); c.fillText("PINYIN", MX + colZh, labelsY); c.fillText("ENGLISH", MX + colZh + colPy, labelsY);
+        c.fillStyle = ink; c.fillRect(MX, labelsY + 13, cw, 3);
+      } else if (b.type === "empty") {
+        c.fillStyle = muted; c.font = "400 30px " + UI; c.fillText(b.text, MX, yy + 50);
+        c.fillStyle = line; c.fillRect(MX, yy + b.h - 1, cw, 2);
+      } else {
+        c.fillStyle = ink; c.font = F.zh; b.zh.forEach((t, i) => c.fillText(t, MX, yy + PAD + 44 + i * LH.zh));
+        c.fillStyle = cobalt; c.font = F.py; b.py.forEach((t, i) => c.fillText(t, MX + colZh, yy + PAD + 38 + i * LH.py));
+        c.fillStyle = ink; c.font = F.en; b.en.forEach((t, i) => c.fillText(t, MX + colZh + colPy, yy + PAD + 38 + i * LH.en));
+        c.fillStyle = line; c.fillRect(MX, yy + b.h - 1, cw, 2);
+      }
+      yy += b.h;
     });
     c.fillStyle = muted; c.font = "400 24px " + UI;
     c.fillText("beijingjake.uk", MX, H - 80);
@@ -1319,7 +1651,7 @@ async function wordsPdf(keys, L) {
     images.push(new Uint8Array(await blob.arrayBuffer()));
     cv.width = cv.height = 0;
   }
-  return buildPdf(images, W, H, PW, PH, "Words to learn · " + fullTitle(M));
+  return buildPdf(images, W, H, PW, PH, o.title);
 }
 function buildPdf(images, W, H, PW, PH, title) {
   const enc = new TextEncoder(), parts = [], offsets = [];
@@ -1341,7 +1673,7 @@ function buildPdf(images, W, H, PW, PH, title) {
     begin(iid); put("<< /Type /XObject /Subtype /Image /Width " + W + " /Height " + H + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + img.length + " >>\nstream\n");
     put(img); put("\nendstream\nendobj\n");
   });
-  begin(infoId); put("<< /Title " + hex16(title) + " /Producer (Beijing Jake Vocab Tester) >>\nendobj\n");
+  begin(infoId); put("<< /Title " + hex16(title) + " /Producer (Beijing Jake Word Driller) >>\nendobj\n");
   const xref = len, size = infoId + 1;
   let x = "xref\n0 " + size + "\n0000000000 65535 f \n";
   for (let i = 1; i < size; i++) x += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
@@ -1362,6 +1694,9 @@ function updateResetZone() {
 function syncSettings() {
   document.querySelectorAll('#dlg-settings .seg input[type="radio"]').forEach(i => { i.checked = settings[i.name] === i.value; });
   $("set-audio").checked = !!settings.audio; $("set-extras").checked = !!settings.extras;
+  $("set-music-mute").checked = !settings.music; $("set-sfx-mute").checked = !settings.sfx;
+  $("music-vol").value = Math.round(settings.musicVol * 100); $("sfx-vol").value = Math.round(settings.sfxVol * 100);
+  showVolumes();
   const ce = settings.dir === "ce";
   document.querySelectorAll('input[name="pinyin"]').forEach(i => { i.disabled = !ce; });
   $("py-note").hidden = ce;
@@ -1375,6 +1710,23 @@ document.querySelectorAll('#dlg-settings .seg input[type="radio"]').forEach(i =>
 }));
 $("set-audio").addEventListener("change", (e) => { settings.audio = e.target.checked; saveSettings(); settingsChanged = true; });
 $("set-extras").addEventListener("change", (e) => { settings.extras = e.target.checked; saveSettings(); settingsChanged = true; });
+function showVolumes() {
+  $("music-vol-out").textContent = Math.round(settings.musicVol * 100) + "%";
+  $("sfx-vol-out").textContent = Math.round(settings.sfxVol * 100) + "%";
+  $("music-vol").closest("label").classList.toggle("off", !settings.music);
+  $("sfx-vol").closest("label").classList.toggle("off", !settings.sfx);
+}
+$("set-music-mute").addEventListener("change", (e) => {
+  settings.music = !e.target.checked; saveSettings(); unlockAudio(); applyVolumes();
+  if (settings.music) startMusic(true); else stopMusic();
+  showVolumes();
+});
+$("set-sfx-mute").addEventListener("change", (e) => { settings.sfx = !e.target.checked; saveSettings(); unlockAudio(); applyVolumes(); showVolumes(); });
+$("music-vol").addEventListener("input", (e) => { settings.musicVol = +e.target.value / 100; applyVolumes(); showVolumes(); });
+$("sfx-vol").addEventListener("input", (e) => { settings.sfxVol = +e.target.value / 100; applyVolumes(); showVolumes(); });
+["music-vol", "sfx-vol"].forEach(id => $(id).addEventListener("change", () => saveSettings()));
+$("sfx-vol").addEventListener("change", () => { unlockAudio(); playFx("correct"); });
+$("test-sfx").addEventListener("click", () => { unlockAudio(); preloadFx(); loadSound(fxUrl("correct", SFX.correct[0])).then(() => playFx("correct")).catch(() => {}); });
 $("test-voice").addEventListener("click", () => { pickVoice(); $("voice-status").textContent = "Playing…"; speak("你好", () => { $("voice-status").textContent = "Playing " + (zhVoice ? zhVoice.name : "your device's default voice") + ". If you heard 你好 nǐ hǎo the sound works. " + (voiceNote || ""); }); });
 function openSettings() { settingsChanged = false; syncSettings(); openDlg($("dlg-settings")); }
 $("settings-open").addEventListener("click", openSettings);
@@ -1388,8 +1740,20 @@ $("dlg-settings").addEventListener("close", () => {
     if ((phase === "pinyin" || phase === "answer") && !r) showCard();   // nothing answered yet, so redraw with the new settings
   } else if (!$("scr-module").hidden) showModuleScreen();
 });
-$("reset-btn").addEventListener("click", () => openDlg($("dlg-confirm")));
-$("dlg-confirm").addEventListener("close", () => { if ($("dlg-confirm").returnValue === "reset" && M) resetModule(); $("dlg-confirm").returnValue = ""; });
+let confirmMode = "reset";
+function openConfirm(mode) {
+  confirmMode = mode;
+  const fresh = mode === "new";
+  $("cf-h").textContent = fresh ? "Start a new test?" : "Reset this module?";
+  $("cf-msg").textContent = fresh ? "Are you sure? Progress on this test will be lost." : "Are you sure? Progress will be lost.";
+  $("cf-yes").textContent = fresh ? "Start a new test" : "Reset module";
+  openDlg($("dlg-confirm"));
+}
+$("reset-btn").addEventListener("click", () => openConfirm("reset"));
+$("dlg-confirm").addEventListener("close", () => {
+  if ($("dlg-confirm").returnValue === "reset" && M) { if (confirmMode === "new") newTest(); else resetModule(); }
+  $("dlg-confirm").returnValue = "";
+});
 $("help-open").addEventListener("click", () => openDlg($("dlg-help")));
 
 /* ================= wiring ================= */
@@ -1405,7 +1769,8 @@ $("hint-btn").addEventListener("click", () => {
   res().hint = true; saveProgress();
   const hz = $("hint-zh"), hp = $("hint-py"), he = $("hint-en");
   [hz, hp, he, $("hint-speak")].forEach(x => { x.hidden = true; });
-  if (cardDir === "ec") {
+  if (litOf(cur) && cardDir !== "listen") { he.textContent = "Literally: " + litOf(cur); he.hidden = false; }
+  else if (cardDir === "ec") {
     const n = plural([...stripZh(cur[0].split("/")[0])].length, "character");
     he.textContent = cur[5] ? cur[5] + " (" + n + ")" : n + ". The pinyin starts with " + cur[1].normalize("NFD").charAt(0).toLowerCase() + ".";
     he.hidden = false;
