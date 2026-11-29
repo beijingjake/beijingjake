@@ -840,6 +840,9 @@ function decodeCode(text) {
     if (mode === "P") {
       try { return { m, progress: decodeProgress(m, raw) }; } catch (e) { mismatch = true; continue; }
     }
+    if (mode === "S") {
+      try { return { m, session: decodeSession(m, raw) }; } catch (e) { mismatch = true; continue; }
+    }
     const idx = [];
     if (mode === "B") [...body].forEach((c, ci) => { const v = val(c); for (let b = 0; b < 5; b++) if (v & (1 << (4 - b))) idx.push(ci * 5 + b); });
     else if (mode === "L") { let prev = -1, d = 0, shift = 0; for (const c of body) { const v = val(c); d |= (v & 15) << shift; if (v & 16) shift += 4; else { prev = prev + d + 1; idx.push(prev); d = 0; shift = 0; } } }
@@ -935,12 +938,181 @@ function codeEl(code) {
   g.forEach((x, i) => { c.append(el("span", "", x + (i < g.length - 1 ? "-" : ""))); if (i < g.length - 1) c.append(document.createElement("wbr")); });
   return c;
 }
+/* ---- session codes: the whole state of a module, so any browser carries on exactly where you were ----
+   Packed as bits: your test settings, ticked words, the test you're on, every answer so far (right, wrong,
+   pinyin, hints), earlier rounds and the first-round results. Typed answers stay on the first device. */
+function bitW() {
+  const b = [];
+  const W = {
+    w(v, n) { for (let i = n - 1; i >= 0; i--) b.push(Math.floor(v / 2 ** i) % 2); },
+    g(v) { v += 1; const n = 31 - Math.clz32(v); for (let i = 0; i < n; i++) b.push(0); W.w(v, n + 1); },
+    out() { let o = ""; for (let i = 0; i < b.length; i += 5) { let v = 0; for (let j = 0; j < 5; j++) v = v * 2 + (b[i + j] || 0); o += B32[v]; } return o; }
+  };
+  return W;
+}
+function bitR(str) {
+  const b = [];
+  for (const ch of str) { const v = B32.indexOf(ch); if (v < 0) throw new Error("bad"); for (let j = 4; j >= 0; j--) b.push((v >> j) & 1); }
+  let i = 0;
+  const R = {
+    r(n) { let v = 0; for (let k = 0; k < n; k++) { if (i >= b.length) throw new Error("bad"); v = v * 2 + b[i++]; } return v; },
+    g() { let z = 0; while (R.r(1) === 0) { if (++z > 30) throw new Error("bad"); } return (2 ** z + R.r(z)) - 1; },
+    end() { return b.length - i < 5 && b.slice(i).every(x => x === 0); }
+  };
+  return R;
+}
+const gLen = (v) => 2 * (31 - Math.clz32(v + 1)) + 1;
+function wSet(W, base, keys) {
+  const has = new Set(keys), runs = []; let cur = false, len = 0;
+  base.forEach(k => { const h = has.has(k); if (h === cur) len++; else { runs.push(len); cur = h; len = 1; } });
+  runs.push(len); if (!cur) runs.pop();
+  if (gLen(runs.length) + runs.reduce((a, r) => a + gLen(r), 0) < base.length) { W.w(0, 1); W.g(runs.length); runs.forEach(r => W.g(r)); }
+  else { W.w(1, 1); base.forEach(k => W.w(has.has(k) ? 1 : 0, 1)); }
+}
+function rSet(R, base) {
+  if (R.r(1) === 1) return base.filter(() => R.r(1) === 1);
+  const n = R.g(), out = []; let pos = 0, inSet = false;
+  for (let j = 0; j < n; j++) { const l = R.g(); if (pos + l > base.length) throw new Error("bad"); if (inSet) out.push(...base.slice(pos, pos + l)); pos += l; inSet = !inSet; }
+  return out;
+}
+const S_DIR = ["ce", "ec", "listen"], S_PY = ["quiz", "show", "hide"], S_SCRIPT = ["simp", "trad"], S_ANS = ["type", "self"];
+const S_STAGE = ["fresh", "round", "summary", "cleared", "done"], S_KIND = ["full", "set", "retry"], S_SIZES = [10, 25, 50, 100];
+const S_BY = ["match", "nomatch", "dunno", "self", "you"];
+const ix = (arr, v) => Math.max(0, arr.indexOf(v));
+const defBy = (r, ans) => ans === "self" ? "self" : r.mean ? "match" : "nomatch";
+function wOutcomes(W, rs, ans) {   // rs: results in alphabetical order; ans given = also record how each was answered
+  const pyUsed = rs.some(r => r.py === true || r.py === false), hintUsed = rs.some(r => r.hint);
+  W.w(pyUsed ? 1 : 0, 1); W.w(hintUsed ? 1 : 0, 1);
+  rs.forEach(r => {
+    W.w(r.mean ? 1 : 0, 1);
+    if (pyUsed) { if (r.py === true || r.py === false) { W.w(1, 1); W.w(r.py ? 1 : 0, 1); } else W.w(0, 1); }
+    if (hintUsed) W.w(r.hint ? 1 : 0, 1);
+    if (ans) { if ((r.by || defBy(r, ans)) === defBy(r, ans)) W.w(0, 1); else { W.w(1, 1); W.w(ix(S_BY, r.by), 3); } }
+  });
+}
+function rOutcomes(R, n, ans) {
+  const pyUsed = R.r(1), hintUsed = R.r(1), out = [];
+  for (let i = 0; i < n; i++) {
+    const r = { mean: !!R.r(1), py: null, hint: false };
+    if (pyUsed && R.r(1)) r.py = !!R.r(1);
+    if (hintUsed) r.hint = !!R.r(1);
+    if (ans) { const by = R.r(1) ? S_BY[R.r(3)] : defBy(r, ans); if (!by) throw new Error("bad"); r.by = by; }
+    out.push(r);
+  }
+  return out;
+}
+function wSummary(W, m, L) {
+  const pool = inAlpha(m, (L.got || []).concat(L.missed || [])), got = new Set(L.got || []), pyM = new Set(L.pyMissed || []), hi = new Set(L.hinted || []);
+  W.w(ix(S_KIND, L.kind), 2); W.g(L.round || 0); W.g(L.take || 0); W.w(ix(S_DIR, L.dir), 2); W.w(L.broken ? 1 : 0, 1);
+  wSet(W, alphaKeys(m), pool);
+  wOutcomes(W, pool.map(k => ({ mean: got.has(k), py: pyM.has(k) ? false : null, hint: hi.has(k) })));
+}
+function rSummary(R, m, label) {
+  const kind = S_KIND[R.r(2)], round = R.g(), take = R.g(), dir = S_DIR[R.r(2)], broken = !!R.r(1);
+  if (!kind || !dir) throw new Error("bad");
+  const pool = rSet(R, alphaKeys(m)), rs = rOutcomes(R, pool.length);
+  const got = pool.filter((k, i) => rs[i].mean), missed = pool.filter((k, i) => !rs[i].mean);
+  return { kind, round, take, total: pool.length, right: got.length, missed, got,
+           pyMissed: pool.filter((k, i) => rs[i].py === false), hinted: pool.filter((k, i) => rs[i].hint),
+           dir, broken, date: Date.now(), label };
+}
+const sameSummary = (a, b) => !!a && !!b && ["kind", "round", "take", "dir", "broken"].every(f => (a[f] || 0) === (b[f] || 0)) &&
+  ["got", "missed", "pyMissed", "hinted"].every(f => (a[f] || []).slice().sort().join("|") === (b[f] || []).slice().sort().join("|"));
+const sessionCheck = (m, body) => b32n(fnv(m.id + "|" + body + "|" + alphaKeys(m).join("|")) >>> 17, 3);
+function encodeSession(m, s) {
+  const done = inAlpha(m, cleared[m.id] || []);
+  s = s || { stage: "fresh" };
+  if (s.stage === "fresh" && !done.length && !s.best) return "";
+  const W = bitW(), alpha = alphaKeys(m), ans = settings.answer === "self" ? "self" : "type";
+  W.w(0, 2);   // version
+  W.w(ix(S_DIR, settings.dir), 2); W.w(ix(S_PY, settings.pinyin), 2); W.w(ix(S_SCRIPT, settings.script), 1); W.w(ix(S_ANS, ans), 1);
+  wSet(W, alpha, done);
+  W.g(s.best ? s.best.takes : 0);
+  const stage = S_STAGE.includes(s.stage) ? s.stage : "fresh";
+  W.w(S_STAGE.indexOf(stage), 3);
+  if (stage !== "fresh") {
+    const full = s.scope === "all";
+    W.w(ix(S_KIND, s.kind), 2); W.g(s.takes || 0); W.g(s.round || 0); W.w(s.broken ? 1 : 0, 1); W.w(full ? 1 : 0, 1);
+    if (!full) wSet(W, alpha, s.set || []);
+    const o = s.origin || {};
+    if (o.type === "chunk" && S_SIZES.includes(+o.size)) { W.w(1, 2); W.w(S_SIZES.indexOf(+o.size), 2); W.g(o.index || 0); }
+    else W.w(o.type === "code" ? 2 : 0, 2);
+    W.w(s.whole ? 1 : 0, 1); if (s.whole) wSet(W, alpha, s.whole);
+    const rounds = s.rounds || [];
+    W.g(rounds.length); rounds.forEach(x => { W.w(ix(S_KIND, x.kind), 2); W.g(x.round || 0); W.g(x.total || 0); W.g(x.right || 0); });
+    W.w(s.first ? 1 : 0, 1); if (s.first) wSummary(W, m, s.first);
+    if (!s.last) W.w(0, 2); else if (sameSummary(s.last, s.first)) W.w(1, 2); else { W.w(2, 2); wSummary(W, m, s.last); }
+    if (stage === "round") {
+      const derived = s.kind === "retry" ? (s.last ? s.last.missed : []) : full ? alpha : (s.set || []);
+      const pool = inAlpha(m, s.pool || []);
+      if (pool.join("|") === inAlpha(m, derived).join("|")) W.w(1, 1); else { W.w(0, 1); wSet(W, alpha, pool); }
+      const asked = pool.filter(k => s.results && s.results[k] && s.results[k].by);
+      wSet(W, pool, asked);
+      wOutcomes(W, asked.map(k => s.results[k]), ans);
+    }
+  }
+  const body = W.out(), raw = modHash(m) + "S" + body;
+  return (raw + sessionCheck(m, body)).match(/.{1,4}/g).join("-");
+}
+function decodeSession(m, raw) {
+  const body = raw.slice(5, -3), chk = raw.slice(-3);
+  if (sessionCheck(m, body) !== chk) throw new Error("check");
+  const R = bitR(body), alpha = alphaKeys(m);
+  if (R.r(2) !== 0) throw new Error("version");
+  const sets = { dir: S_DIR[R.r(2)], pinyin: S_PY[R.r(2)], script: S_SCRIPT[R.r(1)], answer: S_ANS[R.r(1)] };
+  if (!sets.dir || !sets.pinyin) throw new Error("bad");
+  const done = rSet(R, alpha), bestTakes = R.g(), stage = S_STAGE[R.r(3)];
+  if (!stage) throw new Error("bad");
+  const st = { v: 1, stage, takes: 0, round: 0 };
+  if (bestTakes) st.best = { takes: bestTakes, date: Date.now() };
+  if (stage !== "fresh") {
+    const kind = S_KIND[R.r(2)], takes = R.g(), round = R.g(), broken = !!R.r(1), full = !!R.r(1);
+    if (!kind) throw new Error("bad");
+    const set = full ? null : rSet(R, alpha);
+    let origin = null, label = "";
+    const ot = R.r(2);
+    if (ot === 1) {
+      const size = S_SIZES[R.r(2)], index = R.g(), part = chunksOf(m, size)[index];
+      if (!part) throw new Error("bad");
+      origin = { type: "chunk", size, index }; label = chunkName(index, size, part.length);
+    } else if (ot === 2) { origin = { type: "code" }; label = "Words from your code"; }
+    const whole = R.r(1) ? rSet(R, alpha) : null;
+    const rounds = []; for (let n = R.g(), j = 0; j < n; j++) { const k = S_KIND[R.r(2)]; if (!k) throw new Error("bad"); rounds.push({ kind: k, round: R.g(), total: R.g(), right: R.g() }); }
+    const first = R.r(1) ? rSummary(R, m, label) : null;
+    const lt = R.r(2);
+    const last = lt === 0 ? null : lt === 1 ? (first ? Object.assign({}, first) : null) : rSummary(R, m, label);
+    if (lt === 1 && !first) throw new Error("bad");
+    Object.assign(st, { kind, takes, round, broken, scope: full ? "all" : set.length, label, origin, whole, rounds, pool: [], pos: 0, results: {} });
+    if (set) st.set = set;
+    if (first) st.first = first;
+    if (last) st.last = last;
+    if (stage === "round") {
+      const pool = R.r(1) ? inAlpha(m, kind === "retry" ? (last ? last.missed : []) : full ? alpha : set) : rSet(R, alpha);
+      const asked = rSet(R, pool), rs = rOutcomes(R, asked.length, sets.answer);
+      const askedSet = new Set(asked);
+      st.pool = asked.concat(shuffle(pool.filter(k => !askedSet.has(k))));
+      st.pos = asked.length;
+      asked.forEach((k, i) => { st.results[k] = { py: rs[i].py, mean: rs[i].mean, typed: "", by: rs[i].by, hint: rs[i].hint, n: i }; });
+      if (!pool.length) throw new Error("bad");
+    } else if ((stage === "summary" && !(last && last.missed.length)) || (stage !== "summary" && !last)) throw new Error("bad");
+  }
+  if (!R.end()) throw new Error("bad");
+  return { settings: sets, done, state: st };
+}
 const codeLink = (code) => location.href.split("#")[0] + "#code=" + code.replace(/-/g, "");
 let pendingCode = null;   // { id, keys } waiting on the module screen
+let resumeFromCode = null;   // a module whose test should open straight away
 function useCode(text, msgEl) {
   const r = decodeCode(text);
   if (r.error) { if (msgEl) msgEl.textContent = r.error; return false; }
-  if (r.progress) {
+  if (r.session) {
+    const S = r.session;
+    Object.assign(settings, S.settings); saveSettings(); applyScript();
+    markCleared(r.m, S.done);
+    progress[r.m.id] = S.state; saveProgress();
+    resumeFromCode = r.m.id;
+    pendingCode = S.state.stage === "round" ? null : { id: r.m.id, keys: null, note: "Picked up from your code." };
+  } else if (r.progress) {
     markCleared(r.m, r.progress.done);
     const ses = r.progress.session, n = r.m.words.length, d = new Set(cleared[r.m.id] || []).size;
     pendingCode = ses ? { id: r.m.id, keys: ses.rem, label: ses.label, origin: ses.origin, whole: ses.whole, resume: true }
@@ -1148,6 +1320,7 @@ function openModule(m) {
   if (!$("scr-drill").hidden && M && M !== m) pauseRound();
   M = m; ST = stateFor(m);
   showModuleScreen();
+  if (resumeFromCode === m.id) { resumeFromCode = null; if (ST.stage === "round") enterDrill(); }
 }
 function showModuleScreen() {
   const m = M, s = ST;
@@ -1189,11 +1362,11 @@ function showModuleScreen() {
   };
 
   const progressBox = () => {
-    const code = encodeProgress(m, s); if (!code) return;
+    const code = encodeSession(m, s); if (!code) return;
     const cb = el("div", "code-box"), c = codeEl(code), cp = el("button", "btn ghost small", "Copy");
     cb.id = "progress-code"; cp.type = "button"; cp.id = "copy-code";
     cp.addEventListener("click", async () => { try { await navigator.clipboard.writeText(code); cp.textContent = "Copied"; } catch (e) { const r = document.createRange(); r.selectNodeContents(c); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); cp.textContent = "Selected: press copy"; } });
-    cb.append(el("p", "hint", "Your code for where you're up to. Paste it into Got a code on any device to carry on from here."), c, cp);
+    cb.append(el("p", "hint", "Your code for exactly where you are: settings, answers so far and rounds. Paste it into Got a code on any device to carry on from here."), c, cp);
     box.append(cb);
   };
 
@@ -1930,7 +2103,7 @@ function renderReview() {
     if (which !== "pinyin" && r.py === false) c.appendChild(el("span", "chip", "pinyin missed"));
     if (r.hint) c.appendChild(el("span", "chip", "used the hint"));
     if (r.by === "you") c.appendChild(el("span", "chip", "you overruled"));
-    const d = el("td", "typed", r.by === "dunno" ? "didn't know" : r.by === "self" ? "self-marked" : (r.typed || ""));
+    const d = el("td", "typed", r.by === "dunno" ? "didn't know" : r.by === "self" ? "self-marked" : (r.typed || "—"));
     tr.append(a, el("td", "py", w[1]), c, d); body.appendChild(tr);
   });
   $("rv-empty").hidden = groups[which].length > 0; $("rv-table").hidden = groups[which].length === 0;
