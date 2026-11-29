@@ -175,8 +175,11 @@ label.vol.off { opacity: .5; }
 .code-in { font: inherit; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); width: min(100%, 22ch); }
 .code-msg:empty { display: none; }
 .code-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
-.code-box code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 17px; font-weight: 700; letter-spacing: .04em; word-break: break-all; }
+.code-box code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 17px; font-weight: 700; letter-spacing: .04em; }
+.code-box code span { white-space: nowrap; }
 .code-box .hint { flex-basis: 100%; margin: 0; }
+.code-box.flash { animation: code-flash 1.6s ease-out; }
+@keyframes code-flash { 0%, 30% { box-shadow: 0 0 0 4px var(--cobalt); } 100% { box-shadow: 0 0 0 0 transparent; } }
 
 /* choices before a test */
 .setup { display: flex; flex-direction: column; gap: 18px; }
@@ -402,6 +405,7 @@ footer .zh { font-family: var(--font-zh); }
       <span class="count" id="d-count"></span>
       <div class="row" style="gap:8px">
         <button class="btn ghost small" id="review-btn" type="button">Review answers</button>
+        <button class="btn ghost small" id="code-btn" type="button">Get code</button>
         <button class="btn ghost small" id="pause-btn" type="button">Pause</button>
       </div>
     </div>
@@ -513,7 +517,7 @@ footer .zh { font-family: var(--font-zh); }
     <p class="hint" id="rv-empty" hidden>Nothing here yet.</p>
   </section>
 
-  <footer>Made by <a href="../" style="color:inherit">Beijing Jake</a>. <span class="zh" lang="zh-CN">加油</span> jiāyóu!</footer>
+  <footer>Made by <a href="../" style="color:inherit">Beijing Jake</a>. <span class="zh" lang="zh-CN">加油</span> jiāyóu!<br>Copyright © 2026 Beijing Jake. All rights reserved.</footer>
 </main>
 
 <!-- Settings -->
@@ -608,7 +612,7 @@ footer .zh { font-family: var(--font-zh); }
     </div>
     <div class="faq">
       <h3>Codes</h3>
-      <p>Your results and word lists end with a code. Paste it into the Got a code box on the first screen, on any device or browser, to test those exact words again.</p>
+      <p>Press Get code at any point, or copy the code on the module screen. Paste it into Got a code on the first screen, on any device or browser, to pick up exactly where you were: your ticked chunks and the words you still had to get right. No login needed. Results and word lists carry a code for their words too.</p>
     </div>
     <div class="faq">
       <h3>A module in three steps</h3>
@@ -833,6 +837,9 @@ function decodeCode(text) {
   let mismatch = false;
   for (const m of MODULES) {
     if (modHash(m) !== head) continue;
+    if (mode === "P") {
+      try { return { m, progress: decodeProgress(m, raw) }; } catch (e) { mismatch = true; continue; }
+    }
     const idx = [];
     if (mode === "B") [...body].forEach((c, ci) => { const v = val(c); for (let b = 0; b < 5; b++) if (v & (1 << (4 - b))) idx.push(ci * 5 + b); });
     else if (mode === "L") { let prev = -1, d = 0, shift = 0; for (const c of body) { const v = val(c); d |= (v & 15) << shift; if (v & 16) shift += 4; else { prev = prev + d + 1; idx.push(prev); d = 0; shift = 0; } } }
@@ -844,12 +851,101 @@ function decodeCode(text) {
   }
   return { error: mismatch ? "That code doesn't match this list any more. The list may have changed since you got it." : "That code isn't right. Check it and try again." };
 }
+/* ---- progress codes: where you're up to in a module ----
+   Holds the words you've cleared (as runs along the alphabetical list) and, if you're part way through
+   a test, which test it was and the words you still have to get right. */
+const vEnc = (n) => { let o = ""; do { let c = n & 15; n = Math.floor(n / 16); if (n) c |= 16; o += B32[c]; } while (n); return o; };
+function setEnc(base, keys) {
+  const has = new Set(keys), runs = []; let cur = false, len = 0;
+  base.forEach(k => { const h = has.has(k); if (h === cur) len++; else { runs.push(len); cur = h; len = 1; } });
+  runs.push(len); if (!cur) runs.pop();
+  const rle = "0" + vEnc(runs.length) + runs.map(vEnc).join("");
+  const mask = new Array(Math.ceil(base.length / 5)).fill(0);
+  base.forEach((k, i) => { if (has.has(k)) mask[Math.floor(i / 5)] |= 1 << (4 - (i % 5)); });
+  const bits = "1" + mask.map(v => B32[v]).join("");
+  return rle.length <= bits.length ? rle : bits;
+}
+function codeReader(str) {
+  let i = 0;
+  const c = () => { const v = B32.indexOf(str[i++]); if (v < 0) throw new Error("bad"); return v; };
+  return { c, v() { let n = 0, mul = 1, x; do { x = c(); n += (x & 15) * mul; mul *= 16; } while (x & 16); return n; }, end: () => i >= str.length };
+}
+function setDec(base, rd) {
+  const mode = rd.c(), out = [];
+  if (mode === 0) {
+    const r = rd.v(); let pos = 0, inSet = false;
+    for (let j = 0; j < r; j++) { const l = rd.v(); if (pos + l > base.length) throw new Error("bad"); if (inSet) out.push(...base.slice(pos, pos + l)); pos += l; inSet = !inSet; }
+  } else if (mode === 1) {
+    const nc = Math.ceil(base.length / 5);
+    for (let ci = 0; ci < nc; ci++) { const v = rd.c(); for (let b = 0; b < 5; b++) if (v & (1 << (4 - b))) { const i = ci * 5 + b; if (i >= base.length) throw new Error("bad"); out.push(base[i]); } }
+  } else throw new Error("bad");
+  return out;
+}
+const inAlpha = (m, keys) => { const h = new Set(keys); return alphaKeys(m).filter(k => h.has(k)); };
+function sessionOf(m, s) {
+  if (!s) return null;
+  let rem = null;
+  if (s.stage === "round") rem = (s.pool || []).filter(k => !(s.results[k] && s.results[k].mean));
+  else if (s.stage === "summary" && s.last) rem = s.last.missed.slice();
+  if (!rem || !rem.length) return null;
+  const all = m.words.map(w => w[0]);
+  const whole = s.whole || (typeof s.scope === "number" && s.set ? s.set : all);
+  return { rem, whole, origin: s.origin && s.origin.type === "chunk" ? s.origin : null, full: !s.whole && s.scope === "all" };
+}
+const progressCheck = (m, raw, done, whole, rem) => b32n(fnv(m.id + "|" + raw + "|" + done.join("|") + "#" + whole.join("|") + "#" + rem.join("|")) >>> 17, 3);
+function encodeProgress(m, s) {
+  const alpha = alphaKeys(m), done = inAlpha(m, cleared[m.id] || []), ses = sessionOf(m, s);
+  if (!done.length && !ses) return "";
+  let body = setEnc(alpha, done), whole = [], rem = [];
+  if (!ses) body += vEnc(0);
+  else {
+    whole = inAlpha(m, ses.whole); rem = inAlpha(m, ses.rem);
+    if (ses.origin) body += vEnc(1) + vEnc(ses.origin.size) + vEnc(ses.origin.index);
+    else if (ses.full) body += vEnc(3);
+    else body += vEnc(2) + setEnc(alpha, whole);
+    body += setEnc(whole, rem);
+  }
+  const raw = modHash(m) + "P" + body;
+  return (raw + progressCheck(m, raw, done, whole, rem)).match(/.{1,4}/g).join("-");
+}
+function decodeProgress(m, raw) {
+  const head = raw.slice(0, -3), chk = raw.slice(-3), rd = codeReader(head.slice(5)), alpha = alphaKeys(m);
+  const done = setDec(alpha, rd), t = rd.v();
+  let session = null, whole = [], rem = [];
+  if (t) {
+    let label = "Your words", origin = null;
+    if (t === 1) {
+      const size = rd.v(), index = rd.v(), part = chunksOf(m, size)[index];
+      if (!part) throw new Error("bad");
+      whole = part.slice(); label = chunkName(index, size, part.length); origin = { type: "chunk", size, index };
+    } else if (t === 3) { whole = alpha.slice(); label = "Whole module"; }
+    else if (t === 2) whole = setDec(alpha, rd);
+    else throw new Error("bad");
+    rem = setDec(whole, rd);
+    if (!rem.length) throw new Error("bad");
+    session = { rem, whole, label, origin };
+  }
+  if (!rd.end() || progressCheck(m, head, done, whole, rem) !== chk) throw new Error("check");
+  return { done, session };
+}
+/* show a code so it only breaks between groups, never leaving a short tail on its own */
+function codeEl(code) {
+  const g = code.split("-"), c = el("code");
+  if (g.length > 1 && g[g.length - 1].length < 3) g.splice(-2, 2, g[g.length - 2] + "-" + g[g.length - 1]);
+  g.forEach((x, i) => { c.append(el("span", "", x + (i < g.length - 1 ? "-" : ""))); if (i < g.length - 1) c.append(document.createElement("wbr")); });
+  return c;
+}
 const codeLink = (code) => location.href.split("#")[0] + "#code=" + code.replace(/-/g, "");
 let pendingCode = null;   // { id, keys } waiting on the module screen
 function useCode(text, msgEl) {
   const r = decodeCode(text);
   if (r.error) { if (msgEl) msgEl.textContent = r.error; return false; }
-  pendingCode = { id: r.m.id, keys: r.keys };
+  if (r.progress) {
+    markCleared(r.m, r.progress.done);
+    const ses = r.progress.session, n = r.m.words.length, d = new Set(cleared[r.m.id] || []).size;
+    pendingCode = ses ? { id: r.m.id, keys: ses.rem, label: ses.label, origin: ses.origin, whole: ses.whole, resume: true }
+                      : { id: r.m.id, keys: null, note: "Progress picked up from your code: " + d + " of " + plural(n, "word") + " done." };
+  } else pendingCode = { id: r.m.id, keys: r.keys };
   if (location.hash === "#" + encodeURIComponent(r.m.id)) route(); else location.hash = encodeURIComponent(r.m.id);
   return true;
 }
@@ -874,26 +970,26 @@ function closeRound(s) {
     s.stage = "done";
     if (!s.best || s.takes < s.best.takes) s.best = { takes: s.takes, date: Date.now() };
   } else s.stage = missed.length ? "summary" : "cleared";
-  if (M && (s.stage === "cleared" || s.stage === "done")) markCleared(M, typeof s.scope === "number" && s.set ? s.set : M.words.map(w => w[0]));
+  if (M && (s.stage === "cleared" || s.stage === "done")) markCleared(M, s.whole || (typeof s.scope === "number" && s.set ? s.set : M.words.map(w => w[0])));
   s.pool = []; s.pos = 0; s.results = {}; s.broken = false;
   return s;
 }
 function startFull() {
   ST.takes = (ST.takes || 0) + 1; ST.round = (ST.round || 0) + 1;
-  Object.assign(ST, { kind: "full", scope: "all", label: "", origin: null, pool: shuffle(M.words.map(w => w[0])), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
+  Object.assign(ST, { kind: "full", scope: "all", label: "", origin: null, whole: null, pool: shuffle(M.words.map(w => w[0])), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
   saveProgress(); enterDrill();
 }
 /* A random set of n words from the module: retry the misses until none are left. Sets don't count as takes. */
 function startSet(n) {
   ST.round = (ST.round || 0) + 1;
   const pick = shuffle(M.words.map(w => w[0])).slice(0, n);
-  Object.assign(ST, { kind: "set", scope: n, label: "", origin: null, set: pick, pool: pick.slice(), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
+  Object.assign(ST, { kind: "set", scope: n, label: "", origin: null, whole: null, set: pick, pool: pick.slice(), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
   saveProgress(); enterDrill();
 }
 /* A chosen set: a chunk of the alphabetical list, or the words from a code. */
-function startKeys(keys, label, origin) {
+function startKeys(keys, label, origin, whole) {
   ST.round = (ST.round || 0) + 1;
-  Object.assign(ST, { kind: "set", scope: keys.length, label, origin, set: keys.slice(), pool: shuffle(keys), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
+  Object.assign(ST, { kind: "set", scope: keys.length, label, origin, whole: whole || null, set: keys.slice(), pool: shuffle(keys), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
   saveProgress(); enterDrill();
 }
 function startRetry() {
@@ -1074,7 +1170,8 @@ function showModuleScreen() {
   const resultsBtn = () => { if (s.first && s.first.got) addBtn("Download results (PDF)", "ghost", downloadResults, "results-btn"); };
   const newTestLink = () => { const b = el("button", "linkish", "Start a new test"); b.type = "button"; b.id = "new-test"; b.addEventListener("click", askNewTest); box.append(b); };
 
-  const codeFor = pendingCode && pendingCode.id === m.id ? pendingCode : null;
+  let codeFor = pendingCode && pendingCode.id === m.id ? pendingCode : null;
+  if (codeFor && !codeFor.keys) { box.append(el("p", "mc-status done", "✓ " + codeFor.note)); pendingCode = null; codeFor = null; }
   if (codeFor && (s.stage === "done" || (s.stage === "cleared" && isSet(s)))) { progress[m.id] = ST = { v: 1, stage: "fresh", takes: 0, round: 0, best: s.best }; saveProgress(); return showModuleScreen(); }
   if (codeFor && s.stage !== "fresh") {
     const note = el("div", "code-box");
@@ -1084,10 +1181,19 @@ function showModuleScreen() {
   }
   const codeBox = (keys, what) => {
     const code = encodeCode(m, keys); if (!code) return;
-    const cb = el("div", "code-box"), c = el("code", "", code), cp = el("button", "btn ghost small", "Copy");
+    const cb = el("div", "code-box"), c = codeEl(code), cp = el("button", "btn ghost small", "Copy");
     cp.type = "button"; cp.id = "copy-code";
     cp.addEventListener("click", async () => { try { await navigator.clipboard.writeText(code); cp.textContent = "Copied"; } catch (e) { const r = document.createRange(); r.selectNodeContents(c); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); cp.textContent = "Selected: press copy"; } });
     cb.append(el("p", "hint", "Code for " + what + ". Paste it into Got a code on any device to test them again."), c, cp);
+    box.append(cb);
+  };
+
+  const progressBox = () => {
+    const code = encodeProgress(m, s); if (!code) return;
+    const cb = el("div", "code-box"), c = codeEl(code), cp = el("button", "btn ghost small", "Copy");
+    cb.id = "progress-code"; cp.type = "button"; cp.id = "copy-code";
+    cp.addEventListener("click", async () => { try { await navigator.clipboard.writeText(code); cp.textContent = "Copied"; } catch (e) { const r = document.createRange(); r.selectNodeContents(c); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); cp.textContent = "Selected: press copy"; } });
+    cb.append(el("p", "hint", "Your code for where you're up to. Paste it into Got a code on any device to carry on from here."), c, cp);
     box.append(cb);
   };
 
@@ -1107,17 +1213,20 @@ function showModuleScreen() {
       el("div", "result-big", L.right + " / " + L.total),
       el("p", "hint", plural(L.missed.length, "word") + " to retry."));
     box.append(head, el("p", "advice", "Write these down by hand before you retry."), wordTable(L.missed, new Set(L.pyMissed), new Set(L.hinted)));
-    codeBox(L.missed, "the " + plural(L.missed.length, "word") + " you got wrong");
+
     addBtn("Retry the " + L.missed.length + " you got wrong", "", startRetry, "m-primary");
     addBtn("Export wrong words to PDF", "ghost", () => exportPdf(L.missed, L), "pdf-btn");
     addBtn("Pleco file", "ghost small", () => downloadPleco(L.missed), "pleco-btn");
     resultsBtn(); box.append(row); newTestLink();
   } else if (s.stage === "cleared" && isSet(s)) {
-    const total = (s.set || []).length || (s.first && s.first.total) || 0, rounds = (s.rounds || []).length;
+    const total = (s.whole || s.set || []).length || (s.first && s.first.total) || 0, rounds = (s.rounds || []).length;
     const chunk = s.origin && s.origin.type === "chunk";
     box.append(el("p", "big-line", chunk ? s.label + " cleared" : "Set cleared"),
       el("p", "hint", "All " + plural(total, "word") + " right" + (rounds > 1 ? " after " + plural(rounds, "round") + "." : " first time.")));
-    addBtn(chunk ? "Next chunk" : "Start a new test", "", newTest, "m-primary");
+    addBtn(chunk ? "Next chunk" : "Start a new test", "", () => {
+      if (chunk) { settings.pick = "chunks"; settings.chunk = String(s.origin.size); saveSettings(); }
+      newTest();
+    }, "m-primary");
     resultsBtn();
   } else if (s.stage === "cleared") {
     const L = s.last;
@@ -1142,6 +1251,7 @@ function showModuleScreen() {
     resultsBtn();
   }
   if (!row.parentNode) box.append(row);
+  progressBox();
   const status = el("p", "hint"); status.id = "export-status"; status.setAttribute("aria-live", "polite"); box.append(status);
   show("scr-module");
 }
@@ -1178,7 +1288,10 @@ function setupPanel(n, codeFor) {
 
   if (codeFor) {   /* words from a code: just the direction to choose */
     const fs = el("fieldset"); fs.appendChild(el("legend", "", "Words"));
-    fs.appendChild(el("p", "big-line", "From your code: " + plural(codeFor.keys.length, "word")));
+    if (codeFor.resume) {
+      fs.appendChild(el("p", "big-line", "Pick up where you left off"));
+      fs.appendChild(el("p", "hint", codeFor.label + ": " + plural(codeFor.keys.length, "word") + " still to get right."));
+    } else fs.appendChild(el("p", "big-line", "From your code: " + plural(codeFor.keys.length, "word")));
     const other = el("button", "linkish", "Choose words myself instead"); other.type = "button"; other.id = "drop-code";
     other.addEventListener("click", () => { pendingCode = null; showModuleScreen(); });
     fs.appendChild(other);
@@ -1198,7 +1311,7 @@ function setupPanel(n, codeFor) {
   const chunkBox = el("div", "stack"); chunkBox.id = "chunk-box"; chunkBox.style.gap = "10px";
   const sizes = CHUNK_SIZES.filter(x => +x < n);
   const csize = sizes.includes(String(settings.chunk)) ? String(settings.chunk) : (sizes[0] || "10");
-  const sizeFs = seg("setup-chunk", "", sizes.map(x => [x, x + " a chunk"]), csize);
+  const sizeFs = seg("setup-chunk", "", sizes.map(x => [x, x + " words"]), csize);
   const grid = el("div", "chunk-grid"); grid.id = "chunk-grid";
   chunkBox.append(sizeFs, grid);
   const drawChunks = () => {
@@ -1281,8 +1394,8 @@ function startSession() {
   const dir = (document.querySelector('input[name="setup-dir"]:checked') || {}).value || settings.dir;
   settings.dir = dir;
   if (pendingCode && pendingCode.id === M.id) {
-    const keys = pendingCode.keys; pendingCode = null; saveSettings();
-    return startKeys(keys, "Words from your code", { type: "code" });
+    const pc = pendingCode; pendingCode = null; saveSettings();
+    return startKeys(pc.keys, pc.label || "Words from your code", pc.origin || { type: "code" }, pc.whole);
   }
   const pick = (document.querySelector('input[name="setup-pick"]:checked') || {}).value || "all";
   settings.pick = pick;
@@ -1983,7 +2096,7 @@ async function tablePdf(o) {
       yy += b.h;
     });
     c.fillStyle = muted; c.font = "400 24px " + UI;
-    c.fillText("beijingjake.uk", MX, H - 80);
+    c.fillText("© 2026 Beijing Jake · beijingjake.uk", MX, H - 80);
     const pn = "Page " + (p + 1) + " of " + pages.length;
     c.fillText(pn, W - MX - c.measureText(pn).width, H - 80);
     const blob = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error("toBlob")), "image/jpeg", 0.9));
@@ -2117,6 +2230,10 @@ $("help-open").addEventListener("click", () => openDlg($("dlg-help")));
 
 /* ================= wiring ================= */
 $("pause-btn").addEventListener("click", () => { pauseRound(); showModuleScreen(); });
+$("code-btn").addEventListener("click", () => {
+  pauseRound(); showModuleScreen();
+  const pc = $("progress-code"); if (pc) { pc.scrollIntoView({ block: "center" }); pc.classList.add("flash"); }
+});
 $("speak-btn").addEventListener("click", () => speak(cur[0]));
 $("shown-speak").addEventListener("click", () => speak(cur[0]));
 $("listen-btn").addEventListener("click", () => speak(cur[0]));
@@ -2210,5 +2327,6 @@ $("install-btn").addEventListener("click", async () => {
 route();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("../sw.js").catch(() => {});
 </script>
+<!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9b058014718340d2a3017944b8f4bf87"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
