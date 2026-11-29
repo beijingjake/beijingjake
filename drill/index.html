@@ -172,6 +172,8 @@ label.vol.off { opacity: .5; }
 .study p { margin: 0; font-size: 15px; }
 .code-form { display: flex; flex-direction: column; gap: 6px; }
 .code-form label { font-weight: 700; font-size: 15px; }
+.code-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.code-note { font-size: 13px; color: var(--muted); }
 .code-in { font: inherit; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); width: min(100%, 22ch); }
 .code-msg:empty { display: none; }
 .code-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
@@ -330,7 +332,7 @@ footer .zh { font-family: var(--font-zh); }
     </header>
     <a class="btn intro-cta" id="modules-btn" href="#modules">Modules <span aria-hidden="true">→</span></a>
     <form class="code-form" id="code-form-intro" novalidate>
-      <label for="code-in-intro">Got a code?</label>
+      <div class="code-head"><label for="code-in-intro">Got a code?</label><span class="code-note">Save a code when you're in a module to continue on a new browser, no login required.</span></div>
       <div class="row">
         <input id="code-in-intro" class="code-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Paste it here">
         <button class="btn small" type="submit">Go</button>
@@ -367,7 +369,7 @@ footer .zh { font-family: var(--font-zh); }
     </header>
     <div class="tiles big" id="module-list"></div>
     <form class="code-form" id="code-form-mods" novalidate>
-      <label for="code-in-mods">Got a code?</label>
+      <div class="code-head"><label for="code-in-mods">Got a code?</label><span class="code-note">Save a code when you're in a module to continue on a new browser, no login required.</span></div>
       <div class="row">
         <input id="code-in-mods" class="code-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Paste it here">
         <button class="btn small" type="submit">Go</button>
@@ -612,7 +614,7 @@ footer .zh { font-family: var(--font-zh); }
     </div>
     <div class="faq">
       <h3>Codes</h3>
-      <p>Press Get code at any point, or copy the code on the module screen. Paste it into Got a code on the first screen, on any device or browser, to pick up exactly where you were: your ticked chunks and the words you still had to get right. No login needed. Results and word lists carry a code for their words too.</p>
+      <p>Press Get code at any point, or copy the code on the module screen. Paste it into Got a code on the first screen, on any device or browser, to pick up exactly where you were: your test settings, answers so far, rounds and ticked chunks. No login needed. Results and word lists carry a code for their words too.</p>
     </div>
     <div class="faq">
       <h3>A module in three steps</h3>
