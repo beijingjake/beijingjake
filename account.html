@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your account | Beijing Jake</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="same-origin">
+<link rel="canonical" href="https://beijingjake.uk/account">
+<meta name="theme-color" content="#1B3A5C">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BJ Drill">
+<link rel="stylesheet" href="style.css">
+<style id="framed">body { display: none !important; }</style>
+<script>
+/* Only show this page in its own window, so no other site can trick you into pressing its buttons */
+if (window.top === window.self) document.getElementById("framed").remove(); else window.top.location = window.self.location.href;
+</script>
+<script>
+/* A sign-in link from the email carries a one-time token. Take it out of the address bar straight away,
+   so it isn't left in history or shared by accident. It's used when you press the button. */
+window.BJ_LINK = null;
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), t = q.get("token_hash");
+    if (t) { window.BJ_LINK = t; history.replaceState(null, "", location.pathname); }
+  } catch (e) {}
+})();
+</script>
+<style>
+/* Account page extras, on top of style.css */
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn.ghost { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
+.btn.danger { background: transparent; color: #b2362e; box-shadow: inset 0 0 0 2px #b2362e; }
+.btn.danger.solid { background: #b2362e; color: #ffffff; box-shadow: none; }
+.btn[disabled] { opacity: .6; cursor: default; }
+.linkish { font: inherit; background: none; border: 0; padding: 0; color: var(--jade); text-decoration: underline; cursor: pointer; }
+.linkish:focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; }
+.contact-form input.code-in { font-size: 26px; letter-spacing: .3em; max-width: 13ch; }
+.confirm { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 8px; border: 1px solid #b2362e; }
+.card strong { color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  .btn.danger { color: #f08d83; box-shadow: inset 0 0 0 2px #f08d83; }
+  .btn.danger.solid { background: #f08d83; color: #0e1b26; }
+  .confirm { border-color: #f08d83; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="fret" aria-hidden="true"></div>
+
+  <nav class="zone-nav" aria-label="Site">
+    <a class="home" href="./">Home</a>
+    <a href="drill/">Word Driller</a>
+    <a href="contact">Contact</a>
+    <a href="about">About</a>
+    <a href="members">Members Zone</a>
+    <a href="resources">Resources</a>
+    <a href="services">Services</a>
+  </nav>
+
+  <header class="zone-head">
+    <h1>Your account</h1>
+    <p class="lede">Optional. Sign in to keep your Word Driller progress on all your devices.</p>
+  </header>
+
+  <!-- While we check whether you're signed in -->
+  <section class="card" id="acct-wait">
+    <p id="wait-msg">One moment…</p>
+  </section>
+
+  <!-- Arrived from the link in the email -->
+  <section class="card" id="acct-link" hidden aria-labelledby="link-h">
+    <h2 id="link-h">Finish signing in</h2>
+    <p>Press the button to sign in on this device.</p>
+    <div class="row"><button class="btn" id="link-go" type="button">Sign in</button></div>
+    <p class="form-status" id="link-msg" role="status" aria-live="polite"></p>
+    <p class="fine" id="link-new" hidden><button class="linkish" id="link-restart" type="button">Ask for a new email</button></p>
+  </section>
+
+  <!-- Step 1: your email -->
+  <section class="card" id="acct-email" hidden aria-labelledby="email-h">
+    <h2 id="email-h">Sign in or create an account</h2>
+    <p>No password needed. We'll email you a code.</p>
+    <form class="contact-form" id="email-form" novalidate>
+      <label for="email-in">Email</label>
+      <input id="email-in" name="email" type="email" required autocomplete="email" maxlength="200" spellcheck="false">
+      <button class="btn" id="email-send" type="submit">Email me a code</button>
+      <p class="form-status" id="email-msg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="fine">We only keep your email address and your Word Driller progress. Under 13? Ask a parent or teacher first. <a href="privacy">How we look after your data</a></p>
+  </section>
+
+  <!-- Step 2: the code from the email -->
+  <section class="card" id="acct-code" hidden aria-labelledby="code-h">
+    <h2 id="code-h">Check your email</h2>
+    <p>We sent a code to <strong id="code-email"></strong>. Type it here, or tap the button in the email.</p>
+    <form class="contact-form" id="code-form" novalidate>
+      <label for="code-in">Code</label>
+      <input id="code-in" class="code-in" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" spellcheck="false">
+      <button class="btn" id="code-go" type="submit">Sign in</button>
+      <p class="form-status" id="code-msg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="fine">Using the Word Driller app? Type the code here rather than tapping the button, so the app is the one that signs in.</p>
+    <p class="fine">Nothing after a minute? Check your spam folder, or <button class="linkish" id="code-back" type="button">send it again or use another email</button>.</p>
+  </section>
+
+  <!-- After signing in, if this device already had progress -->
+  <section class="card" id="acct-merge" hidden aria-labelledby="merge-h">
+    <h2 id="merge-h">Progress on this device</h2>
+    <p>This device has Word Driller progress from before you signed in. Add it to your account?</p>
+    <div class="row">
+      <button class="btn" id="merge-yes" type="button">Yes, add it</button>
+      <button class="btn ghost" id="merge-no" type="button">No, use my account only</button>
+    </div>
+    <p class="fine">If you choose No, it's taken off this device.</p>
+  </section>
+
+  <!-- Signed in -->
+  <section class="card" id="acct-in" hidden aria-labelledby="in-h">
+    <h2 id="in-h">You're signed in</h2>
+    <p>Signed in as <strong id="in-email"></strong>. Your Word Driller progress saves to your account and follows you to any device you sign in on.</p>
+    <p class="form-status" id="in-status" role="status" aria-live="polite"></p>
+    <div class="row">
+      <a class="btn" href="drill/">Back to the Word Driller</a>
+      <button class="btn ghost" id="sign-out" type="button">Sign out</button>
+    </div>
+    <p class="fine">Signing out takes your progress off this device. It stays safe in your account for next time.</p>
+  </section>
+
+  <section class="card" id="acct-data" hidden aria-labelledby="data-h">
+    <h2 id="data-h">Your data</h2>
+    <p>Download a copy of everything we keep about you, or delete your account.</p>
+    <div class="row">
+      <button class="btn ghost" id="data-dl" type="button">Download my data</button>
+      <button class="btn danger" id="data-del" type="button">Delete my account</button>
+    </div>
+    <div class="confirm" id="del-confirm" hidden>
+      <p><strong>Delete your account?</strong> This deletes your email address and saved progress for good, from our servers and from this device. It can't be undone.</p>
+      <div class="row">
+        <button class="btn danger solid" id="del-yes" type="button">Yes, delete it</button>
+        <button class="btn ghost" id="del-cancel" type="button">Keep my account</button>
+      </div>
+    </div>
+    <p class="form-status" id="data-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <footer>Copyright © 2026 Beijing Jake. All rights reserved. · <a href="privacy">Privacy</a></footer>
+</main>
+
+<script src="account.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const CARDS = ["acct-wait", "acct-link", "acct-email", "acct-code", "acct-merge", "acct-in", "acct-data"];
+  const show = (...ids) => CARDS.forEach(c => { $(c).hidden = !ids.includes(c); });
+  const say = (el, text, kind) => { el.textContent = text || ""; el.className = "form-status" + (kind ? " " + kind : ""); };
+  const busy = (btn, on, label) => { btn.disabled = on; if (label) btn.textContent = label; };
+  const S = window.BJSync;
+
+  if (!S) {   // account.js didn't load, most likely no internet
+    show("acct-wait");
+    $("wait-msg").textContent = "The sign-in page didn't load. Check your internet and refresh the page.";
+    return;
+  }
+
+  /* ---- the status line once you're signed in ---- */
+  const STATUS = {
+    checking: ["Checking your account…", ""],
+    saving: ["Saving…", ""],
+    saved: ["Your progress is saved ✓", "ok"],
+    offline: ["You're offline. Progress on this device will sync when you reconnect.", "bad"],
+    error: ["Couldn't reach your account just now. We'll keep trying.", "bad"]
+  };
+  S.on((s) => {
+    const m = STATUS[s.state];
+    say($("in-status"), m ? m[0] : "", m ? m[1] : "");
+    if (s.email) $("in-email").textContent = s.email;
+  });
+
+  function showSignedIn() {
+    const u = S.storedUser();
+    if (u && u.email) $("in-email").textContent = u.email;
+    show("acct-in", "acct-data");
+  }
+  function showEmail(prefill, note, kind) {
+    show("acct-email");
+    if (prefill) $("email-in").value = prefill;
+    say($("email-msg"), note || "", kind);
+  }
+  function showCode(email) {
+    $("code-email").textContent = email;
+    $("code-in").value = "";
+    say($("code-msg"), "");
+    show("acct-code");
+    setTimeout(() => $("code-in").focus(), 50);
+  }
+  /* Asked only if this device had progress before signing in */
+  function askAdd() {
+    return new Promise((resolve) => {
+      show("acct-merge");
+      $("merge-yes").onclick = () => resolve(true);
+      $("merge-no").onclick = () => resolve(false);
+    });
+  }
+  async function finish(u) {
+    show("acct-wait");
+    $("wait-msg").textContent = "Signing you in…";
+    await S.afterSignIn(u, askAdd);
+    showSignedIn();
+  }
+
+  /* ---- step 1: email ---- */
+  $("email-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("email-in").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say($("email-msg"), "That email address doesn't look right. Check it and try again.", "bad");
+    busy($("email-send"), true, "Sending…");
+    say($("email-msg"), "");
+    try { await S.sendCode(email); showCode(email); }
+    catch (err) { say($("email-msg"), S.describeError(err), "bad"); }
+    finally { busy($("email-send"), false, "Email me a code"); }
+  });
+
+  /* ---- step 2: code ---- */
+  $("code-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const code = $("code-in").value.replace(/\D/g, "");
+    if (code.length < 6) return say($("code-msg"), "Type the code from the email. It's all numbers.", "bad");
+    busy($("code-go"), true, "Checking…");
+    say($("code-msg"), "");
+    try { await finish(await S.verifyCode($("code-email").textContent, code)); }
+    catch (err) { show("acct-code"); say($("code-msg"), S.describeError(err), "bad"); }
+    finally { busy($("code-go"), false, "Sign in"); }
+  });
+  $("code-back").addEventListener("click", () => { S.clearPending(); showEmail($("code-email").textContent); });
+
+  /* ---- arrived from the link in the email ---- */
+  $("link-go").addEventListener("click", async () => {
+    busy($("link-go"), true, "Signing in…");
+    say($("link-msg"), "");
+    try {
+      if (S.hasSession()) await S.init();   // save anything waiting for whoever was signed in here first
+      await finish(await S.verifyLink(window.BJ_LINK));
+      window.BJ_LINK = null;
+    } catch (err) {
+      show("acct-link");
+      say($("link-msg"), S.describeError(err), "bad");
+      busy($("link-go"), false, "Try again");
+      $("link-new").hidden = false;
+    }
+  });
+  $("link-restart").addEventListener("click", () => { window.BJ_LINK = null; showEmail(); });
+
+  /* ---- signed in ---- */
+  $("sign-out").addEventListener("click", async () => {
+    busy($("sign-out"), true, "Signing out…");
+    try { await S.signOut(); showEmail("", "You're signed out. Your progress is safe in your account.", "ok"); }
+    catch (err) { say($("in-status"), S.describeError(err), "bad"); }
+    finally { busy($("sign-out"), false, "Sign out"); }
+  });
+  $("data-dl").addEventListener("click", async () => {
+    busy($("data-dl"), true, "Getting your data…");
+    say($("data-msg"), "");
+    try {
+      const data = await S.exportData();
+      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+      const a = document.createElement("a");
+      a.href = url; a.download = "beijing-jake-my-data.json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch (err) { say($("data-msg"), S.describeError(err), "bad"); }
+    finally { busy($("data-dl"), false, "Download my data"); }
+  });
+  $("data-del").addEventListener("click", () => { $("del-confirm").hidden = false; $("data-del").hidden = true; });
+  $("del-cancel").addEventListener("click", () => { $("del-confirm").hidden = true; $("data-del").hidden = false; });
+  $("del-yes").addEventListener("click", async () => {
+    busy($("del-yes"), true, "Deleting…");
+    say($("data-msg"), "");
+    try {
+      await S.deleteAccount();
+      $("del-confirm").hidden = true; $("data-del").hidden = false;
+      showEmail("", "Your account and saved progress have been deleted.", "ok");
+    } catch (err) { say($("data-msg"), S.describeError(err), "bad"); }
+    finally { busy($("del-yes"), false, "Yes, delete it"); }
+  });
+
+  /* ---- start ---- */
+  (async function boot() {
+    if (window.BJ_LINK) return show("acct-link");
+    if (S.hasSession()) {
+      show("acct-wait");
+      if (await S.init()) return showSignedIn();
+    }
+    const pending = S.pendingEmail();
+    if (pending) showCode(pending); else showEmail();
+  })();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
+</script>
+</body>
+</html>

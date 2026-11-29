@@ -176,6 +176,13 @@ label.vol.off { opacity: .5; }
 .code-note { font-size: 13px; color: var(--muted); }
 .code-in { font: inherit; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); width: min(100%, 22ch); }
 .code-msg:empty { display: none; }
+/* optional sign-in so progress follows you to every device (see ../account.js) */
+.acct-box { display: flex; flex-direction: column; gap: 6px; }
+.acct-title { font-weight: 700; font-size: 15px; }
+.acct-status:empty { display: none; }
+.acct-status.ok { color: var(--good); }
+.acct-status.warn { color: var(--amber); }
+.acct-box a.btn, #fs-account a.btn { text-decoration: none; display: inline-block; }
 .code-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
 .code-box code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 17px; font-weight: 700; letter-spacing: .04em; }
 .code-box code span { white-space: nowrap; }
@@ -339,6 +346,10 @@ footer .zh { font-family: var(--font-zh); }
       </div>
       <p class="hint code-msg" role="status"></p>
     </form>
+    <div class="acct-box" id="acct-box" hidden>
+      <div class="code-head"><span class="acct-title">Save your progress</span><span class="code-note" id="acct-note"></span></div>
+      <div class="row"><a class="btn small ghost" id="acct-btn" href="../account">Sign in</a><span class="hint acct-status" id="acct-status" role="status" aria-live="polite"></span></div>
+    </div>
     <div class="install-box" id="install-box" hidden>
       <button class="btn ghost install-btn" id="install-btn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>
@@ -519,7 +530,7 @@ footer .zh { font-family: var(--font-zh); }
     <p class="hint" id="rv-empty" hidden>Nothing here yet.</p>
   </section>
 
-  <footer>Made by <a href="../" style="color:inherit">Beijing Jake</a>. <span class="zh" lang="zh-CN">加油</span> jiāyóu!<br>Copyright © 2026 Beijing Jake. All rights reserved.</footer>
+  <footer>Made by <a href="../" style="color:inherit">Beijing Jake</a>. <span class="zh" lang="zh-CN">加油</span> jiāyóu!<br>Copyright © 2026 Beijing Jake. All rights reserved. · <a href="../privacy" style="color:inherit">Privacy</a></footer>
 </main>
 
 <!-- Settings -->
@@ -576,6 +587,13 @@ footer .zh { font-family: var(--font-zh); }
     <fieldset>
       <legend>After each word</legend>
       <label class="toggle" for="set-extras"><input type="checkbox" id="set-extras"> Show an example sentence and a memory tip</label>
+    </fieldset>
+
+    <fieldset id="fs-account" hidden>
+      <legend>Account</legend>
+      <p class="hint" id="acct-set-note"></p>
+      <p class="hint acct-status" id="acct-set-status" role="status" aria-live="polite"></p>
+      <div class="row"><a class="btn ghost small" id="acct-set-btn" href="../account">Sign in</a></div>
     </fieldset>
 
     <div class="danger-zone" id="reset-zone">
@@ -661,6 +679,10 @@ footer .zh { font-family: var(--font-zh); }
       <p>Press Install the app on the Word Driller's first screen. On a Mac in Safari choose File then Add to Dock. On an iPhone tap Share then Add to Home Screen. Once it's installed it works offline too.</p>
     </div>
     <div class="faq">
+      <h3>Your progress on every device</h3>
+      <p>Sign in from the Word Driller's first screen and your progress follows you to any phone, tablet or computer. There's no password: we email you a code. Signing in is optional and codes still work without it.</p>
+    </div>
+    <div class="faq">
       <h3>More questions</h3>
       <p>More FAQs and a contact page are coming shortly.</p>
     </div>
@@ -668,6 +690,7 @@ footer .zh { font-family: var(--font-zh); }
   </form>
 </dialog>
 
+<script src="../account.js"></script>
 <script src="modules.js"></script>
 <script>
 "use strict";
@@ -721,7 +744,9 @@ let settings = Object.assign({}, DEFAULTS, readJSON(SET_KEY, {}));
 let progress = readJSON(PROG_KEY, {});
 if (!progress || typeof progress !== "object" || Array.isArray(progress)) progress = {};
 const saveSettings = () => writeJSON(SET_KEY, settings);
-const saveProgress = () => writeJSON(PROG_KEY, progress);
+/* Signed in? ../account.js copies each save to your account. The driller never depends on it. */
+const syncTouch = () => { try { if (window.BJSync) window.BJSync.touch(); } catch (e) {} };
+const saveProgress = () => { writeJSON(PROG_KEY, progress); syncTouch(); };
 
 /* Carry over settings and a session from the first version of the drill. */
 (function migrateOldDrill() {
@@ -755,6 +780,7 @@ const saveProgress = () => writeJSON(PROG_KEY, progress);
 })();
 
 /* Tidy saved progress: drop words no longer in a module, and treat leaving mid take as a pause. */
+function tidyProgress() {
 MODULES.forEach(m => {
   const s = progress[m.id];
   if (!s) return;
@@ -773,6 +799,8 @@ MODULES.forEach(m => {
   if (s.stage === "summary" && !(s.last && s.last.missed.length)) s.stage = s.last ? "cleared" : "fresh";
   if (s.stage === "done" && !s.last) s.stage = "fresh";
 });
+}
+tidyProgress();
 saveProgress();
 
 /* Older saved choices: a number of words used to live in "size". */
@@ -782,7 +810,7 @@ if (!["10", "100", "custom"].includes(settings.size)) settings.size = "10";
 /* ================= words you've cleared, chunks and codes ================= */
 let cleared = {};
 try { cleared = JSON.parse(localStorage.getItem("bj-tester-cleared") || "{}") || {}; } catch (e) { cleared = {}; }
-const saveCleared = () => { try { localStorage.setItem("bj-tester-cleared", JSON.stringify(cleared)); } catch (e) {} };
+const saveCleared = () => { try { localStorage.setItem("bj-tester-cleared", JSON.stringify(cleared)); } catch (e) {} syncTouch(); };
 function markCleared(m, keys) {
   const have = new Set(cleared[m.id] || []);
   keys.forEach(k => have.add(k));
@@ -1184,6 +1212,7 @@ function askNewTest() {
 }
 function resetModule() {
   stopAudio();
+  try { if (window.BJSync) window.BJSync.reset(M.id); } catch (e) {}
   delete progress[M.id]; saveProgress();
   delete cleared[M.id]; saveCleared();
   ST = stateFor(M);
@@ -2499,6 +2528,24 @@ $("install-btn").addEventListener("click", async () => {
   } catch (err) { showSteps(installSteps()); }
 });
 
+/* ================= signing in and syncing (optional) =================
+   ../account.js reads progress through this, and puts synced progress back. */
+window.BJ_DRILL = {
+  read: () => ({ progress, cleared }),
+  current: () => (M ? M.id : null),
+  busy: () => (!$("scr-drill").hidden && M ? M.id : null),
+  apply(p, c) {
+    progress = p && typeof p === "object" && !Array.isArray(p) ? p : {};
+    cleared = c && typeof c === "object" && !Array.isArray(c) ? c : {};
+    const testing = !$("scr-drill").hidden && M && ST;
+    if (testing) progress[M.id] = ST;   // never swap the test you're in the middle of
+    tidyProgress();
+    writeJSON(PROG_KEY, progress);
+    try { localStorage.setItem("bj-tester-cleared", JSON.stringify(cleared)); } catch (e) {}
+    if (!testing) { const y = window.scrollY; route(); window.scrollTo(0, y); }
+  }
+};
+try { if (window.BJSync) window.BJSync.start(); } catch (e) {}
 route();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("../sw.js").catch(() => {});
 </script>

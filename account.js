@@ -1,0 +1,544 @@
+/* Beijing Jake accounts
+   Optional sign-in by email (a code or a link, never a password) and Word Driller progress that
+   syncs across devices. Nothing here talks to the internet until someone chooses to sign in, and
+   progress codes don't depend on any of it, so the driller works the same for everyone else.
+
+   Accounts live in Supabase (project beijingjake, London). The key below is the publishable key.
+   It is meant to sit in public pages: row level security lets each learner reach only their own rows.
+   Each module is saved as its own row, so only what changed is sent, and no save gets too big. */
+(function () {
+  "use strict";
+
+  const SUPABASE_URL = "https://cimcloobozftzyxacfjh.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_Z-okOMjXzz-z2bQHGK3Vow_6kBcWKXn";
+  const AUTH_KEY = "sb-cimcloobozftzyxacfjh-auth-token";        // the sign-in, kept on this device
+  const PROG_KEY = "bj-tester-progress", CLEARED_KEY = "bj-tester-cleared";   // the driller's own saves
+  const META_KEY = "bj-sync-meta", PENDING_KEY = "bj-signin-pending";
+  const LIB_URL = new URL("supabase.js", (document.currentScript && document.currentScript.src) || location.href).href;
+
+  /* ---------- small helpers ---------- */
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  const isObj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
+  const readJSON = (k, d) => { try { const v = JSON.parse(store.get(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const clone = (v) => v == null ? v : JSON.parse(JSON.stringify(v));
+  const ids = (...objs) => [...new Set(objs.flatMap(o => Object.keys(o || {})))];
+  const count = (a) => Array.isArray(a) ? a.length : (isObj(a) ? Object.keys(a).length : 0);
+  /* the same data always gives the same text, whatever order its keys were saved in */
+  function canon(v) {
+    if (Array.isArray(v)) return "[" + v.map(canon).join(",") + "]";
+    if (isObj(v)) return "{" + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ":" + canon(v[k])).join(",") + "}";
+    return v === undefined ? "null" : JSON.stringify(v);
+  }
+  function fnv(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36) + ":" + str.length; }
+
+  /* ---------- what gets synced: per module, the test in progress (p) and the words cleared (c) ---------- */
+  const words = (c) => Array.isArray(c) ? [...new Set(c.filter(k => typeof k === "string"))].sort() : [];
+  /* A fresh test with no best result is the same as nothing at all, so opening a module isn't a change.
+     What you typed stays on this device, as with progress codes: right or wrong is enough to sync. */
+  function session(p) {
+    if (!isObj(p) || (p.stage === "fresh" && !p.best)) return null;
+    if (!isObj(p.results)) return p;
+    const results = {};
+    Object.keys(p.results).forEach(k => {
+      const r = p.results[k];
+      if (isObj(r)) { const { typed, ...rest } = r; results[k] = rest; } else results[k] = r;
+    });
+    return Object.assign({}, p, { results });
+  }
+  const modHash = (p, c) => fnv(canon({ p: session(p), c: words(c) }));
+  /* a cheap sketch of a module, to skip the full check for modules that clearly haven't changed */
+  function sketch(p, c) {
+    const s = isObj(p) ? p : null;
+    return (s ? [s.stage, s.kind, s.round, s.takes, s.pos, s.broken ? 1 : 0, count(s.results), count(s.pool), count(s.set),
+      s.best && s.best.takes, s.best && s.best.date, s.last && s.last.date, s.first && s.first.date, count(s.rounds), s.scope].join("|") : "") + "#" + count(c);
+  }
+
+  /* The synced entry for one module: { t, r, p, c }
+     t = when it last changed (ms), r = when it was last reset, so a reset on one device reaches the
+     others instead of being undone by their older copies. */
+  function entry(t, r, p, c) {
+    const m = { t: +t || 0 };
+    if (+r) m.r = +r;
+    if (p) m.p = p;
+    if (c && c.length) m.c = c;
+    return m;
+  }
+  const hasData = (m) => !!m && !!(m.p || (m.c && m.c.length) || m.r);
+  const entryHash = (m) => fnv(canon(m));
+  function cleanEntry(m) {
+    if (!isObj(m)) return null;
+    const e = entry(m.t, m.r, session(m.p), words(m.c));
+    return hasData(e) ? e : null;
+  }
+
+  function freshMeta() { return { v: 1, user: null, t: {}, r: {}, h: {}, f: {}, rv: {}, rh: {}, dirty: {}, since: null, full: 0, pulled: 0 }; }
+  function loadMeta() {
+    const m = readJSON(META_KEY, null), fresh = freshMeta();
+    if (!isObj(m) || m.v !== 1) return fresh;
+    Object.keys(fresh).forEach(k => { if (isObj(fresh[k]) && !isObj(m[k])) m[k] = {}; });
+    return Object.assign(fresh, m);
+  }
+  let meta = loadMeta();
+  const saveMeta = () => store.set(META_KEY, JSON.stringify(meta));
+  const anyDirty = () => Object.keys(meta.dirty).length > 0;
+
+  function readLocal() {
+    const d = window.BJ_DRILL;
+    if (d && typeof d.read === "function") {
+      const x = d.read() || {};
+      return { progress: isObj(x.progress) ? x.progress : {}, cleared: isObj(x.cleared) ? x.cleared : {} };
+    }
+    const p = readJSON(PROG_KEY, {}), c = readJSON(CLEARED_KEY, {});
+    return { progress: isObj(p) ? p : {}, cleared: isObj(c) ? c : {} };
+  }
+  const localEntry = (L, id) => { const e = entry(meta.t[id], meta.r[id], session(L.progress[id]), words(L.cleared[id])); return hasData(e) ? e : null; };
+  function localEntries(L) {
+    const out = {};
+    ids(L.progress, L.cleared, meta.r).forEach(id => { const e = localEntry(L, id); if (e) out[id] = e; });
+    return out;
+  }
+
+  /* Merge one module from the account (A) and this device (D).
+     Words cleared on either side are kept. The test in progress comes from whichever side changed
+     it last, the best result is the better of the two, and anything older than a reset is dropped. */
+  function mergeModule(A, D, keepDevice) {
+    if (!A && !D) return null;
+    const reset = Math.max((A && A.r) || 0, (D && D.r) || 0);
+    const live = (x) => (x && (x.t || 0) >= reset) ? x : null;
+    const a = live(A), d = live(D);
+    const newer = !a ? d : !d ? a : ((d.t || 0) > (a.t || 0) ? d : a);   // a tie goes to the account
+    const from = keepDevice && d ? d : newer;
+    let p = from && from.p ? clone(from.p) : null;
+    const bests = [a, d].map(x => x && x.p && x.p.best).filter(b => b && b.takes > 0);
+    if (bests.length) {
+      const best = bests.reduce((x, y) => (y.takes < x.takes ? y : x));
+      if (!p) p = { v: 1, stage: "fresh", takes: 0, round: 0 };
+      if (!p.best || best.takes < p.best.takes) p.best = clone(best);
+    }
+    const c = words([].concat((a && a.c) || [], (d && d.c) || []));
+    const out = entry(Math.max((A && A.t) || 0, (D && D.t) || 0), reset, p, c);
+    return hasData(out) ? out : null;
+  }
+  const busyId = () => { try { const d = window.BJ_DRILL; return d && typeof d.busy === "function" ? d.busy() : null; } catch (e) { return null; } };
+  const currentId = () => { try { const d = window.BJ_DRILL; return d && typeof d.current === "function" ? d.current() : null; } catch (e) { return null; } };
+
+  /* ---------- watching the driller's saves ---------- */
+  let started = false, muted = 0;
+  /* The driller calls this after every save. Changes before start() are its own start-up tidying,
+     so they don't count as new activity that could outrank newer progress from another device. */
+  function touch() {
+    if (muted) return;
+    const L = readLocal(), now = Date.now(), cur = currentId();
+    let changed = false;
+    ids(L.progress, L.cleared, meta.h).forEach(id => {
+      const f = sketch(L.progress[id], L.cleared[id]);
+      if (id !== cur && meta.f[id] === f && id in meta.h) return;   // clearly unchanged
+      meta.f[id] = f;
+      const h = modHash(L.progress[id], L.cleared[id]);
+      if (meta.h[id] === h) return;
+      meta.h[id] = h;
+      if (started) { meta.t[id] = now; meta.dirty[id] = 1; changed = true; }
+      else if (!(id in meta.t)) meta.t[id] = 0;
+    });
+    saveMeta();
+    if (changed && user) schedulePush();
+  }
+  function reset(id) { const now = Date.now(); meta.r[id] = now; meta.t[id] = now; meta.dirty[id] = 1; saveMeta(); }
+
+  /* Put merged modules onto this device. Only the modules named in `merged` are touched. */
+  function applyMerged(merged) {
+    const names = Object.keys(merged);
+    if (!names.length) return;
+    const L = readLocal(), nextP = Object.assign({}, L.progress), nextC = Object.assign({}, L.cleared);
+    let changed = false;
+    names.forEach(id => {
+      const m = merged[id];
+      if (m) { meta.t[id] = m.t || 0; if (m.r) meta.r[id] = m.r; }
+      const p = m && m.p ? m.p : null, c = m && m.c ? m.c : [];
+      if (modHash(L.progress[id], L.cleared[id]) === modHash(p, c)) return;   // nothing new for this module
+      changed = true;
+      const mine = isObj(L.progress[id]) && modHash(L.progress[id], null) === modHash(p, null);
+      if (p) nextP[id] = mine ? L.progress[id] : clone(p); else delete nextP[id];   // same test as here: keep this device's copy
+      if (c.length) nextC[id] = c.slice(); else delete nextC[id];
+    });
+    if (changed) writeLocal(nextP, nextC);
+    rehash();
+  }
+  function writeLocal(p, c) {
+    muted++;
+    try {
+      const d = window.BJ_DRILL;
+      if (d && typeof d.apply === "function") d.apply(p, c);
+      else { store.set(PROG_KEY, JSON.stringify(p)); store.set(CLEARED_KEY, JSON.stringify(c)); }
+    } finally { muted--; }
+  }
+  function rehash() {
+    const L = readLocal();
+    meta.h = {}; meta.f = {};
+    ids(L.progress, L.cleared).forEach(id => { meta.h[id] = modHash(L.progress[id], L.cleared[id]); meta.f[id] = sketch(L.progress[id], L.cleared[id]); });
+    saveMeta();
+  }
+  /* Signing out or switching accounts: take synced progress off this device. Settings stay. */
+  function clearLocal() {
+    writeLocal({}, {});
+    meta = freshMeta();
+    saveMeta();
+  }
+
+  /* ---------- status, for the little notes in the driller and on the account page ---------- */
+  const listeners = new Set();
+  let user = null, status = { state: "out", email: "" };
+  function storedUser() {
+    const s = readJSON(AUTH_KEY, null);
+    const u = s && (s.user || (s.currentSession && s.currentSession.user));
+    return u && u.id ? { id: u.id, email: u.email || "" } : null;
+  }
+  const hasSession = () => !!store.get(AUTH_KEY);
+  function setStatus(state) {
+    const u = user || (hasSession() ? storedUser() : null);
+    status = { state, email: u ? u.email : "" };
+    listeners.forEach(fn => { try { fn(status); } catch (e) {} });
+  }
+  function on(fn) { listeners.add(fn); try { fn(status); } catch (e) {} return () => listeners.delete(fn); }
+
+  /* ---------- the Supabase library, loaded only when it's needed ---------- */
+  let client = null, libPromise = null;
+  function loadClient() {
+    if (client) return Promise.resolve(client);
+    if (!libPromise) libPromise = new Promise((resolve, reject) => {
+      if (window.supabase && window.supabase.createClient) return resolve();
+      const s = document.createElement("script");
+      s.src = LIB_URL; s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => { libPromise = null; reject(Object.assign(new Error("offline"), { offline: true })); };
+      document.head.appendChild(s);
+    }).then(() => {
+      client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: AUTH_KEY }
+      });
+      client.auth.onAuthStateChange((event, s) => {
+        // keep this quick: no other Supabase calls in here
+        if (event === "SIGNED_OUT") { if (user) { user = null; setStatus("out"); } }
+        else if (s && s.user) user = { id: s.user.id, email: s.user.email || "" };
+      });
+      return client;
+    });
+    return libPromise;
+  }
+
+  /* ---------- talking to the account ---------- */
+  const table = () => client.from("progress");
+  const noteSince = (ts) => { if (ts && (!meta.since || Date.parse(ts) > Date.parse(meta.since))) meta.since = ts; };
+  /* What changed on the account since we last looked: first just module names and version numbers,
+     then the full data only for modules this device hasn't seen yet. */
+  async function pullChanges(full) {
+    let q = table().select("module, version, updated_at").eq("user_id", user.id);
+    if (!full && meta.since) q = q.gt("updated_at", new Date(Date.parse(meta.since) - 5000).toISOString());
+    const { data: heads, error } = await q;
+    if (error) throw error;
+    const need = (heads || []).filter(h => meta.rv[h.module] !== h.version).map(h => h.module);
+    let rows = [];
+    if (need.length) {
+      const { data, error: e2 } = await table().select("module, data, version, updated_at").eq("user_id", user.id).in("module", need);
+      if (e2) throw e2;
+      rows = data || [];
+    }
+    (heads || []).forEach(h => noteSince(h.updated_at));
+    if (full) meta.full = Date.now();
+    return rows;
+  }
+  /* Merge modules fetched from the account into this device, and mark any that the account still lacks */
+  function absorb(rows) {
+    if (!rows.length) return;
+    const L = readLocal(), busy = busyId(), merged = {};
+    rows.forEach(r => {
+      const A = cleanEntry(r.data);
+      meta.rv[r.module] = r.version;
+      meta.rh[r.module] = A ? entryHash(A) : "";
+      const m = mergeModule(A, localEntry(L, r.module), r.module === busy);
+      merged[r.module] = m;
+      if ((m ? entryHash(m) : "") !== meta.rh[r.module]) meta.dirty[r.module] = 1; else delete meta.dirty[r.module];
+    });
+    applyMerged(merged);
+  }
+
+  let syncing = false, syncAgain = false, pushing = false, pushAgain = false, pushTimer = null, firstPending = 0, retryTimer = null, retryDelay = 0;
+
+  /* Fetch what changed on the account, merge it in, then save anything the account doesn't have yet. */
+  async function sync(forceFull) {
+    if (!user) return false;
+    if (syncing || pushing) { syncAgain = true; return false; }
+    syncing = true; setStatus("saving");
+    try {
+      await loadClient();
+      const full = forceFull === true || !meta.since || Date.now() - (meta.full || 0) > 86400000;   // a full look once a day
+      absorb(await pullChanges(full));
+      if (full) {   // anything here that the account has never had
+        Object.keys(localEntries(readLocal())).forEach(id => { if (meta.rv[id] == null) meta.dirty[id] = 1; });
+      }
+      meta.pulled = Date.now();
+      saveMeta();
+      syncing = false;
+      if (anyDirty()) return await push();
+      ok();
+      return true;
+    } catch (e) { fail(e); return false; }
+    finally {
+      syncing = false;
+      if (syncAgain) { syncAgain = false; setTimeout(sync, 0); }
+    }
+  }
+
+  /* Save changed modules to the account. If another device saved one first, merge theirs in and try again. */
+  async function push() {
+    if (!user) return false;
+    if (pushing || syncing) { pushAgain = true; return false; }
+    pushing = true;
+    clearTimeout(pushTimer); pushTimer = null;
+    setStatus("saving");
+    try {
+      await loadClient();
+      for (const id of Object.keys(meta.dirty)) await pushModule(id);
+      saveMeta();
+      if (anyDirty()) { pushAgain = true; setStatus("saving"); } else ok();
+      return !anyDirty();
+    } catch (e) { saveMeta(); fail(e); return false; }
+    finally {
+      pushing = false;
+      if (syncAgain) { syncAgain = false; setTimeout(sync, 0); }
+      else if (pushAgain) { pushAgain = false; schedulePush(); }
+    }
+  }
+  async function pushModule(id) {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const e = localEntry(readLocal(), id);
+      const h = e ? entryHash(e) : "";
+      if (!e || h === meta.rh[id]) { delete meta.dirty[id]; return; }   // nothing the account doesn't already have
+      const v = meta.rv[id];
+      let back = null, error = null;
+      if (v == null) {
+        ({ data: back, error } = await table().insert({ user_id: user.id, module: id, data: e }).select("version"));
+        if (error && error.code !== "23505") return skipOrThrow(id, error);   // 23505: the account already has this module
+      } else {
+        ({ data: back, error } = await table().update({ data: e, version: v + 1 }).eq("user_id", user.id).eq("module", id).eq("version", v).select("version"));
+        if (error) return skipOrThrow(id, error);
+      }
+      if (!error && back && back.length) {
+        meta.rv[id] = back[0].version; meta.rh[id] = h;
+        const now = localEntry(readLocal(), id);
+        if (now && entryHash(now) === h) delete meta.dirty[id];   // still the same as what we sent
+        return;
+      }
+      // another device saved this module first: fetch it, merge, try again
+      const { data, error: e2 } = await table().select("module, data, version, updated_at").eq("user_id", user.id).eq("module", id);
+      if (e2) throw e2;
+      if (data && data.length) absorb(data); else { delete meta.rv[id]; delete meta.rh[id]; meta.dirty[id] = 1; }
+    }
+    throw new Error("conflict");
+  }
+  /* A module the database won't take (far too big, say) stays on this device rather than blocking the rest */
+  function skipOrThrow(id, error) {
+    if (error && (error.code === "23514" || error.code === "P0001")) { delete meta.dirty[id]; return; }
+    throw error;
+  }
+
+  /* Save a moment after the last change. In the middle of a test, save every couple of minutes,
+     and straight away when you leave the test or switch away from the page. */
+  function schedulePush() {
+    if (!user) return;
+    const now = Date.now(), testing = !!busyId();
+    if (!pushTimer) firstPending = now;
+    clearTimeout(pushTimer);
+    const wait = testing ? 30000 : 3000, most = testing ? 120000 : 10000;
+    pushTimer = setTimeout(() => { pushTimer = null; push(); }, now - firstPending >= most ? 0 : wait);
+    setStatus("saving");
+  }
+
+  function isOffline(e) {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return true;
+    const msg = String((e && (e.message || e.name)) || "");
+    return !!(e && (e.offline || e.name === "AuthRetryableFetchError" || e.status === 0)) || /fetch|network|load failed|offline/i.test(msg);
+  }
+  function ok() {
+    clearTimeout(retryTimer); retryTimer = null; retryDelay = 0;
+    setStatus("saved");
+  }
+  function fail(e) {
+    setStatus(isOffline(e) ? "offline" : "error");
+    if (retryTimer || !user) return;
+    retryDelay = Math.min(retryDelay ? retryDelay * 2 : 30000, 300000);   // 30s, 1m, 2m, then every 5m
+    retryTimer = setTimeout(() => { retryTimer = null; sync(); }, retryDelay);
+  }
+
+  /* ---------- starting up ---------- */
+  async function init() {
+    if (!hasSession()) { user = null; setStatus("out"); return null; }
+    const known = storedUser();
+    if (known) user = known;                 // so the notes can say who's signed in, even offline
+    setStatus("checking");
+    try {
+      await loadClient();
+      const { data, error } = await client.auth.getSession();
+      if (error) throw error;
+      const s = data && data.session;
+      if (!s || !s.user) { user = null; setStatus("out"); return null; }
+      user = { id: s.user.id, email: s.user.email || "" };
+      if (meta.user && meta.user !== user.id) clearLocal();   // this device's progress belongs to another account
+      if (meta.user !== user.id) { meta.user = user.id; meta.since = null; meta.rv = {}; meta.rh = {}; saveMeta(); }
+      await sync();
+      return user;
+    } catch (e) {
+      if (!hasSession()) { user = null; setStatus("out"); return null; }   // the sign-in had ended
+      fail(e);
+      return user;
+    }
+  }
+
+  function start() {
+    if (started) return;
+    started = true;
+    /* Check the account when you come back to this tab or window, or open a module a while after the last check */
+    const freshen = (age) => { if (user && client && (anyDirty() || Date.now() - (meta.pulled || 0) > age)) sync(); };
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { if (user && client && anyDirty()) push(); return; }
+      freshen(30000);
+    });
+    window.addEventListener("focus", () => freshen(30000));
+    window.addEventListener("hashchange", () => freshen(60000));
+    window.addEventListener("online", () => { if (user && client) sync(); });
+    window.addEventListener("pagehide", () => { if (user && client && anyDirty()) push(); });
+    /* Leaving a test: save within a few seconds rather than waiting for the in-test timer */
+    const scr = document.getElementById("scr-drill");
+    if (scr && "MutationObserver" in window) new MutationObserver(() => {
+      if (scr.hidden && pushTimer) { clearTimeout(pushTimer); pushTimer = setTimeout(() => { pushTimer = null; push(); }, 3000); }
+    }).observe(scr, { attributes: true, attributeFilter: ["hidden"] });
+    mountDrillNotes();
+    if (hasSession()) init(); else setStatus("out");
+  }
+
+  /* ---------- signing in, out and deleting (used by the account page) ---------- */
+  function pendingEmail() {
+    const p = readJSON(PENDING_KEY, null);
+    return p && p.email && Date.now() - (p.at || 0) < 3600000 ? p.email : "";
+  }
+  async function sendCode(email) {
+    await loadClient();
+    const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+    if (error) throw error;
+    store.set(PENDING_KEY, JSON.stringify({ email, at: Date.now() }));
+  }
+  async function verifyCode(email, token) {
+    await loadClient();
+    const { data, error } = await client.auth.verifyOtp({ email, token, type: "email" });
+    if (error) throw error;
+    store.del(PENDING_KEY);
+    return data && (data.user || (data.session && data.session.user));
+  }
+  async function verifyLink(tokenHash) {
+    await loadClient();
+    const { data, error } = await client.auth.verifyOtp({ token_hash: tokenHash, type: "email" });
+    if (error) throw error;
+    store.del(PENDING_KEY);
+    return data && (data.user || (data.session && data.session.user));
+  }
+  /* After a code or link works. askAdd() is asked only when this device has progress from before signing in. */
+  async function afterSignIn(u, askAdd) {
+    user = { id: u.id, email: u.email || "" };
+    if (meta.user && meta.user !== user.id) clearLocal();
+    else if (meta.user !== user.id && Object.values(localEntries(readLocal())).some(m => m.p || (m.c && m.c.length)) && askAdd) {
+      if (!(await askAdd())) clearLocal();
+    }
+    if (meta.user !== user.id) { meta.user = user.id; meta.since = null; meta.rv = {}; meta.rh = {}; }
+    saveMeta();
+    return sync(true);
+  }
+  async function signOut() {
+    if (user && anyDirty()) {
+      const saved = await push();
+      if (!saved) throw Object.assign(new Error("unsaved"), { unsaved: true });
+    }
+    try { await loadClient(); await client.auth.signOut({ scope: "local" }); } catch (e) {}
+    store.del(AUTH_KEY);
+    user = null;
+    clearLocal();
+    setStatus("out");
+  }
+  async function deleteAccount() {
+    await loadClient();
+    const { error } = await client.rpc("delete_my_account");
+    if (error) throw error;
+    try { await client.auth.signOut({ scope: "local" }); } catch (e) {}
+    store.del(AUTH_KEY);
+    user = null;
+    clearLocal();
+    setStatus("out");
+  }
+  async function exportData() {
+    await loadClient();
+    const { data, error } = await client.auth.getUser();
+    if (error) throw error;
+    const { data: rows, error: e2 } = await table().select("module, data, updated_at").eq("user_id", user.id);
+    if (e2) throw e2;
+    const modules = {};
+    (rows || []).forEach(r => { modules[r.module] = { saved: r.updated_at, progress: r.data }; });
+    return {
+      exported: new Date().toISOString(),
+      account: { email: data.user.email, created: data.user.created_at, last_sign_in: data.user.last_sign_in_at },
+      word_driller_progress: modules
+    };
+  }
+
+  /* Plain words for what went wrong */
+  function describeError(e) {
+    const code = String((e && e.code) || ""), msg = String((e && e.message) || ""), st = e && e.status;
+    const wait = msg.match(/after (\d+) seconds?/i);
+    if (wait) return "Please wait " + wait[1] + " seconds, then ask for another email.";
+    if (code === "over_email_send_rate_limit" || st === 429 || /rate limit/i.test(msg)) return "Too many sign-in emails just now. Please try again in a few minutes.";
+    if (code === "otp_expired" || /expired|invalid.*(otp|token)|token.*invalid/i.test(msg)) return "That code or link isn't right, or it has run out. Check it, or ask for a new email.";
+    if (code === "email_address_invalid" || /email.*invalid|invalid.*email|validate email/i.test(msg)) return "That email address doesn't look right. Check it and try again.";
+    if (code === "email_address_not_authorized" || /not authori[sz]ed/i.test(msg)) return "Sign-in emails aren't switched on yet. Please try again soon.";
+    if (code === "signup_disabled" || /signups? not allowed/i.test(msg)) return "New accounts are switched off right now.";
+    if (e && e.unsaved) return "Couldn't reach your account to save your latest progress. Connect to the internet and try again.";
+    if (isOffline(e)) return "Couldn't connect. Check your internet and try again.";
+    return "Something went wrong. Please try again.";
+  }
+
+  /* ---------- the notes inside the Word Driller ---------- */
+  function mountDrillNotes() {
+    const box = document.getElementById("acct-box"), fs = document.getElementById("fs-account");
+    if (!box && !fs) return;
+    const STATUS = {
+      checking: ["Checking your account…", ""],
+      saving: ["Saving to your account…", ""],
+      saved: ["Progress saved to your account ✓", "ok"],
+      offline: ["Offline. Your progress is safe on this device and will sync when you're back online.", "warn"],
+      error: ["Couldn't reach your account just now. Your progress is safe on this device.", "warn"]
+    };
+    on((s) => {
+      const signedIn = s.state !== "out";
+      const note = signedIn ? "Signed in as " + (s.email || "you") + "." : "Sign in with your email to keep your progress on all your devices. It's optional.";
+      const [text, cls] = signedIn ? (STATUS[s.state] || ["", ""]) : ["", ""];
+      const fill = (scope, noteId, statusId, btnId) => {
+        scope.hidden = false;
+        scope.querySelector(noteId).textContent = note;
+        scope.querySelector(btnId).textContent = signedIn ? "Account" : "Sign in";
+        const st = scope.querySelector(statusId);
+        st.textContent = text; st.className = "hint acct-status" + (cls ? " " + cls : "");
+      };
+      if (box) fill(box, "#acct-note", "#acct-status", "#acct-btn");
+      if (fs) fill(fs, "#acct-set-note", "#acct-set-status", "#acct-set-btn");
+    });
+  }
+
+  touch();   // learn what's already saved on this device before the driller starts
+  window.BJSync = {
+    touch, reset, start, on, init, sync, push,
+    status: () => status, hasSession, storedUser, pendingEmail, clearPending: () => store.del(PENDING_KEY),
+    sendCode, verifyCode, verifyLink, afterSignIn, signOut, deleteAccount, exportData, describeError,
+    _test: { mergeModule, localEntries, canon, meta: () => meta, readLocal }
+  };
+})();
