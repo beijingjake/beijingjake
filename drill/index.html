@@ -158,6 +158,26 @@ label.vol.off { opacity: .5; }
 .install-btn svg { width: 20px; height: 20px; }
 .install-steps { margin: 0; padding: 12px 14px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 15px; max-width: 46ch; }
 
+/* chunks, codes and studying first */
+.chunk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; max-height: 330px; overflow-y: auto; padding: 3px; margin: -3px; overscroll-behavior: contain; }
+.chunk-grid input { position: absolute; opacity: 0; pointer-events: none; }
+.chunk-grid label { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; min-height: 64px; }
+.chunk-grid .c-num { font-weight: 700; font-size: 16px; color: var(--ink); }
+.chunk-grid .c-py { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chunk-grid .c-st { font-size: 12px; font-weight: 700; color: var(--muted); }
+.chunk-grid .c-st.done { color: var(--jade, #1d7548); }
+.chunk-grid input:checked + label { border-color: var(--cobalt); box-shadow: 0 0 0 2px var(--cobalt) inset; }
+.chunk-grid input:focus-visible + label { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.study { padding: 12px 14px; border-radius: 10px; border: 1px dashed var(--line); display: flex; flex-direction: column; gap: 8px; }
+.study p { margin: 0; font-size: 15px; }
+.code-form { display: flex; flex-direction: column; gap: 6px; }
+.code-form label { font-weight: 700; font-size: 15px; }
+.code-in { font: inherit; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); width: min(100%, 22ch); }
+.code-msg:empty { display: none; }
+.code-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+.code-box code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 17px; font-weight: 700; letter-spacing: .04em; word-break: break-all; }
+.code-box .hint { flex-basis: 100%; margin: 0; }
+
 /* choices before a test */
 .setup { display: flex; flex-direction: column; gap: 18px; }
 .setup fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -306,6 +326,14 @@ footer .zh { font-family: var(--font-zh); }
       <p class="intro-lede">Designed carefully to maximise results.</p>
     </header>
     <a class="btn intro-cta" id="modules-btn" href="#modules">Modules <span aria-hidden="true">→</span></a>
+    <form class="code-form" id="code-form-intro" novalidate>
+      <label for="code-in-intro">Got a code?</label>
+      <div class="row">
+        <input id="code-in-intro" class="code-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Paste it here">
+        <button class="btn small" type="submit">Go</button>
+      </div>
+      <p class="hint code-msg" role="status"></p>
+    </form>
     <div class="install-box" id="install-box" hidden>
       <button class="btn ghost install-btn" id="install-btn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>
@@ -335,6 +363,14 @@ footer .zh { font-family: var(--font-zh); }
       <p class="lede">Pick a list.</p>
     </header>
     <div class="tiles big" id="module-list"></div>
+    <form class="code-form" id="code-form-mods" novalidate>
+      <label for="code-in-mods">Got a code?</label>
+      <div class="row">
+        <input id="code-in-mods" class="code-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Paste it here">
+        <button class="btn small" type="submit">Go</button>
+      </div>
+      <p class="hint code-msg" role="status"></p>
+    </form>
     <p class="hint" id="no-modules" hidden>The word lists didn't load. Check your connection and refresh.</p>
   </section>
 
@@ -564,7 +600,15 @@ footer .zh { font-family: var(--font-zh); }
     <div class="dlg-head"><h2 id="help-h">How it works</h2><button class="icon-btn" value="close" aria-label="Close help">×</button></div>
     <div class="faq">
       <h3>Before you start</h3>
-      <p>Pick the direction and how many words. All takes you through the whole module. 10, 100 or your own number gives you a quick random set.</p>
+      <p>Pick the direction and which words. All takes you through the whole module. In order splits the list alphabetically by pinyin into chunks you can work through and tick off. Random gives you a quick random set.</p>
+    </div>
+    <div class="faq">
+      <h3>Study first</h3>
+      <p>Print the list, read it through, then cover one side and test yourself on paper. Then start the test.</p>
+    </div>
+    <div class="faq">
+      <h3>Codes</h3>
+      <p>Your results and word lists end with a code. Paste it into the Got a code box on the first screen, on any device or browser, to test those exact words again.</p>
     </div>
     <div class="faq">
       <h3>A module in three steps</h3>
@@ -666,7 +710,7 @@ function saveBlob(blob, name) {
 const SET_KEY = "bj-tester-settings", PROG_KEY = "bj-tester-progress";
 function readJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
 function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-const DEFAULTS = { dir: "ce", pinyin: "quiz", script: "simp", answer: "type", voice: "female", audio: true, extras: true, size: "all", custom: 20, music: true, musicVol: 0.6, sfx: true, sfxVol: 0.9 };
+const DEFAULTS = { dir: "ce", pinyin: "quiz", script: "simp", answer: "type", voice: "female", audio: true, extras: true, pick: "", size: "10", custom: 20, chunk: "10", music: true, musicVol: 0.6, sfx: true, sfxVol: 0.9 };
 let settings = Object.assign({}, DEFAULTS, readJSON(SET_KEY, {}));
 let progress = readJSON(PROG_KEY, {});
 if (!progress || typeof progress !== "object" || Array.isArray(progress)) progress = {};
@@ -725,6 +769,91 @@ MODULES.forEach(m => {
 });
 saveProgress();
 
+/* Older saved choices: a number of words used to live in "size". */
+if (!settings.pick) settings.pick = ["10", "100", "custom"].includes(settings.size) ? "random" : "all";
+if (!["10", "100", "custom"].includes(settings.size)) settings.size = "10";
+
+/* ================= words you've cleared, chunks and codes ================= */
+let cleared = {};
+try { cleared = JSON.parse(localStorage.getItem("bj-tester-cleared") || "{}") || {}; } catch (e) { cleared = {}; }
+const saveCleared = () => { try { localStorage.setItem("bj-tester-cleared", JSON.stringify(cleared)); } catch (e) {} };
+function markCleared(m, keys) {
+  const have = new Set(cleared[m.id] || []);
+  keys.forEach(k => have.add(k));
+  cleared[m.id] = [...have]; saveCleared();
+}
+const isCleared = (m) => new Set(cleared[m.id] || []);
+/* the module's words in alphabetical order of their pinyin (tones break ties, then the characters) */
+const alphaCache = new Map();
+function pyKey(py) { return String(py).normalize("NFD").toLowerCase().replace(/[^a-z]/g, ""); }
+function toneKey(py) {
+  const t = { "\u0304": 1, "\u0301": 2, "\u030c": 3, "\u0300": 4 };
+  return [...String(py).normalize("NFD")].map(c => t[c] || "").join("") + "5";   // a neutral tone sorts after the four tones
+}
+function alphaKeys(m) {
+  if (alphaCache.has(m.id)) return alphaCache.get(m.id);
+  const ks = m.words.slice().sort((a, b) => pyKey(a[1]).localeCompare(pyKey(b[1])) || toneKey(a[1]).localeCompare(toneKey(b[1])) || a[0].localeCompare(b[0], "zh")).map(w => w[0]);
+  alphaCache.set(m.id, ks);
+  return ks;
+}
+function chunksOf(m, size) {
+  const ks = alphaKeys(m), out = [];
+  for (let i = 0; i < ks.length; i += size) out.push(ks.slice(i, i + size));
+  return out;
+}
+const chunkName = (i, size, len) => "Words " + (i * size + 1) + "–" + (i * size + len);
+
+/* A code names the module and a set of its words, so a list can be picked up in any browser.
+   Format: 4 characters for the module, a mode letter, the words, then 2 check characters. */
+const B32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+function fnv(str) { let h = 0x811c9dc5; for (const ch of str) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+const b32n = (v, len) => { let o = ""; for (let i = 0; i < len; i++) { o = B32[v & 31] + o; v >>>= 5; } return o; };
+const modHash = (m) => b32n(fnv("bj:" + m.id) >>> 12, 4);
+const checkOf = (m, keys) => b32n(fnv(m.id + "|" + keys.join("|")) >>> 22, 2);
+function encodeCode(m, keys) {
+  const pos = new Map(m.words.map((w, i) => [w[0], i]));
+  const idx = [...new Set(keys)].map(k => pos.get(k)).filter(i => i !== undefined).sort((a, b) => a - b);
+  if (!idx.length) return "";
+  let bits = "", list = "", prev = -1;
+  const mask = new Array(Math.ceil(m.words.length / 5)).fill(0);
+  idx.forEach(i => { mask[Math.floor(i / 5)] |= 1 << (4 - (i % 5)); });
+  bits = mask.map(v => B32[v]).join("").replace(/0+$/, "");
+  idx.forEach(i => { let d = i - prev - 1; prev = i; do { let c = d & 15; d >>>= 4; if (d) c |= 16; list += B32[c]; } while (d); });
+  const body = list.length < bits.length ? "L" + list : "B" + bits;
+  const words = idx.map(i => m.words[i][0]);
+  const raw = modHash(m) + body + checkOf(m, words);
+  return raw.match(/.{1,4}/g).join("-");
+}
+function decodeCode(text) {
+  const raw = String(text || "").toUpperCase().replace(/O/g, "0").replace(/I/g, "1").replace(/[^0-9A-Z]/g, "");
+  if (raw.length < 8) return { error: "That code looks too short. Check it and try again." };
+  const head = raw.slice(0, 4), mode = raw[4], body = raw.slice(5, -2), chk = raw.slice(-2);
+  const val = (c) => B32.indexOf(c);
+  if (![...body].every(c => val(c) >= 0)) return { error: "That code has a character that doesn't belong. Check it and try again." };
+  let mismatch = false;
+  for (const m of MODULES) {
+    if (modHash(m) !== head) continue;
+    const idx = [];
+    if (mode === "B") [...body].forEach((c, ci) => { const v = val(c); for (let b = 0; b < 5; b++) if (v & (1 << (4 - b))) idx.push(ci * 5 + b); });
+    else if (mode === "L") { let prev = -1, d = 0, shift = 0; for (const c of body) { const v = val(c); d |= (v & 15) << shift; if (v & 16) shift += 4; else { prev = prev + d + 1; idx.push(prev); d = 0; shift = 0; } } }
+    else continue;
+    if (!idx.length || idx.some(i => i >= m.words.length)) { mismatch = true; continue; }
+    const keys = idx.map(i => m.words[i][0]);
+    if (checkOf(m, keys) !== chk) { mismatch = true; continue; }
+    return { m, keys };
+  }
+  return { error: mismatch ? "That code doesn't match this list any more. The list may have changed since you got it." : "That code isn't right. Check it and try again." };
+}
+const codeLink = (code) => location.href.split("#")[0] + "#code=" + code.replace(/-/g, "");
+let pendingCode = null;   // { id, keys } waiting on the module screen
+function useCode(text, msgEl) {
+  const r = decodeCode(text);
+  if (r.error) { if (msgEl) msgEl.textContent = r.error; return false; }
+  pendingCode = { id: r.m.id, keys: r.keys };
+  if (location.hash === "#" + encodeURIComponent(r.m.id)) route(); else location.hash = encodeURIComponent(r.m.id);
+  return true;
+}
+
 /* ================= the round system ================= */
 let M = null, ST = null;
 function stateFor(m) { return progress[m.id] || (progress[m.id] = { v: 1, stage: "fresh", takes: 0, round: 0 }); }
@@ -737,7 +866,7 @@ function closeRound(s) {
   s.last = {
     kind: s.kind, round: s.round, take: s.takes, total: keys.length, right: keys.length - missed.length,
     missed, pyMissed: keys.filter(k => r(k) && r(k).py === false), hinted: keys.filter(k => r(k) && r(k).hint),
-    got: keys.filter(k => r(k) && r(k).mean), dir: settings.dir, broken: !!s.broken, date: Date.now()
+    got: keys.filter(k => r(k) && r(k).mean), dir: settings.dir, broken: !!s.broken, date: Date.now(), label: s.label || ""
   };
   s.rounds = (s.rounds || []).concat([{ kind: s.kind, round: s.round, total: keys.length, right: keys.length - missed.length }]);
   if (s.kind !== "retry") s.first = Object.assign({}, s.last);   // the test itself, before any retries
@@ -745,19 +874,26 @@ function closeRound(s) {
     s.stage = "done";
     if (!s.best || s.takes < s.best.takes) s.best = { takes: s.takes, date: Date.now() };
   } else s.stage = missed.length ? "summary" : "cleared";
+  if (M && (s.stage === "cleared" || s.stage === "done")) markCleared(M, typeof s.scope === "number" && s.set ? s.set : M.words.map(w => w[0]));
   s.pool = []; s.pos = 0; s.results = {}; s.broken = false;
   return s;
 }
 function startFull() {
   ST.takes = (ST.takes || 0) + 1; ST.round = (ST.round || 0) + 1;
-  Object.assign(ST, { kind: "full", scope: "all", pool: shuffle(M.words.map(w => w[0])), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
+  Object.assign(ST, { kind: "full", scope: "all", label: "", origin: null, pool: shuffle(M.words.map(w => w[0])), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
   saveProgress(); enterDrill();
 }
 /* A random set of n words from the module: retry the misses until none are left. Sets don't count as takes. */
 function startSet(n) {
   ST.round = (ST.round || 0) + 1;
   const pick = shuffle(M.words.map(w => w[0])).slice(0, n);
-  Object.assign(ST, { kind: "set", scope: n, set: pick, pool: pick.slice(), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
+  Object.assign(ST, { kind: "set", scope: n, label: "", origin: null, set: pick, pool: pick.slice(), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
+  saveProgress(); enterDrill();
+}
+/* A chosen set: a chunk of the alphabetical list, or the words from a code. */
+function startKeys(keys, label, origin) {
+  ST.round = (ST.round || 0) + 1;
+  Object.assign(ST, { kind: "set", scope: keys.length, label, origin, set: keys.slice(), pool: shuffle(keys), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
   saveProgress(); enterDrill();
 }
 function startRetry() {
@@ -779,6 +915,7 @@ function askNewTest() {
 function resetModule() {
   stopAudio();
   delete progress[M.id]; saveProgress();
+  delete cleared[M.id]; saveCleared();
   ST = stateFor(M);
   closeDlg($("dlg-settings"));
   showModuleScreen();
@@ -804,8 +941,8 @@ function show(id) {
   updateResetZone();
 }
 const isSet = (s) => !!s && typeof s.scope === "number";
-const roundName = (s) => s.kind === "full" ? "Take " + s.takes : s.kind === "set" ? "Set of " + s.pool.length : "Round " + s.round;
-const lastName = (L) => L.kind === "full" ? "Take " + L.take : L.kind === "set" ? "Set of " + L.total : "Round " + L.round;
+const roundName = (s) => s.kind === "full" ? "Take " + s.takes : s.kind === "set" ? (s.label || "Set of " + s.pool.length) : "Round " + s.round;
+const lastName = (L) => L.kind === "full" ? "Take " + L.take : L.kind === "set" ? (L.label || "Set of " + L.total) : "Round " + L.round;
 const DIR_NAME = { ce: "Chinese → English", ec: "English → Chinese", listen: "Listening" };
 function statusText(m) {
   const s = progress[m.id];
@@ -937,8 +1074,25 @@ function showModuleScreen() {
   const resultsBtn = () => { if (s.first && s.first.got) addBtn("Download results (PDF)", "ghost", downloadResults, "results-btn"); };
   const newTestLink = () => { const b = el("button", "linkish", "Start a new test"); b.type = "button"; b.id = "new-test"; b.addEventListener("click", askNewTest); box.append(b); };
 
+  const codeFor = pendingCode && pendingCode.id === m.id ? pendingCode : null;
+  if (codeFor && (s.stage === "done" || (s.stage === "cleared" && isSet(s)))) { progress[m.id] = ST = { v: 1, stage: "fresh", takes: 0, round: 0, best: s.best }; saveProgress(); return showModuleScreen(); }
+  if (codeFor && s.stage !== "fresh") {
+    const note = el("div", "code-box");
+    note.append(el("p", "hint", "Your code has " + plural(codeFor.keys.length, "word") + " to test. You're part way through a test here: start a new test to use the code."));
+    const b = el("button", "btn small", "Start a new test"); b.type = "button"; b.addEventListener("click", askNewTest); note.append(b);
+    box.append(note);
+  }
+  const codeBox = (keys, what) => {
+    const code = encodeCode(m, keys); if (!code) return;
+    const cb = el("div", "code-box"), c = el("code", "", code), cp = el("button", "btn ghost small", "Copy");
+    cp.type = "button"; cp.id = "copy-code";
+    cp.addEventListener("click", async () => { try { await navigator.clipboard.writeText(code); cp.textContent = "Copied"; } catch (e) { const r = document.createRange(); r.selectNodeContents(c); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); cp.textContent = "Selected: press copy"; } });
+    cb.append(el("p", "hint", "Code for " + what + ". Paste it into Got a code on any device to test them again."), c, cp);
+    box.append(cb);
+  };
+
   if (s.stage === "fresh") {
-    box.append(setupPanel(n));
+    box.append(setupPanel(n, codeFor));
     if (s.best) box.append(el("p", "mc-status done", "✓ Completed before in " + takesText(s.best.takes)));
     addBtn("Start", "", startSession, "m-primary");
   } else if (s.stage === "round") {
@@ -953,15 +1107,17 @@ function showModuleScreen() {
       el("div", "result-big", L.right + " / " + L.total),
       el("p", "hint", plural(L.missed.length, "word") + " to retry."));
     box.append(head, el("p", "advice", "Write these down by hand before you retry."), wordTable(L.missed, new Set(L.pyMissed), new Set(L.hinted)));
+    codeBox(L.missed, "the " + plural(L.missed.length, "word") + " you got wrong");
     addBtn("Retry the " + L.missed.length + " you got wrong", "", startRetry, "m-primary");
     addBtn("Export wrong words to PDF", "ghost", () => exportPdf(L.missed, L), "pdf-btn");
     addBtn("Pleco file", "ghost small", () => downloadPleco(L.missed), "pleco-btn");
     resultsBtn(); box.append(row); newTestLink();
   } else if (s.stage === "cleared" && isSet(s)) {
     const total = (s.set || []).length || (s.first && s.first.total) || 0, rounds = (s.rounds || []).length;
-    box.append(el("p", "big-line", "Set cleared"),
+    const chunk = s.origin && s.origin.type === "chunk";
+    box.append(el("p", "big-line", chunk ? s.label + " cleared" : "Set cleared"),
       el("p", "hint", "All " + plural(total, "word") + " right" + (rounds > 1 ? " after " + plural(rounds, "round") + "." : " first time.")));
-    addBtn("Start a new test", "", newTest, "m-primary");
+    addBtn(chunk ? "Next chunk" : "Start a new test", "", newTest, "m-primary");
     resultsBtn();
   } else if (s.stage === "cleared") {
     const L = s.last;
@@ -991,18 +1147,18 @@ function showModuleScreen() {
 }
 /* ================= choices before a test ================= */
 function chosenCount(n, root) {
-  const size = ((root || document).querySelector('input[name="setup-size"]:checked') || {}).value || "all";
-  if (size === "all") return n;
+  const size = ((root || document).querySelector('input[name="setup-size"]:checked') || {}).value || "10";
   if (size === "custom") {
     const v = parseInt(((root || document).querySelector("#setup-custom") || {}).value, 10);
     return Math.max(1, Math.min(n, isNaN(v) ? (settings.custom || n) : v));
   }
   return Math.min(n, +size);
 }
-function setupPanel(n) {
+const CHUNK_SIZES = ["10", "25", "50", "100"];
+function setupPanel(n, codeFor) {
   const wrap = el("div", "setup");
   const seg = (name, legend, opts, current) => {
-    const fs = el("fieldset"); fs.appendChild(el("legend", "", legend));
+    const fs = el("fieldset"); if (legend) fs.appendChild(el("legend", "", legend));
     const box = el("div", "seg");
     opts.forEach(([value, label]) => {
       const i = el("input"); i.type = "radio"; i.name = name; i.id = name + "-" + value; i.value = value; i.checked = value === current;
@@ -1013,39 +1169,146 @@ function setupPanel(n) {
     return fs;
   };
   wrap.appendChild(seg("setup-dir", "Direction", [["ce", "Chinese → English"], ["ec", "English → Chinese"], ["listen", "Listening"]], settings.dir));
-  const sizes = [["all", "All " + n]];
-  if (n > 10) sizes.push(["10", "10"]);
-  if (n > 100) sizes.push(["100", "100"]);
-  sizes.push(["custom", "Custom"]);
-  const current = sizes.some(x => x[0] === settings.size) ? settings.size : "all";
-  const fs = seg("setup-size", "Number of words", sizes, current);
+  const study = el("div", "study");
+  const studyP = el("p", "", "Study first: print the list, read it through, then cover one side and test yourself on paper.");
+  const printBtn = el("button", "btn ghost small", "Print the list (PDF)"); printBtn.type = "button"; printBtn.id = "print-btn";
+  study.append(studyP, el("div", "row"));
+  study.lastChild.append(printBtn);
+  const note = el("p", "hint"); note.id = "setup-note";
+
+  if (codeFor) {   /* words from a code: just the direction to choose */
+    const fs = el("fieldset"); fs.appendChild(el("legend", "", "Words"));
+    fs.appendChild(el("p", "big-line", "From your code: " + plural(codeFor.keys.length, "word")));
+    const other = el("button", "linkish", "Choose words myself instead"); other.type = "button"; other.id = "drop-code";
+    other.addEventListener("click", () => { pendingCode = null; showModuleScreen(); });
+    fs.appendChild(other);
+    wrap.append(fs, study, note);
+    printBtn.addEventListener("click", () => printList(alphaKeys(M).filter(k => codeFor.keys.includes(k)), "Words from your code"));
+    note.textContent = "Retry the ones you get wrong until none are left.";
+    return wrap;
+  }
+
+  const picks = [["all", "All " + n]];
+  if (n > 10) picks.push(["chunks", "In order"], ["random", "Random"]);
+  const pick = picks.some(x => x[0] === settings.pick) ? settings.pick : "all";
+  const pickFs = seg("setup-pick", "Which words", picks, pick);
+  wrap.appendChild(pickFs);
+
+  /* in order: chunks of the alphabetical list */
+  const chunkBox = el("div", "stack"); chunkBox.id = "chunk-box"; chunkBox.style.gap = "10px";
+  const sizes = CHUNK_SIZES.filter(x => +x < n);
+  const csize = sizes.includes(String(settings.chunk)) ? String(settings.chunk) : (sizes[0] || "10");
+  const sizeFs = seg("setup-chunk", "", sizes.map(x => [x, x + " a chunk"]), csize);
+  const grid = el("div", "chunk-grid"); grid.id = "chunk-grid";
+  chunkBox.append(sizeFs, grid);
+  const drawChunks = () => {
+    const size = +(wrap.querySelector('input[name="setup-chunk"]:checked') || { value: csize }).value;
+    const done = isCleared(M), parts = chunksOf(M, size);
+    grid.textContent = "";
+    let first = parts.findIndex(p => !p.every(k => done.has(k)));
+    if (first < 0) first = 0;
+    requestAnimationFrame(() => { const t = grid.querySelector("#setup-part-" + first + " + label"); if (t) grid.scrollTop = Math.max(0, t.offsetTop - grid.offsetTop - 8); });
+    parts.forEach((part, i) => {
+      const inp = el("input"); inp.type = "radio"; inp.name = "setup-part"; inp.id = "setup-part-" + i; inp.value = String(i); inp.checked = i === first;
+      const lab = el("label"); lab.htmlFor = inp.id;
+      const have = part.filter(k => done.has(k)).length;
+      const wf = wmap(M).get(part[0]), wl = wmap(M).get(part[part.length - 1]);
+      lab.append(el("span", "c-num", (i * size + 1) + "–" + (i * size + part.length)),
+        el("span", "c-py", wf[1] + " – " + wl[1]),
+        el("span", "c-st" + (have === part.length ? " done" : ""), have === part.length ? "✓ Done" : have ? have + " of " + part.length + " done" : ""));
+      grid.append(inp, lab);
+    });
+  };
+  wrap.appendChild(chunkBox);
+
+  /* random: a quick set */
+  const randBox = el("div", "stack"); randBox.id = "random-box"; randBox.style.gap = "8px";
+  const rs = [];
+  if (n > 10) rs.push(["10", "10"]);
+  if (n > 100) rs.push(["100", "100"]);
+  rs.push(["custom", "Custom"]);
+  const rsize = rs.some(x => x[0] === settings.size) ? settings.size : rs[0][0];
+  const randFs = seg("setup-size", "", rs, rsize);
   const custom = el("input", "custom-n"); custom.type = "number"; custom.id = "setup-custom"; custom.min = "1"; custom.max = String(n);
   custom.inputMode = "numeric"; custom.value = String(Math.min(n, Math.max(1, settings.custom || 20))); custom.setAttribute("aria-label", "How many words");
   const customRow = el("div", "row"); customRow.id = "setup-custom-row"; customRow.append(custom, el("span", "hint", "of " + n));
-  fs.appendChild(customRow);
-  wrap.appendChild(fs);
-  const note = el("p", "hint"); note.id = "setup-note"; wrap.appendChild(note);
+  randBox.append(randFs, customRow);
+  wrap.appendChild(randBox);
+  wrap.append(study, note);
+
+  let lastSize = null;
   const update = () => {
-    const size = wrap.querySelector('input[name="setup-size"]:checked').value;
+    const p = (wrap.querySelector('input[name="setup-pick"]:checked') || { value: "all" }).value;
+    chunkBox.hidden = p !== "chunks"; randBox.hidden = p !== "random";
+    const size = (wrap.querySelector('input[name="setup-size"]:checked') || { value: "10" }).value;
     customRow.hidden = size !== "custom";
-    const k = chosenCount(n, wrap);
-    note.textContent = k >= n ? "Go through every word, retry the ones you get wrong until none are left, then try the entire module in one go."
-                              : "A random set of " + plural(k, "word") + ". Retry the ones you get wrong until none are left.";
+    if (p === "chunks") {
+      const cs = (wrap.querySelector('input[name="setup-chunk"]:checked') || { value: csize }).value;
+      if (cs !== lastSize) { lastSize = cs; drawChunks(); }
+      const sel = wrap.querySelector('input[name="setup-part"]:checked');
+      const part = sel ? chunksOf(M, +cs)[+sel.value] : [];
+      note.textContent = sel ? chunkName(+sel.value, +cs, part.length) + ", in alphabetical order of pinyin. Retry the ones you get wrong until none are left, and the chunk is ticked off." : "";
+      studyP.textContent = "Study first: print this chunk, read it through, then cover one side and test yourself on paper.";
+      printBtn.textContent = "Print this chunk (PDF)";
+    } else {
+      const k = p === "random" ? chosenCount(n, wrap) : n;
+      note.textContent = k >= n ? "Go through every word, retry the ones you get wrong until none are left, then try the entire module in one go."
+                                : "A random set of " + plural(k, "word") + ". Retry the ones you get wrong until none are left.";
+      studyP.textContent = "Study first: print the list, read it through, then cover one side and test yourself on paper.";
+      printBtn.textContent = "Print the list (PDF)";
+    }
   };
   wrap.addEventListener("change", update); custom.addEventListener("input", update);
   wrap.addEventListener("change", (e) => { if (e.target.id === "setup-size-custom") { custom.focus(); custom.select(); } });
+  printBtn.addEventListener("click", () => {
+    const sel = currentChunk(wrap);
+    if (sel) printList(sel.keys, sel.label); else printList(alphaKeys(M), "Whole list");
+  });
   update();
   return wrap;
+}
+function currentChunk(root) {
+  const p = ((root || document).querySelector('input[name="setup-pick"]:checked') || {}).value;
+  if (p !== "chunks") return null;
+  const cs = +((root || document).querySelector('input[name="setup-chunk"]:checked') || {}).value;
+  const sel = (root || document).querySelector('input[name="setup-part"]:checked');
+  if (!cs || !sel) return null;
+  const keys = chunksOf(M, cs)[+sel.value];
+  return { keys, size: cs, index: +sel.value, label: chunkName(+sel.value, cs, keys.length) };
 }
 function startSession() {
   const n = M.words.length;
   const dir = (document.querySelector('input[name="setup-dir"]:checked') || {}).value || settings.dir;
-  const size = (document.querySelector('input[name="setup-size"]:checked') || {}).value || "all";
-  const k = chosenCount(n);
-  settings.dir = dir; settings.size = size;
-  if (size === "custom") settings.custom = k;
+  settings.dir = dir;
+  if (pendingCode && pendingCode.id === M.id) {
+    const keys = pendingCode.keys; pendingCode = null; saveSettings();
+    return startKeys(keys, "Words from your code", { type: "code" });
+  }
+  const pick = (document.querySelector('input[name="setup-pick"]:checked') || {}).value || "all";
+  settings.pick = pick;
+  if (pick === "chunks") {
+    const c = currentChunk();
+    settings.chunk = String(c ? c.size : settings.chunk); saveSettings();
+    if (c) return startKeys(c.keys, c.label, { type: "chunk", size: c.size, index: c.index });
+    return startFull();
+  }
+  if (pick === "random") {
+    const size = (document.querySelector('input[name="setup-size"]:checked') || {}).value || "10";
+    const k = chosenCount(n);
+    settings.size = size; if (size === "custom") settings.custom = k;
+    saveSettings();
+    return k >= n ? startFull() : startSet(k);
+  }
   saveSettings();
-  if (k >= n) startFull(); else startSet(k);
+  startFull();
+}
+/* the list to study on paper, in alphabetical order, with its code */
+function printList(keys, label) {
+  return makePdf("print-btn", () => tablePdf({
+    heading: "Word list", sub: fullTitle(M) + " · " + label + " · " + plural(keys.length, "word"),
+    running: "Word list · " + fullTitle(M), sections: [{ keys }], title: "Word list · " + fullTitle(M),
+    code: encodeCode(M, keys), codeWhat: "these words"
+  }), fileName(label.toLowerCase().replace(/[–]/g, "-")));
 }
 
 function wordTable(keys, pyMissed, hinted) {
@@ -1067,6 +1330,7 @@ function route() {
   const id = location.hash.replace(/^#/, "").split("/").map(s => { try { return decodeURIComponent(s); } catch (e) { return s; } }).join("/");
   const m = id ? modById(id) : null;
   const g = !m && id ? groupById(id) : null;
+  if (/^code=/i.test(id)) { if (!useCode(id.slice(5), null)) { showIntro(); const msg = document.querySelector("#code-form-intro .code-msg"); if (msg) msg.textContent = decodeCode(id.slice(5)).error; } return; }
   if (!id) showIntro();
   else if (id === "modules") showModules();
   else if (m) openModule(m);
@@ -1075,6 +1339,11 @@ function route() {
   else showModules();
 }
 window.addEventListener("hashchange", route);
+document.querySelectorAll(".code-form").forEach(f => f.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const msg = f.querySelector(".code-msg"); msg.textContent = "";
+  if (useCode(f.querySelector(".code-in").value, msg)) f.querySelector(".code-in").value = "";
+}));
 
 /* ================= display helpers ================= */
 const zhOf = (w) => (settings.script === "trad" && w[7]) || w[0];
@@ -1277,11 +1546,39 @@ function loadSound(url) {
   if (audioBufs.has(url)) return Promise.resolve(audioBufs.get(url));
   if (audioLoads.has(url)) return audioLoads.get(url);
   const p = fetch(url).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
-    .then(data => new Promise((ok, no) => actx.decodeAudioData(data, ok, no)))
+    .then(data => new Promise((ok, no) => actx.decodeAudioData(skipId3(data), ok, no)))
     .then(buf => { audioBufs.set(url, buf); audioLoads.delete(url); return buf; });
   p.catch(() => audioLoads.delete(url));
   audioLoads.set(url, p);
   return p;
+}
+function skipId3(buf) {
+  const b = new Uint8Array(buf);
+  if (b.length > 10 && b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) {   /* "ID3" header: 4 x 7-bit size bytes */
+    const size = ((b[6] & 127) << 21) | ((b[7] & 127) << 14) | ((b[8] & 127) << 7) | (b[9] & 127);
+    const start = 10 + size + ((b[5] & 0x10) ? 10 : 0);
+    if (start < b.length) return buf.slice(start);
+  }
+  return buf;
+}
+/* iPhones mute web audio when the silent switch is on. Asking for "playback" (newer iOS), or keeping a
+   silent sound playing through an ordinary audio element (older iOS), lets the music and cheers play like a video would. */
+const IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+let iosKeepAlive = null;
+function silentWavUrl() {
+  const n = 2000, buf = new ArrayBuffer(44 + n), v = new DataView(buf), w = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+}
+function playThroughSilentSwitch() {
+  if (!IS_IOS || !(settings.music || settings.sfx)) return;
+  try { if (navigator.audioSession) { navigator.audioSession.type = "playback"; return; } } catch (e) {}
+  try {
+    if (!iosKeepAlive) { iosKeepAlive = new Audio(silentWavUrl()); iosKeepAlive.loop = true; iosKeepAlive.setAttribute("playsinline", ""); }
+    const r = iosKeepAlive.play(); if (r && r.catch) r.catch(() => {});
+  } catch (e) {}
 }
 const fxUrl = (kind, name) => "audio/" + kind + "/" + name + ".mp3";
 function preloadFx() { if (!audioCtx()) return; Object.keys(SFX).forEach(kind => SFX[kind].forEach(n => loadSound(fxUrl(kind, n)).catch(() => {}))); }
@@ -1331,17 +1628,22 @@ function afterFx(fn) {
   const token = ctl;
   setTimeout(() => { if (token === ctl) fn(); }, wait + 120);
 }
-function unlockAudio() {
+const UNLOCK_EVENTS = ["pointerdown", "touchend", "click", "keydown"];
+const armUnlock = () => UNLOCK_EVENTS.forEach(t => document.addEventListener(t, unlockAudio, true));
+function unlockAudio(e) {
   if (!audioCtx()) return;
+  if (e && e.isTrusted) playThroughSilentSwitch();
+  if (!actx.onstatechange) actx.onstatechange = () => { if (actx.state !== "running") armUnlock(); else { startMusic(); preloadFx(); } };
   const go = () => {
     if (actx.state !== "running") return;
-    ["pointerdown", "keydown", "touchend"].forEach(t => document.removeEventListener(t, unlockAudio, true));
+    UNLOCK_EVENTS.forEach(t => document.removeEventListener(t, unlockAudio, true));
     startMusic(); preloadFx();
   };
-  try { const r = actx.resume(); if (r && r.then) r.then(go, () => {}); } catch (e) {}
+  try { const r = actx.resume(); if (r && r.then) r.then(go, () => {}); } catch (err) {}
   go();
 }
-["pointerdown", "keydown", "touchend"].forEach(t => document.addEventListener(t, unlockAudio, true));
+armUnlock();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && actx && actx.state !== "running") armUnlock(); });
 unlockAudio();   // plays straight away where the browser allows it
 
 /* ================= one card ================= */
@@ -1544,7 +1846,8 @@ async function makePdf(btnId, build, name) {
 function exportPdf(keys, L) {
   return makePdf("pdf-btn", () => tablePdf({
     heading: "Words to learn", sub: fullTitle(M) + " · " + lastName(L) + " · " + plural(keys.length, "word") + " · " + fmtDate(L.date),
-    running: "Words to learn · " + fullTitle(M), sections: [{ keys }], title: "Words to learn · " + fullTitle(M)
+    running: "Words to learn · " + fullTitle(M), sections: [{ keys }], title: "Words to learn · " + fullTitle(M),
+    code: encodeCode(M, keys), codeWhat: "these words"
   }), fileName("words to learn"));
 }
 /* Your score on the test itself (before any retries), with the words you got right and wrong. */
@@ -1564,7 +1867,8 @@ function downloadResults() {
     running: "Your results · " + fullTitle(M),
     sections: [{ title: "Wrong · " + F0.missed.length, keys: F0.missed, empty: "None. Every word right." },
                { title: "Right · " + F0.got.length, keys: F0.got, empty: "None this time." }],
-    title: "Results · " + fullTitle(M)
+    title: "Results · " + fullTitle(M),
+    code: F0.missed.length ? encodeCode(M, F0.missed) : "", codeWhat: "the words you got wrong"
   }), fileName("results " + new Date(F0.date).toISOString().slice(0, 10)));
 }
 /* Draws each A4 page on a canvas and wraps the pictures in a small PDF, so Chinese prints with whatever font this device has. */
@@ -1608,6 +1912,7 @@ async function tablePdf(o) {
     if (rows.length) rows.forEach(r => blocks.push(r));
     else blocks.push({ type: "empty", text: sec.empty || "None", h: 80 });
   });
+  if (o.code) blocks.push({ type: "code", h: 330 });
   const subLines = wrap(o.sub, "400 32px " + UI, cw).slice(0, 3);
   const scoreH = o.score ? (o.score.after ? 210 : 165) : 0;
   const firstTop = MTOP + 226 + (subLines.length - 1) * 42 + scoreH, otherTop = MTOP + 70, bottom = H - MBOT;
@@ -1621,7 +1926,7 @@ async function tablePdf(o) {
     pg.push(b); y += b.h;
   });
   pages.push(pg);
-  const images = [];
+  const images = [], overlays = [];
   for (let p = 0; p < pages.length; p++) {
     const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const c = cv.getContext("2d");
@@ -1654,6 +1959,18 @@ async function tablePdf(o) {
         c.fillStyle = muted; c.font = "700 22px " + UI;
         c.fillText("CHINESE", MX, labelsY); c.fillText("PINYIN", MX + colZh, labelsY); c.fillText("ENGLISH", MX + colZh + colPy, labelsY);
         c.fillStyle = ink; c.fillRect(MX, labelsY + 13, cw, 3);
+      } else if (b.type === "code") {
+        /* the heading and words are drawn here; the code and link go in as real text so they can be copied */
+        c.fillStyle = "#f2f5fb"; c.fillRect(MX, yy + 40, cw, b.h - 60);
+        c.fillStyle = ink; c.font = "700 34px " + UI; c.fillText("Your code for " + o.codeWhat, MX + 36, yy + 100);
+        c.fillStyle = muted; c.font = "400 26px " + UI;
+        c.fillText("Paste it into Got a code on the Word Driller's first screen, on any device, or open the link.", MX + 36, yy + 290);
+        const toPt = (v) => v / S;
+        const url = codeLink(o.code);
+        overlays.push({ page: p, items: [
+          { x: toPt(MX + 36), y: PH - toPt(yy + 175), size: 22, bold: true, text: o.code, color: "0.075 0.129 0.247" },
+          { x: toPt(MX + 36), y: PH - toPt(yy + 232), size: 9.5, bold: false, text: url, color: "0.114 0.310 0.639", link: url }
+        ] });
       } else if (b.type === "empty") {
         c.fillStyle = muted; c.font = "400 30px " + UI; c.fillText(b.text, MX, yy + 50);
         c.fillStyle = line; c.fillRect(MX, yy + b.h - 1, cw, 2);
@@ -1673,14 +1990,29 @@ async function tablePdf(o) {
     images.push(new Uint8Array(await blob.arrayBuffer()));
     cv.width = cv.height = 0;
   }
-  return buildPdf(images, W, H, PW, PH, o.title);
+  return buildPdf(images, W, H, PW, PH, o.title, overlays);
 }
-function buildPdf(images, W, H, PW, PH, title) {
+function buildPdf(images, W, H, PW, PH, title, overlays) {
   const enc = new TextEncoder(), parts = [], offsets = [];
   let len = 0;
   const put = (x) => { const b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); len += b.length; };
   const hex16 = (s) => { let h = "FEFF"; for (const ch of s) { const cp = ch.codePointAt(0); if (cp > 0xffff) { const v = cp - 0x10000; h += (0xd800 + (v >> 10)).toString(16).padStart(4, "0") + (0xdc00 + (v & 0x3ff)).toString(16).padStart(4, "0"); } else h += cp.toString(16).padStart(4, "0"); } return "<" + h.toUpperCase() + ">"; };
   const n = images.length, infoId = 3 + n * 3;
+  const extra = [];   /* fonts and link annotations for the real text, numbered after the info object */
+  let nextId = infoId + 1;
+  const fontR = nextId++, fontB = nextId++;
+  const pdfStr = (t) => "(" + String(t).replace(/[\\()]/g, (c) => "\\" + c).replace(/[^\x20-\x7e]/g, "") + ")";
+  const pageText = {}, pageLinks = {};
+  (overlays || []).forEach(ov => {
+    ov.items.forEach(it => {
+      pageText[ov.page] = (pageText[ov.page] || "") + " BT " + it.color + " rg /" + (it.bold ? "F2" : "F1") + " " + it.size + " Tf " + it.x.toFixed(2) + " " + it.y.toFixed(2) + " Td " + pdfStr(it.text) + " Tj ET";
+      if (it.link) {
+        const id = nextId++, wdt = it.text.length * it.size * 0.52;
+        (pageLinks[ov.page] = pageLinks[ov.page] || []).push(id);
+        extra.push([id, "<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [" + it.x.toFixed(2) + " " + (it.y - 3).toFixed(2) + " " + (it.x + wdt).toFixed(2) + " " + (it.y + it.size).toFixed(2) + "] /A << /S /URI /URI " + pdfStr(it.link) + " >> >>"]);
+      }
+    });
+  });
   const begin = (id) => { offsets[id] = len; put(id + " 0 obj\n"); };
   put("%PDF-1.4\n"); put(new Uint8Array([0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));
   begin(1); put("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
@@ -1689,14 +2021,19 @@ function buildPdf(images, W, H, PW, PH, title) {
   const w = PW.toFixed(2), h = PH.toFixed(2);
   images.forEach((img, i) => {
     const pid = 3 + i * 3, cid = pid + 1, iid = pid + 2;
-    begin(pid); put("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + w + " " + h + "] /Resources << /XObject << /Im0 " + iid + " 0 R >> >> /Contents " + cid + " 0 R >>\nendobj\n");
-    const content = "q " + w + " 0 0 " + h + " 0 0 cm /Im0 Do Q";
+    const fonts = pageText[i] ? " /Font << /F1 " + fontR + " 0 R /F2 " + fontB + " 0 R >>" : "";
+    const annots = pageLinks[i] ? " /Annots [" + pageLinks[i].map(x => x + " 0 R").join(" ") + "]" : "";
+    begin(pid); put("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + w + " " + h + "] /Resources << /XObject << /Im0 " + iid + " 0 R >>" + fonts + " >> /Contents " + cid + " 0 R" + annots + " >>\nendobj\n");
+    const content = "q " + w + " 0 0 " + h + " 0 0 cm /Im0 Do Q" + (pageText[i] || "");
     begin(cid); put("<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream\nendobj\n");
     begin(iid); put("<< /Type /XObject /Subtype /Image /Width " + W + " /Height " + H + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + img.length + " >>\nstream\n");
     put(img); put("\nendstream\nendobj\n");
   });
   begin(infoId); put("<< /Title " + hex16(title) + " /Producer (Beijing Jake Word Driller) >>\nendobj\n");
-  const xref = len, size = infoId + 1;
+  begin(fontR); put("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n");
+  begin(fontB); put("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n");
+  extra.forEach(([id, body]) => { begin(id); put(body + "\nendobj\n"); });
+  const xref = len, size = nextId;
   let x = "xref\n0 " + size + "\n0000000000 65535 f \n";
   for (let i = 1; i < size; i++) x += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
   put(x + "trailer\n<< /Size " + size + " /Root 1 0 R /Info " + infoId + " 0 R >>\nstartxref\n" + xref + "\n%%EOF\n");
@@ -1739,11 +2076,11 @@ function showVolumes() {
   $("sfx-vol").closest("label").classList.toggle("off", !settings.sfx);
 }
 $("set-music-mute").addEventListener("change", (e) => {
-  settings.music = !e.target.checked; saveSettings(); unlockAudio(); applyVolumes();
+  settings.music = !e.target.checked; saveSettings(); unlockAudio(e); applyVolumes();
   if (settings.music) startMusic(true); else stopMusic();
   showVolumes();
 });
-$("set-sfx-mute").addEventListener("change", (e) => { settings.sfx = !e.target.checked; saveSettings(); unlockAudio(); applyVolumes(); showVolumes(); });
+$("set-sfx-mute").addEventListener("change", (e) => { settings.sfx = !e.target.checked; saveSettings(); unlockAudio(e); applyVolumes(); showVolumes(); });
 $("music-vol").addEventListener("input", (e) => { settings.musicVol = +e.target.value / 100; applyVolumes(); showVolumes(); });
 $("sfx-vol").addEventListener("input", (e) => { settings.sfxVol = +e.target.value / 100; applyVolumes(); showVolumes(); });
 ["music-vol", "sfx-vol"].forEach(id => $(id).addEventListener("change", () => saveSettings()));
