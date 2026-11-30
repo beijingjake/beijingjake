@@ -140,7 +140,8 @@ a.tile:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
 .brush path { fill: none; stroke: var(--seal); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
 .brush path.dry { stroke-width: 1.6; opacity: .55; }
 .intro-lede { margin: 0; font-size: clamp(19px, 4.6vw, 23px); color: var(--muted); max-width: 30ch; }
-.intro-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; font-size: 21px; padding: 15px 34px; text-decoration: none; }
+.intro-btns { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.intro-cta { display: inline-flex; align-items: center; justify-content: center; min-width: 9.5em; font-size: 17px; padding: 10px 22px; text-decoration: none; }
 .intro-tools { margin-bottom: -12px; }
 @media (prefers-reduced-motion: no-preference) {
   #scr-intro:not([hidden]) .brush path { animation: brush-draw .8s .2s cubic-bezier(.3, .1, .2, 1) both; }
@@ -340,7 +341,6 @@ footer .zh { font-family: var(--font-zh); }
       <span></span>
       <div class="tools">
           <a class="login-pill" href="../account">Log in / Sign up</a>
-          <button class="icon-btn" data-open="help" type="button" aria-label="Help and FAQs">?</button>
           <button class="icon-btn" data-open="settings" type="button" aria-label="Settings">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
           </button>
@@ -351,7 +351,10 @@ footer .zh { font-family: var(--font-zh); }
       <h1 class="intro-title">Word Driller<svg class="brush" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M5 11 C 45 5, 110 4, 195 9"/><path class="dry" pathLength="100" d="M14 14 C 60 10, 120 9, 186 12"/></svg></h1>
       <p class="intro-lede">Designed carefully to maximise results</p>
     </header>
-    <a class="btn intro-cta" id="modules-btn" href="#modules">Modules <span aria-hidden="true">→</span></a>
+    <div class="intro-btns">
+      <a class="btn intro-cta" id="modules-btn" href="#modules">Modules</a>
+      <button class="btn ghost intro-cta" id="how-btn" data-open="help" type="button">How it works</button>
+    </div>
     <div class="acct-box" id="acct-box" hidden>
       <span class="acct-title">Save your progress</span>
       <span class="hint" id="acct-note"></span>
