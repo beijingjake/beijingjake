@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Word Driller progress | Beijing Jake</title>
+<link rel="canonical" href="https://beijingjake.uk/progress">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B3A5C">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 720px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 2px; }
+.stat b { font-size: 30px; line-height: 1.1; color: var(--ink); }
+.stat span { font-size: 14px; color: var(--muted); }
+.mod-list { display: flex; flex-direction: column; gap: 10px; }
+.mod { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; text-decoration: none; color: var(--ink); }
+.mod:hover { border-color: var(--jade-bright); }
+.mod:focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; }
+.mod h3 { margin: 0; font-size: 18px; }
+.mod p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.mod .go { color: var(--jade); font-weight: 700; white-space: nowrap; }
+.pill { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; margin-left: 6px; vertical-align: middle; }
+.pill.done { color: var(--jade); background: var(--jade-soft); }
+.pill.on { color: #8a5a00; background: #fbefd5; }
+.back { font-weight: 700; color: var(--jade); text-decoration: none; }
+details.attempt { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+details.attempt > summary { cursor: pointer; list-style: none; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+details.attempt > summary::-webkit-details-marker { display: none; }
+details.attempt > summary b { font-size: 17px; }
+details.attempt > summary span { font-size: 14px; color: var(--muted); }
+details.attempt > summary .outcome { color: var(--ink); font-weight: 600; }
+details.attempt > summary .outcome.great { color: var(--jade); }
+details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
+.rounds { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+.round h4 { margin: 0 0 4px; font-size: 15px; }
+.bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 4px 0 6px; }
+.bar i { display: block; height: 100%; background: var(--jade-bright); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; background: var(--bg); }
+.chip .zh, .worst .zh { font-family: var(--font-zh); }
+.worst { width: 100%; border-collapse: collapse; font-size: 15px; }
+.worst td { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.worst td.n { text-align: right; white-space: nowrap; color: var(--muted); }
+.worst .zh { font-size: 20px; white-space: nowrap; }
+.worst .py { color: var(--jade); }
+.note { font-size: 14px; color: var(--muted); margin: 0; }
+.pill.ways { color: #fff; background: var(--jade-bright); }
+.ways-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.ways-list li { display: flex; gap: 10px; align-items: baseline; color: var(--ink); margin: 0; }
+.ways-list .mk { width: 1.4em; flex: none; font-weight: 700; color: var(--muted); }
+.ways-list .ok .mk { color: var(--jade); }
+.ways-list small { color: var(--muted); }
+.ewayl { border: 2px solid var(--jade-bright); background: linear-gradient(180deg, var(--surface), var(--jade-soft)); }
+.ewayl h2 { color: var(--jade); }
+.chunk-ways { display: flex; flex-wrap: wrap; gap: 8px; }
+.chunk-ways span { font-size: 14px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; background: var(--bg); }
+.chunk-ways span.all { border-color: var(--jade-bright); color: var(--jade); font-weight: 700; background: var(--jade-soft); }
+#cert-wrap { position: fixed; inset: 0; background: rgba(10, 20, 30, .6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+#cert-wrap[hidden] { display: none; }
+.cert-panel { background: var(--surface); border-radius: 14px; padding: 18px; width: min(760px, 100%); max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+.cert-panel .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.cert-panel input { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; flex: 1; min-width: 200px; }
+#cert { aspect-ratio: 1.414; border: 10px double #1f7a54; background: #fffdf7; color: #1b3a5c; padding: 6% 7%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2.2%; font-family: var(--font-ui); }
+#cert .c-mark { font-family: var(--font-zh); font-size: clamp(30px, 7vw, 56px); line-height: 1; color: #1b3a5c; }
+#cert .c-eyebrow { letter-spacing: .2em; text-transform: uppercase; font-weight: 700; font-size: clamp(10px, 1.8vw, 14px); color: #1f7a54; }
+#cert .c-title { font-size: clamp(22px, 5vw, 42px); font-weight: 800; margin: 0; }
+#cert .c-name { font-size: clamp(20px, 4.4vw, 36px); font-weight: 700; border-bottom: 2px solid #1f7a54; padding: 0 12px 4px; min-width: 50%; }
+#cert .c-body { font-size: clamp(12px, 2.2vw, 17px); max-width: 80%; margin: 0; }
+#cert .c-ways { font-size: clamp(11px, 2vw, 15px); color: #1f7a54; font-weight: 700; }
+#cert .c-foot { font-size: clamp(10px, 1.8vw, 13px); color: #5c6f80; }
+@media print {
+  body.printing > *:not(#cert-wrap) { display: none !important; }
+  body.printing #cert-wrap { position: static; background: none; padding: 0; }
+  body.printing .cert-panel { padding: 0; width: 100%; }
+  body.printing .cert-panel > *:not(#cert) { display: none !important; }
+  @page { size: A4 landscape; margin: 12mm; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="fret" aria-hidden="true"></div>
+
+  <nav class="zone-nav" aria-label="Site">
+    <a class="home" href="./">Home</a>
+    <a href="drill/">Word Driller</a>
+    <a href="account">My account</a>
+    <a href="contact">Contact</a>
+    <a href="about">About</a>
+    <a href="resources">Resources</a>
+  </nav>
+
+  <header class="zone-head">
+    <h1 id="p-title">Word Driller progress</h1>
+    <p class="lede" id="p-lede">Your modules, your attempts and the words that trip you up</p>
+  </header>
+
+  <div id="p-body" class="stack" style="display:flex;flex-direction:column;gap:24px"></div>
+  <p class="note" id="p-sync" role="status" aria-live="polite"></p>
+
+  <footer>Copyright © 2026 Beijing Jake · All rights reserved · <a href="privacy">Privacy</a></footer>
+</main>
+
+<div id="cert-wrap" hidden role="dialog" aria-modal="true" aria-labelledby="cert-h">
+  <div class="cert-panel">
+    <h2 id="cert-h" style="margin:0">Your certificate</h2>
+    <div class="row">
+      <input id="cert-name" type="text" maxlength="60" placeholder="Your name, as you'd like it on the certificate" aria-label="Your name">
+    </div>
+    <div id="cert">
+      <div class="c-mark" lang="zh-CN">京</div>
+      <div class="c-eyebrow">Beijing Jake · Word Driller</div>
+      <p class="c-title">Every which way</p>
+      <p class="c-body">This certifies that</p>
+      <div class="c-name" id="cert-name-out">&nbsp;</div>
+      <p class="c-body" id="cert-what"></p>
+      <div class="c-ways">English → Chinese · Chinese → English · Pinyin from the characters</div>
+      <div class="c-foot" id="cert-date"></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="cert-print" type="button">Print or save as PDF</button>
+      <button class="btn" id="cert-close" type="button" style="background:transparent;color:var(--brand);border:1px solid var(--brand)">Close</button>
+    </div>
+    <p class="note">Your name stays on this device. It isn't saved or sent anywhere</p>
+  </div>
+</div>
+
+<script src="drill/modules.js"></script>
+<script src="account.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const plural = (n, one, many) => n + " " + (n === 1 ? one : (many || one + "s"));
+  const fmtDate = (t) => { try { return new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; } };
+  const ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
+  const read = (k) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } };
+
+  /* the modules, with all-in-one modules gathering their group's words, as in the driller */
+  const RAW = (window.BJ_MODULES || []).filter(m => m && m.id && Array.isArray(m.words));
+  RAW.filter(m => m.all).forEach(m => {
+    const seen = new Map();
+    RAW.filter(x => x !== m && !x.all && x.group === m.group).forEach(x => x.words.forEach(w => { if (!seen.has(w[0])) seen.set(w[0], w); }));
+    m.words = [...seen.values()];
+  });
+  const MODS = RAW.filter(m => m.words.length);
+  const title = (m) => (m.prefix && !m.title.startsWith(m.prefix) ? m.prefix + " · " : "") + m.title;
+  const wordMap = (m) => m._map || (m._map = new Map(m.words.map(w => [w[0], w])));
+
+  function render() {
+    const progress = read("bj-tester-progress"), cleared = read("bj-tester-cleared");
+    const id = decodeURIComponent((location.hash.match(/^#m=(.+)$/) || [])[1] || "");
+    const m = id && MODS.find(x => x.id === id);
+    const body = $("p-body"); body.textContent = "";
+    if (m) return renderModule(body, m, progress[m.id] || {}, cleared[m.id] || []);
+    $("p-title").textContent = "Word Driller progress";
+    $("p-lede").textContent = "Your modules, your attempts and the words that trip you up";
+    document.title = "Word Driller progress | Beijing Jake";
+
+    const used = MODS.filter(x => { const s = progress[x.id]; return (s && (s.stage && s.stage !== "fresh" || s.best || (s.log && s.log.length))) || (cleared[x.id] || []).length; });
+    const done = used.filter(x => { const s = progress[x.id] || {}; return s.stage === "done" || s.best; });
+    let rounds = 0, wordsCleared = 0, attempts = 0;
+    used.forEach(x => {
+      const s = progress[x.id] || {};
+      (s.log || []).forEach(a => { attempts++; rounds += (a.rounds || []).length; });
+      const have = new Set(x.words.map(w => w[0]));
+      wordsCleared += (cleared[x.id] || []).filter(k => have.has(k)).length;
+    });
+    const stats = el("section", "stats"); stats.setAttribute("aria-label", "Your numbers");
+    [[used.length, used.length === 1 ? "module started" : "modules started"], [done.length, done.length === 1 ? "module completed" : "modules completed"],
+     [wordsCleared, wordsCleared === 1 ? "word cleared" : "words cleared"], [rounds, rounds === 1 ? "round taken" : "rounds taken"]]
+      .forEach(([n, label]) => { const c = el("div", "stat"); c.append(el("b", "", String(n)), el("span", "", label)); stats.appendChild(c); });
+    body.appendChild(stats);
+
+    if (!used.length) {
+      const c = el("section", "card");
+      c.append(el("p", "", "No Word Driller progress on this device yet"),
+        el("p", "", "Start a module and your attempts will show up here. Signed in on another device? Log in here and your progress comes with you"));
+      const row = el("div", "row"); row.style.display = "flex"; row.style.gap = "10px"; row.style.flexWrap = "wrap";
+      const a1 = el("a", "btn", "Open the Word Driller"); a1.href = "drill/";
+      const a2 = el("a", "btn ghost", "Log in / Sign up"); a2.href = "account"; a2.style.background = "transparent"; a2.style.color = "var(--brand)"; a2.style.border = "1px solid var(--brand)";
+      row.append(a1, a2); c.appendChild(row); body.appendChild(c);
+      return;
+    }
+    const sec = el("section", ""); sec.style.display = "flex"; sec.style.flexDirection = "column"; sec.style.gap = "10px";
+    sec.appendChild(el("h2", "", "Your modules"));
+    const list = el("div", "mod-list");
+    const last = (x) => { const s = progress[x.id] || {}; const log = s.log || []; const a = log[log.length - 1]; return a ? (a.end || (a.rounds.length ? a.rounds[a.rounds.length - 1].date : a.start)) : ((s.last && s.last.date) || 0); };
+    used.sort((a, b) => last(b) - last(a)).forEach(x => {
+      const s = progress[x.id] || {}, n = (s.log || []).length;
+      const a = el("a", "mod"); a.href = "#m=" + encodeURIComponent(x.id);
+      const left = el("div"); const h = el("h3", "", title(x));
+      const isDone = s.stage === "done" || s.best;
+      h.appendChild(el("span", "pill " + (isDone ? "done" : "on"), isDone ? "Completed" + (s.best ? " in " + triesText(s.best.takes) : "") : "In progress"));
+      if (waysOf(wholeAttempts(s)).all) h.appendChild(el("span", "pill ways", "Every which way ✓"));
+      const have = new Set(x.words.map(w => w[0])), c = (cleared[x.id] || []).filter(k => have.has(k)).length;
+      left.append(h, el("p", "", (n ? plural(n, "attempt") + " · " : "") + c + " of " + plural(x.words.length, "word") + " cleared"));
+      a.append(left, el("span", "go", "View →"));
+      list.appendChild(a);
+    });
+    sec.appendChild(list); body.appendChild(sec);
+  }
+
+  /* every which way: 100% in one try, three ways. A try is an attempt's first round. */
+  const WAYS = [["ec", "English → Chinese"], ["ce", "Chinese → English"], ["py", "Pinyin from the characters"]];
+  function waysOf(attempts) {
+    const st = { ec: { tries: 0, done: 0 }, ce: { tries: 0, done: 0 }, py: { tries: 0, done: 0 } };
+    attempts.forEach(a => {
+      const r = (a.rounds || [])[0];
+      if (!r) return;
+      if (r.dir === "ec" || r.dir === "ce") { const w = st[r.dir]; w.tries++; if (!w.done && r.right === r.total && !r.broken) { w.done = w.tries; w.when = r.date; } }
+      if (r.dir === "ce" && r.py === "quiz" && r.pyAsked) { const w = st.py; w.tries++; if (!w.done && r.pyWrong === 0 && r.pyAsked >= r.total && !r.broken) { w.done = w.tries; w.when = r.date; } }
+    });
+    st.all = !!(st.ec.done && st.ce.done && st.py.done);
+    st.when = st.all ? Math.max(st.ec.when, st.ce.when, st.py.when) : 0;
+    return st;
+  }
+  const triesText = (n) => n === 1 ? "one try" : n + " tries";
+  const wholeAttempts = (s) => (s.log || []).filter(a => a.kind === "full");
+  const chunkGroups = (s) => {
+    const g = new Map();
+    (s.log || []).filter(a => a.kind === "set" && /^Words \d+–\d+$/.test(a.label || "")).forEach(a => { if (!g.has(a.label)) g.set(a.label, []); g.get(a.label).push(a); });
+    return [...g.entries()].sort((x, y) => parseInt(x[0].slice(6)) - parseInt(y[0].slice(6)));
+  };
+  function waysCard(heading, st, intro) {
+    const c = el("section", "card" + (st.all ? " ewayl" : ""));
+    c.appendChild(el("h2", "", st.all ? "Every which way ✓" : heading));
+    if (st.all) c.appendChild(el("p", "", "You've done it every which way. Congratulations !"));
+    else if (intro) c.appendChild(el("p", "", intro));
+    const ul = el("ul", "ways-list");
+    WAYS.forEach(([k, name]) => {
+      const w = st[k], li = el("li", w.done ? "ok" : "");
+      li.append(el("span", "mk", w.done ? "✓" : "○"), el("span", "", name + " "));
+      li.appendChild(el("small", "", w.done ? "· 100% in one go, after " + triesText(w.done) : w.tries ? "· " + triesText(w.tries) + " so far" : "· not tried yet"));
+      ul.appendChild(li);
+    });
+    c.appendChild(ul);
+    return c;
+  }
+
+  function outcome(a, live) {
+    const r = a.rounds || [];
+    const where = live && live.stage === "round" && live.pool ? ", on word " + ((live.pos || 0) + 1) + " of " + live.pool.length : "";
+    if (!r.length) return [a.end ? "Not finished" : "Still in progress" + where, ""];
+    if (a.done && r.length === 1) return ["Every word right first time. Fantastic !", "great"];
+    if (a.done) return ["Every word right after " + plural(r.length, "round"), "great"];
+    if (!a.end) { const lastR = r[r.length - 1]; return ["Still in progress: " + plural(lastR.total - lastR.right, "word") + " left to get right" + where, ""]; }
+    return ["Not finished", ""];
+  }
+
+  function renderModule(body, m, s, cl) {
+    $("p-title").textContent = title(m);
+    document.title = title(m) + " · Word Driller progress | Beijing Jake";
+    const map = wordMap(m), have = new Set(m.words.map(w => w[0]));
+    const nCleared = cl.filter(k => have.has(k)).length;
+    const status = s.stage === "done" || s.best ? "Completed" + (s.best ? " in " + triesText(s.best.takes) : "") : "In progress";
+    $("p-lede").textContent = status + " · " + nCleared + " of " + plural(m.words.length, "word") + " cleared";
+
+    const top = el("div", ""); top.style.display = "flex"; top.style.justifyContent = "space-between"; top.style.flexWrap = "wrap"; top.style.gap = "10px";
+    const back = el("a", "back", "← All modules"); back.href = "#";
+    const open = el("a", "back", "Open in the Word Driller →"); open.href = "drill/#" + m.id.split("/").map(encodeURIComponent).join("/");
+    top.append(back, open); body.appendChild(top);
+
+    const whole = waysOf(wholeAttempts(s));
+    const wc = waysCard("Every which way: whole module", whole, "The goal: 100% in one try on the whole module, three ways. Do all three for your certificate");
+    if (whole.all) {
+      const b = el("button", "btn", "Get your certificate"); b.type = "button";
+      b.addEventListener("click", () => openCert(title(m), whole.when));
+      wc.appendChild(b);
+    }
+    body.appendChild(wc);
+    const chunks = chunkGroups(s);
+    if (chunks.length) {
+      const cc = el("section", "card");
+      cc.appendChild(el("h2", "", "Chunks"));
+      cc.appendChild(el("p", "", "Each chunk done 100% in one try, three ways, earns its tick"));
+      const row = el("div", "chunk-ways");
+      chunks.forEach(([label, list]) => {
+        const st = waysOf(list), n = ["ec", "ce", "py"].filter(k => st[k].done).length;
+        row.appendChild(el("span", st.all ? "all" : "", label + " · " + (st.all ? "every which way ✓" : n + " of 3 ways")));
+      });
+      cc.appendChild(row);
+      body.appendChild(cc);
+    }
+
+    const log = (s.log || []).filter(a => a.rounds && a.rounds.length || !a.end);
+    const sec = el("section", ""); sec.style.display = "flex"; sec.style.flexDirection = "column"; sec.style.gap = "10px";
+    sec.appendChild(el("h2", "", log.length ? plural(log.length, "attempt") : "Attempts"));
+    if (!log.length) sec.appendChild(el("p", "note", "No attempts recorded yet. Attempts are recorded from 30 November 2026, so anything before then shows only as your current progress"));
+    log.forEach((a, i) => {
+      const d = el("details", "attempt"); if (i === log.length - 1) d.open = true;
+      const sum = el("summary");
+      const what = a.kind === "full" ? "Whole module" : (a.label || "Set of " + a.total);
+      const [text, cls] = outcome(a, i === log.length - 1 ? s : null);
+      sum.append(el("b", "", "Attempt " + (i + 1) + " · " + what), el("span", "outcome " + cls, text), el("span", "", fmtDate(a.start) + " · " + plural(a.total, "word")));
+      d.appendChild(sum);
+      const rs = el("div", "rounds");
+      (a.rounds || []).forEach((r, j) => {
+        const box = el("div", "round");
+        const wrong = r.total - r.right;
+        box.appendChild(el("h4", "", "Round " + (j + 1) + ": " + r.right + " of " + r.total + " right" + (wrong ? " · " + plural(wrong, "word") + " wrong" : " · all right") + (r.broken ? " · had a pause" : "")));
+        const bar = el("div", "bar"), fill = el("i"); fill.style.width = (r.total ? Math.round(100 * r.right / r.total) : 0) + "%"; bar.appendChild(fill); box.appendChild(bar);
+        if ((r.missed || []).length) {
+          const chips = el("div", "chips");
+          r.missed.forEach(k => { const w = map.get(k); if (!w) return; const c = el("span", "chip"); const z = el("span", "zh", w[0]); z.lang = "zh-CN"; c.append(z, " " + w[1]); c.title = w[2]; chips.appendChild(c); });
+          if (r.more) chips.appendChild(el("span", "chip", "+" + r.more + " more"));
+          box.appendChild(chips);
+        }
+        rs.appendChild(box);
+      });
+      if (!(a.rounds || []).length) rs.appendChild(el("p", "note", "Started, no rounds finished yet"));
+      d.appendChild(rs);
+      sec.appendChild(d);
+    });
+    body.appendChild(sec);
+
+    const counts = Object.entries(s.misses || {}).filter(([k, n]) => map.has(k) && n > 0).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).slice(0, 15);
+    const ws = el("section", "card");
+    ws.appendChild(el("h2", "", "Words you got wrong most often"));
+    if (!counts.length) ws.appendChild(el("p", "", s.log && s.log.length ? "None so far. Every word right" : "These show up once you've finished a round"));
+    else {
+      const t = el("table", "worst"), tb = el("tbody");
+      counts.forEach(([k, n]) => {
+        const w = map.get(k), tr = el("tr");
+        const z = el("td", "zh", w[0]); z.lang = "zh-CN";
+        tr.append(z, el("td", "py", w[1]), el("td", "", w[2]), el("td", "n", plural(n, "time")));
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb); ws.appendChild(t);
+      ws.appendChild(el("p", "note", "Tip: start a chunk with these words first, or print the list and test yourself on paper"));
+    }
+    body.appendChild(ws);
+    window.scrollTo(0, 0);
+  }
+
+  function openCert(what, when) {
+    let saved = ""; try { saved = localStorage.getItem("bj-cert-name") || ""; } catch (e) {}
+    $("cert-name").value = saved; $("cert-name-out").textContent = saved || "\u00a0";
+    $("cert-what").textContent = "completed " + what + " every which way: 100% in one try, three ways";
+    $("cert-date").textContent = "Awarded " + fmtDate(when || Date.now()) + " · beijingjake.uk";
+    $("cert-wrap").hidden = false; $("cert-name").focus();
+  }
+  $("cert-name").addEventListener("input", (e) => { const v = e.target.value.trim(); $("cert-name-out").textContent = v || "\u00a0"; try { localStorage.setItem("bj-cert-name", v); } catch (x) {} });
+  $("cert-close").addEventListener("click", () => { $("cert-wrap").hidden = true; });
+  $("cert-wrap").addEventListener("click", (e) => { if (e.target.id === "cert-wrap") $("cert-wrap").hidden = true; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("cert-wrap").hidden = true; });
+  $("cert-print").addEventListener("click", () => { document.body.classList.add("printing"); window.print(); setTimeout(() => document.body.classList.remove("printing"), 500); });
+  window.addEventListener("hashchange", render);
+  render();
+  /* signed in? bring in the latest from the account, then show it */
+  const S = window.BJSync;
+  if (S && S.hasSession && S.hasSession()) {
+    $("p-sync").textContent = "Checking your account for the latest progress…";
+    Promise.resolve(S.init()).then(() => { $("p-sync").textContent = ""; render(); }, () => { $("p-sync").textContent = "Couldn't reach your account just now. Showing the progress on this device"; });
+  }
+})();
+</script>
+<!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9b058014718340d2a3017944b8f4bf87"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

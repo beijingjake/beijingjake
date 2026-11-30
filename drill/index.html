@@ -94,6 +94,12 @@ h1 { margin: 0; font-size: clamp(28px, 6vw, 38px); line-height: 1.1; text-wrap: 
 .mc-status { margin: 0; font-weight: 600; font-size: 15px; }
 .tile-go { display: block; font-size: 13px; font-weight: 700; color: var(--good); margin-top: 2px; }
 .week-target { margin: 0; }
+.slow-btn span { font-size: 18px; line-height: 1; }
+.slow-btn.big span { font-size: 28px; }
+.slow-btn.sm span { font-size: 14px; }
+.myprogress-btn { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; font-size: 18px; padding: 12px 26px; text-decoration: none; background: var(--good); border-color: var(--good); margin-top: 6px; }
+.progress-link { font-weight: 700; color: var(--cobalt); text-decoration: none; align-self: flex-start; }
+.progress-link:hover { text-decoration: underline; }
 @media (min-width: 960px) {
   .wrap { max-width: 920px; }
   #scr-intro > *, #scr-module, #scr-drill, #scr-group, #review { width: 100%; max-width: 680px; margin-inline: auto; }
@@ -140,6 +146,8 @@ a.tile:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
 .brush path { fill: none; stroke: var(--seal); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
 .brush path.dry { stroke-width: 1.6; opacity: .55; }
 .intro-lede { margin: 0; font-size: clamp(19px, 4.6vw, 23px); color: var(--muted); max-width: 30ch; }
+.continue-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none; padding: 16px 24px; border-radius: 18px; font-size: 20px; align-self: stretch; max-width: 460px; }
+.continue-btn .cb-sub { font-size: 14px; font-weight: 600; opacity: .85; }
 .intro-btns { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .intro-cta { display: inline-flex; align-items: center; justify-content: center; min-width: 9.5em; font-size: 17px; padding: 10px 22px; text-decoration: none; }
 .intro-tools { margin-bottom: -12px; }
@@ -350,11 +358,17 @@ footer .zh { font-family: var(--font-zh); }
       <span class="eyebrow">Beijing Jake's</span>
       <h1 class="intro-title">Word Driller<svg class="brush" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M5 11 C 45 5, 110 4, 195 9"/><path class="dry" pathLength="100" d="M14 14 C 60 10, 120 9, 186 12"/></svg></h1>
       <p class="intro-lede">Designed carefully to maximise results</p>
+      <a class="btn myprogress-btn signed-in-only" id="myprogress-btn" href="../progress" hidden>My progress <span aria-hidden="true">→</span></a>
     </header>
+    <a class="btn continue-btn" id="continue-btn" href="#" hidden>
+      <span class="cb-main">Continue from last session <span aria-hidden="true">→</span></span>
+      <span class="cb-sub" id="continue-sub"></span>
+    </a>
     <div class="intro-btns">
       <a class="btn intro-cta" id="modules-btn" href="#modules">Modules</a>
       <button class="btn ghost intro-cta" id="how-btn" data-open="help" type="button">How it works</button>
     </div>
+    <a class="progress-link signed-out-only" href="../progress">Your Word Driller progress <span aria-hidden="true">→</span></a>
     <div class="acct-box" id="acct-box" hidden>
       <span class="acct-title">Save your progress</span>
       <span class="hint" id="acct-note"></span>
@@ -396,6 +410,7 @@ footer .zh { font-family: var(--font-zh); }
       </div>
       <p class="lede">Pick a list</p>
     </header>
+    <div class="module-list" id="featured-list"></div>
     <div class="tiles big" id="module-list"></div>
     <form class="code-form" id="code-form-mods" novalidate>
       <div class="code-head"><label for="code-in-mods">Got a code?</label><span class="code-note">Rather stay anonymous? Each module has a code that remembers your progress and where you are</span></div>
@@ -449,11 +464,11 @@ footer .zh { font-family: var(--font-zh); }
     <div class="char" id="d-char" hidden></div>
     <div class="pyline" id="d-py-shown" hidden>
       <span class="py" id="d-py-text"></span>
-      <button class="icon-btn" id="shown-speak" type="button" aria-label="Hear the word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+      <button class="icon-btn" id="shown-speak" type="button" aria-label="Hear the word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><button class="icon-btn slow-btn" type="button" data-slow="word" aria-label="Hear it slowly" title="Hear it slowly"><span aria-hidden="true">🐢</span></button>
     </div>
     <div class="en-prompt" id="d-en" hidden></div>
     <div class="listen-prompt" id="d-listen" hidden>
-      <button class="icon-btn big" id="listen-btn" type="button" aria-label="Play the word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+      <button class="icon-btn big" id="listen-btn" type="button" aria-label="Play the word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><button class="icon-btn slow-btn big" type="button" data-slow="word" aria-label="Hear it slowly" title="Hear it slowly"><span aria-hidden="true">🐢</span></button>
       <span class="hint">Tap to hear it again</span>
     </div>
 
@@ -465,7 +480,7 @@ footer .zh { font-family: var(--font-zh); }
     <div id="pyline" class="stack" hidden>
       <div class="pyline">
         <span class="py" id="d-py"></span>
-        <button class="icon-btn" id="speak-btn" type="button" aria-label="Hear the word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+        <button class="icon-btn" id="speak-btn" type="button" aria-label="Hear the word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><button class="icon-btn slow-btn" type="button" data-slow="word" aria-label="Hear it slowly" title="Hear it slowly"><span aria-hidden="true">🐢</span></button>
         <span class="tag" id="d-pytag"></span>
       </div>
       <div class="row center"><button class="linkish" id="py-override" type="button" hidden>I misclicked. Count the pinyin as right</button></div>
@@ -502,7 +517,7 @@ footer .zh { font-family: var(--font-zh); }
       <div class="answer-line" id="v-answer" hidden>
         <span class="zh" id="v-zh"></span>
         <span class="py" id="v-py"></span>
-        <button class="icon-btn sm" id="v-speak" type="button" aria-label="Hear the word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+        <button class="icon-btn sm" id="v-speak" type="button" aria-label="Hear the word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button><button class="icon-btn slow-btn sm" type="button" data-slow="word" aria-label="Hear it slowly" title="Hear it slowly"><span aria-hidden="true">🐢</span></button>
       </div>
       <span class="meaning" id="v-meaning"></span>
       <span class="note" id="v-note" hidden></span>
@@ -588,6 +603,10 @@ footer .zh { font-family: var(--font-zh); }
         <input type="radio" name="voice" id="vo-female" value="female"><label for="vo-female">Female</label>
         <input type="radio" name="voice" id="vo-male" value="male"><label for="vo-male">Male</label>
       </div>
+      <div class="seg" aria-label="Speed">
+        <input type="radio" name="speed" id="sp-normal" value="normal"><label for="sp-normal">Normal speed</label>
+        <input type="radio" name="speed" id="sp-slow" value="slow"><label for="sp-slow">Slow</label>
+      </div>
       <label class="toggle" for="set-audio"><input type="checkbox" id="set-audio"> Read each word aloud</label>
       <div class="row"><button class="btn ghost small" id="test-voice" type="button">Test the voice</button></div>
       <p class="audio-status" id="voice-status"></p>
@@ -641,6 +660,8 @@ footer .zh { font-family: var(--font-zh); }
   <form method="dialog" class="dlg">
     <div class="dlg-head"><h2 id="help-h">How it works</h2><button class="icon-btn" value="close" aria-label="Close help">×</button></div>
     <div class="faq">
+      <h3>The goal: every which way</h3>
+      <p>Aim for 100% in one try, on a whole module or on a chunk. Then do it three ways: English → Chinese, Chinese → English, and picking the pinyin from the Chinese characters. Get all three right in one try and you've done it every which way. You'll get a certificate, and those words will really stick. Track it all on your progress page.</p>
       <h3>Before you start</h3>
       <p>Pick the direction and which words. All takes you through the whole module. In order splits the list alphabetically by pinyin into chunks you can work through and tick off. Random gives you a quick random set</p>
     </div>
@@ -757,14 +778,17 @@ function saveBlob(blob, name) {
 const SET_KEY = "bj-tester-settings", PROG_KEY = "bj-tester-progress";
 function readJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
 function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-const DEFAULTS = { dir: "ce", pinyin: "quiz", script: "simp", answer: "type", voice: "female", audio: true, extras: true, pick: "", size: "10", custom: 20, chunk: "10", music: true, musicVol: 0.6, sfx: true, sfxVol: 0.9 };
+const DEFAULTS = { dir: "ce", pinyin: "quiz", script: "simp", answer: "type", voice: "female", speed: "normal", audio: true, extras: true, pick: "", size: "10", custom: 20, chunk: "10", music: true, musicVol: 0.6, sfx: true, sfxVol: 0.9 };
 let settings = Object.assign({}, DEFAULTS, readJSON(SET_KEY, {}));
 let progress = readJSON(PROG_KEY, {});
 if (!progress || typeof progress !== "object" || Array.isArray(progress)) progress = {};
 const saveSettings = () => writeJSON(SET_KEY, settings);
 /* Signed in? ../account.js copies each save to your account. The driller never depends on it. */
 const syncTouch = () => { try { if (window.BJSync) window.BJSync.touch(); } catch (e) {} };
-const saveProgress = () => { writeJSON(PROG_KEY, progress); syncTouch(); };
+const saveProgress = () => {
+  try { if (typeof M !== "undefined" && M && progress[M.id] && progress[M.id].stage !== "fresh") progress[M.id].at = Date.now(); } catch (e) {}
+  writeJSON(PROG_KEY, progress); syncTouch();
+};
 
 /* Carry over settings and a session from the first version of the drill. */
 (function migrateOldDrill() {
@@ -1157,6 +1181,10 @@ function useCode(text, msgEl) {
     const S = r.session;
     Object.assign(settings, S.settings); saveSettings(); applyScript();
     markCleared(r.m, S.done);
+    const had = progress[r.m.id];
+    if (had && had.log) S.state.log = had.log;
+    if (had && had.misses) S.state.misses = had.misses;
+    S.state.at = Date.now();
     progress[r.m.id] = S.state; saveProgress();
     resumeFromCode = r.m.id;
     pendingCode = S.state.stage === "round" ? null : { id: r.m.id, keys: null, note: "Picked up from your code" };
@@ -1174,6 +1202,26 @@ function useCode(text, msgEl) {
 let M = null, ST = null;
 function stateFor(m) { return progress[m.id] || (progress[m.id] = { v: 1, stage: "fresh", takes: 0, round: 0 }); }
 
+/* History for the progress page: every attempt (a whole-module take, a chunk or a set) with its rounds,
+   and how many times each word has been missed. Kept through resets; capped so syncing stays light. */
+const LOG_MAX = 25, MISS_KEEP = 200;
+function openAttempt(s, kind, label, total) {
+  s.log = Array.isArray(s.log) ? s.log : [];
+  s.log.forEach(a => { if (!a.end) { a.end = Date.now(); a.done = false; } });   // an attempt left unfinished
+  s.log = s.log.filter(a => a.rounds && a.rounds.length);
+  s.log.push({ start: Date.now(), kind, label: label || "", total, rounds: [], end: 0, done: false });
+  if (s.log.length > LOG_MAX) s.log = s.log.slice(-LOG_MAX);
+}
+function logRound(s, total, missed, broken, pyInfo) {
+  s.log = Array.isArray(s.log) ? s.log : [];
+  let a = s.log[s.log.length - 1];
+  if (!a || a.end) { openAttempt(s, s.scope === "all" ? "full" : "set", s.label, (s.whole || s.set || []).length || total); a = s.log[s.log.length - 1]; }
+  a.rounds.push({ right: total - missed.length, total, missed: missed.slice(0, MISS_KEEP), more: Math.max(0, missed.length - MISS_KEEP), date: Date.now(), dir: settings.dir, broken: !!broken, py: (pyInfo && pyInfo.mode) || "", pyAsked: (pyInfo && pyInfo.asked) || 0, pyWrong: (pyInfo && pyInfo.wrong) || 0 });
+  s.misses = s.misses || {};
+  missed.forEach(k => { s.misses[k] = (s.misses[k] || 0) + 1; });
+  return a;
+}
+
 /* Work out how a finished round went, and what comes next. */
 function closeRound(s) {
   const keys = s.pool;
@@ -1185,17 +1233,21 @@ function closeRound(s) {
     got: keys.filter(k => r(k) && r(k).mean), dir: settings.dir, broken: !!s.broken, date: Date.now(), label: s.label || ""
   };
   s.rounds = (s.rounds || []).concat([{ kind: s.kind, round: s.round, total: keys.length, right: keys.length - missed.length }]);
+  const pyAsked = keys.filter(k => r(k) && (r(k).py === true || r(k).py === false)).length;
+  const attempt = logRound(s, keys.length, missed, s.broken, { mode: settings.dir === "ce" ? settings.pinyin : "", asked: pyAsked, wrong: s.last.pyMissed.length });
   if (s.kind !== "retry") s.first = Object.assign({}, s.last);   // the test itself, before any retries
   if (s.kind === "full" && !missed.length && !s.broken) {
     s.stage = "done";
     if (!s.best || s.takes < s.best.takes) s.best = { takes: s.takes, date: Date.now() };
   } else s.stage = missed.length ? "summary" : "cleared";
+  if (s.stage === "cleared" || s.stage === "done") { attempt.end = Date.now(); attempt.done = true; }
   if (M && (s.stage === "cleared" || s.stage === "done")) markCleared(M, s.whole || (typeof s.scope === "number" && s.set ? s.set : M.words.map(w => w[0])));
   s.pool = []; s.pos = 0; s.results = {}; s.broken = false;
   return s;
 }
 function startFull() {
   ST.takes = (ST.takes || 0) + 1; ST.round = (ST.round || 0) + 1;
+  openAttempt(ST, "full", "", M.words.length);
   Object.assign(ST, { kind: "full", scope: "all", label: "", origin: null, whole: null, pool: shuffle(M.words.map(w => w[0])), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
   saveProgress(); enterDrill();
 }
@@ -1203,12 +1255,14 @@ function startFull() {
 function startSet(n) {
   ST.round = (ST.round || 0) + 1;
   const pick = shuffle(M.words.map(w => w[0])).slice(0, n);
+  openAttempt(ST, "set", "Random set of " + n, n);
   Object.assign(ST, { kind: "set", scope: n, label: "", origin: null, whole: null, set: pick, pool: pick.slice(), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
   saveProgress(); enterDrill();
 }
 /* A chosen set: a chunk of the alphabetical list, or the words from a code. */
 function startKeys(keys, label, origin, whole) {
   ST.round = (ST.round || 0) + 1;
+  openAttempt(ST, "set", label, (whole || keys).length);
   Object.assign(ST, { kind: "set", scope: keys.length, label, origin, whole: whole || null, set: keys.slice(), pool: shuffle(keys), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
   saveProgress(); enterDrill();
 }
@@ -1220,7 +1274,7 @@ function startRetry() {
 /* Back to the choices screen, keeping the best result. */
 function newTest() {
   stopAudio();
-  progress[M.id] = ST = { v: 1, stage: "fresh", takes: 0, round: 0, best: ST && ST.best };
+  progress[M.id] = ST = { v: 1, stage: "fresh", takes: 0, round: 0, best: ST && ST.best, log: ST && ST.log, misses: ST && ST.misses, at: ST && ST.at };
   saveProgress(); showModuleScreen();
 }
 function askNewTest() {
@@ -1231,7 +1285,10 @@ function askNewTest() {
 function resetModule() {
   stopAudio();
   try { if (window.BJSync) window.BJSync.reset(M.id); } catch (e) {}
-  delete progress[M.id]; saveProgress();
+  const keep = progress[M.id] && { log: progress[M.id].log, misses: progress[M.id].misses };
+  delete progress[M.id];
+  if (keep && (keep.log || keep.misses)) progress[M.id] = Object.assign({ v: 1, stage: "fresh", takes: 0, round: 0 }, keep);
+  saveProgress();
   delete cleared[M.id]; saveCleared();
   ST = stateFor(M);
   closeDlg($("dlg-settings"));
@@ -1320,6 +1377,9 @@ function leaveForList() { if (!$("scr-drill").hidden) pauseRound(); M = null; ST
 function showModules() {
   leaveForList();
   const list = $("module-list"); list.textContent = "";
+  const feat = $("featured-list"); feat.textContent = "";
+  MODULES.filter(m => m.featured).forEach(m => feat.appendChild(moduleCard(m, false)));   /* picked out at the top, also kept in their own group */
+  feat.hidden = !feat.children.length;
   childGroups("").forEach(g => list.appendChild(groupCard(g)));
   MODULES.filter(m => !m.group || !groupById(m.group)).forEach(m => list.appendChild(moduleCard(m, false)));
   $("no-modules").hidden = MODULES.length > 0;
@@ -1327,9 +1387,31 @@ function showModules() {
   show("scr-modules");
   window.scrollTo(0, 0);
 }
+/* The module you were in most recently, if a test or its retries are still waiting */
+function lastSession() {
+  let best = null;
+  MODULES.forEach(m => {
+    const s = progress[m.id];
+    if (!s || !(s.stage === "round" || s.stage === "summary")) return;
+    const t = s.at || 0;
+    if (!best || t > best.t) best = { m, s, t };
+  });
+  return best;
+}
+function renderContinue() {
+  const b = $("continue-btn"); if (!b) return;
+  const L = lastSession();
+  b.hidden = !L;
+  if (!L) return;
+  const where = L.s.stage === "round" ? tryName(L.s) + " · word " + (L.s.pos + 1) + " of " + L.s.pool.length : plural(L.s.last.missed.length, "word") + " to retry";
+  $("continue-sub").textContent = fullTitle(L.m) + " · " + where;
+  b.href = href(L.m.id);
+  b.onclick = () => { resumeFromCode = L.m.id; };
+}
 function showIntro() {
   leaveForList();
   document.title = "Word Driller · Beijing Jake";
+  renderContinue();
   show("scr-intro");
   window.scrollTo(0, 0);
 }
@@ -1399,7 +1481,7 @@ function showModuleScreen() {
 
   let codeFor = pendingCode && pendingCode.id === m.id ? pendingCode : null;
   if (codeFor && !codeFor.keys) { box.append(el("p", "mc-status done", "✓ " + codeFor.note)); pendingCode = null; codeFor = null; }
-  if (codeFor && (s.stage === "done" || (s.stage === "cleared" && isSet(s)))) { progress[m.id] = ST = { v: 1, stage: "fresh", takes: 0, round: 0, best: s.best }; saveProgress(); return showModuleScreen(); }
+  if (codeFor && (s.stage === "done" || (s.stage === "cleared" && isSet(s)))) { progress[m.id] = ST = { v: 1, stage: "fresh", takes: 0, round: 0, best: s.best, log: s.log, misses: s.misses, at: s.at }; saveProgress(); return showModuleScreen(); }
   if (codeFor && s.stage !== "fresh") {
     const note = el("div", "code-box");
     note.append(el("p", "hint", "Your code has " + plural(codeFor.keys.length, "word") + " to test. You're part way through a test here: start a new test to use the code"));
@@ -1838,14 +1920,14 @@ function noSoundHelp() {
   return msg;
 }
 let speakToken = 0;
-function speak(text, onStart) {
+function speak(text, onStart, slow) {
   if (!canSpeak) { audioMsg("This browser can't read text aloud. Try Chrome or Safari", true); return; }
   const token = ++speakToken;
   const s = window.speechSynthesis;
   if (s.speaking || s.pending) s.cancel();
   try { s.resume(); } catch (e) {}
   const u = new SpeechSynthesisUtterance(text.replace(/[…\/]/g, "，"));
-  u.lang = "zh-CN"; if (zhVoice) { u.voice = zhVoice; u.lang = zhVoice.lang; } u.rate = 0.85;
+  u.lang = "zh-CN"; if (zhVoice) { u.voice = zhVoice; u.lang = zhVoice.lang; } u.rate = slow || settings.speed === "slow" ? 0.55 : 0.85;
   let started = false;
   u.onstart = () => { started = true; if (token === speakToken) { audioMsg(""); if (onStart) onStart(); } };
   u.onerror = (ev) => { if (token === speakToken && ev.error !== "interrupted" && ev.error !== "canceled") audioMsg("The voice didn't play (" + ev.error + "). " + noSoundHelp(), true); };
@@ -2476,6 +2558,7 @@ $("shown-speak").addEventListener("click", () => speak(cur[0]));
 $("listen-btn").addEventListener("click", () => speak(cur[0]));
 $("v-speak").addEventListener("click", () => speak(cur[0]));
 $("ex-speak").addEventListener("click", () => speak(cur[3]));
+document.querySelectorAll("[data-slow]").forEach(b => b.addEventListener("click", () => { if (cur) speak(cur[0], null, true); }));
 $("hint-speak").addEventListener("click", () => speak(cur[3]));
 $("hint-btn").addEventListener("click", () => {
   if (phase !== "answer") return;
@@ -2584,7 +2667,12 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 </script>
 <script>
 /* top-right sign-in: "My account" if this device is already signed in */
-(function () { try { if (localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account"); } catch (e) {} })();
+(function () { try {
+  const inn = !!localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token");
+  if (inn) document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account");
+  document.querySelectorAll(".signed-in-only").forEach(e => e.hidden = !inn);
+  document.querySelectorAll(".signed-out-only").forEach(e => e.hidden = inn);
+} catch (e) {} })();
 </script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9b058014718340d2a3017944b8f4bf87"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

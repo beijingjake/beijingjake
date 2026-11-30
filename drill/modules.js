@@ -115,7 +115,8 @@ window.BJ_MODULES = [
     tag: "HSK 1–3",
     tagZh: "汉语水平考试",
     tagPy: "Hànyǔ Shuǐpíng Kǎoshì",
-    blurb: "134 everyday words from HSK levels 1 to 3",
+    blurb: "The most commonly forgotten words from HSK 1 to 3",
+    featured: true,
     alt: {"一般": ["yībān"], "一边": ["yībiān"], "一共": ["yīgòng"], "一直": ["yīzhí"], "不但": ["bùdàn"], "不但…而且": ["bùdàn… érqiě"], "为": ["wéi"], "差": ["chā", "chāi"], "种": ["zhòng"], "长": ["cháng"], "还": ["hái"], "角": ["jué"]},
     cite: {"一般": "yībān", "一边": "yībiān", "一共": "yīgòng", "一直": "yīzhí", "不但": "bùdàn", "不但…而且": "bùdàn érqiě", "只有…才": "zhǐyǒu cái"},
     words: [

@@ -553,6 +553,8 @@
         scope.querySelector(noteId).textContent = note;
         scope.querySelector(btnId).textContent = signedIn ? "My account" : "Log in / Sign up";
         document.querySelectorAll(".login-pill").forEach(p => p.textContent = signedIn ? "My account" : "Log in / Sign up");
+        document.querySelectorAll(".signed-in-only").forEach(e => { e.hidden = !signedIn; });
+        document.querySelectorAll(".signed-out-only").forEach(e => { e.hidden = signedIn; });
         const st = scope.querySelector(statusId);
         st.textContent = text; st.className = "hint acct-status" + (cls ? " " + cls : "");
       };
