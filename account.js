@@ -427,10 +427,56 @@
     return p && p.email && Date.now() - (p.at || 0) < 3600000 ? p.email : "";
   }
   const userOf = (data) => data && (data.user || (data.session && data.session.user));
+
+  /* ---------- the human check (Cloudflare Turnstile) ----------
+     Most people never see it. If Cloudflare isn't sure, a small box asks for a tick.
+     If the check can't load at all, we carry on without it and the account server decides. */
+  const TURNSTILE_KEY = "0x4AAAAAAGZ2XQH3DX7V71JW";
+  let tsLoad = null, tsBox = null, tsId = null;
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve();
+    if (!tsLoad) tsLoad = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async = true;
+      s.onload = () => resolve(); s.onerror = () => { tsLoad = null; reject(new Error("turnstile")); };
+      document.head.appendChild(s);
+      setTimeout(() => reject(new Error("turnstile")), 8000);
+    });
+    return tsLoad;
+  }
+  let tsDone = null;   // the widget's callbacks are fixed when it's drawn, so they report to whichever request is waiting now
+  async function humanToken() {
+    try { await loadTurnstile(); } catch (e) { return null; }
+    return new Promise((resolve) => {
+      let settled = false;
+      const done = (t) => { if (settled) return; settled = true; if (tsDone === done) tsDone = null; if (tsBox) tsBox.classList.remove("on"); resolve(t || null); };
+      if (tsDone) tsDone(null);
+      tsDone = done;
+      try {
+        if (!tsBox) {
+          tsBox = document.createElement("div"); tsBox.className = "bj-captcha";
+          tsBox.innerHTML = '<p>A quick check that you\'re human</p><div class="bj-captcha-w"></div>';
+          document.body.appendChild(tsBox);
+        }
+        if (tsId === null) tsId = window.turnstile.render(tsBox.querySelector(".bj-captcha-w"), {
+          sitekey: TURNSTILE_KEY, execution: "execute", appearance: "interaction-only",
+          callback: (t) => { if (tsDone) tsDone(t); },
+          "error-callback": () => { if (tsDone) tsDone(null); return true; },
+          "timeout-callback": () => { if (tsDone) tsDone(null); },
+          "before-interactive-callback": () => tsBox.classList.add("on"),
+          "after-interactive-callback": () => tsBox.classList.remove("on")
+        });
+        else window.turnstile.reset(tsId);
+        window.turnstile.execute(tsId);
+      } catch (e) { done(null); }
+      setTimeout(() => done(null), 90000);
+    });
+  }
+  const withHuman = async (opts) => { const t = await humanToken(); return t ? Object.assign({}, opts, { captchaToken: t }) : opts; };
   /* New account: Supabase sends the welcome email, which has the button to confirm the address */
   async function signUp(email, password) {
     await loadClient();
-    const { data, error } = await client.auth.signUp({ email, password });
+    const { data, error } = await client.auth.signUp({ email, password, options: await withHuman({}) });
     if (error) throw error;
     store.set(PENDING_KEY, JSON.stringify({ email, at: Date.now() }));
     // Supabase answers the same way when the address already has an account, so nobody can test which emails are signed up
@@ -438,20 +484,20 @@
   }
   async function signIn(email, password) {
     await loadClient();
-    const { data, error } = await client.auth.signInWithPassword({ email, password });
+    const { data, error } = await client.auth.signInWithPassword({ email, password, options: await withHuman({}) });
     if (error) throw error;
     store.del(PENDING_KEY);
     return userOf(data);
   }
   async function resendWelcome(email) {
     await loadClient();
-    const { error } = await client.auth.resend({ type: "signup", email });
+    const { error } = await client.auth.resend({ type: "signup", email, options: await withHuman({}) });
     if (error) throw error;
     store.set(PENDING_KEY, JSON.stringify({ email, at: Date.now() }));
   }
   async function sendReset(email) {
     await loadClient();
-    const { error } = await client.auth.resetPasswordForEmail(email);
+    const { error } = await client.auth.resetPasswordForEmail(email, await withHuman({}));
     if (error) throw error;
   }
   /* The button in the welcome email (type "email") or the reset email (type "recovery") */
@@ -519,6 +565,7 @@
     const code = String((e && e.code) || ""), msg = String((e && e.message) || ""), st = e && e.status;
     const wait = msg.match(/after (\d+) seconds?/i);
     if (wait) return "Please wait " + wait[1] + " seconds, then ask for another email";
+    if (code === "captcha_failed" || /captcha/i.test(msg)) return "The quick human check didn't go through. Please try again";
     if (code === "invalid_credentials" || /invalid login credentials/i.test(msg)) return "That email and password don't match. Check them, or reset your password";
     if (code === "email_not_confirmed" || /email not confirmed/i.test(msg)) return "Please confirm your email first. Use the button in the welcome email, or send it again";
     if (code === "same_password" || /different from the old/i.test(msg)) return "That's the password you already have. Choose a new one";
