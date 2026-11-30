@@ -28,6 +28,13 @@ VOICES = [
     ("li",       "cmn-CN-Chirp3-HD-Algenib"),  # shown as 浩然 Hàorán, older male
 ]
 EXTRA = ["你好"]          # used by "Test the voice"
+# Each voice introduces itself when chosen in Settings (only that voice says its own line)
+INTROS = {
+    "xiaomei":  "你好，我叫小雨。我来帮你学中文！",
+    "xiaoming": "你好，我叫阿杰。我们一起学中文吧！",
+    "wang":     "你好，我叫玉兰。慢慢来，你一定能学好中文。",
+    "li":       "你好，我叫浩然。学中文，贵在坚持。",
+}
 PER_MINUTE = 170          # Google allows 200 a minute for Chirp 3 HD; stay under it
 URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
 
@@ -111,7 +118,8 @@ def main():
 
     for folder, voice in VOICES:
         d = os.path.join(OUT, folder); os.makedirs(d, exist_ok=True)
-        jobs = [(voice, t, os.path.join(d, name_for(t) + ".mp3")) for t in texts]
+        mine = texts + ([INTROS[folder]] if folder in INTROS else [])
+        jobs = [(voice, t, os.path.join(d, name_for(t) + ".mp3")) for t in mine]
         todo = [j for j in jobs if not os.path.exists(j[2])]
         print("%s: %d done already, %d to make (about %d min)" % (folder, len(jobs) - len(todo), len(todo), len(todo) * gap / 60 + 0.5))
         done = fails = 0

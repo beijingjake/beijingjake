@@ -53,6 +53,8 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
 .worst .py { color: var(--jade); }
 .note { font-size: 14px; color: var(--muted); margin: 0; }
 .pill.ways { color: #fff; background: var(--jade-bright); }
+.info-btn { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--cobalt); background: transparent; color: var(--cobalt); font: italic 700 13px/1 Georgia, serif; cursor: pointer; vertical-align: middle; padding: 0; margin-left: 4px; }
+.info-btn[aria-expanded="true"] { background: var(--cobalt); color: #fff; }
 .ways-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .ways-list li { display: flex; gap: 10px; align-items: baseline; color: var(--ink); margin: 0; }
 .ways-list .mk { width: 1.4em; flex: none; font-weight: 700; color: var(--muted); }
@@ -192,7 +194,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
       return;
     }
     const sec = el("section", ""); sec.style.display = "flex"; sec.style.flexDirection = "column"; sec.style.gap = "10px";
-    sec.appendChild(el("h2", "", "Your modules"));
+    sec.appendChild(el("h2", "", "Modules you've started"));
     const list = el("div", "mod-list");
     const last = (x) => { const s = progress[x.id] || {}; const log = s.log || []; const a = log[log.length - 1]; return a ? (a.end || (a.rounds.length ? a.rounds[a.rounds.length - 1].date : a.start)) : ((s.last && s.last.date) || 0); };
     used.sort((a, b) => last(b) - last(a)).forEach(x => {
@@ -231,7 +233,18 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
     (s.log || []).filter(a => a.kind === "set" && /^Words \d+–\d+$/.test(a.label || "")).forEach(a => { if (!g.has(a.label)) g.set(a.label, []); g.get(a.label).push(a); });
     return [...g.entries()].sort((x, y) => parseInt(x[0].slice(6)) - parseInt(y[0].slice(6)));
   };
-  function waysCard(heading, st, intro) {
+  /* Which ways a whole-module try is under way right now (its first round isn't finished yet) */
+  function liveWays(s) {
+    const open = (s.log || []).some(a => a.kind === "full" && !a.end && !(a.rounds || []).length) || (s.stage === "round" && s.kind === "full" && s.round === 1);
+    if (!open) return {};
+    let set = {}; try { set = JSON.parse(localStorage.getItem("bj-tester-settings") || "{}") || {}; } catch (e) {}
+    const dir = set.dir || "ce", out = {};
+    if (dir === "ec" || dir === "ce") out[dir] = true;
+    if (dir === "ce" && (set.pinyin || "quiz") === "quiz") out.py = true;
+    return out;
+  }
+  function waysCard(heading, st, intro, live) {
+    live = live || {};
     const c = el("section", "card" + (st.all ? " ewayl" : ""));
     c.appendChild(el("h2", "", st.all ? "Every which way ✓" : heading));
     if (st.all) c.appendChild(el("p", "", "You've done it every which way. Congratulations !"));
@@ -240,7 +253,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
     WAYS.forEach(([k, name]) => {
       const w = st[k], li = el("li", w.done ? "ok" : "");
       li.append(el("span", "mk", w.done ? "✓" : "○"), el("span", "", name + " "));
-      li.appendChild(el("small", "", w.done ? "· 100% in one go, after " + triesText(w.done) : w.tries ? "· " + triesText(w.tries) + " so far" : "· not tried yet"));
+      li.appendChild(el("small", "", w.done ? "· 100% in one go, after " + triesText(w.done) : w.tries ? "· " + triesText(w.tries) + " so far" + (live[k] ? ", one in progress" : "") : live[k] ? "· in progress" : "· not tried yet"));
       ul.appendChild(li);
     });
     c.appendChild(ul);
@@ -271,7 +284,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
     top.append(back, open); body.appendChild(top);
 
     const whole = waysOf(wholeAttempts(s));
-    const wc = waysCard("Every which way: whole module", whole, "The goal: 100% in one try on the whole module, three ways. Do all three for your certificate");
+    const wc = waysCard("The goal: every which way", whole, "100% in one try for the whole module, 3 ways. Do all 3 for your certificate", liveWays(s));
     if (whole.all) {
       const b = el("button", "btn", "Get your certificate"); b.type = "button";
       b.addEventListener("click", () => openCert(title(m), whole.when));
@@ -294,7 +307,11 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
 
     const log = (s.log || []).filter(a => a.rounds && a.rounds.length || !a.end);
     const sec = el("section", ""); sec.style.display = "flex"; sec.style.flexDirection = "column"; sec.style.gap = "10px";
-    sec.appendChild(el("h2", "", log.length ? plural(log.length, "attempt") : "Attempts"));
+    const ah = el("h2", "", log.length ? plural(log.length, "attempt") + " " : "Attempts ");
+    const info = el("button", "info-btn", "i"); info.type = "button"; info.setAttribute("aria-label", "What counts as an attempt?"); info.setAttribute("aria-expanded", "false");
+    const infoNote = el("p", "note", "An attempt is each time you go through a whole module or a whole chunk. Rounds are added as you finish them"); infoNote.hidden = true;
+    info.addEventListener("click", () => { infoNote.hidden = !infoNote.hidden; info.setAttribute("aria-expanded", String(!infoNote.hidden)); });
+    ah.appendChild(info); sec.append(ah, infoNote);
     if (!log.length) sec.appendChild(el("p", "note", "No attempts recorded yet. Attempts are recorded from 30 November 2026, so anything before then shows only as your current progress"));
     log.forEach((a, i) => {
       const d = el("details", "attempt"); if (i === log.length - 1) d.open = true;

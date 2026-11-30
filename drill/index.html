@@ -300,6 +300,8 @@ td.typed { color: var(--muted); font-style: italic; }
 .seg { display: flex; flex-wrap: wrap; gap: 8px; }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
 .seg label { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-weight: 600; font-size: 15px; color: var(--ink); background: var(--surface); }
+.voice-seg label { display: flex; flex-direction: column; align-items: center; line-height: 1.2; border-radius: 14px; }
+.voice-seg label small { font-size: 12px; font-weight: 500; opacity: .75; }
 .seg input:checked + label { background: var(--cobalt); border-color: var(--cobalt); color: var(--on-cobalt); }
 .seg input:focus-visible + label { outline: 3px solid var(--cobalt); outline-offset: 2px; }
 .seg input:disabled + label { opacity: .45; cursor: default; }
@@ -602,12 +604,12 @@ footer .zh { font-family: var(--font-zh); }
 
     <fieldset>
       <legend>Voice</legend>
-      <div class="seg">
-        <input type="radio" name="voice" id="vo-xiaomei" value="xiaomei"><label for="vo-xiaomei">小雨 Xiǎo Yǔ</label>
-        <input type="radio" name="voice" id="vo-xiaoming" value="xiaoming"><label for="vo-xiaoming">阿杰 Ā Jié</label>
-        <input type="radio" name="voice" id="vo-wang" value="wang"><label for="vo-wang">玉兰 Yùlán</label>
-        <input type="radio" name="voice" id="vo-li" value="li"><label for="vo-li">浩然 Hàorán</label>
-        <input type="radio" name="voice" id="vo-mix" value="mix"><label for="vo-mix">Mix them</label>
+      <div class="seg voice-seg">
+        <input type="radio" name="voice" id="vo-xiaomei" value="xiaomei"><label for="vo-xiaomei">小雨 Xiǎo Yǔ<small>Young woman</small></label>
+        <input type="radio" name="voice" id="vo-xiaoming" value="xiaoming"><label for="vo-xiaoming">阿杰 Ā Jié<small>Young man</small></label>
+        <input type="radio" name="voice" id="vo-wang" value="wang"><label for="vo-wang">玉兰 Yùlán<small>Older woman</small></label>
+        <input type="radio" name="voice" id="vo-li" value="li"><label for="vo-li">浩然 Hàorán<small>Older man</small></label>
+        <input type="radio" name="voice" id="vo-mix" value="mix"><label for="vo-mix">Mix them<small>A different voice each time</small></label>
       </div>
       <div class="seg" aria-label="Speed">
         <input type="radio" name="speed" id="sp-normal" value="normal"><label for="sp-normal">Normal speed</label>
@@ -790,10 +792,14 @@ const DEFAULTS = { dir: "ce", pinyin: "quiz", script: "simp", answer: "type", vo
 let settings = Object.assign({}, DEFAULTS, readJSON(SET_KEY, {}));
 /* Recorded voices (Google Chirp 3 HD), saved in drill/voice/<folder>/. Folder names are fixed; change only zh and py to rename */
 const VOICES = {
-  xiaomei:  { zh: "小雨", py: "Xiǎo Yǔ", male: false },     // young female (Leda)
-  xiaoming: { zh: "阿杰", py: "Ā Jié", male: true },        // young male (Achird)
-  wang:     { zh: "玉兰", py: "Yùlán", male: false },      // older female (Gacrux)
-  li:       { zh: "浩然", py: "Hàorán", male: true }      // older male (Algenib)
+  xiaomei:  { zh: "小雨", py: "Xiǎo Yǔ", male: false,
+    hi: ["你好，我叫小雨。我来帮你学中文！", "Nǐ hǎo, wǒ jiào Xiǎo Yǔ. Wǒ lái bāng nǐ xué Zhōngwén!", "Hello, I'm Xiǎo Yǔ. Let me help you learn Chinese !"] },   // young female (Leda)
+  xiaoming: { zh: "阿杰", py: "Ā Jié", male: true,
+    hi: ["你好，我叫阿杰。我们一起学中文吧！", "Nǐ hǎo, wǒ jiào Ā Jié. Wǒmen yìqǐ xué Zhōngwén ba!", "Hello, I'm Ā Jié. Let's learn Chinese together !"] },   // young male (Achird)
+  wang:     { zh: "玉兰", py: "Yùlán", male: false,
+    hi: ["你好，我叫玉兰。慢慢来，你一定能学好中文。", "Nǐ hǎo, wǒ jiào Yùlán. Mànmàn lái, nǐ yídìng néng xuéhǎo Zhōngwén.", "Hello, I'm Yùlán. Take your time, you'll learn Chinese well"] },      // older female (Gacrux)
+  li:       { zh: "浩然", py: "Hàorán", male: true,
+    hi: ["你好，我叫浩然。学中文，贵在坚持。", "Nǐ hǎo, wǒ jiào Hàorán. Xué Zhōngwén, guì zài jiānchí.", "Hello, I'm Hàorán. With Chinese, what counts is keeping at it"] }  // older male (Algenib)
 };
 function fixVoice() {
   if (settings.voice === "female") settings.voice = "xiaomei";
@@ -2578,6 +2584,14 @@ function syncSettings() {
   vs.textContent = "";
   updateResetZone();
 }
+/* Choosing a voice: they introduce themselves */
+document.querySelectorAll('#dlg-settings input[name="voice"]').forEach(i => i.addEventListener("change", () => {
+  settings.voice = i.value; saveSettings();   // before speaking, so it's the new voice we hear
+  const v = VOICES[i.value], st = $("voice-status");
+  if (!v) { setTimeout(() => { st.textContent = "You'll hear all four, a different one each time"; }, 0); return; }
+  st.classList.remove("warn"); st.textContent = "";
+  speak(v.hi[0], () => { st.textContent = v.zh + " " + v.py + ": " + v.hi[0] + " " + v.hi[1] + " · " + v.hi[2]; });
+}));
 document.querySelectorAll('#dlg-settings .seg input[type="radio"]').forEach(i => i.addEventListener("change", () => {
   settings[i.name] = i.value; saveSettings(); applyScript(); settingsChanged = true; syncSettings();
 }));
