@@ -20,13 +20,13 @@
 if (window.top === window.self) document.getElementById("framed").remove(); else window.top.location = window.self.location.href;
 </script>
 <script>
-/* A sign-in link from the email carries a one-time token. Take it out of the address bar straight away,
-   so it isn't left in history or shared by accident. It's used when you press the button. */
+/* The button in a welcome or reset email carries a one-time token. Take it out of the address bar straight away,
+   so it isn't left in history or shared by accident. It's used when you press the button on this page. */
 window.BJ_LINK = null;
 (function () {
   try {
     var q = new URLSearchParams(location.search), t = q.get("token_hash");
-    if (t) { window.BJ_LINK = t; history.replaceState(null, "", location.pathname); }
+    if (t) { window.BJ_LINK = { hash: t, type: q.get("type") === "recovery" ? "recovery" : "email" }; history.replaceState(null, "", location.pathname); }
   } catch (e) {}
 })();
 </script>
@@ -39,7 +39,15 @@ window.BJ_LINK = null;
 .btn[disabled] { opacity: .6; cursor: default; }
 .linkish { font: inherit; background: none; border: 0; padding: 0; color: var(--jade); text-decoration: underline; cursor: pointer; }
 .linkish:focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; }
-.contact-form input.code-in { font-size: 26px; letter-spacing: .3em; max-width: 13ch; }
+.contact-form input[type="password"] {
+  font: inherit; font-size: 17px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--ink); width: 100%;
+}
+.pw { position: relative; }
+.pw input { padding-right: 70px !important; }
+.pw .show { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: inherit; font-size: 14px; font-weight: 600;
+  background: none; border: 0; color: var(--jade); cursor: pointer; padding: 6px; }
+.form-hint { font-size: 14px; color: var(--muted); margin: -2px 0 0; }
 .confirm { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 8px; border: 1px solid #b2362e; }
 .card strong { color: var(--ink); }
 @media (prefers-color-scheme: dark) {
@@ -74,40 +82,79 @@ window.BJ_LINK = null;
     <p id="wait-msg">One moment…</p>
   </section>
 
-  <!-- Arrived from the link in the email -->
+  <!-- Arrived from the button in a welcome or reset email -->
   <section class="card" id="acct-link" hidden aria-labelledby="link-h">
-    <h2 id="link-h">Finish signing in</h2>
-    <p>Press the button to sign in on this device.</p>
-    <div class="row"><button class="btn" id="link-go" type="button">Sign in</button></div>
+    <h2 id="link-h">Confirm your email</h2>
+    <p id="link-p">Press the button to confirm your email and sign in on this device.</p>
+    <div class="row"><button class="btn" id="link-go" type="button">Confirm and sign in</button></div>
     <p class="form-status" id="link-msg" role="status" aria-live="polite"></p>
-    <p class="fine" id="link-new" hidden><button class="linkish" id="link-restart" type="button">Ask for a new email</button></p>
+    <p class="fine" id="link-new" hidden><button class="linkish" id="link-restart" type="button">Go to sign in</button></p>
   </section>
 
-  <!-- Step 1: your email -->
-  <section class="card" id="acct-email" hidden aria-labelledby="email-h">
-    <h2 id="email-h">Sign in or create an account</h2>
-    <p>No password needed. We'll email you a code.</p>
-    <form class="contact-form" id="email-form" novalidate>
-      <label for="email-in">Email</label>
-      <input id="email-in" name="email" type="email" required autocomplete="email" maxlength="200" spellcheck="false">
-      <button class="btn" id="email-send" type="submit">Email me a code</button>
-      <p class="form-status" id="email-msg" role="status" aria-live="polite"></p>
+  <!-- Sign in -->
+  <section class="card" id="acct-signin" hidden aria-labelledby="signin-h">
+    <h2 id="signin-h">Sign in</h2>
+    <form class="contact-form" id="signin-form" novalidate>
+      <label for="si-email">Email</label>
+      <input id="si-email" name="email" type="email" required autocomplete="username" maxlength="200" spellcheck="false">
+      <label for="si-pw">Password</label>
+      <div class="pw"><input id="si-pw" name="password" type="password" required autocomplete="current-password" maxlength="72"><button class="show" type="button" aria-controls="si-pw">Show</button></div>
+      <button class="btn" id="si-go" type="submit">Sign in</button>
+      <p class="form-status" id="si-msg" role="status" aria-live="polite"></p>
     </form>
-    <p class="fine">We only keep your email address and your Word Driller progress. Under 13? Ask a parent or teacher first. <a href="privacy">How we look after your data</a></p>
+    <p class="fine"><button class="linkish" id="to-forgot" type="button">Forgot your password?</button></p>
+    <p class="fine" id="si-resend" hidden><button class="linkish" id="si-resend-btn" type="button">Send the welcome email again</button></p>
+    <p>New here? <button class="linkish" id="to-signup" type="button">Create an account</button></p>
   </section>
 
-  <!-- Step 2: the code from the email -->
-  <section class="card" id="acct-code" hidden aria-labelledby="code-h">
-    <h2 id="code-h">Check your email</h2>
-    <p>We sent a code to <strong id="code-email"></strong>. Type it here, or tap the button in the email.</p>
-    <form class="contact-form" id="code-form" novalidate>
-      <label for="code-in">Code</label>
-      <input id="code-in" class="code-in" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" spellcheck="false">
-      <button class="btn" id="code-go" type="submit">Sign in</button>
-      <p class="form-status" id="code-msg" role="status" aria-live="polite"></p>
+  <!-- Create an account -->
+  <section class="card" id="acct-signup" hidden aria-labelledby="signup-h">
+    <h2 id="signup-h">Create an account</h2>
+    <form class="contact-form" id="signup-form" novalidate>
+      <label for="su-email">Email</label>
+      <input id="su-email" name="email" type="email" required autocomplete="email" maxlength="200" spellcheck="false">
+      <label for="su-pw">Choose a password</label>
+      <div class="pw"><input id="su-pw" name="new-password" type="password" required autocomplete="new-password" minlength="8" maxlength="72"><button class="show" type="button" aria-controls="su-pw">Show</button></div>
+      <p class="form-hint">At least 8 characters, with letters and numbers.</p>
+      <button class="btn" id="su-go" type="submit">Create account</button>
+      <p class="form-status" id="su-msg" role="status" aria-live="polite"></p>
     </form>
-    <p class="fine">Using the Word Driller app? Type the code here rather than tapping the button, so the app is the one that signs in.</p>
-    <p class="fine">Nothing after a minute? Check your spam folder, or <button class="linkish" id="code-back" type="button">send it again or use another email</button>.</p>
+    <p class="fine">We keep your email address, your password (scrambled, so nobody can read it) and your Word Driller progress. Under 13? Ask a parent or teacher first. <a href="privacy">How we look after your data</a></p>
+    <p>Already have an account? <button class="linkish" id="to-signin" type="button">Sign in</button></p>
+  </section>
+
+  <!-- After creating an account -->
+  <section class="card" id="acct-check" hidden aria-labelledby="check-h">
+    <h2 id="check-h">Check your email</h2>
+    <p>We've sent a welcome email to <strong id="check-email"></strong>. Press the button in it to confirm your address, then sign in with your password on any device.</p>
+    <div class="row"><button class="btn ghost" id="check-done" type="button">I've confirmed it, sign in</button></div>
+    <p class="fine">Nothing after a few minutes? Check your spam folder, or <button class="linkish" id="check-resend" type="button">send it again</button>. Already have an account with this email? <button class="linkish" id="check-signin" type="button">Sign in</button> instead.</p>
+    <p class="form-status" id="check-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- Forgot password -->
+  <section class="card" id="acct-forgot" hidden aria-labelledby="forgot-h">
+    <h2 id="forgot-h">Reset your password</h2>
+    <p>Enter your email and we'll send you a link to choose a new password.</p>
+    <form class="contact-form" id="forgot-form" novalidate>
+      <label for="fp-email">Email</label>
+      <input id="fp-email" name="email" type="email" required autocomplete="email" maxlength="200" spellcheck="false">
+      <button class="btn" id="fp-go" type="submit">Send reset link</button>
+      <p class="form-status" id="fp-msg" role="status" aria-live="polite"></p>
+    </form>
+    <p><button class="linkish" id="fp-back" type="button">Back to sign in</button></p>
+  </section>
+
+  <!-- Choose a new password (from the reset email) -->
+  <section class="card" id="acct-newpw" hidden aria-labelledby="newpw-h">
+    <h2 id="newpw-h">Choose a new password</h2>
+    <form class="contact-form" id="newpw-form" novalidate>
+      <label for="np-pw">New password</label>
+      <div class="pw"><input id="np-pw" name="new-password" type="password" required autocomplete="new-password" minlength="8" maxlength="72"><button class="show" type="button" aria-controls="np-pw">Show</button></div>
+      <p class="form-hint">At least 8 characters, with letters and numbers.</p>
+      <button class="btn" id="np-go" type="submit">Save password</button>
+      <p class="form-status" id="np-msg" role="status" aria-live="polite"></p>
+    </form>
   </section>
 
   <!-- After signing in, if this device already had progress -->
@@ -133,6 +180,17 @@ window.BJ_LINK = null;
     <p class="fine">Signing out takes your progress off this device. It stays safe in your account for next time.</p>
   </section>
 
+  <section class="card" id="acct-pw" hidden aria-labelledby="pw-h">
+    <h2 id="pw-h">Change your password</h2>
+    <form class="contact-form" id="chpw-form" novalidate>
+      <label for="cp-pw">New password</label>
+      <div class="pw"><input id="cp-pw" name="new-password" type="password" required autocomplete="new-password" minlength="8" maxlength="72"><button class="show" type="button" aria-controls="cp-pw">Show</button></div>
+      <p class="form-hint">At least 8 characters, with letters and numbers.</p>
+      <button class="btn ghost" id="cp-go" type="submit">Change password</button>
+      <p class="form-status" id="cp-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
   <section class="card" id="acct-data" hidden aria-labelledby="data-h">
     <h2 id="data-h">Your data</h2>
     <p>Download a copy of everything we keep about you, or delete your account.</p>
@@ -141,7 +199,7 @@ window.BJ_LINK = null;
       <button class="btn danger" id="data-del" type="button">Delete my account</button>
     </div>
     <div class="confirm" id="del-confirm" hidden>
-      <p><strong>Delete your account?</strong> This deletes your email address and saved progress for good, from our servers and from this device. It can't be undone.</p>
+      <p><strong>Delete your account?</strong> This deletes your email address, password and saved progress for good, from our servers and from this device. It can't be undone.</p>
       <div class="row">
         <button class="btn danger solid" id="del-yes" type="button">Yes, delete it</button>
         <button class="btn ghost" id="del-cancel" type="button">Keep my account</button>
@@ -158,10 +216,12 @@ window.BJ_LINK = null;
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
-  const CARDS = ["acct-wait", "acct-link", "acct-email", "acct-code", "acct-merge", "acct-in", "acct-data"];
-  const show = (...ids) => CARDS.forEach(c => { $(c).hidden = !ids.includes(c); });
+  const CARDS = ["acct-wait", "acct-link", "acct-signin", "acct-signup", "acct-check", "acct-forgot", "acct-newpw", "acct-merge", "acct-in", "acct-pw", "acct-data"];
+  const show = (...ids) => { CARDS.forEach(c => { $(c).hidden = !ids.includes(c); }); window.scrollTo(0, 0); };
   const say = (el, text, kind) => { el.textContent = text || ""; el.className = "form-status" + (kind ? " " + kind : ""); };
   const busy = (btn, on, label) => { btn.disabled = on; if (label) btn.textContent = label; };
+  const looksLikeEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+  const goodPassword = (p) => p.length >= 8 && /[a-z]/i.test(p) && /\d/.test(p);
   const S = window.BJSync;
 
   if (!S) {   // account.js didn't load, most likely no internet
@@ -169,6 +229,13 @@ window.BJ_LINK = null;
     $("wait-msg").textContent = "The sign-in page didn't load. Check your internet and refresh the page.";
     return;
   }
+
+  /* Show or hide what's typed in a password box */
+  document.querySelectorAll(".pw .show").forEach(b => b.addEventListener("click", () => {
+    const input = $(b.getAttribute("aria-controls")), hidden = input.type === "password";
+    input.type = hidden ? "text" : "password";
+    b.textContent = hidden ? "Hide" : "Show";
+  }));
 
   /* ---- the status line once you're signed in ---- */
   const STATUS = {
@@ -187,19 +254,25 @@ window.BJ_LINK = null;
   function showSignedIn() {
     const u = S.storedUser();
     if (u && u.email) $("in-email").textContent = u.email;
-    show("acct-in", "acct-data");
+    say($("cp-msg"), "");
+    show("acct-in", "acct-pw", "acct-data");
   }
-  function showEmail(prefill, note, kind) {
-    show("acct-email");
-    if (prefill) $("email-in").value = prefill;
-    say($("email-msg"), note || "", kind);
+  function showSignIn(email, note, kind) {
+    show("acct-signin");
+    if (email) $("si-email").value = email;
+    $("si-pw").value = "";
+    $("si-resend").hidden = true;
+    say($("si-msg"), note || "", kind);
   }
-  function showCode(email) {
-    $("code-email").textContent = email;
-    $("code-in").value = "";
-    say($("code-msg"), "");
-    show("acct-code");
-    setTimeout(() => $("code-in").focus(), 50);
+  function showSignUp() {
+    show("acct-signup");
+    if (!$("su-email").value && $("si-email").value) $("su-email").value = $("si-email").value;
+    say($("su-msg"), "");
+  }
+  function showCheck(email) {
+    $("check-email").textContent = email;
+    say($("check-msg"), "");
+    show("acct-check");
   }
   /* Asked only if this device had progress before signing in */
   function askAdd() {
@@ -216,39 +289,83 @@ window.BJ_LINK = null;
     showSignedIn();
   }
 
-  /* ---- step 1: email ---- */
-  $("email-form").addEventListener("submit", async (e) => {
+  $("to-signup").addEventListener("click", showSignUp);
+  $("to-signin").addEventListener("click", () => showSignIn($("su-email").value.trim()));
+  $("check-signin").addEventListener("click", () => { S.clearPending(); showSignIn($("check-email").textContent); });
+  $("check-done").addEventListener("click", () => { S.clearPending(); showSignIn($("check-email").textContent); });
+  $("to-forgot").addEventListener("click", () => { show("acct-forgot"); $("fp-email").value = $("si-email").value.trim(); say($("fp-msg"), ""); });
+  $("fp-back").addEventListener("click", () => showSignIn($("fp-email").value.trim()));
+
+  /* ---- sign in ---- */
+  $("signin-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const email = $("email-in").value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say($("email-msg"), "That email address doesn't look right. Check it and try again.", "bad");
-    busy($("email-send"), true, "Sending…");
-    say($("email-msg"), "");
-    try { await S.sendCode(email); showCode(email); }
-    catch (err) { say($("email-msg"), S.describeError(err), "bad"); }
-    finally { busy($("email-send"), false, "Email me a code"); }
+    const email = $("si-email").value.trim(), pw = $("si-pw").value;
+    if (!looksLikeEmail(email)) return say($("si-msg"), "That email address doesn't look right. Check it and try again.", "bad");
+    if (!pw) return say($("si-msg"), "Type your password.", "bad");
+    busy($("si-go"), true, "Signing in…");
+    say($("si-msg"), "");
+    $("si-resend").hidden = true;
+    try { await finish(await S.signIn(email, pw)); }
+    catch (err) {
+      show("acct-signin");
+      say($("si-msg"), S.describeError(err), "bad");
+      if (err && (err.code === "email_not_confirmed" || /not confirmed/i.test(err.message || ""))) $("si-resend").hidden = false;
+    }
+    finally { busy($("si-go"), false, "Sign in"); }
+  });
+  $("si-resend-btn").addEventListener("click", async () => {
+    try { await S.resendWelcome($("si-email").value.trim()); showCheck($("si-email").value.trim()); }
+    catch (err) { say($("si-msg"), S.describeError(err), "bad"); }
   });
 
-  /* ---- step 2: code ---- */
-  $("code-form").addEventListener("submit", async (e) => {
+  /* ---- create an account ---- */
+  $("signup-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const code = $("code-in").value.replace(/\D/g, "");
-    if (code.length < 6) return say($("code-msg"), "Type the code from the email. It's all numbers.", "bad");
-    busy($("code-go"), true, "Checking…");
-    say($("code-msg"), "");
-    try { await finish(await S.verifyCode($("code-email").textContent, code)); }
-    catch (err) { show("acct-code"); say($("code-msg"), S.describeError(err), "bad"); }
-    finally { busy($("code-go"), false, "Sign in"); }
+    const email = $("su-email").value.trim(), pw = $("su-pw").value;
+    if (!looksLikeEmail(email)) return say($("su-msg"), "That email address doesn't look right. Check it and try again.", "bad");
+    if (!goodPassword(pw)) return say($("su-msg"), "Please choose a stronger password: at least 8 characters, with letters and numbers.", "bad");
+    busy($("su-go"), true, "Creating your account…");
+    say($("su-msg"), "");
+    try {
+      const r = await S.signUp(email, pw);
+      if (r.session && r.user) await finish(r.user);   // only if email confirmation is switched off
+      else showCheck(email);
+    } catch (err) { say($("su-msg"), S.describeError(err), "bad"); }
+    finally { busy($("su-go"), false, "Create account"); }
   });
-  $("code-back").addEventListener("click", () => { S.clearPending(); showEmail($("code-email").textContent); });
+  $("check-resend").addEventListener("click", async () => {
+    say($("check-msg"), "");
+    try { await S.resendWelcome($("check-email").textContent); say($("check-msg"), "Sent again. It can take a minute or two.", "ok"); }
+    catch (err) { say($("check-msg"), S.describeError(err), "bad"); }
+  });
 
-  /* ---- arrived from the link in the email ---- */
+  /* ---- forgot password ---- */
+  $("forgot-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("fp-email").value.trim();
+    if (!looksLikeEmail(email)) return say($("fp-msg"), "That email address doesn't look right. Check it and try again.", "bad");
+    busy($("fp-go"), true, "Sending…");
+    try { await S.sendReset(email); say($("fp-msg"), "If there's an account for that email, a reset link is on its way. Check your spam folder too.", "ok"); }
+    catch (err) { say($("fp-msg"), S.describeError(err), "bad"); }
+    finally { busy($("fp-go"), false, "Send reset link"); }
+  });
+
+  /* ---- arrived from the button in an email ---- */
+  const LINK = window.BJ_LINK;
+  if (LINK && LINK.type === "recovery") {
+    $("link-h").textContent = "Reset your password";
+    $("link-p").textContent = "Press the button to choose a new password.";
+    $("link-go").textContent = "Choose a new password";
+  }
   $("link-go").addEventListener("click", async () => {
-    busy($("link-go"), true, "Signing in…");
+    busy($("link-go"), true, "One moment…");
     say($("link-msg"), "");
     try {
       if (S.hasSession()) await S.init();   // save anything waiting for whoever was signed in here first
-      await finish(await S.verifyLink(window.BJ_LINK));
+      const u = await S.verifyLink(LINK.hash, LINK.type);
       window.BJ_LINK = null;
+      if (LINK.type === "recovery") { show("acct-newpw"); $("np-pw").focus(); $("newpw-form").dataset.user = JSON.stringify({ id: u.id, email: u.email }); }
+      else await finish(u);
     } catch (err) {
       show("acct-link");
       say($("link-msg"), S.describeError(err), "bad");
@@ -256,12 +373,32 @@ window.BJ_LINK = null;
       $("link-new").hidden = false;
     }
   });
-  $("link-restart").addEventListener("click", () => { window.BJ_LINK = null; showEmail(); });
+  $("link-restart").addEventListener("click", () => { window.BJ_LINK = null; showSignIn(); });
+
+  /* ---- new password, from the reset email ---- */
+  $("newpw-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pw = $("np-pw").value;
+    if (!goodPassword(pw)) return say($("np-msg"), "Please choose a stronger password: at least 8 characters, with letters and numbers.", "bad");
+    busy($("np-go"), true, "Saving…");
+    try { await S.setPassword(pw); await finish(JSON.parse($("newpw-form").dataset.user)); say($("in-status"), "Password changed. You're signed in.", "ok"); }
+    catch (err) { show("acct-newpw"); say($("np-msg"), S.describeError(err), "bad"); }
+    finally { busy($("np-go"), false, "Save password"); }
+  });
 
   /* ---- signed in ---- */
+  $("chpw-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pw = $("cp-pw").value;
+    if (!goodPassword(pw)) return say($("cp-msg"), "Please choose a stronger password: at least 8 characters, with letters and numbers.", "bad");
+    busy($("cp-go"), true, "Saving…");
+    try { await S.setPassword(pw); $("cp-pw").value = ""; say($("cp-msg"), "Password changed.", "ok"); }
+    catch (err) { say($("cp-msg"), S.describeError(err), "bad"); }
+    finally { busy($("cp-go"), false, "Change password"); }
+  });
   $("sign-out").addEventListener("click", async () => {
     busy($("sign-out"), true, "Signing out…");
-    try { await S.signOut(); showEmail("", "You're signed out. Your progress is safe in your account.", "ok"); }
+    try { await S.signOut(); showSignIn("", "You're signed out. Your progress is safe in your account.", "ok"); }
     catch (err) { say($("in-status"), S.describeError(err), "bad"); }
     finally { busy($("sign-out"), false, "Sign out"); }
   });
@@ -286,20 +423,22 @@ window.BJ_LINK = null;
     try {
       await S.deleteAccount();
       $("del-confirm").hidden = true; $("data-del").hidden = false;
-      showEmail("", "Your account and saved progress have been deleted.", "ok");
+      showSignIn("", "Your account and saved progress have been deleted.", "ok");
     } catch (err) { say($("data-msg"), S.describeError(err), "bad"); }
     finally { busy($("del-yes"), false, "Yes, delete it"); }
   });
 
   /* ---- start ---- */
   (async function boot() {
-    if (window.BJ_LINK) return show("acct-link");
+    if (LINK) return show("acct-link");
     if (S.hasSession()) {
       show("acct-wait");
       if (await S.init()) return showSignedIn();
     }
     const pending = S.pendingEmail();
-    if (pending) showCode(pending); else showEmail();
+    if (pending) showCheck(pending);
+    else if (new URLSearchParams(location.search).get("new") === "1") showSignUp();
+    else showSignIn();
   })();
 })();
 </script>

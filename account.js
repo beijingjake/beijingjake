@@ -421,31 +421,53 @@
   }
 
   /* ---------- signing in, out and deleting (used by the account page) ---------- */
+  /* The address waiting to be confirmed, so "check your email" survives a page reload */
   function pendingEmail() {
     const p = readJSON(PENDING_KEY, null);
     return p && p.email && Date.now() - (p.at || 0) < 3600000 ? p.email : "";
   }
-  async function sendCode(email) {
+  const userOf = (data) => data && (data.user || (data.session && data.session.user));
+  /* New account: Supabase sends the welcome email, which has the button to confirm the address */
+  async function signUp(email, password) {
     await loadClient();
-    const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+    const { data, error } = await client.auth.signUp({ email, password });
+    if (error) throw error;
+    store.set(PENDING_KEY, JSON.stringify({ email, at: Date.now() }));
+    // Supabase answers the same way when the address already has an account, so nobody can test which emails are signed up
+    return { session: !!(data && data.session), user: userOf(data) };
+  }
+  async function signIn(email, password) {
+    await loadClient();
+    const { data, error } = await client.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    store.del(PENDING_KEY);
+    return userOf(data);
+  }
+  async function resendWelcome(email) {
+    await loadClient();
+    const { error } = await client.auth.resend({ type: "signup", email });
     if (error) throw error;
     store.set(PENDING_KEY, JSON.stringify({ email, at: Date.now() }));
   }
-  async function verifyCode(email, token) {
+  async function sendReset(email) {
     await loadClient();
-    const { data, error } = await client.auth.verifyOtp({ email, token, type: "email" });
+    const { error } = await client.auth.resetPasswordForEmail(email);
+    if (error) throw error;
+  }
+  /* The button in the welcome email (type "email") or the reset email (type "recovery") */
+  async function verifyLink(tokenHash, type) {
+    await loadClient();
+    const { data, error } = await client.auth.verifyOtp({ token_hash: tokenHash, type: type === "recovery" ? "recovery" : "email" });
     if (error) throw error;
     store.del(PENDING_KEY);
-    return data && (data.user || (data.session && data.session.user));
+    return userOf(data);
   }
-  async function verifyLink(tokenHash) {
+  async function setPassword(password) {
     await loadClient();
-    const { data, error } = await client.auth.verifyOtp({ token_hash: tokenHash, type: "email" });
+    const { error } = await client.auth.updateUser({ password });
     if (error) throw error;
-    store.del(PENDING_KEY);
-    return data && (data.user || (data.session && data.session.user));
   }
-  /* After a code or link works. askAdd() is asked only when this device has progress from before signing in. */
+  /* After signing in or confirming. askAdd() is asked only when this device has progress from before signing in. */
   async function afterSignIn(u, askAdd) {
     user = { id: u.id, email: u.email || "" };
     if (meta.user && meta.user !== user.id) clearLocal();
@@ -497,8 +519,12 @@
     const code = String((e && e.code) || ""), msg = String((e && e.message) || ""), st = e && e.status;
     const wait = msg.match(/after (\d+) seconds?/i);
     if (wait) return "Please wait " + wait[1] + " seconds, then ask for another email.";
-    if (code === "over_email_send_rate_limit" || st === 429 || /rate limit/i.test(msg)) return "Too many sign-in emails just now. Please try again in a few minutes.";
-    if (code === "otp_expired" || /expired|invalid.*(otp|token)|token.*invalid/i.test(msg)) return "That code or link isn't right, or it has run out. Check it, or ask for a new email.";
+    if (code === "invalid_credentials" || /invalid login credentials/i.test(msg)) return "That email and password don't match. Check them, or reset your password.";
+    if (code === "email_not_confirmed" || /email not confirmed/i.test(msg)) return "Please confirm your email first. Use the button in the welcome email, or send it again.";
+    if (code === "same_password" || /different from the old/i.test(msg)) return "That's the password you already have. Choose a new one.";
+    if (code === "weak_password" || /password should|password is too weak|at least \d+ characters/i.test(msg)) return "Please choose a stronger password: at least 8 characters, with letters and numbers.";
+    if (code === "over_email_send_rate_limit" || st === 429 || /rate limit/i.test(msg)) return "Too many tries just now. Please wait a few minutes and try again.";
+    if (code === "otp_expired" || /expired|invalid.*(otp|token)|token.*invalid/i.test(msg)) return "That link has run out or was already used. Ask for a new email.";
     if (code === "email_address_invalid" || /email.*invalid|invalid.*email|validate email/i.test(msg)) return "That email address doesn't look right. Check it and try again.";
     if (code === "email_address_not_authorized" || /not authori[sz]ed/i.test(msg)) return "Sign-in emails aren't switched on yet. Please try again soon.";
     if (code === "signup_disabled" || /signups? not allowed/i.test(msg)) return "New accounts are switched off right now.";
@@ -520,7 +546,7 @@
     };
     on((s) => {
       const signedIn = s.state !== "out";
-      const note = signedIn ? "Signed in as " + (s.email || "you") + "." : "Sign in with your email to keep your progress on all your devices. It's optional.";
+      const note = signedIn ? "Signed in as " + (s.email || "you") + "." : "Sign in or create an account to keep your progress on all your devices. It's optional.";
       const [text, cls] = signedIn ? (STATUS[s.state] || ["", ""]) : ["", ""];
       const fill = (scope, noteId, statusId, btnId) => {
         scope.hidden = false;
@@ -538,7 +564,7 @@
   window.BJSync = {
     touch, reset, start, on, init, sync, push,
     status: () => status, hasSession, storedUser, pendingEmail, clearPending: () => store.del(PENDING_KEY),
-    sendCode, verifyCode, verifyLink, afterSignIn, signOut, deleteAccount, exportData, describeError,
+    signUp, signIn, resendWelcome, sendReset, verifyLink, setPassword, afterSignIn, signOut, deleteAccount, exportData, describeError,
     _test: { mergeModule, localEntries, canon, meta: () => meta, readLocal }
   };
 })();
