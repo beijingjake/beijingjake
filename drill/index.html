@@ -600,8 +600,11 @@ footer .zh { font-family: var(--font-zh); }
     <fieldset>
       <legend>Voice</legend>
       <div class="seg">
-        <input type="radio" name="voice" id="vo-female" value="female"><label for="vo-female">Female</label>
-        <input type="radio" name="voice" id="vo-male" value="male"><label for="vo-male">Male</label>
+        <input type="radio" name="voice" id="vo-xiaomei" value="xiaomei"><label for="vo-xiaomei">小美 Xiǎo Měi</label>
+        <input type="radio" name="voice" id="vo-xiaoming" value="xiaoming"><label for="vo-xiaoming">小明 Xiǎo Míng</label>
+        <input type="radio" name="voice" id="vo-wang" value="wang"><label for="vo-wang">王阿姨 Wáng āyí</label>
+        <input type="radio" name="voice" id="vo-li" value="li"><label for="vo-li">李老师 Lǐ lǎoshī</label>
+        <input type="radio" name="voice" id="vo-mix" value="mix"><label for="vo-mix">Mix them</label>
       </div>
       <div class="seg" aria-label="Speed">
         <input type="radio" name="speed" id="sp-normal" value="normal"><label for="sp-normal">Normal speed</label>
@@ -711,7 +714,7 @@ footer .zh { font-family: var(--font-zh); }
     </div>
     <div class="faq">
       <h3>No sound?</h3>
-      <p>Check your volume and that your phone isn't on silent. The voices come from your device, so if it has no male Chinese voice you'll hear its default</p>
+      <p>Check your volume and that your phone isn't on silent. The voices are recordings, so they sound the same on every device. If one won't load, you'll hear your device's own Chinese voice instead</p>
     </div>
     <div class="faq">
       <h3>Keep it as an app</h3>
@@ -778,8 +781,21 @@ function saveBlob(blob, name) {
 const SET_KEY = "bj-tester-settings", PROG_KEY = "bj-tester-progress";
 function readJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
 function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-const DEFAULTS = { dir: "ce", pinyin: "quiz", script: "simp", answer: "type", voice: "female", speed: "normal", audio: true, extras: true, pick: "", size: "10", custom: 20, chunk: "10", music: true, musicVol: 0.6, sfx: true, sfxVol: 0.9 };
+const DEFAULTS = { dir: "ce", pinyin: "quiz", script: "simp", answer: "type", voice: "xiaomei", speed: "normal", audio: true, extras: true, pick: "", size: "10", custom: 20, chunk: "10", music: true, musicVol: 0.6, sfx: true, sfxVol: 0.9 };
 let settings = Object.assign({}, DEFAULTS, readJSON(SET_KEY, {}));
+/* Recorded voices (Google Chirp 3 HD), saved in drill/voice/<name>/ */
+const VOICES = {
+  xiaomei:  { zh: "小美", py: "Xiǎo Měi", male: false },   // young female (Leda)
+  xiaoming: { zh: "小明", py: "Xiǎo Míng", male: true },   // young male (Achird)
+  wang:     { zh: "王阿姨", py: "Wáng āyí", male: false }, // older female (Gacrux)
+  li:       { zh: "李老师", py: "Lǐ lǎoshī", male: true }  // older male (Algenib)
+};
+function fixVoice() {
+  if (settings.voice === "female") settings.voice = "xiaomei";
+  else if (settings.voice === "male") settings.voice = "xiaoming";
+  else if (!VOICES[settings.voice] && settings.voice !== "mix") settings.voice = "xiaomei";
+}
+fixVoice();
 let progress = readJSON(PROG_KEY, {});
 if (!progress || typeof progress !== "object" || Array.isArray(progress)) progress = {};
 const saveSettings = () => writeJSON(SET_KEY, settings);
@@ -1902,10 +1918,11 @@ function pickVoice() {
   if (all.length) voicesLoaded = true;
   const quality = (v) => /premium|enhanced|natural|neural|online/i.test(v.name) ? 1 : 0;
   const zh = all.filter(v => mandarinRank(v) > 0).sort((a, b) => (mandarinRank(b) - mandarinRank(a)) || (quality(b) - quality(a)));
-  const male = settings.voice === "male";
+  fixVoice();
+  const male = !!(VOICES[settings.voice] || {}).male;
   zhVoice = zh.find(v => male ? (MALE_RE.test(v.name) && !FEMALE_RE.test(v.name)) : FEMALE_RE.test(v.name)) || null;
   voiceNote = "";
-  if (!zhVoice && zh.length) { zhVoice = zh[0]; voiceNote = "Couldn't find a " + settings.voice + " Chinese voice on this device, so you'll hear its default"; }
+  if (!zhVoice && zh.length) { zhVoice = zh[0]; voiceNote = "Couldn't find a " + (male ? "male" : "female") + " Chinese voice on this device, so you'll hear its default"; }
   if (!zh.length && voicesLoaded) voiceNote = "This device has no Chinese voice installed. You can add one in its speech settings";
 }
 if (canSpeak) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
@@ -1920,21 +1937,60 @@ function noSoundHelp() {
   return msg;
 }
 let speakToken = 0;
+/* Same short file name the voice maker (tools/make_voices.py) gives each word: a cyrb53 hash */
+function voiceFile(text) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) { const ch = text.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+}
+let player = null;
+const voiceMiss = {}, voiceOff = {};   // a voice that keeps failing (not uploaded yet) is skipped for this visit
+function recordedVoice() {
+  fixVoice();
+  let v = settings.voice;
+  if (v === "mix") { const ok = Object.keys(VOICES).filter(k => !voiceOff[k]); v = ok[Math.floor(Math.random() * ok.length)]; }
+  return v && VOICES[v] && !voiceOff[v] ? v : null;
+}
 function speak(text, onStart, slow) {
-  if (!canSpeak) { audioMsg("This browser can't read text aloud. Try Chrome or Safari", true); return; }
   const token = ++speakToken;
+  try { if (canSpeak) window.speechSynthesis.cancel(); } catch (e) {}
+  const v = typeof Audio === "function" ? recordedVoice() : null;
+  if (!v) return deviceSpeak(text, onStart, slow, token);
+  if (!player) { player = new Audio(); player.preload = "auto"; }
+  const p = player, rate = slow || settings.speed === "slow" ? 0.7 : 1;
+  try { p.pause(); } catch (e) {}
+  let fell = false;
+  const fallback = () => {
+    if (fell || token !== speakToken) return;
+    fell = true; voiceMiss[v] = (voiceMiss[v] || 0) + 1; if (voiceMiss[v] >= 3) voiceOff[v] = true;
+    deviceSpeak(text, onStart, slow, token);
+  };
+  p.onerror = fallback;
+  p.onplaying = () => { if (token !== speakToken) return; voiceMiss[v] = 0; audioMsg(""); if (onStart) onStart(VOICES[v].zh + " " + VOICES[v].py); };
+  p.defaultPlaybackRate = rate;
+  try { p.preservesPitch = true; p.webkitPreservesPitch = true; } catch (e) {}
+  p.src = "voice/" + v + "/" + voiceFile(text) + ".mp3";
+  p.playbackRate = rate;
+  const pr = p.play();
+  if (pr && pr.catch) pr.catch(err => { if (!err || err.name !== "AbortError") fallback(); });
+}
+/* The device's own voice: used when a recording is missing or can't play */
+function deviceSpeak(text, onStart, slow, token) {
+  if (!canSpeak) { audioMsg("This browser can't read text aloud. Try Chrome or Safari", true); return; }
   const s = window.speechSynthesis;
   if (s.speaking || s.pending) s.cancel();
   try { s.resume(); } catch (e) {}
   const u = new SpeechSynthesisUtterance(text.replace(/[…\/]/g, "，"));
   u.lang = "zh-CN"; if (zhVoice) { u.voice = zhVoice; u.lang = zhVoice.lang; } u.rate = slow || settings.speed === "slow" ? 0.55 : 0.85;
   let started = false;
-  u.onstart = () => { started = true; if (token === speakToken) { audioMsg(""); if (onStart) onStart(); } };
+  u.onstart = () => { started = true; if (token === speakToken) { audioMsg(""); if (onStart) onStart(zhVoice ? zhVoice.name : "your device's default voice"); } };
   u.onerror = (ev) => { if (token === speakToken && ev.error !== "interrupted" && ev.error !== "canceled") audioMsg("The voice didn't play (" + ev.error + "). " + noSoundHelp(), true); };
   s.speak(u);
   setTimeout(() => { if (token === speakToken && !started && !s.speaking) audioMsg(noSoundHelp(), true); }, 2000);
 }
-function stopAudio() { speakToken++; if (canSpeak) { try { window.speechSynthesis.cancel(); } catch (e) {} } if (typeof stopFx === "function") stopFx(); }
+function stopAudio() { speakToken++; try { if (player) player.pause(); } catch (e) {} if (canSpeak) { try { window.speechSynthesis.cancel(); } catch (e) {} } if (typeof stopFx === "function") stopFx(); }
 
 
 /* ================= music and sound effects =================
@@ -2068,6 +2124,7 @@ armUnlock();
 /* Music and sound stop when you leave: switching apps, closing the browser or locking the phone. They carry on when you come back. */
 function quietAway() {
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  try { if (player) player.pause(); } catch (e) {}
   try { if (iosKeepAlive) iosKeepAlive.pause(); } catch (e) {}
   try { if (actx && actx.state === "running") actx.suspend(); } catch (e) {}
 }
@@ -2493,7 +2550,7 @@ function syncSettings() {
   $("py-note").hidden = ce;
   pickVoice();
   const vs = $("voice-status"); vs.classList.remove("warn");
-  vs.textContent = !canSpeak ? "This browser can't read text aloud" : voiceNote || (zhVoice ? "Using " + zhVoice.name : "");
+  vs.textContent = "";
   updateResetZone();
 }
 document.querySelectorAll('#dlg-settings .seg input[type="radio"]').forEach(i => i.addEventListener("change", () => {
@@ -2518,7 +2575,7 @@ $("sfx-vol").addEventListener("input", (e) => { settings.sfxVol = +e.target.valu
 ["music-vol", "sfx-vol"].forEach(id => $(id).addEventListener("change", () => saveSettings()));
 $("sfx-vol").addEventListener("change", () => { unlockAudio(); playFx("correct"); });
 $("test-sfx").addEventListener("click", () => { unlockAudio(); preloadFx(); loadSound(fxUrl("correct", SFX.correct[0])).then(() => playFx("correct")).catch(() => {}); });
-$("test-voice").addEventListener("click", () => { pickVoice(); $("voice-status").textContent = "Playing…"; speak("你好", () => { $("voice-status").textContent = "Playing " + (zhVoice ? zhVoice.name : "your device's default voice") + ". If you heard 你好 nǐ hǎo the sound works. " + (voiceNote || ""); }); });
+$("test-voice").addEventListener("click", () => { pickVoice(); $("voice-status").textContent = "Playing…"; speak("你好", (who) => { $("voice-status").textContent = "Playing " + who + ". If you heard 你好 nǐ hǎo the sound works"; }); });
 function openSettings() { settingsChanged = false; syncSettings(); openDlg($("dlg-settings")); }
 $("settings-open").addEventListener("click", openSettings);
 document.querySelectorAll('[data-open="settings"]').forEach(b => b.addEventListener("click", openSettings));
