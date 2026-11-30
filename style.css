@@ -191,3 +191,7 @@ nav.zone-nav a.home { background: var(--brand); color: var(--on-brand); }
   .services { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .card { padding: 28px 32px; }
 }
+
+/* home: the video links sit centred, with their heading lined up on the first button */
+.social-section { text-align: center; }
+.social-wrap { display: inline-block; text-align: left; }

@@ -86,8 +86,14 @@ window.BJ_LINK = null;
   <section class="card" id="acct-link" hidden aria-labelledby="link-h">
     <h2 id="link-h">Confirm your email</h2>
     <p id="link-p">Press the button to confirm your email and sign in on this device</p>
-    <div class="row"><button class="btn" id="link-go" type="button">Confirm and sign in</button></div>
+    <div class="row" id="link-row"><button class="btn" id="link-go" type="button">Confirm and sign in</button></div>
     <p class="form-status" id="link-msg" role="status" aria-live="polite"></p>
+    <form class="contact-form" id="relink-form" hidden novalidate>
+      <label for="rl-email">Your email</label>
+      <input id="rl-email" name="email" type="email" required autocomplete="email" maxlength="200" spellcheck="false">
+      <button class="btn" id="rl-go" type="submit">Email me a new link</button>
+      <p class="form-status" id="rl-msg" role="status" aria-live="polite"></p>
+    </form>
     <p class="fine" id="link-new" hidden><button class="linkish" id="link-restart" type="button">Go to sign in</button></p>
   </section>
 
@@ -345,10 +351,21 @@ window.BJ_LINK = null;
     const email = $("fp-email").value.trim();
     if (!looksLikeEmail(email)) return say($("fp-msg"), "That email address doesn't look right. Check it and try again", "bad");
     busy($("fp-go"), true, "Sending…");
-    try { await S.sendReset(email); say($("fp-msg"), "If there's an account for that email, a reset link is on its way. Check your spam folder too", "ok"); }
-    catch (err) { say($("fp-msg"), S.describeError(err), "bad"); }
-    finally { busy($("fp-go"), false, "Send reset link"); }
+    rememberEmail(email);
+    try { await S.sendReset(email); say($("fp-msg"), "If there's an account for that email, a reset link is on its way. Use the newest email: asking again cancels older links. Check your spam folder too", "ok"); cooldown($("fp-go"), "Send reset link"); }
+    catch (err) { say($("fp-msg"), S.describeError(err), "bad"); busy($("fp-go"), false, "Send reset link"); }
   });
+
+  /* ---- after an email is sent, the button waits a minute (Supabase allows one email a minute per person) ---- */
+  function cooldown(btn, label, secs) {
+    let left = secs || 60;
+    btn.disabled = true;
+    const tick = () => { if (left <= 0) { btn.disabled = false; btn.textContent = label; return; } btn.textContent = "Ask again in " + left + "s"; left--; setTimeout(tick, 1000); };
+    tick();
+  }
+  const LAST_EMAIL = "bj-last-email";
+  function rememberEmail(e) { try { localStorage.setItem(LAST_EMAIL, e); } catch (x) {} }
+  function lastEmail() { try { return localStorage.getItem(LAST_EMAIL) || ""; } catch (x) { return ""; } }
 
   /* ---- arrived from the button in an email ---- */
   const LINK = window.BJ_LINK;
@@ -368,12 +385,34 @@ window.BJ_LINK = null;
       else await finish(u);
     } catch (err) {
       show("acct-link");
-      say($("link-msg"), S.describeError(err), "bad");
-      busy($("link-go"), false, "Try again");
+      const used = err && (err.code === "otp_expired" || /expired|invalid.*(otp|token)|token.*invalid/i.test(err.message || ""));
+      if (used) {   /* a used or replaced link never works again, so go straight to a fresh one */
+        $("link-row").hidden = true; $("link-p").hidden = true;
+        say($("link-msg"), LINK.type === "recovery" ? "This link has already been used, or a newer one was sent. Only the latest email works, so get a new link here" : "This link has already been used, or a newer one was sent. Get a new one here", "bad");
+        $("relink-form").hidden = false;
+        $("rl-email").value = lastEmail();
+        $("rl-go").textContent = LINK.type === "recovery" ? "Email me a new reset link" : "Email me a new link";
+        if (!$("rl-email").value) $("rl-email").focus();
+      } else {
+        say($("link-msg"), S.describeError(err), "bad");
+        busy($("link-go"), false, "Try again");
+      }
       $("link-new").hidden = false;
     }
   });
   $("link-restart").addEventListener("click", () => { window.BJ_LINK = null; showSignIn(); });
+  $("relink-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("rl-email").value.trim(), label = $("rl-go").textContent;
+    if (!looksLikeEmail(email)) return say($("rl-msg"), "That email address doesn't look right. Check it and try again", "bad");
+    rememberEmail(email);
+    busy($("rl-go"), true, "Sending…");
+    try {
+      if (LINK.type === "recovery") await S.sendReset(email); else await S.resendWelcome(email);
+      say($("rl-msg"), "Sent. Open the newest email and press its button. Check your spam folder too", "ok");
+      cooldown($("rl-go"), label);
+    } catch (err) { say($("rl-msg"), S.describeError(err), "bad"); busy($("rl-go"), false, label); }
+  });
 
   /* ---- new password, from the reset email ---- */
   $("newpw-form").addEventListener("submit", async (e) => {

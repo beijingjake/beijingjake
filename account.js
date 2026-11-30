@@ -523,8 +523,8 @@
     if (code === "email_not_confirmed" || /email not confirmed/i.test(msg)) return "Please confirm your email first. Use the button in the welcome email, or send it again";
     if (code === "same_password" || /different from the old/i.test(msg)) return "That's the password you already have. Choose a new one";
     if (code === "weak_password" || /password should|password is too weak|at least \d+ characters/i.test(msg)) return "Please choose a stronger password: at least 8 characters, with letters and numbers";
-    if (code === "over_email_send_rate_limit" || st === 429 || /rate limit/i.test(msg)) return "Too many tries just now. Please wait a few minutes and try again";
-    if (code === "otp_expired" || /expired|invalid.*(otp|token)|token.*invalid/i.test(msg)) return "That link has run out or was already used. Ask for a new email";
+    if (code === "over_email_send_rate_limit" || st === 429 || /rate limit/i.test(msg)) return "Please wait a minute, then ask again";
+    if (code === "otp_expired" || /expired|invalid.*(otp|token)|token.*invalid/i.test(msg)) return "This link has already been used, or a newer one was sent. Only the latest email works";
     if (code === "email_address_invalid" || /email.*invalid|invalid.*email|validate email/i.test(msg)) return "That email address doesn't look right. Check it and try again";
     if (code === "email_address_not_authorized" || /not authori[sz]ed/i.test(msg)) return "Sign-in emails aren't switched on yet. Please try again soon";
     if (code === "signup_disabled" || /signups? not allowed/i.test(msg)) return "New accounts are switched off right now";
