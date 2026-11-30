@@ -22,10 +22,10 @@ OUT = os.path.join(SITE, "drill", "voice")
 
 # Folder name -> Google voice. Order = the order they are made in.
 VOICES = [
-    ("xiaomei",  "cmn-CN-Chirp3-HD-Leda"),     # 小美 Xiǎo Měi, young female
-    ("xiaoming", "cmn-CN-Chirp3-HD-Achird"),   # 小明 Xiǎo Míng, young male
-    ("wang",     "cmn-CN-Chirp3-HD-Gacrux"),   # 王阿姨 Wáng āyí, older female
-    ("li",       "cmn-CN-Chirp3-HD-Algenib"),  # 李老师 Lǐ lǎoshī, older male
+    ("xiaomei",  "cmn-CN-Chirp3-HD-Leda"),     # shown as 小雨 Xiǎo Yǔ, young female
+    ("xiaoming", "cmn-CN-Chirp3-HD-Achird"),   # shown as 阿杰 Ā Jié, young male
+    ("wang",     "cmn-CN-Chirp3-HD-Gacrux"),   # shown as 玉兰 Yùlán, older female
+    ("li",       "cmn-CN-Chirp3-HD-Algenib"),  # shown as 浩然 Hàorán, older male
 ]
 EXTRA = ["你好"]          # used by "Test the voice"
 PER_MINUTE = 170          # Google allows 200 a minute for Chirp 3 HD; stay under it

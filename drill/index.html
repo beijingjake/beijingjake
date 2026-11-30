@@ -600,10 +600,10 @@ footer .zh { font-family: var(--font-zh); }
     <fieldset>
       <legend>Voice</legend>
       <div class="seg">
-        <input type="radio" name="voice" id="vo-xiaomei" value="xiaomei"><label for="vo-xiaomei">小美 Xiǎo Měi</label>
-        <input type="radio" name="voice" id="vo-xiaoming" value="xiaoming"><label for="vo-xiaoming">小明 Xiǎo Míng</label>
-        <input type="radio" name="voice" id="vo-wang" value="wang"><label for="vo-wang">王阿姨 Wáng āyí</label>
-        <input type="radio" name="voice" id="vo-li" value="li"><label for="vo-li">李老师 Lǐ lǎoshī</label>
+        <input type="radio" name="voice" id="vo-xiaomei" value="xiaomei"><label for="vo-xiaomei">小雨 Xiǎo Yǔ</label>
+        <input type="radio" name="voice" id="vo-xiaoming" value="xiaoming"><label for="vo-xiaoming">阿杰 Ā Jié</label>
+        <input type="radio" name="voice" id="vo-wang" value="wang"><label for="vo-wang">玉兰 Yùlán</label>
+        <input type="radio" name="voice" id="vo-li" value="li"><label for="vo-li">浩然 Hàorán</label>
         <input type="radio" name="voice" id="vo-mix" value="mix"><label for="vo-mix">Mix them</label>
       </div>
       <div class="seg" aria-label="Speed">
@@ -783,12 +783,12 @@ function readJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); r
 function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 const DEFAULTS = { dir: "ce", pinyin: "quiz", script: "simp", answer: "type", voice: "xiaomei", speed: "normal", audio: true, extras: true, pick: "", size: "10", custom: 20, chunk: "10", music: true, musicVol: 0.6, sfx: true, sfxVol: 0.9 };
 let settings = Object.assign({}, DEFAULTS, readJSON(SET_KEY, {}));
-/* Recorded voices (Google Chirp 3 HD), saved in drill/voice/<name>/ */
+/* Recorded voices (Google Chirp 3 HD), saved in drill/voice/<folder>/. Folder names are fixed; change only zh and py to rename */
 const VOICES = {
-  xiaomei:  { zh: "小美", py: "Xiǎo Měi", male: false },   // young female (Leda)
-  xiaoming: { zh: "小明", py: "Xiǎo Míng", male: true },   // young male (Achird)
-  wang:     { zh: "王阿姨", py: "Wáng āyí", male: false }, // older female (Gacrux)
-  li:       { zh: "李老师", py: "Lǐ lǎoshī", male: true }  // older male (Algenib)
+  xiaomei:  { zh: "小雨", py: "Xiǎo Yǔ", male: false },     // young female (Leda)
+  xiaoming: { zh: "阿杰", py: "Ā Jié", male: true },        // young male (Achird)
+  wang:     { zh: "玉兰", py: "Yùlán", male: false },      // older female (Gacrux)
+  li:       { zh: "浩然", py: "Hàorán", male: true }      // older male (Algenib)
 };
 function fixVoice() {
   if (settings.voice === "female") settings.voice = "xiaomei";
