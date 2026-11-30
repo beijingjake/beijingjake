@@ -104,14 +104,14 @@
 
   /* Merge one module from the account (A) and this device (D).
      Words cleared on either side are kept. The test in progress comes from whichever side changed
-     it last, the best result is the better of the two, and anything older than a reset is dropped. */
+     it last (opening a test without answering doesn't count as a change), the best result is the better of the two, and anything older than a reset is dropped. */
   function mergeModule(A, D, keepDevice) {
     if (!A && !D) return null;
     const reset = Math.max((A && A.r) || 0, (D && D.r) || 0);
     const live = (x) => (x && (x.t || 0) >= reset) ? x : null;
     const a = live(A), d = live(D);
     const newer = !a ? d : !d ? a : ((d.t || 0) > (a.t || 0) ? d : a);   // a tie goes to the account
-    const from = keepDevice && d ? d : newer;
+    const from = newer;   // even mid-test: if another device got further more recently, this one catches up
     let p = from && from.p ? clone(from.p) : null;
     const bests = [a, d].map(x => x && x.p && x.p.best).filter(b => b && b.takes > 0);
     if (bests.length) {
@@ -353,7 +353,7 @@
     const now = Date.now(), testing = !!busyId();
     if (!pushTimer) firstPending = now;
     clearTimeout(pushTimer);
-    const wait = testing ? 30000 : 3000, most = testing ? 120000 : 10000;
+    const wait = testing ? 4000 : 3000, most = testing ? 15000 : 10000;   // mid-test: a few seconds after you stop, at least every 15s
     pushTimer = setTimeout(() => { pushTimer = null; push(); }, now - firstPending >= most ? 0 : wait);
     setStatus("saving");
   }
