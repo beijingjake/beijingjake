@@ -147,6 +147,8 @@ a.tile:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
 .brush path.dry { stroke-width: 1.6; opacity: .55; }
 .intro-lede { margin: 0; font-size: clamp(19px, 4.6vw, 23px); color: var(--muted); max-width: 30ch; }
 .continue-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none; padding: 16px 24px; border-radius: 18px; font-size: 20px; align-self: stretch; max-width: 460px; }
+.flash-note { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--surface); padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 15px; transition: opacity .25s, transform .25s; z-index: 50; max-width: 90vw; text-align: center; }
+.flash-note.on { opacity: 1; transform: translate(-50%, 0); }
 .continue-btn .cb-sub { font-size: 14px; font-weight: 600; opacity: .85; }
 .intro-btns { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .intro-cta { display: inline-flex; align-items: center; justify-content: center; min-width: 9.5em; font-size: 17px; padding: 10px 22px; text-decoration: none; }
@@ -298,6 +300,8 @@ td.typed { color: var(--muted); font-style: italic; }
 .seg { display: flex; flex-wrap: wrap; gap: 8px; }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
 .seg label { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-weight: 600; font-size: 15px; color: var(--ink); background: var(--surface); }
+.voice-seg label { display: flex; flex-direction: column; align-items: center; line-height: 1.2; border-radius: 14px; }
+.voice-seg label small { font-size: 12px; font-weight: 500; opacity: .75; }
 .seg input:checked + label { background: var(--cobalt); border-color: var(--cobalt); color: var(--on-cobalt); }
 .seg input:focus-visible + label { outline: 3px solid var(--cobalt); outline-offset: 2px; }
 .seg input:disabled + label { opacity: .45; cursor: default; }
@@ -452,6 +456,7 @@ footer .zh { font-family: var(--font-zh); }
       <div class="row" style="gap:8px">
         <button class="btn ghost small" id="review-btn" type="button">Review answers</button>
         <button class="btn ghost small" id="code-btn" type="button">Get code</button>
+        <button class="btn ghost small signed-in-only" id="save-btn" type="button" hidden>Save</button>
         <button class="btn ghost small" id="pause-btn" type="button">Pause</button>
       </div>
     </div>
@@ -599,12 +604,12 @@ footer .zh { font-family: var(--font-zh); }
 
     <fieldset>
       <legend>Voice</legend>
-      <div class="seg">
-        <input type="radio" name="voice" id="vo-xiaomei" value="xiaomei"><label for="vo-xiaomei">小雨 Xiǎo Yǔ</label>
-        <input type="radio" name="voice" id="vo-xiaoming" value="xiaoming"><label for="vo-xiaoming">阿杰 Ā Jié</label>
-        <input type="radio" name="voice" id="vo-wang" value="wang"><label for="vo-wang">玉兰 Yùlán</label>
-        <input type="radio" name="voice" id="vo-li" value="li"><label for="vo-li">浩然 Hàorán</label>
-        <input type="radio" name="voice" id="vo-mix" value="mix"><label for="vo-mix">Mix them</label>
+      <div class="seg voice-seg">
+        <input type="radio" name="voice" id="vo-xiaomei" value="xiaomei"><label for="vo-xiaomei">小雨 Xiǎo Yǔ<small>Young woman</small></label>
+        <input type="radio" name="voice" id="vo-xiaoming" value="xiaoming"><label for="vo-xiaoming">阿杰 Ā Jié<small>Young man</small></label>
+        <input type="radio" name="voice" id="vo-wang" value="wang"><label for="vo-wang">玉兰 Yùlán<small>Older woman</small></label>
+        <input type="radio" name="voice" id="vo-li" value="li"><label for="vo-li">浩然 Hàorán<small>Older man</small></label>
+        <input type="radio" name="voice" id="vo-mix" value="mix"><label for="vo-mix">Mix them<small>A different voice each time</small></label>
       </div>
       <div class="seg" aria-label="Speed">
         <input type="radio" name="speed" id="sp-normal" value="normal"><label for="sp-normal">Normal speed</label>
@@ -694,7 +699,7 @@ footer .zh { font-family: var(--font-zh); }
     </div>
     <div class="faq">
       <h3>Pausing</h3>
-      <p>Your progress saves in this browser so you can stop any time. A paused take can't complete the module though. Finish it to see which words to retry</p>
+      <p>Your progress saves by itself as you go, so you can stop any time. A paused take can't complete the module though. Finish it to see which words to retry</p>
     </div>
     <div class="faq">
       <h3>Typing answers</h3>
@@ -702,7 +707,7 @@ footer .zh { font-family: var(--font-zh); }
     </div>
     <div class="faq">
       <h3>Settings</h3>
-      <p>Choose how pinyin shows, simplified or traditional characters, the voice, and typing or marking yourself. Reset a module there too</p>
+      <p>Choose how pinyin shows, simplified or traditional characters, and typing or marking yourself. Pick a voice: 小雨 Xiǎo Yǔ, 阿杰 Ā Jié, 玉兰 Yùlán, 浩然 Hàorán, or mix them. Tap 🐢 to hear any word slowly. Reset a module there too</p>
     </div>
     <div class="faq">
       <h3>Keys</h3>
@@ -723,6 +728,8 @@ footer .zh { font-family: var(--font-zh); }
     <div class="faq">
       <h3>Your progress on every device</h3>
       <p>Create an account or sign in from the Word Driller's first screen, with your email and a password, and your progress follows you to any phone, tablet or computer. It's optional, and progress codes still work without it</p>
+      <p>Signed in, your progress saves to your account automatically every few seconds. Press Save next to Pause if you'd like to save right now, say before you switch devices</p>
+      <p>Using two devices? Continue from last session picks up wherever you last answered, on either one. Words you've cleared on any device are always kept</p>
     </div>
     <div class="faq">
       <h3>More questions</h3>
@@ -785,10 +792,14 @@ const DEFAULTS = { dir: "ce", pinyin: "quiz", script: "simp", answer: "type", vo
 let settings = Object.assign({}, DEFAULTS, readJSON(SET_KEY, {}));
 /* Recorded voices (Google Chirp 3 HD), saved in drill/voice/<folder>/. Folder names are fixed; change only zh and py to rename */
 const VOICES = {
-  xiaomei:  { zh: "小雨", py: "Xiǎo Yǔ", male: false },     // young female (Leda)
-  xiaoming: { zh: "阿杰", py: "Ā Jié", male: true },        // young male (Achird)
-  wang:     { zh: "玉兰", py: "Yùlán", male: false },      // older female (Gacrux)
-  li:       { zh: "浩然", py: "Hàorán", male: true }      // older male (Algenib)
+  xiaomei:  { zh: "小雨", py: "Xiǎo Yǔ", male: false,
+    hi: ["你好，我叫小雨。我来帮你学中文！", "Nǐ hǎo, wǒ jiào Xiǎo Yǔ. Wǒ lái bāng nǐ xué Zhōngwén!", "Hello, I'm Xiǎo Yǔ. Let me help you learn Chinese !"] },   // young female (Leda)
+  xiaoming: { zh: "阿杰", py: "Ā Jié", male: true,
+    hi: ["你好，我叫阿杰。我们一起学中文吧！", "Nǐ hǎo, wǒ jiào Ā Jié. Wǒmen yìqǐ xué Zhōngwén ba!", "Hello, I'm Ā Jié. Let's learn Chinese together !"] },   // young male (Achird)
+  wang:     { zh: "玉兰", py: "Yùlán", male: false,
+    hi: ["你好，我叫玉兰。慢慢来，你一定能学好中文。", "Nǐ hǎo, wǒ jiào Yùlán. Mànmàn lái, nǐ yídìng néng xuéhǎo Zhōngwén.", "Hello, I'm Yùlán. Take your time, you'll learn Chinese well"] },      // older female (Gacrux)
+  li:       { zh: "浩然", py: "Hàorán", male: true,
+    hi: ["你好，我叫浩然。学中文，贵在坚持。", "Nǐ hǎo, wǒ jiào Hàorán. Xué Zhōngwén, guì zài jiānchí.", "Hello, I'm Hàorán. With Chinese, what counts is keeping at it"] }  // older male (Algenib)
 };
 function fixVoice() {
   if (settings.voice === "female") settings.voice = "xiaomei";
@@ -1404,6 +1415,13 @@ function showModules() {
   window.scrollTo(0, 0);
 }
 /* The module you were in most recently, if a test or its retries are still waiting */
+const signedIn = () => { try { return !!localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token"); } catch (e) { return false; } };
+function flashNote(text) {
+  let n = $("flash-note");
+  if (!n) { n = document.createElement("div"); n.id = "flash-note"; n.className = "flash-note"; n.setAttribute("role", "status"); document.body.appendChild(n); }
+  n.textContent = text; n.classList.add("on");
+  clearTimeout(flashNote.t); flashNote.t = setTimeout(() => n.classList.remove("on"), 4000);
+}
 function lastSession() {
   let best = null;
   MODULES.forEach(m => {
@@ -1422,7 +1440,20 @@ function renderContinue() {
   const where = L.s.stage === "round" ? tryName(L.s) + " · word " + (L.s.pos + 1) + " of " + L.s.pool.length : plural(L.s.last.missed.length, "word") + " to retry";
   $("continue-sub").textContent = fullTitle(L.m) + " · " + where;
   b.href = href(L.m.id);
-  b.onclick = () => { resumeFromCode = L.m.id; };
+  b.onclick = (e) => {
+    const S = window.BJSync;
+    if (!S || !signedIn()) { resumeFromCode = L.m.id; return; }
+    /* Signed in: check the account first, so you carry on from your latest place on any device */
+    e.preventDefault();
+    if (b.dataset.busy) return;
+    b.dataset.busy = "1"; $("continue-sub").textContent = "Checking your account for your latest place…";
+    Promise.race([Promise.resolve().then(() => S.sync()), new Promise(r => setTimeout(r, 5000))]).catch(() => {}).then(() => {
+      delete b.dataset.busy;
+      const N = lastSession() || L;
+      resumeFromCode = N.m.id;
+      if (location.hash === href(N.m.id)) route(); else location.hash = href(N.m.id);
+    });
+  };
 }
 function showIntro() {
   leaveForList();
@@ -2553,6 +2584,14 @@ function syncSettings() {
   vs.textContent = "";
   updateResetZone();
 }
+/* Choosing a voice: they introduce themselves */
+document.querySelectorAll('#dlg-settings input[name="voice"]').forEach(i => i.addEventListener("change", () => {
+  settings.voice = i.value; saveSettings();   // before speaking, so it's the new voice we hear
+  const v = VOICES[i.value], st = $("voice-status");
+  if (!v) { setTimeout(() => { st.textContent = "You'll hear all four, a different one each time"; }, 0); return; }
+  st.classList.remove("warn"); st.textContent = "";
+  speak(v.hi[0], () => { st.textContent = v.zh + " " + v.py + ": " + v.hi[0] + " " + v.hi[1] + " · " + v.hi[2]; });
+}));
 document.querySelectorAll('#dlg-settings .seg input[type="radio"]').forEach(i => i.addEventListener("change", () => {
   settings[i.name] = i.value; saveSettings(); applyScript(); settingsChanged = true; syncSettings();
 }));
@@ -2703,6 +2742,19 @@ $("install-btn").addEventListener("click", async () => {
 
 /* ================= signing in and syncing (optional) =================
    ../account.js reads progress through this, and puts synced progress back. */
+/* Save now: progress already saves itself every few seconds, this is for peace of mind */
+(function () {
+  const btn = $("save-btn"); if (!btn) return;
+  let waiting = false, timer = null;
+  const done = (text) => { waiting = false; clearTimeout(timer); btn.textContent = text; btn.disabled = false; setTimeout(() => { if (!waiting) btn.textContent = "Save"; }, 2500); };
+  btn.addEventListener("click", () => {
+    const S = window.BJSync; if (!S || waiting) return;
+    waiting = true; btn.disabled = true; btn.textContent = "Saving…";
+    timer = setTimeout(() => done("Saved on this device"), 8000);
+    try { saveProgress(); S.touch(); Promise.resolve(S.push()).then(ok => { if (ok) done("Saved ✓"); }); } catch (e) { done("Saved on this device"); }
+  });
+  try { window.BJSync && window.BJSync.on(s => { if (!waiting) return; if (s.state === "saved") done("Saved ✓"); else if (s.state === "offline" || s.state === "error") done("Saved on this device"); }); } catch (e) {}
+})();
 window.BJ_DRILL = {
   read: () => ({ progress, cleared }),
   current: () => (M ? M.id : null),
@@ -2711,11 +2763,19 @@ window.BJ_DRILL = {
     progress = p && typeof p === "object" && !Array.isArray(p) ? p : {};
     cleared = c && typeof c === "object" && !Array.isArray(c) ? c : {};
     const testing = !$("scr-drill").hidden && M && ST;
-    if (testing) progress[M.id] = ST;   // never swap the test you're in the middle of
+    const sig = (x) => x ? JSON.stringify([x.stage, x.kind, x.takes, x.round, x.pos, x.pool && x.pool.length, Object.keys(x.results || {}).length]) : "";
+    const incoming = testing ? progress[M.id] : null;
+    const caughtUp = testing && incoming && incoming.stage && sig(incoming) !== sig(ST);   // another device got further more recently
+    if (testing && !caughtUp) progress[M.id] = ST;   // same test: keep this device's copy
     tidyProgress();
     writeJSON(PROG_KEY, progress);
     try { localStorage.setItem("bj-tester-cleared", JSON.stringify(cleared)); } catch (e) {}
-    if (!testing) { const y = window.scrollY; route(); window.scrollTo(0, y); }
+    if (caughtUp) {
+      stopAudio();
+      ST = progress[M.id];
+      if (ST && ST.stage === "round") enterDrill(); else route();
+      flashNote("Moved on to where you got to on your other device");
+    } else if (!testing) { const y = window.scrollY; route(); window.scrollTo(0, y); }
   }
 };
 try { if (window.BJSync) window.BJSync.start(); } catch (e) {}
