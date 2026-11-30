@@ -149,6 +149,7 @@ a.tile:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
 .continue-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none; padding: 16px 24px; border-radius: 18px; font-size: 20px; align-self: stretch; max-width: 460px; }
 .flash-note { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--surface); padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 15px; transition: opacity .25s, transform .25s; z-index: 50; max-width: 90vw; text-align: center; }
 .flash-note.on { opacity: 1; transform: translate(-50%, 0); }
+.t-dir { font-weight: 700; color: var(--ink); }
 .continue-btn .cb-sub { font-size: 14px; font-weight: 600; opacity: .85; }
 .intro-btns { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .intro-cta { display: inline-flex; align-items: center; justify-content: center; min-width: 9.5em; font-size: 17px; padding: 10px 22px; text-decoration: none; }
@@ -461,6 +462,7 @@ footer .zh { font-family: var(--font-zh); }
       </div>
     </div>
     <div class="stats">
+      <span class="t-dir" id="t-dir"></span>
       <span>Right <b class="r" id="t-right">0</b> · Wrong <b class="w" id="t-wrong">0</b></span>
       <span id="t-py-wrap" hidden>Pinyin <b class="r" id="t-py">0</b> right · <b class="w" id="t-py-w">0</b> wrong</span>
     </div>
@@ -671,7 +673,7 @@ footer .zh { font-family: var(--font-zh); }
       <h3>The goal: every which way</h3>
       <p>Aim for 100% in one try, on a whole module or on a chunk. Then do it three ways: English → Chinese, Chinese → English, and picking the pinyin from the Chinese characters. Get all three right in one try and you've done it every which way. You'll get a certificate, and those words will really stick. Track it all on your progress page.</p>
       <h3>Before you start</h3>
-      <p>Pick the direction and which words. All takes you through the whole module. In order splits the list alphabetically by pinyin into chunks you can work through and tick off. Random gives you a quick random set</p>
+      <p>Pick the direction and which words. All takes you through the whole module. In order splits the list alphabetically by pinyin into chunks you can work through and tick off. Random gives you a quick random set. Once a test starts, its direction and pinyin setting stay the same until it's finished, on every device</p>
     </div>
     <div class="faq">
       <h3>Study first</h3>
@@ -1124,7 +1126,7 @@ function encodeSession(m, s) {
   if (s.stage === "fresh" && !done.length && !s.best) return "";
   const W = bitW(), alpha = alphaKeys(m), ans = settings.answer === "self" ? "self" : "type";
   W.w(0, 2);   // version
-  W.w(ix(S_DIR, settings.dir), 2); W.w(ix(S_PY, settings.pinyin), 2); W.w(ix(S_SCRIPT, settings.script), 1); W.w(ix(S_ANS, ans), 1);
+  W.w(ix(S_DIR, testOn() ? tDir() : settings.dir), 2); W.w(ix(S_PY, testOn() ? tPy() : settings.pinyin), 2); W.w(ix(S_SCRIPT, settings.script), 1); W.w(ix(S_ANS, ans), 1);
   wSet(W, alpha, done);
   W.g(s.best ? s.best.takes : 0);
   const stage = S_STAGE.includes(s.stage) ? s.stage : "fresh";
@@ -1207,6 +1209,7 @@ function useCode(text, msgEl) {
   if (r.session) {
     const S = r.session;
     Object.assign(settings, S.settings); saveSettings(); applyScript();
+    if (S.state && S.state.stage !== "fresh") { S.state.dir = S.settings.dir; S.state.py = S.settings.pinyin; }
     markCleared(r.m, S.done);
     const had = progress[r.m.id];
     if (had && had.log) S.state.log = had.log;
@@ -1243,7 +1246,7 @@ function logRound(s, total, missed, broken, pyInfo) {
   s.log = Array.isArray(s.log) ? s.log : [];
   let a = s.log[s.log.length - 1];
   if (!a || a.end) { openAttempt(s, s.scope === "all" ? "full" : "set", s.label, (s.whole || s.set || []).length || total); a = s.log[s.log.length - 1]; }
-  a.rounds.push({ right: total - missed.length, total, missed: missed.slice(0, MISS_KEEP), more: Math.max(0, missed.length - MISS_KEEP), date: Date.now(), dir: settings.dir, broken: !!broken, py: (pyInfo && pyInfo.mode) || "", pyAsked: (pyInfo && pyInfo.asked) || 0, pyWrong: (pyInfo && pyInfo.wrong) || 0 });
+  a.rounds.push({ right: total - missed.length, total, missed: missed.slice(0, MISS_KEEP), more: Math.max(0, missed.length - MISS_KEEP), date: Date.now(), dir: tDir(s), broken: !!broken, py: (pyInfo && pyInfo.mode) || "", pyAsked: (pyInfo && pyInfo.asked) || 0, pyWrong: (pyInfo && pyInfo.wrong) || 0 });
   s.misses = s.misses || {};
   missed.forEach(k => { s.misses[k] = (s.misses[k] || 0) + 1; });
   return a;
@@ -1257,11 +1260,11 @@ function closeRound(s) {
   s.last = {
     kind: s.kind, round: s.round, take: s.takes, total: keys.length, right: keys.length - missed.length,
     missed, pyMissed: keys.filter(k => r(k) && r(k).py === false), hinted: keys.filter(k => r(k) && r(k).hint),
-    got: keys.filter(k => r(k) && r(k).mean), dir: settings.dir, broken: !!s.broken, date: Date.now(), label: s.label || ""
+    got: keys.filter(k => r(k) && r(k).mean), dir: tDir(s), broken: !!s.broken, date: Date.now(), label: s.label || ""
   };
   s.rounds = (s.rounds || []).concat([{ kind: s.kind, round: s.round, total: keys.length, right: keys.length - missed.length }]);
   const pyAsked = keys.filter(k => r(k) && (r(k).py === true || r(k).py === false)).length;
-  const attempt = logRound(s, keys.length, missed, s.broken, { mode: settings.dir === "ce" ? settings.pinyin : "", asked: pyAsked, wrong: s.last.pyMissed.length });
+  const attempt = logRound(s, keys.length, missed, s.broken, { mode: tDir(s) === "ce" ? tPy(s) : "", asked: pyAsked, wrong: s.last.pyMissed.length });
   if (s.kind !== "retry") s.first = Object.assign({}, s.last);   // the test itself, before any retries
   if (s.kind === "full" && !missed.length && !s.broken) {
     s.stage = "done";
@@ -1272,10 +1275,14 @@ function closeRound(s) {
   s.pool = []; s.pos = 0; s.results = {}; s.broken = false;
   return s;
 }
+/* A test keeps the direction and pinyin setting it started with, on every device, until it's finished */
+const tDir = (x) => ((x || ST) && (x || ST).dir) || settings.dir;
+const tPy = (x) => ((x || ST) && (x || ST).py) || settings.pinyin;
+const testOn = () => !!(ST && (ST.stage === "round" || ST.stage === "summary"));
 function startFull() {
   ST.takes = (ST.takes || 0) + 1; ST.round = (ST.round || 0) + 1;
   openAttempt(ST, "full", "", M.words.length);
-  Object.assign(ST, { kind: "full", scope: "all", label: "", origin: null, whole: null, pool: shuffle(M.words.map(w => w[0])), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
+  Object.assign(ST, { dir: settings.dir, py: settings.pinyin, kind: "full", scope: "all", label: "", origin: null, whole: null, pool: shuffle(M.words.map(w => w[0])), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
   saveProgress(); enterDrill();
 }
 /* A random set of n words from the module: retry the misses until none are left. Sets don't count as takes. */
@@ -1283,14 +1290,14 @@ function startSet(n) {
   ST.round = (ST.round || 0) + 1;
   const pick = shuffle(M.words.map(w => w[0])).slice(0, n);
   openAttempt(ST, "set", "Random set of " + n, n);
-  Object.assign(ST, { kind: "set", scope: n, label: "", origin: null, whole: null, set: pick, pool: pick.slice(), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
+  Object.assign(ST, { dir: settings.dir, py: settings.pinyin, kind: "set", scope: n, label: "", origin: null, whole: null, set: pick, pool: pick.slice(), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
   saveProgress(); enterDrill();
 }
 /* A chosen set: a chunk of the alphabetical list, or the words from a code. */
 function startKeys(keys, label, origin, whole) {
   ST.round = (ST.round || 0) + 1;
   openAttempt(ST, "set", label, (whole || keys).length);
-  Object.assign(ST, { kind: "set", scope: keys.length, label, origin, whole: whole || null, set: keys.slice(), pool: shuffle(keys), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
+  Object.assign(ST, { dir: settings.dir, py: settings.pinyin, kind: "set", scope: keys.length, label, origin, whole: whole || null, set: keys.slice(), pool: shuffle(keys), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
   saveProgress(); enterDrill();
 }
 function startRetry() {
@@ -2171,6 +2178,7 @@ let cur = null, phase = "idle", correctPy = "", cardDir = "ce", cardPy = "quiz",
 function res() { const k = cur[0]; return ST.results[k] || (ST.results[k] = { py: null, mean: false, typed: "", by: "", hint: false, n: ST.pos }); }
 function enterDrill() {
   if (!M || !ST || ST.stage !== "round") return;
+  if (!ST.dir) { ST.dir = settings.dir; ST.py = settings.pinyin; saveProgress(); }   // a test from before tests kept their direction
   preloadFx();
   show("scr-drill");
   if (ST.pos >= ST.pool.length) return finishRound();
@@ -2182,7 +2190,8 @@ function enterDrill() {
 function showCard() {
   stopFx();
   cur = wmap(M).get(ST.pool[ST.pos]);
-  cardDir = settings.dir; cardPy = settings.pinyin; ctl++; answerSpoken = false;
+  cardDir = tDir(); cardPy = tPy(); ctl++;
+  $("t-dir").textContent = ({ ce: "Chinese → English", ec: "English → Chinese", listen: "Listening" })[cardDir] || ""; answerSpoken = false;
   const total = ST.pool.length;
   $("d-count").textContent = (ST.kind === "retry" ? "Round " + ST.round + " · retry" : roundName(ST)) + " · word " + (ST.pos + 1) + " of " + total;
   $("d-bar").style.width = (ST.pos / total * 100) + "%";
@@ -2576,9 +2585,11 @@ function syncSettings() {
   $("set-music-mute").checked = !settings.music; $("set-sfx-mute").checked = !settings.sfx;
   $("music-vol").value = Math.round(settings.musicVol * 100); $("sfx-vol").value = Math.round(settings.sfxVol * 100);
   showVolumes();
-  const ce = settings.dir === "ce";
-  document.querySelectorAll('input[name="pinyin"]').forEach(i => { i.disabled = !ce; });
-  $("py-note").hidden = ce;
+  const busy = !$("scr-drill").hidden && testOn(), ce = (busy ? tDir() : settings.dir) === "ce";
+  document.querySelectorAll('input[name="pinyin"]').forEach(i => { i.disabled = !ce || busy; if (busy) i.checked = tPy() === i.value; });
+  const pn = $("py-note");
+  pn.hidden = ce && !busy;
+  pn.textContent = busy ? "This test keeps the settings it started with, on every device. Change pinyin here for your next test" : "Pinyin options are for Chinese → English. The other directions show pinyin with the answer. You choose the direction before each test";
   pickVoice();
   const vs = $("voice-status"); vs.classList.remove("warn");
   vs.textContent = "";
