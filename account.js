@@ -518,19 +518,19 @@
   function describeError(e) {
     const code = String((e && e.code) || ""), msg = String((e && e.message) || ""), st = e && e.status;
     const wait = msg.match(/after (\d+) seconds?/i);
-    if (wait) return "Please wait " + wait[1] + " seconds, then ask for another email.";
-    if (code === "invalid_credentials" || /invalid login credentials/i.test(msg)) return "That email and password don't match. Check them, or reset your password.";
-    if (code === "email_not_confirmed" || /email not confirmed/i.test(msg)) return "Please confirm your email first. Use the button in the welcome email, or send it again.";
-    if (code === "same_password" || /different from the old/i.test(msg)) return "That's the password you already have. Choose a new one.";
-    if (code === "weak_password" || /password should|password is too weak|at least \d+ characters/i.test(msg)) return "Please choose a stronger password: at least 8 characters, with letters and numbers.";
-    if (code === "over_email_send_rate_limit" || st === 429 || /rate limit/i.test(msg)) return "Too many tries just now. Please wait a few minutes and try again.";
-    if (code === "otp_expired" || /expired|invalid.*(otp|token)|token.*invalid/i.test(msg)) return "That link has run out or was already used. Ask for a new email.";
-    if (code === "email_address_invalid" || /email.*invalid|invalid.*email|validate email/i.test(msg)) return "That email address doesn't look right. Check it and try again.";
-    if (code === "email_address_not_authorized" || /not authori[sz]ed/i.test(msg)) return "Sign-in emails aren't switched on yet. Please try again soon.";
-    if (code === "signup_disabled" || /signups? not allowed/i.test(msg)) return "New accounts are switched off right now.";
-    if (e && e.unsaved) return "Couldn't reach your account to save your latest progress. Connect to the internet and try again.";
-    if (isOffline(e)) return "Couldn't connect. Check your internet and try again.";
-    return "Something went wrong. Please try again.";
+    if (wait) return "Please wait " + wait[1] + " seconds, then ask for another email";
+    if (code === "invalid_credentials" || /invalid login credentials/i.test(msg)) return "That email and password don't match. Check them, or reset your password";
+    if (code === "email_not_confirmed" || /email not confirmed/i.test(msg)) return "Please confirm your email first. Use the button in the welcome email, or send it again";
+    if (code === "same_password" || /different from the old/i.test(msg)) return "That's the password you already have. Choose a new one";
+    if (code === "weak_password" || /password should|password is too weak|at least \d+ characters/i.test(msg)) return "Please choose a stronger password: at least 8 characters, with letters and numbers";
+    if (code === "over_email_send_rate_limit" || st === 429 || /rate limit/i.test(msg)) return "Too many tries just now. Please wait a few minutes and try again";
+    if (code === "otp_expired" || /expired|invalid.*(otp|token)|token.*invalid/i.test(msg)) return "That link has run out or was already used. Ask for a new email";
+    if (code === "email_address_invalid" || /email.*invalid|invalid.*email|validate email/i.test(msg)) return "That email address doesn't look right. Check it and try again";
+    if (code === "email_address_not_authorized" || /not authori[sz]ed/i.test(msg)) return "Sign-in emails aren't switched on yet. Please try again soon";
+    if (code === "signup_disabled" || /signups? not allowed/i.test(msg)) return "New accounts are switched off right now";
+    if (e && e.unsaved) return "Couldn't reach your account to save your latest progress. Connect to the internet and try again";
+    if (isOffline(e)) return "Couldn't connect. Check your internet and try again";
+    return "Something went wrong. Please try again";
   }
 
   /* ---------- the notes inside the Word Driller ---------- */
@@ -541,17 +541,18 @@
       checking: ["Checking your account…", ""],
       saving: ["Saving to your account…", ""],
       saved: ["Progress saved to your account ✓", "ok"],
-      offline: ["Offline. Your progress is safe on this device and will sync when you're back online.", "warn"],
-      error: ["Couldn't reach your account just now. Your progress is safe on this device.", "warn"]
+      offline: ["Offline. Your progress is safe on this device and will sync when you're back online", "warn"],
+      error: ["Couldn't reach your account just now. Your progress is safe on this device", "warn"]
     };
     on((s) => {
       const signedIn = s.state !== "out";
-      const note = signedIn ? "Signed in as " + (s.email || "you") + "." : "Sign in or create an account to keep your progress on all your devices. It's optional.";
+      const note = signedIn ? "Signed in as " + (s.email || "you") : "Create a free account or log in to keep your progress on all your devices";
       const [text, cls] = signedIn ? (STATUS[s.state] || ["", ""]) : ["", ""];
       const fill = (scope, noteId, statusId, btnId) => {
         scope.hidden = false;
         scope.querySelector(noteId).textContent = note;
-        scope.querySelector(btnId).textContent = signedIn ? "Account" : "Sign in";
+        scope.querySelector(btnId).textContent = signedIn ? "My account" : "Log in / Sign up";
+        document.querySelectorAll(".login-pill").forEach(p => p.textContent = signedIn ? "My account" : "Log in / Sign up");
         const st = scope.querySelector(statusId);
         st.textContent = text; st.className = "hint acct-status" + (cls ? " " + cls : "");
       };

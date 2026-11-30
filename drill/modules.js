@@ -21,14 +21,14 @@ window.BJ_GROUPS = [
     "id": "gcse",
     "order": 1,
     "title": "GCSE",
-    "blurb": "Vocabulary lists for GCSE Chinese. Pick your exam board."
+    "blurb": "Vocabulary lists for GCSE Chinese. Pick your exam board"
   },
   {
     "id": "gcse/aqa",
     "parent": "gcse",
     "order": 1,
     "title": "AQA",
-    "blurb": "The AQA GCSE Chinese (8673) vocabulary list. Take it heading by heading and tick each one off, or do it all in one go."
+    "blurb": "The AQA GCSE Chinese (8673) vocabulary list. Take it heading by heading and tick each one off, or do it all in one go"
   },
   {
     "id": "gcse/edexcel",
@@ -41,7 +41,7 @@ window.BJ_GROUPS = [
     "id": "hsk",
     "order": 2,
     "title": "HSK",
-    "blurb": "Words from the HSK, the official Chinese proficiency test."
+    "blurb": "Words from the HSK, the official Chinese proficiency test"
   },
   {
     "id": "hsk/1",
@@ -111,11 +111,11 @@ window.BJ_MODULES = [
     id: "hsk-1-3",
     group: "hsk",
     prefix: "HSK",
-    title: "HSK 1–3 starter",
+    title: "HSK 1–3 trial",
     tag: "HSK 1–3",
     tagZh: "汉语水平考试",
     tagPy: "Hànyǔ Shuǐpíng Kǎoshì",
-    blurb: "134 everyday words from HSK levels 1 to 3.",
+    blurb: "134 everyday words from HSK levels 1 to 3",
     alt: {"一般": ["yībān"], "一边": ["yībiān"], "一共": ["yīgòng"], "一直": ["yīzhí"], "不但": ["bùdàn"], "不但…而且": ["bùdàn… érqiě"], "为": ["wéi"], "差": ["chā", "chāi"], "种": ["zhòng"], "长": ["cháng"], "还": ["hái"], "角": ["jué"]},
     cite: {"一般": "yībān", "一边": "yībiān", "一共": "yīgòng", "一直": "yīzhí", "不但": "bùdàn", "不但…而且": "bùdàn érqiě", "只有…才": "zhǐyǒu cái"},
     words: [
@@ -262,7 +262,7 @@ window.BJ_MODULES = [
     title: "All AQA vocabulary",
     prefix: "AQA GCSE",
     tag: "AQA GCSE",
-    blurb: "Every word on the list in one module.",
+    blurb: "Every word on the list in one module",
     extra: {}
   },
   {
@@ -1495,7 +1495,7 @@ window.BJ_MODULES = [
     tag: "HSK 1",
     tagZh: "汉语水平考试",
     tagPy: "Hànyǔ Shuǐpíng Kǎoshì",
-    blurb: "The HSK 1 word list.",
+    blurb: "The HSK 1 word list",
     alt: {"不客气": ["bùkèqi"], "不要": ["bùyào"], "那边": ["nàbian"], "那里": ["nàli"], "学生": ["xuésheng"], "一半": ["yībàn"], "一下": ["yīxià"], "一点儿": ["yīdiǎnr"], "一些": ["yīxiē"]},
     cite: {"不客气": "bùkèqi", "不要": "bùyào", "那边": "nàbian", "那里": "nàli", "学生": "xuésheng", "一半": "yībàn", "一下": "yīxià", "一点儿": "yīdiǎnr", "一些": "yīxiē"},
     extra: {},
@@ -1809,7 +1809,7 @@ window.BJ_MODULES = [
     tag: "HSK 2",
     tagZh: "汉语水平考试",
     tagPy: "Hànyǔ Shuǐpíng Kǎoshì",
-    blurb: "The HSK 2 word list.",
+    blurb: "The HSK 2 word list",
     alt: {"不错": ["bùcuò"], "后面": ["hòumian"], "回来": ["huílai"], "回去": ["huíqu"], "起来": ["qilai", "qǐlai"], "网上": ["wǎngshàng"], "下来": ["xiàlai"], "一会儿": ["yīhuìr"], "一起": ["yīqǐ"]},
     cite: {"不错": "bùcuò", "后面": "hòumian", "回来": "huílai", "回去": "huíqu", "起来": "qilai/qǐlai", "网上": "wǎngshàng", "下来": "xiàlai", "一会儿": "yīhuìr", "一起": "yīqǐ"},
     extra: {},
@@ -2021,7 +2021,7 @@ window.BJ_MODULES = [
     tag: "HSK 3",
     tagZh: "汉语水平考试",
     tagPy: "Hànyǔ Shuǐpíng Kǎoshì",
-    blurb: "The HSK 3 word list.",
+    blurb: "The HSK 3 word list",
     alt: {"别人": ["biéren"], "不但": ["bùdàn"], "不见": ["bùjiàn"], "不用": ["bùyòng"], "聪明": ["cōngming"], "刚刚": ["gānggang"], "关系": ["guānxi"], "看来": ["kànlai"], "太阳": ["tàiyang"], "心里": ["xīnli"], "一定": ["yīdìng"], "一共": ["yīgòng"], "一块儿": ["yīkuàir"], "一样": ["yīyàng"], "一般": ["yībān"], "一边": ["yībiān"], "一直": ["yīzhí"], "照顾": ["zhàogu"]},
     cite: {"别人": "biéren", "不但": "bùdàn", "不见": "bùjiàn", "不用": "bùyòng", "聪明": "cōngming", "刚刚": "gānggang", "关系": "guānxi", "看来": "kànlai", "太阳": "tàiyang", "心里": "xīnli", "一定": "yīdìng", "一共": "yīgòng", "一块儿": "yīkuàir", "一样": "yīyàng", "一般": "yībān", "一边": "yībiān", "一直": "yīzhí", "照顾": "zhàogu"},
     extra: {},
@@ -2534,7 +2534,7 @@ window.BJ_MODULES = [
     tag: "HSK 4",
     tagZh: "汉语水平考试",
     tagPy: "Hànyǔ Shuǐpíng Kǎoshì",
-    blurb: "The HSK 4 word list.",
+    blurb: "The HSK 4 word list",
     alt: {"不必": ["bùbì"], "不便": ["bùbiàn"], "不断": ["bùduàn"], "不够": ["bùgòu"], "不过": ["bùguò"], "不论": ["bùlùn"], "费用": ["fèiyòng"], "好处": ["hǎochu", "hǎochǔ"], "坏处": ["huàichu"], "活泼": ["huópo"], "基本上": ["jīběnshang"], "价钱": ["jiàqian"], "老是": ["lǎoshi"], "留下": ["liúxià"], "受不了": ["shòubùliǎo"], "熟悉": ["shúxī"], "态度": ["tàidu"], "味道": ["wèidao"], "血": ["xuè"], "一切": ["yīqiè"], "一生": ["yīshēng"], "月饼": ["yuèbǐng"], "早晨": ["zǎochén"], "值得": ["zhíde"]},
     cite: {"不必": "bùbì", "不便": "bùbiàn", "不断": "bùduàn", "不够": "bùgòu", "不过": "bùguò", "不论": "bùlùn", "费用": "fèiyòng", "好处": "hǎochu/hǎochǔ", "坏处": "huàichu", "活泼": "huópo", "基本上": "jīběnshang", "价钱": "jiàqian", "老是": "lǎoshi", "留下": "liúxià", "受不了": "shòubùliǎo", "熟悉": "shúxī", "态度": "tàidu", "味道": "wèidao", "血": "xuè", "一切": "yīqiè", "一生": "yīshēng", "月饼": "yuèbǐng", "早晨": "zǎochén", "值得": "zhíde"},
     extra: {},
@@ -3543,7 +3543,7 @@ window.BJ_MODULES = [
     tag: "HSK 5",
     tagZh: "汉语水平考试",
     tagPy: "Hànyǔ Shuǐpíng Kǎoshì",
-    blurb: "The first 998 words of the HSK 5 list, a to shěng. The rest are coming soon.",
+    blurb: "The first 998 words of the HSK 5 list, a to shěng. The rest are coming soon",
     alt: {"不利": ["bùlì"], "不幸": ["bùxìng"], "不要紧": ["bùyàojǐn"], "道理": ["dàoli"], "队伍": ["duìwǔ"], "合同": ["hétong"], "进一步": ["jìnyībù"], "口袋": ["kǒudài"], "老婆": ["lǎopó"], "力量": ["lìliang"], "逻辑": ["luóji"], "买卖": ["mǎimài"], "玫瑰": ["méiguī"]},
     cite: {"不利": "bùlì", "不幸": "bùxìng", "不要紧": "bùyàojǐn", "道理": "dàoli", "队伍": "duìwǔ", "合同": "hétong", "进一步": "jìnyībù", "口袋": "kǒudài", "老婆": "lǎopó", "力量": "lìliang", "逻辑": "luóji", "买卖": "mǎimài", "玫瑰": "méiguī"},
     extra: {},
@@ -4552,7 +4552,7 @@ window.BJ_MODULES = [
     tag: "HSK 6",
     tagZh: "汉语水平考试",
     tagPy: "Hànyǔ Shuǐpíng Kǎoshì",
-    blurb: "The first 998 words of the HSK 6 list, a to píngfán. The rest are coming soon.",
+    blurb: "The first 998 words of the HSK 6 list, a to píngfán. The rest are coming soon",
     alt: {"不耐烦": ["bùnàifán"], "不顾": ["bùgù"], "不料": ["bùliào"], "不适": ["bùshì"], "不至于": ["bùzhìyú"], "尺寸": ["chǐcun"], "打交道": ["dǎjiāodào"], "大吃一惊": ["dàchīyījīng"], "倒是": ["dàoshi"], "灯笼": ["dēnglóng"], "恶心": ["èxīn", "ěxīn"], "夫人": ["fūren"], "教训": ["jiàoxun"], "名气": ["míngqì"]},
     cite: {"不耐烦": "bùnàifán", "不顾": "bùgù", "不料": "bùliào", "不适": "bùshì", "不至于": "bùzhìyú", "尺寸": "chǐcun", "打交道": "dǎjiāodào", "大吃一惊": "dàchīyījīng", "倒是": "dàoshi", "灯笼": "dēnglóng", "恶心": "èxīn/ěxīn", "夫人": "fūren", "教训": "jiàoxun", "名气": "míngqì"},
     extra: {},
@@ -5560,7 +5560,7 @@ window.BJ_MODULES = [
     tag: "From the videos",
     tagZh: "成语",
     tagPy: "chéngyǔ",
-    blurb: "164 chengyu from the Beijing Jake videos, in the order the videos went up.",
+    blurb: "164 chengyu from the Beijing Jake videos, in the order the videos went up",
     alt: {"一箭双雕": ["yí jiàn shuāng diāo"], "功亏一篑": ["gōng kuī yí kuì"], "一丝不苟": ["yì sī bù gǒu"], "一拖再拖": ["yì tuō zài tuō"], "一模一样": ["yì mú yí yàng"], "来之不易": ["lái zhī bú yì"], "好久不见": ["hǎo jiǔ bú jiàn"], "念念不忘": ["niàn niàn bú wàng"], "一望无际": ["yí wàng wú jì"], "情不自禁": ["qíng bú zì jīn"]},
     cite: {"一箭双雕": "yí jiàn shuāng diāo", "功亏一篑": "gōng kuī yí kuì", "一丝不苟": "yì sī bù gǒu", "一拖再拖": "yì tuō zài tuō", "一模一样": "yì mú yí yàng", "来之不易": "lái zhī bú yì", "好久不见": "hǎo jiǔ bú jiàn", "念念不忘": "niàn niàn bú wàng", "一望无际": "yí wàng wú jì", "情不自禁": "qíng bú zì jīn"},
     extra: {"爱屋及乌": "Love me, love my dog; Loving someone extends to everything connected with them", "笑里藏刀": "Hostility behind a friendly face; Two-faced", "春暖花开": "The beauty of spring; A time of fresh starts and opportunity", "卧虎藏龙": "Hidden talent; Unrecognised experts in a place", "画饼充饥": "Comfort yourself with fantasies; Empty promises", "空中楼阁": "Castles in the air; A plan with no foundation", "破釜沉舟": "Burn your bridges; Commit totally with no way back", "如鱼得水": "In your element; Completely at ease", "亡羊补牢": "Fix a problem after a loss so it does not happen again; Better late than never", "病入膏肓": "Beyond cure; A situation past saving", "百发百中": "Always on target; Every attempt succeeds", "按图索骥": "Follow the rules mechanically; Also, search using clues", "纸上谈兵": "Theory with no practical experience; Armchair strategy", "朝三暮四": "Fickle, always changing your mind; Originally, fooled by a change that changes nothing", "与虎谋皮": "Ask someone to act against their own interests; A hopeless request", "天衣无缝": "Flawless; Perfectly done", "偷天换日": "Pull off a huge deception; Secretly replace the real thing", "神笔马良": "From the folk tale of a boy whose paintings came to life; A gift for making ideas real", "无懈可击": "Flawless; Impossible to fault", "吹毛求疵": "Nitpick; Deliberately look for faults", "四面八方": "From every direction; Everywhere", "家喻户晓": "Known to everyone; A household name", "不由自主": "Involuntarily; You cannot help it", "名列前茅": "Rank among the best; Top of the list", "滥竽充数": "Hide your incompetence among the skilled; Make up numbers without real ability", "丧家之犬": "Someone with nowhere to turn; Insulting", "蚍蜉撼树": "Wildly overrate yourself; Attempt the hopeless", "门庭若市": "Crowded with visitors; Very popular", "举足轻重": "Holding a decisive position; Very influential", "黔驴技穷": "At your wits' end; Out of ideas", "讨价还价": "Haggle; Bargain", "掉以轻心": "Lower your guard; Be careless"},

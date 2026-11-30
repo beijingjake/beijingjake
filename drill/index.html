@@ -92,6 +92,15 @@ h1 { margin: 0; font-size: clamp(28px, 6vw, 38px); line-height: 1.1; text-wrap: 
 .mc-title { margin: 0; font-size: 22px; line-height: 1.2; }
 .mc-blurb { margin: 0; color: var(--muted); }
 .mc-status { margin: 0; font-weight: 600; font-size: 15px; }
+.tile-go { display: block; font-size: 13px; font-weight: 700; color: var(--good); margin-top: 2px; }
+.week-target { margin: 0; }
+@media (min-width: 960px) {
+  .wrap { max-width: 920px; }
+  #scr-intro > *, #scr-module, #scr-drill, #scr-group, #review { width: 100%; max-width: 680px; margin-inline: auto; }
+  #scr-intro > nav.zone-nav, #scr-intro > .intro-tools { max-width: none; }
+  #module-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  #module-list .tile { padding: 22px 10px; }
+}
 .mc-status.done { color: var(--good); }
 .module-card.compact { flex-direction: row; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; }
 .module-card.compact .mc-title { font-size: 18px; }
@@ -178,7 +187,11 @@ label.vol.off { opacity: .5; }
 .code-msg:empty { display: none; }
 /* optional sign-in so progress follows you to every device (see ../account.js) */
 .acct-box { display: flex; flex-direction: column; gap: 6px; }
-.acct-title { font-weight: 700; font-size: 15px; }
+.acct-title { font-weight: 700; font-size: 17px; }
+#acct-box { background: var(--surface, #fff); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; gap: 8px; }
+.tools { align-items: center; }
+.login-pill { display: inline-block; font-weight: 700; font-size: 14px; text-decoration: none; color: var(--on-cobalt); background: var(--cobalt); border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
+.login-pill:focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; }
 .acct-status:empty { display: none; }
 .acct-status.ok { color: var(--good); }
 .acct-status.warn { color: var(--amber); }
@@ -321,11 +334,12 @@ footer .zh { font-family: var(--font-zh); }
       <a href="../about">About</a>
       <a href="../members">Members Zone</a>
       <a href="../resources">Resources</a>
-      <a href="../services">Services</a>
+      <a href="../services">Work with me</a>
     </nav>
     <div class="title-row intro-tools">
       <span></span>
       <div class="tools">
+          <a class="login-pill" href="../account">Log in / Sign up</a>
           <button class="icon-btn" data-open="help" type="button" aria-label="Help and FAQs">?</button>
           <button class="icon-btn" data-open="settings" type="button" aria-label="Settings">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
@@ -335,27 +349,28 @@ footer .zh { font-family: var(--font-zh); }
     <header class="intro-hero">
       <span class="eyebrow">Beijing Jake's</span>
       <h1 class="intro-title">Word Driller<svg class="brush" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M5 11 C 45 5, 110 4, 195 9"/><path class="dry" pathLength="100" d="M14 14 C 60 10, 120 9, 186 12"/></svg></h1>
-      <p class="intro-lede">Designed carefully to maximise results.</p>
+      <p class="intro-lede">Designed carefully to maximise results</p>
     </header>
     <a class="btn intro-cta" id="modules-btn" href="#modules">Modules <span aria-hidden="true">→</span></a>
+    <div class="acct-box" id="acct-box" hidden>
+      <span class="acct-title">Save your progress</span>
+      <span class="hint" id="acct-note"></span>
+      <div class="row"><a class="btn" id="acct-btn" href="../account">Log in / Sign up</a><span class="hint acct-status" id="acct-status" role="status" aria-live="polite"></span></div>
+    </div>
     <form class="code-form" id="code-form-intro" novalidate>
-      <div class="code-head"><label for="code-in-intro">Got a code?</label><span class="code-note">Save a code when you're in a module to continue on a new browser, no login required.</span></div>
+      <div class="code-head"><label for="code-in-intro">Got a code?</label><span class="code-note">Rather stay anonymous? Each module has a code that remembers your progress and where you are</span></div>
       <div class="row">
         <input id="code-in-intro" class="code-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Paste it here">
         <button class="btn small" type="submit">Go</button>
       </div>
       <p class="hint code-msg" role="status"></p>
     </form>
-    <div class="acct-box" id="acct-box" hidden>
-      <div class="code-head"><span class="acct-title">Save your progress</span><span class="code-note" id="acct-note"></span></div>
-      <div class="row"><a class="btn small ghost" id="acct-btn" href="../account">Sign in</a><span class="hint acct-status" id="acct-status" role="status" aria-live="polite"></span></div>
-    </div>
     <div class="install-box" id="install-box" hidden>
       <button class="btn ghost install-btn" id="install-btn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>
         Install the app
       </button>
-      <p class="hint" id="install-note">Use the Word Driller offline, straight from your Dock or home screen.</p>
+      <p class="hint" id="install-note">Use the Word Driller offline, straight from your Dock or home screen</p>
       <p class="install-steps" id="install-steps" role="status" hidden></p>
     </div>
   </section>
@@ -376,18 +391,18 @@ footer .zh { font-family: var(--font-zh); }
           </button>
         </div>
       </div>
-      <p class="lede">Pick a list.</p>
+      <p class="lede">Pick a list</p>
     </header>
     <div class="tiles big" id="module-list"></div>
     <form class="code-form" id="code-form-mods" novalidate>
-      <div class="code-head"><label for="code-in-mods">Got a code?</label><span class="code-note">Save a code when you're in a module to continue on a new browser, no login required.</span></div>
+      <div class="code-head"><label for="code-in-mods">Got a code?</label><span class="code-note">Rather stay anonymous? Each module has a code that remembers your progress and where you are</span></div>
       <div class="row">
         <input id="code-in-mods" class="code-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Paste it here">
         <button class="btn small" type="submit">Go</button>
       </div>
       <p class="hint code-msg" role="status"></p>
     </form>
-    <p class="hint" id="no-modules" hidden>The word lists didn't load. Check your connection and refresh.</p>
+    <p class="hint" id="no-modules" hidden>The word lists didn't load. Check your connection and refresh</p>
   </section>
 
   <!-- A group of lists or tests, like GCSE or AQA -->
@@ -464,7 +479,7 @@ footer .zh { font-family: var(--font-zh); }
       </div>
       <div id="self-block" class="row" hidden>
         <button class="btn" id="reveal-btn" type="button">Reveal the answer</button>
-        <span class="hint" id="self-hint">Say it in your head first.</span>
+        <span class="hint" id="self-hint">Say it in your head first</span>
       </div>
       <div class="row">
         <button class="linkish" id="hint-btn" type="button">Hint</button>
@@ -502,7 +517,7 @@ footer .zh { font-family: var(--font-zh); }
       <div class="extra" id="v-tip" hidden>
         <span class="extra-label">Memory tip</span>
         <span class="tip" id="tip-text"></span>
-        <span class="hint" id="tip-note" hidden>This tip is written for simplified characters.</span>
+        <span class="hint" id="tip-note" hidden>This tip is written for simplified characters</span>
       </div>
       <div class="row" id="self-mark-row" hidden>
         <button class="btn" id="knew-btn" type="button">I knew it</button>
@@ -527,10 +542,10 @@ footer .zh { font-family: var(--font-zh); }
       <input type="radio" name="rv" id="rv-pinyin" value="pinyin"><label for="rv-pinyin" id="rv-pinyin-l">Pinyin missed</label>
     </div>
     <div class="table-wrap" id="rv-table"><table><thead><tr><th>Chinese</th><th>Pinyin</th><th>English</th><th>You typed</th></tr></thead><tbody id="rv-body"></tbody></table></div>
-    <p class="hint" id="rv-empty" hidden>Nothing here yet.</p>
+    <p class="hint" id="rv-empty" hidden>Nothing here yet</p>
   </section>
 
-  <footer>Made by <a href="../" style="color:inherit">Beijing Jake</a>. <span class="zh" lang="zh-CN">加油</span> jiāyóu!<br>Copyright © 2026 Beijing Jake. All rights reserved. · <a href="../privacy" style="color:inherit">Privacy</a></footer>
+  <footer>Made by <a href="../" style="color:inherit">Beijing Jake</a>. <span class="zh" lang="zh-CN">加油</span> jiāyóu !<br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="../privacy" style="color:inherit">Privacy</a></footer>
 </main>
 
 <!-- Settings -->
@@ -545,7 +560,7 @@ footer .zh { font-family: var(--font-zh); }
         <input type="radio" name="pinyin" id="py-show" value="show"><label for="py-show">Show it from the start</label>
         <input type="radio" name="pinyin" id="py-hide" value="hide"><label for="py-hide">Hide it until I answer</label>
       </div>
-      <p class="hint" id="py-note" hidden>Pinyin options are for Chinese → English. The other directions show pinyin with the answer. You choose the direction before each test.</p>
+      <p class="hint" id="py-note" hidden>Pinyin options are for Chinese → English. The other directions show pinyin with the answer. You choose the direction before each test</p>
     </fieldset>
 
     <fieldset>
@@ -598,7 +613,7 @@ footer .zh { font-family: var(--font-zh); }
 
     <div class="danger-zone" id="reset-zone">
       <h3 id="reset-h">This module</h3>
-      <p class="hint" id="reset-hint">Reset takes the module back to round zero with the full word list.</p>
+      <p class="hint" id="reset-hint">Reset takes the module back to round zero with the full word list</p>
       <button class="btn danger" id="reset-btn" type="button">Reset module</button>
     </div>
 
@@ -610,7 +625,7 @@ footer .zh { font-family: var(--font-zh); }
 <dialog id="dlg-confirm" aria-labelledby="cf-h">
   <form method="dialog" class="dlg">
     <div class="dlg-head"><h2 id="cf-h">Reset this module?</h2></div>
-    <p id="cf-msg">Are you sure? Progress will be lost.</p>
+    <p id="cf-msg">Are you sure? Progress will be lost</p>
     <div class="row">
       <button class="btn ghost" value="cancel">Cancel</button>
       <button class="btn danger solid" value="reset" id="cf-yes">Reset module</button>
@@ -624,67 +639,67 @@ footer .zh { font-family: var(--font-zh); }
     <div class="dlg-head"><h2 id="help-h">How it works</h2><button class="icon-btn" value="close" aria-label="Close help">×</button></div>
     <div class="faq">
       <h3>Before you start</h3>
-      <p>Pick the direction and which words. All takes you through the whole module. In order splits the list alphabetically by pinyin into chunks you can work through and tick off. Random gives you a quick random set.</p>
+      <p>Pick the direction and which words. All takes you through the whole module. In order splits the list alphabetically by pinyin into chunks you can work through and tick off. Random gives you a quick random set</p>
     </div>
     <div class="faq">
       <h3>Study first</h3>
-      <p>Print the list, read it through, then cover one side and test yourself on paper. Then start the test.</p>
+      <p>Print the list, read it through, then cover one side and test yourself on paper. Then start the test</p>
     </div>
     <div class="faq">
       <h3>Codes</h3>
-      <p>Press Get code at any point, or copy the code on the module screen. Paste it into Got a code on the first screen, on any device or browser, to pick up exactly where you were: your test settings, answers so far, rounds and ticked chunks. No login needed. Results and word lists carry a code for their words too.</p>
+      <p>Press Get code at any point, or copy the code on the module screen. Paste it into Got a code on the first screen, on any device or browser, to pick up exactly where you were: your test settings, answers so far, rounds and ticked chunks. No login needed. Results and word lists carry a code for their words too</p>
     </div>
     <div class="faq">
       <h3>A module in three steps</h3>
       <ol>
-        <li>Go through every word in the module.</li>
-        <li>Retry only the ones you got wrong, round after round, until none are left.</li>
-        <li>Try the entire module in one go. Every word right with no pause and the module is complete.</li>
+        <li>Go through every word in the module</li>
+        <li>Retry only the ones you got wrong, round after round, until none are left</li>
+        <li>Try the entire module in one go. Every word right with no pause and the module is complete</li>
       </ol>
     </div>
     <div class="faq">
       <h3>What's a take?</h3>
-      <p>Each run through the entire module is a take. Passing in one take is the dream.</p>
+      <p>Each run through the entire module is a take. Passing in one take is the dream</p>
     </div>
     <div class="faq">
       <h3>Write them down</h3>
-      <p>After each round write the words you missed by hand before you retry. You can also export them as a PDF, or download your results with the words you got right and wrong.</p>
+      <p>After each round write the words you missed by hand before you retry. You can also export them as a PDF, or download your results with the words you got right and wrong</p>
     </div>
     <div class="faq">
       <h3>Pausing</h3>
-      <p>Your progress saves in this browser so you can stop any time. A paused take can't complete the module though. Finish it to see which words to retry.</p>
+      <p>Your progress saves in this browser so you can stop any time. A paused take can't complete the module though. Finish it to see which words to retry</p>
     </div>
     <div class="faq">
       <h3>Typing answers</h3>
-      <p>Close answers count and small typos are fine. If the marking gets it wrong press I actually knew it. For English → Chinese type the characters or the pinyin with tone marks or numbers, like ni3 hao3.</p>
+      <p>Close answers count and small typos are fine. If the marking gets it wrong press I actually knew it. For English → Chinese type the characters or the pinyin with tone marks or numbers, like ni3 hao3</p>
     </div>
     <div class="faq">
       <h3>Settings</h3>
-      <p>Choose how pinyin shows, simplified or traditional characters, the voice, and typing or marking yourself. Reset a module there too.</p>
+      <p>Choose how pinyin shows, simplified or traditional characters, the voice, and typing or marking yourself. Reset a module there too</p>
     </div>
     <div class="faq">
       <h3>Keys</h3>
-      <p>1 to 6 picks the pinyin. Enter checks and moves on. Y or N marks yourself.</p>
+      <p>1 to 6 picks the pinyin. Enter checks and moves on. Y or N marks yourself</p>
     </div>
     <div class="faq">
       <h3>Music and sound effects</h3>
-      <p>Music plays while you use the driller, and Beijing Jake cheers you on as you answer. Mute either one or change its volume in Settings.</p>
+      <p>Music plays while you use the driller, and Beijing Jake cheers you on as you answer. Mute either one or change its volume in Settings</p>
     </div>
     <div class="faq">
       <h3>No sound?</h3>
-      <p>Check your volume and that your phone isn't on silent. The voices come from your device, so if it has no male Chinese voice you'll hear its default.</p>
+      <p>Check your volume and that your phone isn't on silent. The voices come from your device, so if it has no male Chinese voice you'll hear its default</p>
     </div>
     <div class="faq">
       <h3>Keep it as an app</h3>
-      <p>Press Install the app on the Word Driller's first screen. On a Mac in Safari choose File then Add to Dock. On an iPhone tap Share then Add to Home Screen. Once it's installed it works offline too.</p>
+      <p>Press Install the app on the Word Driller's first screen. On a Mac in Safari choose File then Add to Dock. On an iPhone tap Share then Add to Home Screen. Once it's installed it works offline too</p>
     </div>
     <div class="faq">
       <h3>Your progress on every device</h3>
-      <p>Create an account or sign in from the Word Driller's first screen, with your email and a password, and your progress follows you to any phone, tablet or computer. It's optional, and progress codes still work without it.</p>
+      <p>Create an account or sign in from the Word Driller's first screen, with your email and a password, and your progress follows you to any phone, tablet or computer. It's optional, and progress codes still work without it</p>
     </div>
     <div class="faq">
       <h3>More questions</h3>
-      <p>More FAQs and a contact page are coming shortly.</p>
+      <p>More FAQs and a contact page are coming shortly</p>
     </div>
     <div class="row"><button class="btn" value="close">Got it</button></div>
   </form>
@@ -860,10 +875,10 @@ function encodeCode(m, keys) {
 }
 function decodeCode(text) {
   const raw = String(text || "").toUpperCase().replace(/O/g, "0").replace(/I/g, "1").replace(/[^0-9A-Z]/g, "");
-  if (raw.length < 8) return { error: "That code looks too short. Check it and try again." };
+  if (raw.length < 8) return { error: "That code looks too short. Check it and try again" };
   const head = raw.slice(0, 4), mode = raw[4], body = raw.slice(5, -2), chk = raw.slice(-2);
   const val = (c) => B32.indexOf(c);
-  if (![...body].every(c => val(c) >= 0)) return { error: "That code has a character that doesn't belong. Check it and try again." };
+  if (![...body].every(c => val(c) >= 0)) return { error: "That code has a character that doesn't belong. Check it and try again" };
   let mismatch = false;
   for (const m of MODULES) {
     if (modHash(m) !== head) continue;
@@ -882,7 +897,7 @@ function decodeCode(text) {
     if (checkOf(m, keys) !== chk) { mismatch = true; continue; }
     return { m, keys };
   }
-  return { error: mismatch ? "That code doesn't match this list any more. The list may have changed since you got it." : "That code isn't right. Check it and try again." };
+  return { error: mismatch ? "That code doesn't match this list any more. The list may have changed since you got it" : "That code isn't right. Check it and try again" };
 }
 /* ---- progress codes: where you're up to in a module ----
    Holds the words you've cleared (as runs along the alphabetical list) and, if you're part way through
@@ -1141,12 +1156,12 @@ function useCode(text, msgEl) {
     markCleared(r.m, S.done);
     progress[r.m.id] = S.state; saveProgress();
     resumeFromCode = r.m.id;
-    pendingCode = S.state.stage === "round" ? null : { id: r.m.id, keys: null, note: "Picked up from your code." };
+    pendingCode = S.state.stage === "round" ? null : { id: r.m.id, keys: null, note: "Picked up from your code" };
   } else if (r.progress) {
     markCleared(r.m, r.progress.done);
     const ses = r.progress.session, n = r.m.words.length, d = new Set(cleared[r.m.id] || []).size;
     pendingCode = ses ? { id: r.m.id, keys: ses.rem, label: ses.label, origin: ses.origin, whole: ses.whole, resume: true }
-                      : { id: r.m.id, keys: null, note: "Progress picked up from your code: " + d + " of " + plural(n, "word") + " done." };
+                      : { id: r.m.id, keys: null, note: "Progress picked up from your code: " + d + " of " + plural(n, "word") + " done" };
   } else pendingCode = { id: r.m.id, keys: r.keys };
   if (location.hash === "#" + encodeURIComponent(r.m.id)) route(); else location.hash = encodeURIComponent(r.m.id);
   return true;
@@ -1243,11 +1258,14 @@ const isSet = (s) => !!s && typeof s.scope === "number";
 const roundName = (s) => s.kind === "full" ? "Take " + s.takes : s.kind === "set" ? (s.label || "Set of " + s.pool.length) : "Round " + s.round;
 const lastName = (L) => L.kind === "full" ? "Take " + L.take : L.kind === "set" ? (L.label || "Set of " + L.total) : "Round " + L.round;
 const DIR_NAME = { ce: "Chinese → English", ec: "English → Chinese", listen: "Listening" };
+const ORDINAL = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
+const tryName = (s) => s.kind === "full" ? "Your " + (ORDINAL[s.takes - 1] || "number " + s.takes) + " try" : s.kind === "set" ? (s.label || "Your set of " + s.pool.length) : "Round " + s.round;
+const isStarted = (m) => { const s = progress[m.id]; return !!s && s.stage !== "fresh" && !isDone(m); };
 function statusText(m) {
   const s = progress[m.id];
-  if (!s || s.stage === "fresh") return s && s.best ? "✓ Completed before in " + takesText(s.best.takes) : "Not started";
-  if (s.stage === "round") return roundName(s) + " in progress · word " + (s.pos + 1) + " of " + s.pool.length;
-  if (s.stage === "summary") return plural(s.last.missed.length, "word") + " to retry";
+  if (!s || s.stage === "fresh") return s && s.best ? "✓ Completed before in " + takesText(s.best.takes) : "";
+  if (s.stage === "round") return tryName(s) + " is in progress, currently on word " + (s.pos + 1) + " of " + s.pool.length + ". Keep going !";
+  if (s.stage === "summary") return plural(s.last.missed.length, "word") + " to retry. Keep going !";
   if (s.stage === "cleared") return isSet(s) ? "Practice set cleared" : "Ready for the entire module";
   return "✓ Completed in " + takesText(s.last.take);
 }
@@ -1273,7 +1291,7 @@ function moduleCard(m, compact) {
     const top = el("div", "mc-top"); top.append(el("span", "", m.tag || ""), el("span", "", plural(m.words.length, "word")));
     a.append(top, el("h2", "mc-title", m.title));
     if (m.blurb) a.appendChild(el("p", "mc-blurb", m.blurb));
-    a.appendChild(st);
+    if (st.textContent) a.appendChild(st);
   }
   return a;
 }
@@ -1283,6 +1301,7 @@ function groupCard(g) {
     const t = el("a", "tile"); t.href = href(one.id);
     t.appendChild(el("span", "tile-name", g.title));
     t.appendChild(el("span", "tile-sub" + (isDone(one) ? " done" : ""), (isDone(one) ? "✓ " : "") + plural(one.words.length, "word")));
+    if (isStarted(one)) t.appendChild(el("span", "tile-go", "Keep going !"));
     return t;
   }
   const tests = testsUnder(g.id), done = tests.filter(isDone).length;
@@ -1291,6 +1310,7 @@ function groupCard(g) {
   t.appendChild(el("span", "tile-name", g.title));
   const line = g.soon ? "Coming soon" : tests.length ? plural(tests.length, "test") + (done ? " · " + done + " done" : "") : "";
   if (line) t.appendChild(el("span", "tile-sub" + (tests.length && done === tests.length ? " done" : ""), line));
+  if (!g.soon && tests.some(isStarted)) t.appendChild(el("span", "tile-go", "Keep going !"));
   return t;
 }
 function leaveForList() { if (!$("scr-drill").hidden) pauseRound(); M = null; ST = null; }
@@ -1379,7 +1399,7 @@ function showModuleScreen() {
   if (codeFor && (s.stage === "done" || (s.stage === "cleared" && isSet(s)))) { progress[m.id] = ST = { v: 1, stage: "fresh", takes: 0, round: 0, best: s.best }; saveProgress(); return showModuleScreen(); }
   if (codeFor && s.stage !== "fresh") {
     const note = el("div", "code-box");
-    note.append(el("p", "hint", "Your code has " + plural(codeFor.keys.length, "word") + " to test. You're part way through a test here: start a new test to use the code."));
+    note.append(el("p", "hint", "Your code has " + plural(codeFor.keys.length, "word") + " to test. You're part way through a test here: start a new test to use the code"));
     const b = el("button", "btn small", "Start a new test"); b.type = "button"; b.addEventListener("click", askNewTest); note.append(b);
     box.append(note);
   }
@@ -1388,7 +1408,7 @@ function showModuleScreen() {
     const cb = el("div", "code-box"), c = codeEl(code), cp = el("button", "btn ghost small", "Copy");
     cp.type = "button"; cp.id = "copy-code";
     cp.addEventListener("click", async () => { try { await navigator.clipboard.writeText(code); cp.textContent = "Copied"; } catch (e) { const r = document.createRange(); r.selectNodeContents(c); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); cp.textContent = "Selected: press copy"; } });
-    cb.append(el("p", "hint", "Code for " + what + ". Paste it into Got a code on any device to test them again."), c, cp);
+    cb.append(el("p", "hint", "Code for " + what + ". Paste it into Got a code on any device to test them again"), c, cp);
     box.append(cb);
   };
 
@@ -1397,7 +1417,7 @@ function showModuleScreen() {
     const cb = el("div", "code-box"), c = codeEl(code), cp = el("button", "btn ghost small", "Copy");
     cb.id = "progress-code"; cp.type = "button"; cp.id = "copy-code";
     cp.addEventListener("click", async () => { try { await navigator.clipboard.writeText(code); cp.textContent = "Copied"; } catch (e) { const r = document.createRange(); r.selectNodeContents(c); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); cp.textContent = "Selected: press copy"; } });
-    cb.append(el("p", "hint", "Your code for exactly where you are: settings, answers so far and rounds. Paste it into Got a code on any device to carry on from here."), c, cp);
+    cb.append(el("p", "hint", "Your code for exactly where you are: settings, answers so far and rounds. Paste it into Got a code on any device to carry on from here"), c, cp);
     box.append(cb);
   };
 
@@ -1407,16 +1427,16 @@ function showModuleScreen() {
     addBtn("Start", "", startSession, "m-primary");
   } else if (s.stage === "round") {
     box.append(el("p", "big-line", s.kind === "retry" ? "Round " + s.round + " · retrying " + plural(s.pool.length, "word") : roundName(s)),
-      el("p", "hint", "Paused at word " + (s.pos + 1) + " of " + s.pool.length + "."));
-    if (s.kind === "full" && s.broken) box.append(el("p", "hint", "A paused take can't complete the module. Finish it to see which words to retry."));
+      el("p", "hint", "Paused at word " + (s.pos + 1) + " of " + s.pool.length));
+    if (s.kind === "full" && s.broken) box.append(el("p", "hint", "A paused take can't complete the module. Finish it to see which words to retry"));
     addBtn("Continue", "", enterDrill, "m-primary");
   } else if (s.stage === "summary") {
     const L = s.last;
     const head = el("div", "stack"); head.style.gap = "6px";
     head.append(el("span", "step-label", lastName(L) + " done"),
       el("div", "result-big", L.right + " / " + L.total),
-      el("p", "hint", plural(L.missed.length, "word") + " to retry."));
-    box.append(head, el("p", "advice", "Write these down by hand before you retry."), wordTable(L.missed, new Set(L.pyMissed), new Set(L.hinted)));
+      el("p", "hint", plural(L.missed.length, "word") + " to retry"));
+    box.append(head, el("p", "advice", "Write these down by hand before you retry"), wordTable(L.missed, new Set(L.pyMissed), new Set(L.hinted)));
 
     addBtn("Retry the " + L.missed.length + " you got wrong", "", startRetry, "m-primary");
     addBtn("Export wrong words to PDF", "ghost", () => exportPdf(L.missed, L), "pdf-btn");
@@ -1426,7 +1446,7 @@ function showModuleScreen() {
     const total = (s.whole || s.set || []).length || (s.first && s.first.total) || 0, rounds = (s.rounds || []).length;
     const chunk = s.origin && s.origin.type === "chunk";
     box.append(el("p", "big-line", chunk ? s.label + " cleared" : "Set cleared"),
-      el("p", "hint", "All " + plural(total, "word") + " right" + (rounds > 1 ? " after " + plural(rounds, "round") + "." : " first time.")));
+      el("p", "hint", "All " + plural(total, "word") + " right" + (rounds > 1 ? " after " + plural(rounds, "round") : " first time")));
     addBtn(chunk ? "Next chunk" : "Start a new test", "", () => {
       if (chunk) { settings.pick = "chunks"; settings.chunk = String(s.origin.size); saveSettings(); }
       newTest();
@@ -1436,8 +1456,8 @@ function showModuleScreen() {
     const L = s.last;
     const perfectButPaused = L && L.kind === "full" && L.broken && !L.missed.length;
     box.append(el("p", "big-line", perfectButPaused ? "Every word right" : "All cleared"),
-      el("p", "hint", perfectButPaused ? "But that take had a pause. Do the entire module in one go to complete it."
-                                       : "Now try the entire module in one go. Get every word right without pausing to complete it."));
+      el("p", "hint", perfectButPaused ? "But that take had a pause. Do the entire module in one go to complete it"
+                                       : "Now try the entire module in one go. Get every word right without pausing to complete it"));
     addBtn("Try entire module", "", startFull, "m-primary");
     resultsBtn(); box.append(row); newTestLink();
   } else {
@@ -1450,7 +1470,7 @@ function showModuleScreen() {
     t.append(el("p", "done-title", "Hooray, you've completed this module"),
       el("p", "done-sub", "Passed in " + takesText(L.take) + " · " + fmtDate(L.date)), cap);
     w.append(seal, t); box.append(w);
-    if (s.best && s.best.takes < L.take) box.append(el("p", "hint", "Your best is " + takesText(s.best.takes) + "."));
+    if (s.best && s.best.takes < L.take) box.append(el("p", "hint", "Your best is " + takesText(s.best.takes)));
     addBtn("Practise again", "ghost", newTest, "m-primary");
     resultsBtn();
   }
@@ -1484,7 +1504,7 @@ function setupPanel(n, codeFor) {
   };
   wrap.appendChild(seg("setup-dir", "Direction", [["ce", "Chinese → English"], ["ec", "English → Chinese"], ["listen", "Listening"]], settings.dir));
   const study = el("div", "study");
-  const studyP = el("p", "", "Study first: print the list, read it through, then cover one side and test yourself on paper.");
+  const studyP = el("p", "", "Study first: print the list, read it through, then cover one side and test yourself on paper");
   const printBtn = el("button", "btn ghost small", "Print the list (PDF)"); printBtn.type = "button"; printBtn.id = "print-btn";
   study.append(studyP, el("div", "row"));
   study.lastChild.append(printBtn);
@@ -1494,14 +1514,14 @@ function setupPanel(n, codeFor) {
     const fs = el("fieldset"); fs.appendChild(el("legend", "", "Words"));
     if (codeFor.resume) {
       fs.appendChild(el("p", "big-line", "Pick up where you left off"));
-      fs.appendChild(el("p", "hint", codeFor.label + ": " + plural(codeFor.keys.length, "word") + " still to get right."));
+      fs.appendChild(el("p", "hint", codeFor.label + ": " + plural(codeFor.keys.length, "word") + " still to get right"));
     } else fs.appendChild(el("p", "big-line", "From your code: " + plural(codeFor.keys.length, "word")));
     const other = el("button", "linkish", "Choose words myself instead"); other.type = "button"; other.id = "drop-code";
     other.addEventListener("click", () => { pendingCode = null; showModuleScreen(); });
     fs.appendChild(other);
     wrap.append(fs, study, note);
     printBtn.addEventListener("click", () => printList(alphaKeys(M).filter(k => codeFor.keys.includes(k)), "Words from your code"));
-    note.textContent = "Retry the ones you get wrong until none are left.";
+    note.textContent = "Retry the ones you get wrong until none are left";
     return wrap;
   }
 
@@ -1517,7 +1537,7 @@ function setupPanel(n, codeFor) {
   const csize = sizes.includes(String(settings.chunk)) ? String(settings.chunk) : (sizes[0] || "10");
   const sizeFs = seg("setup-chunk", "", sizes.map(x => [x, x + " words"]), csize);
   const grid = el("div", "chunk-grid"); grid.id = "chunk-grid";
-  chunkBox.append(sizeFs, grid);
+  chunkBox.append(el("p", "hint week-target", "Set your target for the week, say 100 words, then break it into chunks of 50 or 100 and work through them one at a time"), sizeFs, grid);
   const drawChunks = () => {
     const size = +(wrap.querySelector('input[name="setup-chunk"]:checked') || { value: csize }).value;
     const done = isCleared(M), parts = chunksOf(M, size);
@@ -1564,14 +1584,14 @@ function setupPanel(n, codeFor) {
       if (cs !== lastSize) { lastSize = cs; drawChunks(); }
       const sel = wrap.querySelector('input[name="setup-part"]:checked');
       const part = sel ? chunksOf(M, +cs)[+sel.value] : [];
-      note.textContent = sel ? chunkName(+sel.value, +cs, part.length) + ", in alphabetical order of pinyin. Retry the ones you get wrong until none are left, and the chunk is ticked off." : "";
-      studyP.textContent = "Study first: print this chunk, read it through, then cover one side and test yourself on paper.";
+      note.textContent = sel ? chunkName(+sel.value, +cs, part.length) + ", in alphabetical order of pinyin. Retry the ones you get wrong until none are left, and the chunk is ticked off" : "";
+      studyP.textContent = "Study first: print this chunk, read it through, then cover one side and test yourself on paper";
       printBtn.textContent = "Print this chunk (PDF)";
     } else {
       const k = p === "random" ? chosenCount(n, wrap) : n;
-      note.textContent = k >= n ? "Go through every word, retry the ones you get wrong until none are left, then try the entire module in one go."
-                                : "A random set of " + plural(k, "word") + ". Retry the ones you get wrong until none are left.";
-      studyP.textContent = "Study first: print the list, read it through, then cover one side and test yourself on paper.";
+      note.textContent = k >= n ? "Go through every word, retry the ones you get wrong until none are left, then try the entire module in one go"
+                                : "A random set of " + plural(k, "word") + ". Retry the ones you get wrong until none are left";
+      studyP.textContent = "Study first: print the list, read it through, then cover one side and test yourself on paper";
       printBtn.textContent = "Print the list (PDF)";
     }
   };
@@ -1775,7 +1795,7 @@ function judgeChinese(typed, w, m) {
   const targets = [w[1], m.cite && m.cite[w[0]]].filter(Boolean).flatMap(p => [p, ...p.split("/")]).map(pinyinParts);
   if (targets.some(x => x.letters === got.letters && x.tones === got.tones)) return { ok: true, note: "" };
   if (targets.some(x => x.letters === got.letters))
-    return { ok: false, note: got.tones ? "Right sounds, wrong tones." : "Right sounds. Add the tones with marks or numbers, like ni3 hao3." };
+    return { ok: false, note: got.tones ? "Right sounds, wrong tones" : "Right sounds. Add the tones with marks or numbers, like ni3 hao3" };
   return { ok: false, note: "" };
 }
 
@@ -1800,8 +1820,8 @@ function pickVoice() {
   const male = settings.voice === "male";
   zhVoice = zh.find(v => male ? (MALE_RE.test(v.name) && !FEMALE_RE.test(v.name)) : FEMALE_RE.test(v.name)) || null;
   voiceNote = "";
-  if (!zhVoice && zh.length) { zhVoice = zh[0]; voiceNote = "Couldn't find a " + settings.voice + " Chinese voice on this device, so you'll hear its default."; }
-  if (!zh.length && voicesLoaded) voiceNote = "This device has no Chinese voice installed. You can add one in its speech settings.";
+  if (!zhVoice && zh.length) { zhVoice = zh[0]; voiceNote = "Couldn't find a " + settings.voice + " Chinese voice on this device, so you'll hear its default"; }
+  if (!zh.length && voicesLoaded) voiceNote = "This device has no Chinese voice installed. You can add one in its speech settings";
 }
 if (canSpeak) { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; }
 function audioMsg(text, warn) {
@@ -1812,11 +1832,11 @@ function noSoundHelp() {
   let msg = "No sound? Check your volume";
   if (/iPhone|iPad/i.test(navigator.userAgent)) msg += " and that your phone isn't on silent";
   if (canSpeak && voicesLoaded && !zhVoice) msg += ". This device has no Chinese voice installed. You can add one in its speech settings";
-  return msg + ".";
+  return msg;
 }
 let speakToken = 0;
 function speak(text, onStart) {
-  if (!canSpeak) { audioMsg("This browser can't read text aloud. Try Chrome or Safari.", true); return; }
+  if (!canSpeak) { audioMsg("This browser can't read text aloud. Try Chrome or Safari", true); return; }
   const token = ++speakToken;
   const s = window.speechSynthesis;
   if (s.speaking || s.pending) s.cancel();
@@ -1960,7 +1980,17 @@ function unlockAudio(e) {
   go();
 }
 armUnlock();
-document.addEventListener("visibilitychange", () => { if (!document.hidden && actx && actx.state !== "running") armUnlock(); });
+/* Music and sound stop when you leave: switching apps, closing the browser or locking the phone. They carry on when you come back. */
+function quietAway() {
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  try { if (iosKeepAlive) iosKeepAlive.pause(); } catch (e) {}
+  try { if (actx && actx.state === "running") actx.suspend(); } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return quietAway();
+  if (actx && actx.state !== "running") { armUnlock(); try { const r = actx.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+});
+window.addEventListener("pagehide", quietAway);
 unlockAudio();   // plays straight away where the browser allows it
 
 /* ================= one card ================= */
@@ -2017,7 +2047,7 @@ function openAnswer() {
   inp.placeholder = cardDir === "ec" ? "Characters or pinyin" : "Type the English meaning";
   inp.setAttribute("aria-label", cardDir === "ec" ? "Your answer in Chinese" : "English meaning");
   $("type-block").hidden = self; $("self-block").hidden = !self;
-  $("self-hint").textContent = cardDir === "ec" ? "Say or write it first." : "Say it in your head first.";
+  $("self-hint").textContent = cardDir === "ec" ? "Say or write it first" : "Say it in your head first";
   const lit = litOf(cur);
   $("hint-btn").hidden = cardDir === "ce" && !cur[3] && !lit;   // nothing to hint with
   $("hint-btn").textContent = cardDir === "listen" ? "Hint: show the pinyin" : lit ? "Hint: what it literally says"
@@ -2145,7 +2175,7 @@ function downloadPleco(keys) {
   const cat = (fullTitle(M) + " to learn").replace(/[–—·\/]/g, "-");
   const text = "//" + cat + "\n" + keys.map(k => { const w = wmap(M).get(k); return [w[0], (M.cite && M.cite[w[0]]) || w[1], w[2]].join("\t"); }).join("\n") + "\n";
   saveBlob(new Blob([text], { type: "text/plain;charset=utf-8" }), cat + ".txt");
-  $("export-status").textContent = "Saved. Import it in Pleco and the words land in a category called " + cat + ".";
+  $("export-status").textContent = "Saved. Import it in Pleco and the words land in a category called " + cat;
 }
 const fileName = (what) => "Beijing Jake " + fullTitle(M).replace(/[–—·\/]/g, "-").replace(/[^\w\- ]+/g, "").replace(/\s+/g, " ").trim() + " " + what + ".pdf";
 async function makePdf(btnId, build, name) {
@@ -2155,9 +2185,9 @@ async function makePdf(btnId, build, name) {
   try {
     const bytes = await build();
     saveBlob(new Blob([bytes], { type: "application/pdf" }), name);
-    status.textContent = "Done. Check your downloads.";
+    status.textContent = "Done. Check your downloads";
   } catch (e) {
-    status.textContent = "Sorry, the PDF didn't work in this browser.";
+    status.textContent = "Sorry, the PDF didn't work in this browser";
   } finally { if (btn) btn.disabled = false; }
 }
 function exportPdf(keys, L) {
@@ -2182,8 +2212,8 @@ function downloadResults() {
     heading: "Your results", sub: fullTitle(M) + " · " + lastName(F0) + " · " + fmtDate(F0.date),
     score: { big: F0.right + " / " + F0.total, line: pct + "% right first time" + (DIR_NAME[F0.dir] ? " · " + DIR_NAME[F0.dir] : ""), after },
     running: "Your results · " + fullTitle(M),
-    sections: [{ title: "Wrong · " + F0.missed.length, keys: F0.missed, empty: "None. Every word right." },
-               { title: "Right · " + F0.got.length, keys: F0.got, empty: "None this time." }],
+    sections: [{ title: "Wrong · " + F0.missed.length, keys: F0.missed, empty: "None. Every word right" },
+               { title: "Right · " + F0.got.length, keys: F0.got, empty: "None this time" }],
     title: "Results · " + fullTitle(M),
     code: F0.missed.length ? encodeCode(M, F0.missed) : "", codeWhat: "the words you got wrong"
   }), fileName("results " + new Date(F0.date).toISOString().slice(0, 10)));
@@ -2281,7 +2311,7 @@ async function tablePdf(o) {
         c.fillStyle = "#f2f5fb"; c.fillRect(MX, yy + 40, cw, b.h - 60);
         c.fillStyle = ink; c.font = "700 34px " + UI; c.fillText("Your code for " + o.codeWhat, MX + 36, yy + 100);
         c.fillStyle = muted; c.font = "400 26px " + UI;
-        c.fillText("Paste it into Got a code on the Word Driller's first screen, on any device, or open the link.", MX + 36, yy + 290);
+        c.fillText("Paste it into Got a code on the Word Driller's first screen, on any device, or open the link", MX + 36, yy + 290);
         const toPt = (v) => v / S;
         const url = codeLink(o.code);
         overlays.push({ page: p, items: [
@@ -2365,7 +2395,7 @@ function updateResetZone() {
   const inModule = !!M;
   $("reset-btn").hidden = !inModule;
   $("reset-h").textContent = inModule ? "This module: " + M.title : "Reset a module";
-  $("reset-hint").textContent = inModule ? "Reset takes the module back to round zero with the full word list." : "Open a module to reset it.";
+  $("reset-hint").textContent = inModule ? "Reset takes the module back to round zero with the full word list" : "Open a module to reset it";
 }
 function syncSettings() {
   document.querySelectorAll('#dlg-settings .seg input[type="radio"]').forEach(i => { i.checked = settings[i.name] === i.value; });
@@ -2378,7 +2408,7 @@ function syncSettings() {
   $("py-note").hidden = ce;
   pickVoice();
   const vs = $("voice-status"); vs.classList.remove("warn");
-  vs.textContent = !canSpeak ? "This browser can't read text aloud." : voiceNote || (zhVoice ? "Using " + zhVoice.name + "." : "");
+  vs.textContent = !canSpeak ? "This browser can't read text aloud" : voiceNote || (zhVoice ? "Using " + zhVoice.name : "");
   updateResetZone();
 }
 document.querySelectorAll('#dlg-settings .seg input[type="radio"]').forEach(i => i.addEventListener("change", () => {
@@ -2421,7 +2451,7 @@ function openConfirm(mode) {
   confirmMode = mode;
   const fresh = mode === "new";
   $("cf-h").textContent = fresh ? "Start a new test?" : "Reset this module?";
-  $("cf-msg").textContent = fresh ? "Are you sure? Progress on this test will be lost." : "Are you sure? Progress will be lost.";
+  $("cf-msg").textContent = fresh ? "Are you sure? Progress on this test will be lost" : "Are you sure? Progress will be lost";
   $("cf-yes").textContent = fresh ? "Start a new test" : "Reset module";
   openDlg($("dlg-confirm"));
 }
@@ -2452,7 +2482,7 @@ $("hint-btn").addEventListener("click", () => {
   if (litOf(cur) && cardDir !== "listen") { he.textContent = "Literally: " + litOf(cur); he.hidden = false; }
   else if (cardDir === "ec") {
     const n = plural([...stripZh(cur[0].split("/")[0])].length, "character");
-    he.textContent = cur[5] ? cur[5] + " (" + n + ")" : n + ". The pinyin starts with " + cur[1].normalize("NFD").charAt(0).toLowerCase() + ".";
+    he.textContent = cur[5] ? cur[5] + " (" + n + ")" : n + ". The pinyin starts with " + cur[1].normalize("NFD").charAt(0).toLowerCase();
     he.hidden = false;
   }
   else if (cardDir === "listen") { hp.textContent = cur[1]; hp.hidden = false; }
@@ -2506,17 +2536,17 @@ const isFirefox = /Firefox|FxiOS/.test(UA);
 const isSafari = /Safari/.test(UA) && !/Chrome|Chromium|CriOS|FxiOS|Edg|OPR|Firefox/.test(UA);
 const runningAsApp = () => ["standalone", "window-controls-overlay", "minimal-ui", "fullscreen"].some(m => matchMedia("(display-mode: " + m + ")").matches) || navigator.standalone === true;
 function installSteps() {
-  if (isIOS) return "Tap the Share button, then Add to Home Screen.";
-  if (isSafari) return "In Safari, choose File in the menu bar, then Add to Dock.";
-  if (isFirefox) return "Firefox can't install apps. Open beijingjake.uk/drill in Chrome, Edge or Safari and install it from there.";
-  return "Click the install icon at the right of the address bar. If there isn't one, the app may already be installed: look in your Applications folder or Launchpad.";
+  if (isIOS) return "Tap the Share button, then Add to Home Screen";
+  if (isSafari) return "In Safari, choose File in the menu bar, then Add to Dock";
+  if (isFirefox) return "Firefox can't install apps. Open beijingjake.uk/drill in Chrome, Edge or Safari and install it from there";
+  return "Click the install icon at the right of the address bar. If there isn't one, the app may already be installed: look in your Applications folder or Launchpad";
 }
 function showSteps(text) { const st = $("install-steps"); st.textContent = text; st.hidden = false; }
 $("install-box").hidden = runningAsApp();
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; $("install-box").hidden = runningAsApp(); });
 window.addEventListener("appinstalled", () => {
   installEvent = null; $("install-btn").hidden = true; $("install-note").hidden = true;
-  showSteps("Installed. Open Word Driller from your Dock, Launchpad or home screen.");
+  showSteps("Installed. Open Word Driller from your Dock, Launchpad or home screen");
 });
 $("install-btn").addEventListener("click", async () => {
   if (!installEvent) return showSteps(installSteps());
@@ -2524,7 +2554,7 @@ $("install-btn").addEventListener("click", async () => {
   try {
     e.prompt();
     const choice = await e.userChoice;
-    if (choice && choice.outcome === "dismissed") showSteps("No problem. Press the button again any time, or use the install icon in the address bar.");
+    if (choice && choice.outcome === "dismissed") showSteps("No problem. Press the button again any time, or use the install icon in the address bar");
   } catch (err) { showSteps(installSteps()); }
 });
 
@@ -2548,6 +2578,10 @@ window.BJ_DRILL = {
 try { if (window.BJSync) window.BJSync.start(); } catch (e) {}
 route();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("../sw.js").catch(() => {});
+</script>
+<script>
+/* top-right sign-in: "My account" if this device is already signed in */
+(function () { try { if (localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account"); } catch (e) {} })();
 </script>
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9b058014718340d2a3017944b8f4bf87"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

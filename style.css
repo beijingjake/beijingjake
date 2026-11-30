@@ -162,3 +162,32 @@ nav.zone-nav a.home { background: var(--brand); color: var(--on-brand); }
 @media (min-width: 560px) { .services { grid-template-columns: 1fr 1fr; } }
 .service { border-top: 3px solid var(--jade-bright); }
 .service h2 { color: var(--brand); }
+
+/* contact and resources, 30 November */
+.card p.lead { color: var(--ink); font-size: 21px; font-weight: 700; }
+.card ul.reasons, .card ul.res-list { list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 8px; }
+.card ul.reasons li, .card ul.res-list li { margin: 0; color: var(--ink); }
+.card ul.reasons strong { font-weight: 700; }
+.card ul.res-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.card ul.res-list li:last-child { border-bottom: 0; }
+.tag { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+.tag.live { color: var(--jade); background: var(--jade-soft); border-color: transparent; }
+.card p.alt { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--jade); }
+
+/* top-right Log in / Sign up */
+.topbar { display: flex; justify-content: flex-end; margin: -8px 0 -16px; }
+.login-pill { display: inline-block; font-weight: 700; font-size: 15px; text-decoration: none; color: var(--on-brand, #fff); background: var(--brand); border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+.login-pill:hover { filter: brightness(1.1); }
+.login-pill:focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; }
+
+/* wide screens: use the room, keep lines readable */
+@media (min-width: 960px) {
+  .wrap { max-width: 1040px; padding-left: 40px; padding-right: 40px; padding-block: 48px 64px; gap: 32px; }
+  .card p, .card li, .lede { max-width: 68ch; }
+  header h1 { font-size: 52px; }
+  .zones { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .zones a { min-height: 150px; font-size: 22px; }
+  .cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: start; }
+  .services { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { padding: 28px 32px; }
+}

@@ -42,10 +42,12 @@ try { if (localStorage.getItem("bj-intro-seen") !== "1" && !matchMedia("(prefers
 <main class="wrap">
   <div class="fret" aria-hidden="true"></div>
 
+  <div class="topbar"><a class="login-pill" href="account">Log in / Sign up</a></div>
+
   <header>
     <div class="mark" lang="zh-CN">京<small>jīng</small></div>
     <h1>Beijing Jake</h1>
-    <p class="lede">Chinese four-character idioms, explained simply, with the stories behind them.</p>
+    <p class="lede">Chinese four-character idioms, explained simply, with the stories behind them</p>
   </header>
 
   <nav class="zones" aria-label="Site">
@@ -54,7 +56,7 @@ try { if (localStorage.getItem("bj-intro-seen") !== "1" && !matchMedia("(prefers
     <a href="about">About</a>
     <a href="members">Members Zone</a>
     <a href="resources">Resources</a>
-    <a href="services">Services</a>
+    <a href="services">Work with me</a>
   </nav>
 
   <section aria-labelledby="social-h">
@@ -66,7 +68,7 @@ try { if (localStorage.getItem("bj-intro-seen") !== "1" && !matchMedia("(prefers
     </div>
   </section>
 
-  <footer>Copyright © 2026 Beijing Jake. All rights reserved. · <a href="privacy">Privacy</a></footer>
+  <footer>Copyright © 2026 Beijing Jake · All rights reserved · <a href="privacy">Privacy</a></footer>
 </main>
 
 <script>
@@ -195,5 +197,9 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
 </script>
 
 <!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9b058014718340d2a3017944b8f4bf87"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+/* top-right sign-in: "My account" if this device is already signed in */
+(function () { try { if (localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account"); } catch (e) {} })();
+</script>
 </body>
 </html>
