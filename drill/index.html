@@ -147,6 +147,7 @@ a.tile:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
 .brush path.dry { stroke-width: 1.6; opacity: .55; }
 .intro-lede { margin: 0; font-size: clamp(19px, 4.6vw, 23px); color: var(--muted); max-width: 30ch; }
 .continue-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none; padding: 16px 24px; border-radius: 18px; font-size: 20px; align-self: stretch; max-width: 460px; }
+.faq .credit { font-size: 13px; opacity: .75; }
 .flash-note { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--surface); padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 15px; transition: opacity .25s, transform .25s; z-index: 50; max-width: 90vw; text-align: center; }
 .flash-note.on { opacity: 1; transform: translate(-50%, 0); }
 .t-dir { font-weight: 700; color: var(--ink); }
@@ -706,6 +707,8 @@ footer .zh { font-family: var(--font-zh); }
     <div class="faq">
       <h3>Typing answers</h3>
       <p>Close answers count and small typos are fine. If the marking gets it wrong press I actually knew it. For English → Chinese type the characters or the pinyin with tone marks or numbers, like ni3 hao3</p>
+          <p>Other meanings of the word from the dictionary count as right too, and a good synonym of the meaning taught here counts as Close enough. Either way you'll see the exact meaning the module teaches</p>
+      <p class="credit">Extra meanings from <a href="https://cc-cedict.org/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0) and synonyms from <a href="https://en-word.net/" target="_blank" rel="noopener">Open English WordNet</a> (CC BY 4.0)</p>
     </div>
     <div class="faq">
       <h3>Settings</h3>
@@ -1078,7 +1081,7 @@ function rSet(R, base) {
 }
 const S_DIR = ["ce", "ec", "listen"], S_PY = ["quiz", "show", "hide"], S_SCRIPT = ["simp", "trad"], S_ANS = ["type", "self"];
 const S_STAGE = ["fresh", "round", "summary", "cleared", "done"], S_KIND = ["full", "set", "retry"], S_SIZES = [10, 25, 50, 100];
-const S_BY = ["match", "nomatch", "dunno", "self", "you"];
+const S_BY = ["match", "nomatch", "dunno", "self", "you", "dict", "close"];   // add new ways only at the end (3 bits: up to 8)
 const ix = (arr, v) => Math.max(0, arr.indexOf(v));
 const defBy = (r, ans) => ans === "self" ? "self" : r.mean ? "match" : "nomatch";
 function wOutcomes(W, rs, ans) {   // rs: results in alphabetical order; ans given = also record how each was answered
@@ -1878,7 +1881,15 @@ function close(a, b) {
 }
 function glosses(en) {
   const out = [];
+  /* split on ; and / and also on commas outside brackets: "college, academy, institute" accepts each one */
+  const pieces = [];
   en.split(/;|\//).map(s => s.trim()).filter(Boolean).forEach(p => {
+    pieces.push(p);
+    if (/measure word|particle|used (after|before|to|for|in|with)|indicating|prefix|suffix|unit of/i.test(p)) return;   // "measure word for paintings, photos" stays whole
+    const bits = p.split(/,(?![^(]*\))/).map(x => x.trim()).filter(Boolean);
+    if (bits.length > 1) pieces.push(...bits);
+  });
+  pieces.forEach(p => {
     out.push(p);
     const noParen = p.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
     if (noParen && noParen !== p) out.push(noParen);
@@ -1902,6 +1913,31 @@ function judgeEnglish(typed, en) {
     }
   }
   return false;
+}
+/* More meanings: CC-CEDICT's other meanings for the same word and reading (counted right),
+   and Open English WordNet synonyms of the meaning taught here ("close enough"). Built by tools/build_meanings.py */
+let MORE = null;
+try { fetch("meanings.json").then(r => r.ok ? r.json() : null).then(j => { MORE = j; }).catch(() => {}); } catch (e) {}
+const LIGHT = new Set("to a an the be sth sb someone something one one's oneself".split(" "));
+const lightWords = (x) => x.split(" ").filter(w => w && !LIGHT.has(w)).map(stem);
+function judgeStrict(typed, en) {   // dictionary meanings: the whole meaning must match, word for word, not just part of it
+  const parts = typed.split(/[;,\/]| or /i).map(x => stripLead(norm(x))).filter(Boolean);
+  const gs = glosses(en);
+  return parts.some(tp => gs.some(g => {
+    if (close(tp, g)) return true;
+    const tw = lightWords(tp), gw = lightWords(g);
+    return tw.length > 0 && tw.length === gw.length && gw.every((b, i) => close(tw[i], b));
+  }));
+}
+function judgeMore(typed, w) {
+  const x = MORE && MORE[w[0] + "|" + w[1]];
+  if (!x) return null;
+  if (x[0] && judgeStrict(typed, x[0])) return "dict";
+  if (x[1]) {
+    const parts = typed.split(/[;,\/]| or /i).map(t => stripLead(norm(t))).filter(Boolean);
+    if (parts.some(tp => x[1].some(sy => close(tp, sy)))) return "close";
+  }
+  return null;
 }
 /* English → Chinese: accept the characters (either script) or pinyin with tone marks or numbers. */
 const CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
@@ -2263,7 +2299,12 @@ function submitAnswer(dunno) {
   let note = "";
   if (dunno) { r.mean = false; r.by = "dunno"; }
   else if (cardDir === "ec") { const j = judgeChinese(typed, cur, M); r.mean = j.ok; r.by = j.ok ? "match" : "nomatch"; note = j.note; }
-  else { r.mean = judgeEnglish(typed, cur[2] + (M.extra && M.extra[cur[0]] ? "; " + M.extra[cur[0]] : "")); r.by = r.mean ? "match" : "nomatch"; }
+  else {
+    r.mean = judgeEnglish(typed, cur[2] + (M.extra && M.extra[cur[0]] ? "; " + M.extra[cur[0]] : "")); r.by = r.mean ? "match" : "nomatch";
+    const more = r.mean ? null : judgeMore(typed, cur);
+    if (more === "dict") { r.mean = true; r.by = "dict"; note = "Also right. The dictionary gives that meaning too, and the one taught here is above"; }
+    else if (more === "close") { r.mean = true; r.by = "close"; note = "Close enough. That's a synonym, and the exact meaning taught here is above"; }
+  }
   phase = "result"; saveProgress(); updateStats();
   playFx(r.mean ? "correct" : "incorrect");
   showVerdict(note, false);
@@ -2307,6 +2348,7 @@ function showVerdict(note, waiting) {
     box.className = "verdict-box " + (r.mean ? "good" : "bad");
     $("v-title").textContent = r.by === "you" ? (r.mean ? "Counted as right" : "Counted as wrong")
       : r.by === "self" ? (r.mean ? "Marked as known" : "Marked as not known yet")
+      : r.by === "close" && r.mean ? "Close enough"
       : r.mean ? "Correct" : (r.typed ? "Not quite" : "Here's the answer");
     $("self-mark-row").hidden = true; $("next-row").hidden = false;
     $("next-btn").textContent = ST.pos + 1 >= ST.pool.length ? "See results" : "Next word";
