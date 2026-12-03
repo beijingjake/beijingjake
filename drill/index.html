@@ -283,6 +283,10 @@ label.vol.off { opacity: .5; }
 .answer-line .zh { font-family: var(--font-zh); font-size: 34px; line-height: 1.2; }
 .answer-line .py { font-size: 22px; font-weight: 700; color: var(--cobalt); }
 .meaning { font-size: 18px; }
+.defs { display: flex; flex-direction: column; gap: 2px; }
+.defs .extra-label { margin-top: 2px; }
+.def-more { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.dict-text { font-size: 15px; opacity: .9; }
 .note { font-size: 15px; color: var(--muted); }
 .extra { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
 .extra-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -546,8 +550,13 @@ footer .zh { font-family: var(--font-zh); }
         <span class="py" id="v-py"></span>
         <button class="icon-btn sm" id="v-speak" type="button" aria-label="Hear the word"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button><button class="icon-btn slow-btn sm" type="button" data-slow="word" aria-label="Hear it slowly" title="Hear it slowly"><span aria-hidden="true">🐢</span></button>
       </div>
-      <span class="meaning" id="v-meaning"></span>
       <span class="note" id="v-note" hidden></span>
+      <div class="defs">
+        <span class="extra-label" id="v-src">Definition</span>
+        <span class="meaning" id="v-meaning"></span>
+        <div class="def-more" id="v-dict" hidden><span class="extra-label">CC-CEDICT dictionary</span><span class="dict-text" id="v-dict-text"></span></div>
+        <div class="def-more" id="v-also" hidden><span class="extra-label">Also accepted</span><span class="dict-text" id="v-also-text"></span></div>
+      </div>
       <div class="extra" id="v-lit" hidden>
         <span class="extra-label">Literally</span>
         <span class="tip" id="lit-text"></span>
@@ -1101,7 +1110,7 @@ function rSet(R, base) {
 }
 const S_DIR = ["ce", "ec", "listen"], S_PY = ["quiz", "show", "hide"], S_SCRIPT = ["simp", "trad"], S_ANS = ["type", "self"];
 const S_STAGE = ["fresh", "round", "summary", "cleared", "done"], S_KIND = ["full", "set", "retry"], S_SIZES = [10, 25, 50, 100];
-const S_BY = ["match", "nomatch", "dunno", "self", "you", "dict", "close"];   // add new ways only at the end (3 bits: up to 8)
+const S_BY = ["match", "nomatch", "dunno", "self", "you", "dict", "close", "also"];   // add new ways only at the end (3 bits: up to 8)
 const ix = (arr, v) => Math.max(0, arr.indexOf(v));
 const defBy = (r, ans) => ans === "self" ? "self" : r.mean ? "match" : "nomatch";
 function wOutcomes(W, rs, ans) {   // rs: results in alphabetical order; ans given = also record how each was answered
@@ -1968,10 +1977,20 @@ function judgeStrict(typed, en) {   // dictionary meanings: the whole meaning mu
     return tw.length > 0 && tw.length === gw.length && gw.every((b, i) => close(tw[i], b));
   }));
 }
+/* Where the module's own meaning comes from */
+function srcLabel(m) {
+  const g = (m && m.group) || "";
+  if (g.startsWith("hsk")) return "HSK definition";
+  if (g.startsWith("gcse/aqa")) return "AQA definition";
+  if (g.startsWith("gcse/edexcel")) return "Edexcel definition";
+  if (g.startsWith("chengyu")) return "Beijing Jake definition";
+  return "Definition";
+}
 function judgeMore(typed, w) {
   const x = MORE && MORE[w[0] + "|" + w[1]];
   if (!x) return null;
   if (x[0] && judgeStrict(typed, x[0])) return "dict";
+  if (x[2] && judgeStrict(typed, x[2])) return "also";
   if (x[1]) {
     const parts = typed.split(/[;,\/]| or /i).map(t => stripLead(norm(t))).filter(Boolean);
     if (parts.some(tp => x[1].some(sy => close(tp, sy)))) return "close";
@@ -2341,8 +2360,9 @@ function submitAnswer(dunno) {
   else {
     r.mean = judgeEnglish(typed, cur[2] + (M.extra && M.extra[cur[0]] ? "; " + M.extra[cur[0]] : "")); r.by = r.mean ? "match" : "nomatch";
     const more = r.mean ? null : judgeMore(typed, cur);
-    if (more === "dict") { r.mean = true; r.by = "dict"; note = "Also right. The dictionary gives that meaning too, and the one taught here is above"; }
-    else if (more === "close") { r.mean = true; r.by = "close"; note = "Close enough. That's a synonym, and the exact meaning taught here is above"; }
+    if (more === "dict") { r.mean = true; r.by = "dict"; note = "Also right: that's one of the CC-CEDICT dictionary's meanings"; }
+    else if (more === "also") { r.mean = true; r.by = "also"; note = "Also right"; }
+    else if (more === "close") { r.mean = true; r.by = "close"; note = "Close enough: that's a synonym of the meaning below"; }
   }
   phase = "result"; saveProgress(); updateStats();
   playFx(r.mean ? "correct" : "incorrect");
@@ -2369,6 +2389,10 @@ function showVerdict(note, waiting) {
   $("v-zh").hidden = !needZh; if (needZh) setZh($("v-zh"), zhOf(cur));
   $("v-py").hidden = !needPy; $("v-py").textContent = cur[1];
   $("v-meaning").textContent = cur[2];
+  $("v-src").textContent = srcLabel(M);
+  const mx = MORE && MORE[cur[0] + "|" + cur[1]];
+  $("v-dict").hidden = !(mx && mx[0]); $("v-dict-text").textContent = (mx && mx[0]) || "";
+  $("v-also").hidden = !(mx && mx[2]); $("v-also-text").textContent = (mx && mx[2]) || "";
   const n = $("v-note"); n.textContent = note || ""; n.hidden = !note;
   const lit = litOf(cur); $("v-lit").hidden = !lit; $("lit-text").textContent = lit;
   const ex = settings.extras;

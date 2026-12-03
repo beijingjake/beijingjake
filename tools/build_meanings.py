@@ -1,5 +1,6 @@
 """Build drill/meanings.json: for every module word, extra accepted English meanings.
 # Needs cedict_ts.u8 (CC-CEDICT from MDBG) and wn.json (built from Open English WordNet) next to it; not kept in the repo
+# Needs cedict_ts.u8 (CC-CEDICT from MDBG) and wn.json (built from Open English WordNet) next to it; not kept in the repo
   d: other meanings from CC-CEDICT for the same characters AND the same reading  -> marked right
   t: one-step synonyms from Open English WordNet of the word's own meanings       -> marked 'close enough'
 """
@@ -69,6 +70,8 @@ def content(s): return {stem(w) for w in s.split() if w and w not in STOPW}
 # Answers checked by hand (see the project doc "Driller marking examples")
 MANUAL = {
     "担心": ["concerned", "to be concerned"],
+    "注意": ["watch out", "look out", "to take care"],                                   # Jake's teacher, 3 Dec 2026
+    "愿意": ["I'd love to", "would love to", "would like to", "happy to", "glad to"],     # Jake's teacher, 3 Dec 2026
 }
 out, stats = {}, {"d": 0, "t": 0, "words": len(words)}
 for w in words:
@@ -93,7 +96,7 @@ for w in words:
     raw_parts = [p.strip() for p in re.split(r";|/|,", en) if p.strip()]
     for p in raw_parts:
         is_verb = bool(re.match(r"^to ", p.strip().lower()))
-        term = lead(norm(re.sub(r"\([^)]*\)", " ", p)))
+        term = lead(lead(norm(re.sub(r"\([^)]*\)", " ", p))))   # "to be careful" -> "careful"
         if not term or term in STOPW: continue
         cand = [(sid, pos) for sid, pos in LS.get(term, []) if (pos == "v") == is_verb]
         if not cand: continue
@@ -108,14 +111,12 @@ for w in words:
                 if x[:1].isupper() or len(x.split()) > 3: continue
                 nx = lead(norm(x))
                 if nx and len(nx) > 2 and nx not in context and nx not in STOPW and nx not in other_g: tw.add(nx)
-    # answers Jake has checked by hand: always right
-    for extra in MANUAL.get(zh, []):
-        if extra not in dg and lead(norm(extra)) not in mine: dg.append(extra)
-    rec = []
-    if dg: rec.append("; ".join(dg)); stats["d"] += 1
-    else: rec.append("")
-    if tw: rec.append(sorted(tw)); stats["t"] += 1
-    if dg or tw: out[zh + "|" + py] = rec
+    # answers checked by Jake or his teacher: always right, shown as "Also accepted"
+    man = [x for x in MANUAL.get(zh, []) if lead(norm(x)) not in mine]
+    rec = ["; ".join(dg), sorted(tw), "; ".join(man)]   # [CC-CEDICT meanings, synonyms (not shown), also accepted]
+    if dg: stats["d"] += 1
+    if tw: stats["t"] += 1
+    if dg or tw or man: out[zh + "|" + py] = rec
 out = {"_": "Extra meanings derived from CC-CEDICT (MDBG, CC BY-SA 4.0) and synonyms from Open English WordNet (CC BY 4.0). This file is shared under CC BY-SA 4.0", **out}
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 print(stats, "entries", len(out))
