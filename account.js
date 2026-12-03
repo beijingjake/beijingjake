@@ -474,11 +474,27 @@
   }
   const withHuman = async (opts) => { const t = await humanToken(); return t ? Object.assign({}, opts, { captchaToken: t }) : opts; };
   /* New account: Supabase sends the welcome email, which has the button to confirm the address */
+  /* Tell Jake about each new sign-up: one email to nihao@beijingjake.uk through Web3Forms, the contact form's service.
+     Fire and forget: if it fails, the sign-up still works */
+  const NOTIFY_KEY = "d6d3d8b0-dfff-477b-abdd-59b58eaf6c07";
+  function notifyNewSignup(email) {
+    try {
+      const now = new Date();
+      const london = now.toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "full", timeStyle: "short" });
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, keepalive: true,
+        body: JSON.stringify({ access_key: NOTIFY_KEY, subject: "New Beijing Jake sign-up", from_name: "Beijing Jake website",
+          "New user": email, "Signed up": london + " (London)", "Page": location.pathname })
+      }).catch(() => {});
+    } catch (e) {}
+  }
   async function signUp(email, password) {
     await loadClient();
     const { data, error } = await client.auth.signUp({ email, password, options: await withHuman({}) });
     if (error) throw error;
     store.set(PENDING_KEY, JSON.stringify({ email, at: Date.now() }));
+    const u = userOf(data);
+    if (u && !(Array.isArray(u.identities) && u.identities.length === 0)) notifyNewSignup(email);   // empty identities = the address already had an account
     // Supabase answers the same way when the address already has an account, so nobody can test which emails are signed up
     return { session: !!(data && data.session), user: userOf(data) };
   }
