@@ -154,6 +154,10 @@ a.tile:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
 .intro-lede { margin: 0; font-size: clamp(19px, 4.6vw, 23px); color: var(--muted); max-width: 30ch; }
 .continue-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-decoration: none; padding: 16px 24px; border-radius: 18px; font-size: 20px; align-self: stretch; max-width: 460px; }
 .faq .credit { font-size: 13px; opacity: .75; }
+.support-nudge { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 40px 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.support-nudge p { margin: 0; flex: 1 1 220px; font-size: 15px; }
+.support-nudge .btn { background: #72a4f2; color: #0b1730; text-decoration: none; border-color: #72a4f2; }
+.nudge-x { position: absolute; top: 6px; right: 8px; border: 0; background: none; color: var(--muted); font-size: 20px; cursor: pointer; padding: 4px 8px; }
 .flash-note { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--surface); padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 15px; transition: opacity .25s, transform .25s; z-index: 50; max-width: 90vw; text-align: center; }
 .flash-note.on { opacity: 1; transform: translate(-50%, 0); }
 .t-dir { font-weight: 700; color: var(--ink); }
@@ -242,6 +246,28 @@ label.vol.off { opacity: .5; }
 /* drill */
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
 .topbar .count { font-weight: 700; }
+.phone-menu-btn, .phone-menu { display: none; }
+@media (max-width: 640px) {
+  body.drilling #appbar, body.drilling .fret, body.drilling footer { display: none !important; }
+  body.drilling .wrap { padding-top: 10px; padding-bottom: 16px; }
+  #scr-drill { display: flex; flex-direction: column; gap: 10px; padding: 14px 14px 16px; }
+  #scr-drill[hidden] { display: none; }
+  #scr-drill .topbar { display: contents; }
+  #scr-drill .topbar .count { order: -2; font-size: 15px; }
+  #scr-drill .d-actions { order: 100; justify-content: center; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 6px; }
+  .phone-menu-btn { display: inline-block; order: -1; align-self: flex-end; margin-top: -30px; border: 1px solid var(--line); background: var(--surface); color: var(--cobalt); font: inherit; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .phone-menu { order: -1; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .phone-menu[hidden] { display: none; }
+  .pm-item { display: block; text-align: left; padding: 12px 14px; font: inherit; font-weight: 700; color: var(--cobalt); background: none; border: 0; border-bottom: 1px solid var(--line); text-decoration: none; cursor: pointer; }
+  .pm-item:last-child { border-bottom: 0; }
+  #scr-drill .stats { margin-top: -4px; font-size: 13px; gap: 2px 12px; }
+  #scr-drill .bar { height: 4px; }
+  #scr-drill .char { font-size: clamp(60px, 18vw, 84px); padding-block: 0; }
+  #scr-drill .pyline .py { font-size: 22px; }
+  #scr-drill .pyline .icon-btn { width: 40px; height: 40px; }
+  #scr-drill .step-label { font-size: 12px; }
+  #scr-drill .stack { gap: 8px; }
+}
 .stats { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: -8px; }
 .stats .r { color: var(--good); }
 .stats .w { color: var(--bad); }
@@ -472,13 +498,25 @@ footer .zh { font-family: var(--font-zh); }
       <p class="lede" id="m-desc"></p>
     </header>
     <div class="card" id="m-body"></div>
+    <div class="support-nudge" id="m-support" hidden>
+      <p>Enjoying the Word Driller? It's free, and a coffee on Ko-fi helps keep it that way</p>
+      <a class="btn small" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support the project</a>
+      <button class="nudge-x" id="m-support-x" type="button" aria-label="Hide this">×</button>
+    </div>
   </section>
 
   <!-- A round in progress -->
   <section id="scr-drill" class="card" hidden aria-live="polite">
     <div class="topbar">
       <span class="count" id="d-count"></span>
-      <div class="row" style="gap:8px">
+      <button class="phone-menu-btn" id="d-menu-btn" type="button" aria-expanded="false" aria-controls="d-menu">☰ Options</button>
+      <div class="phone-menu" id="d-menu" hidden>
+        <a href="../" class="pm-item">Home</a>
+        <a href="#modules" class="pm-item" id="pm-modules">Modules</a>
+        <button type="button" class="pm-item" id="pm-help">How it works</button>
+        <button type="button" class="pm-item" id="pm-settings">Settings</button>
+      </div>
+      <div class="row d-actions" style="gap:8px">
         <button class="btn ghost small" id="review-btn" type="button">Review answers</button>
         <button class="btn ghost small" id="code-btn" type="button">Get code</button>
         <button class="btn ghost small signed-in-only" id="save-btn" type="button" hidden>Save</button>
@@ -599,7 +637,7 @@ footer .zh { font-family: var(--font-zh); }
     <p class="hint" id="rv-empty" hidden>Nothing here yet</p>
   </section>
 
-  <footer>Made by <a href="../" style="color:inherit">Beijing Jake</a>. <span class="zh" lang="zh-CN">加油</span> jiāyóu !<br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="../privacy" style="color:inherit">Privacy</a></footer>
+  <footer><a href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:none">♥ Support the project</a><br>Made by <a href="../" style="color:inherit">Beijing Jake</a>. <span class="zh" lang="zh-CN">加油</span> jiāyóu !<br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="../privacy" style="color:inherit">Privacy</a></footer>
 </main>
 
 <!-- Settings -->
@@ -1374,9 +1412,14 @@ function finishRound() {
 }
 
 /* ================= screens ================= */
+/* Phones: a slimmer test screen. Options sit behind one thin button; the test actions move to the bottom */
+const isPhone = () => window.matchMedia("(max-width: 640px)").matches;
+function closePhoneMenu() { const m = $("d-menu"); if (m) { m.hidden = true; $("d-menu-btn").setAttribute("aria-expanded", "false"); } }
 function show(id) {
   ["scr-intro", "scr-modules", "scr-locked", "scr-group", "scr-module", "scr-drill"].forEach(s => { $(s).hidden = s !== id; });
   $("appbar").hidden = id === "scr-modules" || id === "scr-intro" || id === "scr-locked";
+  document.body.classList.toggle("drilling", id === "scr-drill");
+  closePhoneMenu();
   $("review").hidden = true;
   updateResetZone();
 }
@@ -1562,8 +1605,16 @@ function openModule(m) {
   showModuleScreen();
   if (resumeFromCode === m.id) { resumeFromCode = null; if (ST.stage === "round") enterDrill(); }
 }
+/* After you've finished a test, a small, dismissible thank-you nudge (hidden for two weeks once closed) */
+const NUDGE_KEY = "bj-support-hidden";
+function updateSupportNudge(s) {
+  let hiddenUntil = 0; try { hiddenUntil = +localStorage.getItem(NUDGE_KEY) || 0; } catch (e) {}
+  $("m-support").hidden = !(s && s.last) || Date.now() < hiddenUntil;
+}
+$("m-support-x").addEventListener("click", () => { try { localStorage.setItem(NUDGE_KEY, String(Date.now() + 14 * 864e5)); } catch (e) {} $("m-support").hidden = true; });
 function showModuleScreen() {
   const m = M, s = ST;
+  updateSupportNudge(s);
   if (!$("scr-drill").hidden) pauseRound();
   document.title = fullTitle(m) + " · Word Driller";
   let g = m.group ? groupById(m.group) : null;
@@ -1865,6 +1916,11 @@ function route() {
   else showModules();
 }
 window.addEventListener("hashchange", route);
+$("d-menu-btn").addEventListener("click", () => { const m = $("d-menu"); m.hidden = !m.hidden; $("d-menu-btn").setAttribute("aria-expanded", String(!m.hidden)); });
+$("pm-help").addEventListener("click", () => { closePhoneMenu(); $("help-open").click(); });
+$("pm-settings").addEventListener("click", () => { closePhoneMenu(); $("settings-open").click(); });
+$("pm-modules").addEventListener("click", closePhoneMenu);
+document.addEventListener("click", (e) => { const m = $("d-menu"); if (m && !m.hidden && !e.target.closest("#d-menu, #d-menu-btn")) closePhoneMenu(); });
 window.addEventListener("storage", (e) => { if (e.key === AUTH_KEY && $("scr-drill").hidden) route(); });   // logged in or out in another tab
 document.querySelectorAll(".code-form").forEach(f => f.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -2282,6 +2338,7 @@ function enterDrill() {
   window.scrollTo(0, 0);
 }
 function showCard() {
+  if (isPhone() && !$("scr-drill").hidden) window.scrollTo(0, 0);
   stopFx();
   cur = wmap(M).get(ST.pool[ST.pos]);
   cardDir = tDir(); cardPy = tPy(); ctl++;
@@ -2383,6 +2440,7 @@ function selfMark(knew) {
 function showVerdict(note, waiting) {
   const r = res(), box = $("verdict");
   box.hidden = false;
+  if (isPhone()) { try { document.activeElement && document.activeElement.blur(); } catch (e) {} setTimeout(() => window.scrollTo(0, 0), 60); }
   $("hint-box").hidden = true; $("hint-btn").hidden = true; $("listen-fallback").hidden = true;
   const needZh = cardDir !== "ce", needPy = cardDir !== "ce" || cardPy === "hide";
   $("v-answer").hidden = !(needZh || needPy);
