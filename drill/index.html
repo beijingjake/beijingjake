@@ -135,6 +135,12 @@ a.tile:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
 .tile-sub { font-size: 14px; font-weight: 600; color: var(--muted); }
 .tile-sub.done { color: var(--good); }
 .tile.soon { opacity: .55; }
+.tile.locked, .module-card.locked { opacity: .6; filter: grayscale(.6); }
+.tile-lock, .mc-status.lock { font-size: 13px; font-weight: 700; color: var(--muted, #8a93a6); }
+.locked-card { text-align: center; padding: 28px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.locked-card .locked-icon { font-size: 34px; margin: 0; }
+.locked-card h1 { margin: 0; }
+.locked-card .small { font-size: 14px; }
 #module-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 #module-list .tile { padding: 14px 6px; }
 .tile-name { overflow-wrap: anywhere; }
@@ -399,6 +405,19 @@ footer .zh { font-family: var(--font-zh); }
   </section>
 
   <!-- All the lists -->
+  <section id="scr-locked" class="stack" style="gap:18px" hidden>
+    <div class="row" style="justify-content:space-between">
+      <a class="back" href="#modules">← Modules</a>
+      <a href="../" class="home-btn" aria-label="Beijing Jake home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a>
+    </div>
+    <div class="card locked-card">
+      <p class="locked-icon" aria-hidden="true">🔒</p>
+      <h1 id="lk-title">This module</h1>
+      <p class="sub">Log in or create a free account to open this module. Your progress will follow you to any device</p>
+      <a class="btn" href="../account.html" id="lk-login">Log in / Sign up</a>
+      <p class="sub small">Free without an account: <a href="#hsk-1-3">HSK 1–3 trial</a> and <a href="#hsk-1">HSK 1</a></p>
+    </div>
+  </section>
   <section id="scr-modules" class="stack" style="gap:20px" hidden>
     <div class="row" style="justify-content:space-between">
       <a class="back" href="#">← Word Driller</a>
@@ -733,6 +752,7 @@ footer .zh { font-family: var(--font-zh); }
     <div class="faq">
       <h3>Your progress on every device</h3>
       <p>Create an account or sign in from the Word Driller's first screen, with your email and a password, and your progress follows you to any phone, tablet or computer. It's optional, and progress codes still work without it</p>
+      <p>Without an account you can use the HSK 1–3 trial and HSK 1. A free account opens every other module</p>
       <p>Signed in, your progress saves to your account automatically every few seconds. Press Save next to Pause if you'd like to save right now, say before you switch devices</p>
       <p>Using two devices? Continue from last session picks up wherever you last answered, on either one. Words you've cleared on any device are always kept</p>
     </div>
@@ -1346,8 +1366,8 @@ function finishRound() {
 
 /* ================= screens ================= */
 function show(id) {
-  ["scr-intro", "scr-modules", "scr-group", "scr-module", "scr-drill"].forEach(s => { $(s).hidden = s !== id; });
-  $("appbar").hidden = id === "scr-modules" || id === "scr-intro";
+  ["scr-intro", "scr-modules", "scr-locked", "scr-group", "scr-module", "scr-drill"].forEach(s => { $(s).hidden = s !== id; });
+  $("appbar").hidden = id === "scr-modules" || id === "scr-intro" || id === "scr-locked";
   $("review").hidden = true;
   updateResetZone();
 }
@@ -1373,15 +1393,22 @@ function testsUnder(id) {   /* every test inside a group and its subgroups, leav
   return GROUPS.filter(g => g.id === id || g.id.startsWith(id + "/")).flatMap(g => groupModules(g.id)).filter(m => !m.all);
 }
 const href = (id) => "#" + id.split("/").map(encodeURIComponent).join("/");
+/* Free for everyone; everything else opens once you're logged in */
+const FREE_MODULES = new Set(["hsk-1-3", "hsk-1"]);
+const AUTH_KEY = "sb-cimcloobozftzyxacfjh-auth-token";
+const loggedIn = () => { try { return !!localStorage.getItem(AUTH_KEY); } catch (e) { return false; } };
+const isLocked = (m) => !!m && !FREE_MODULES.has(m.id) && !loggedIn();
+const LOCK_TEXT = "🔒 Log in to unlock";
 function moduleCard(m, compact) {
-  const a = el("a", "module-card" + (compact ? " compact" : "") + (m.all ? " all" : "")); a.href = href(m.id);
+  const a = el("a", "module-card" + (compact ? " compact" : "") + (m.all ? " all" : "") + (isLocked(m) ? " locked" : "")); a.href = href(m.id);
   const s = progress[m.id];
   const st = el("p", "mc-status" + (isDone(m) ? " done" : ""));
-  if (isDone(m)) { const t = el("span", "tick", "✓"); t.setAttribute("aria-hidden", "true"); st.append(t, statusText(m).replace(/^✓ /, "")); }
+  if (isLocked(m)) { st.className = "mc-status lock"; st.textContent = LOCK_TEXT; }
+  else if (isDone(m)) { const t = el("span", "tick", "✓"); t.setAttribute("aria-hidden", "true"); st.append(t, statusText(m).replace(/^✓ /, "")); }
   else st.textContent = statusText(m);
   if (compact) {
     const left = el("div"); left.append(el("h3", "mc-title", m.title));
-    if (s && s.stage !== "fresh" || isDone(m)) left.appendChild(st);
+    if (s && s.stage !== "fresh" || isDone(m) || isLocked(m)) left.appendChild(st);
     const side = el("div", "mc-side"); side.appendChild(el("div", "mc-count", plural(m.words.length, "word")));
     a.append(left, side);
   } else {
@@ -1395,10 +1422,11 @@ function moduleCard(m, compact) {
 function groupCard(g) {
   const one = g.direct && !g.soon ? groupModules(g.id)[0] : null;
   if (one) {   /* a group holding one module opens it straight away */
-    const t = el("a", "tile"); t.href = href(one.id);
+    const t = el("a", "tile" + (isLocked(one) ? " locked" : "")); t.href = href(one.id);
     t.appendChild(el("span", "tile-name", g.title));
     t.appendChild(el("span", "tile-sub" + (isDone(one) ? " done" : ""), (isDone(one) ? "✓ " : "") + plural(one.words.length, "word")));
-    if (isStarted(one)) t.appendChild(el("span", "tile-go", "Keep going !"));
+    if (isLocked(one)) t.appendChild(el("span", "tile-lock", LOCK_TEXT));
+    else if (isStarted(one)) t.appendChild(el("span", "tile-go", "Keep going !"));
     return t;
   }
   const tests = testsUnder(g.id), done = tests.filter(isDone).length;
@@ -1407,7 +1435,9 @@ function groupCard(g) {
   t.appendChild(el("span", "tile-name", g.title));
   const line = g.soon ? "Coming soon" : tests.length ? plural(tests.length, "test") + (done ? " · " + done + " done" : "") : "";
   if (line) t.appendChild(el("span", "tile-sub" + (tests.length && done === tests.length ? " done" : ""), line));
-  if (!g.soon && tests.some(isStarted)) t.appendChild(el("span", "tile-go", "Keep going !"));
+  const allLocked = !g.soon && tests.length && tests.every(isLocked);
+  if (allLocked) { t.classList.add("locked"); t.appendChild(el("span", "tile-lock", LOCK_TEXT)); }
+  else if (!g.soon && tests.some(isStarted)) t.appendChild(el("span", "tile-go", "Keep going !"));
   return t;
 }
 function leaveForList() { if (!$("scr-drill").hidden) pauseRound(); M = null; ST = null; }
@@ -1509,7 +1539,15 @@ function showGroup(g) {
   show("scr-group");
   window.scrollTo(0, 0);
 }
+function showLocked(m) {
+  leaveForList();
+  $("lk-title").textContent = fullTitle(m);
+  document.title = fullTitle(m) + " · Word Driller";
+  show("scr-locked");
+  window.scrollTo(0, 0);
+}
 function openModule(m) {
+  if (isLocked(m)) { resumeFromCode = null; showLocked(m); return; }
   if (!$("scr-drill").hidden && M && M !== m) pauseRound();
   M = m; ST = stateFor(m);
   showModuleScreen();
@@ -1818,6 +1856,7 @@ function route() {
   else showModules();
 }
 window.addEventListener("hashchange", route);
+window.addEventListener("storage", (e) => { if (e.key === AUTH_KEY && $("scr-drill").hidden) route(); });   // logged in or out in another tab
 document.querySelectorAll(".code-form").forEach(f => f.addEventListener("submit", (e) => {
   e.preventDefault();
   const msg = f.querySelector(".code-msg"); msg.textContent = "";
