@@ -771,7 +771,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       </div>
       <blockquote class="sc-quote">
         <p><span><q-m>“</q-m>Practise writing here.</span><span>Print me off and even use me as a poster !</span><span>Or put me on your phone background and you’ll never forget me.<q-m>”</q-m></span></p>
-        <cite>— The wise words of Beijing Jake's Scribe Tool</cite>
+        <cite>— The wise words of someone, somewhere</cite>
       </blockquote>
     </header>
 
@@ -801,9 +801,9 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
             <div class="sc-words" id="sc-words"></div>
           </section>
           <section class="sc-step" aria-labelledby="sc-l4">
-            <h2 class="sc-lab" id="sc-l4"><span class="sc-n">04</span>Setting</h2>
+            <h2 class="sc-lab" id="sc-l4"><span class="sc-n">04</span>Style</h2>
             <div class="sc-tpls" role="radiogroup" aria-labelledby="sc-l4">
-              <input type="radio" name="sc-tpl" id="sc-tpl-classic" value="classic"><label for="sc-tpl-classic"><span class="sc-spec sc-f-classic"><span lang="zh-CN">字</span><small>zì</small></span><span class="sc-tname">Classic Setting</span><span class="sc-tdesc">Clean type, crop marks and a title block. The original</span></label>
+              <input type="radio" name="sc-tpl" id="sc-tpl-classic" value="classic"><label for="sc-tpl-classic"><span class="sc-spec sc-f-classic"><span lang="zh-CN">字</span><small>zì</small></span><span class="sc-tname">Classic</span><span class="sc-tdesc">Clean type, crop marks and a title block. The Beijing Jake original</span></label>
               <input type="radio" name="sc-tpl" id="sc-tpl-comrade" value="comrade"><label for="sc-tpl-comrade"><span class="sc-spec sc-f-comrade"><span lang="zh-CN">字</span><small>zì</small></span><span class="sc-tname">The Comrade</span><span class="sc-tdesc">Poster lettering, stars and red ink to trace over</span></label>
               <input type="radio" name="sc-tpl" id="sc-tpl-calligraphist" value="calligraphist"><label for="sc-tpl-calligraphist"><span class="sc-spec sc-f-calligraphist"><span lang="zh-CN">字</span><small>zì</small></span><span class="sc-tname">The Calligraphist</span><span class="sc-tdesc">Brush script, one ink stroke and a seal</span></label>
             </div>
@@ -1170,7 +1170,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     </div>
     <div class="faq">
       <h3>The Scribe, our Scribing Aid</h3>
-      <p>Make your own writing practice sheets. Pick a module and a chunk, then choose how many words go on each page. Five works best. Every word appears at least once at the largest size so you can see each stroke, and each word gets the same share of the page. Choose a setting: Classic Setting, The Comrade or The Calligraphist. Download A4 sheets to write on, an A3 poster for the wall, or a phone background so the words stay in front of you. We recommend printing double-sided. Paper conscious? Save the PDF and write on it on your iPad</p>
+      <p>Make your own writing practice sheets. Pick a module and a chunk, then choose how many words go on each page. Five works best. Every word appears at least once at the largest size so you can see each stroke, and each word gets the same share of the page. Choose a style: Classic, The Comrade or The Calligraphist. Download A4 sheets to write on, an A3 poster for the wall, or a phone background so the words stay in front of you. We recommend printing double-sided. Paper conscious? Save the PDF and write on it on your iPad</p>
     </div>
     <div class="faq">
       <h3>Study first</h3>
@@ -3420,7 +3420,7 @@ const SC_FMT = {
   phone: { name: "Phone background", W: 390, H: 844, px: 3 }
 };
 const SC_TPL = {
-  classic: { name: "Classic Setting", wt: 500, ink: "#111111",
+  classic: { name: "Classic", wt: 500, ink: "#111111",
     zh: '"Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif',
     zhT: '"Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif' },
   comrade: { name: "The Comrade", wt: 900, ink: "#b3241f",   /* heavy Song: slogan lettering, with every stroke standard */
@@ -3905,7 +3905,7 @@ function scBuild() {
   scRadios($("sc-size"), "sc-size", SC_SIZES.map(n => [String(n), n + " words"]));
   scRadios($("sc-order"), "sc-order", [["alpha", "Alphabetical"], ["random", "Random"]]);
   scRadios($("sc-space"), "sc-space", [["tight", "Tight"], ["airy", "Airy"], ["room", "Room to annotate"]]);
-  scRadios($("sc-ink"), "sc-ink", [["own", "The setting's own"], ["ink", "Ink"], ["graphite", "Graphite"], ["vermilion", "Vermilion"], ["cobalt", "Cobalt"]], true);
+  scRadios($("sc-ink"), "sc-ink", [["own", "The style's own"], ["ink", "Ink"], ["graphite", "Graphite"], ["vermilion", "Vermilion"], ["cobalt", "Cobalt"]], true);
   scRadios($("sc-fmt"), "sc-fmt", [["a4", "A4 sheet"], ["a3", "A3 poster"], ["phone", "Phone background"]]);
   document.querySelectorAll('input[name="sc-tpl"]').forEach(i => i.addEventListener("change", () => { if (i.checked) scSet("sc-tpl", i.value); }));
   $("sc-mod").addEventListener("change", () => { SC.mod = $("sc-mod").value; SC.chunk = 0; SC.off = []; scPage = 0; scSave(); scSyncAll(); });
