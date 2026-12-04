@@ -385,6 +385,17 @@ legend { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transfor
 .veil-no { font: 600 14px/1 inherit; font-family: inherit; color: #e6e9f0; background: transparent; border: 1px solid rgba(255, 255, 255, .32); border-radius: 999px; padding: 10px 18px; cursor: pointer; }
 .veil-no:hover, .veil-no:focus-visible { border-color: #fff; }
 .veil-no:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* After Support the project: a small window in the Word Driller every 3 minutes, while the veil is off for the week */
+.nudge { position: fixed; right: 18px; bottom: 18px; z-index: 9000; width: min(340px, calc(100vw - 36px)); box-sizing: border-box; padding: 16px 46px 16px 18px; border-radius: 16px; border: 1px solid var(--line); border-left: 4px solid var(--seal); background: var(--surface); color: var(--ink); box-shadow: 0 18px 40px -16px rgba(9, 11, 17, .45); animation: nudgeIn .3s ease-out; }
+.nudge[hidden] { display: none; }
+.nudge-q { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.nudge-a { margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.nudge-x { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font: 400 22px/1 var(--font-ui); cursor: pointer; }
+.nudge-x:hover, .nudge-x:focus-visible { background: var(--cobalt-soft); color: var(--ink); }
+.nudge-x:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; }
+@keyframes nudgeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) { .nudge { top: calc(10px + env(safe-area-inset-top, 0px)); bottom: auto; left: 10px; right: 10px; width: auto; } }
+@media (prefers-reduced-motion: reduce) { .nudge { animation: none; } }
 .danger-zone.top { border-top: 0; padding-top: 0; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
 .faq { display: flex; flex-direction: column; gap: 4px; }
 .faq ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
@@ -1174,6 +1185,11 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       </a>
       <button class="veil-no" id="veil-no" type="button">OK Scrooge <span aria-hidden="true">☹️</span></button>
     </div>
+  </div>
+  <div class="nudge" id="nudge" role="status" hidden>
+    <p class="nudge-q">Did you actually donate? The support is needed to keep this free forever&nbsp;<span aria-hidden="true">🙏</span></p>
+    <p class="nudge-a">If you did donate, you are incredible.</p>
+    <button class="nudge-x" id="nudge-x" type="button" aria-label="Close">×</button>
   </div>
   <footer><a href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:none">♥ Support the project</a><br>Made by <a href="../" style="color:inherit">Beijing Jake</a>. <span class="zh" lang="zh-CN">加油</span> jiāyóu !<br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="../privacy" style="color:inherit">Privacy</a></footer>
 </main>
@@ -1991,6 +2007,8 @@ function closePhoneMenu() { const m = $("d-menu"); if (m) { m.hidden = true; $("
    It never cuts into an answer you're giving: it waits for the next break.
    Support the project opens Ko-fi, plays one of Jake's thank-you clips and switches the veil off on this device for a week.
    OK Scrooge plays one of his "no" clips, and the veil keeps coming. Clips play at 30%, picked at random, never the same twice running.
+   While the veil is off for that week, a small window ("Did you actually donate?…") comes up once per visit in the Word Driller
+   (not the Scribe), after 3 minutes on screen. No sound, no blocking: it sits in a corner until closed.
    Clips: drill/audio/support-yes/<name>.mp3 and drill/audio/support-no/<name>.mp3, listed here by name. */
 const SUPPORT_CLIPS = {
   "support-yes": ["thanks-01", "thanks-02", "thanks-03", "thanks-04", "thanks-05", "thanks-06", "thanks-07", "thanks-08", "thanks-09", "thanks-10", "thanks-11"],
@@ -2002,6 +2020,18 @@ let veilLastClip = {};
 document.body.appendChild($("veil"));   /* straight under <body>, so everything else can be made inert while it's up */
 const VEIL_EVERY = 4 * 60 * 1000, VEIL_GAP = 3000, VEIL_VOL = 0.3;
 let veilAt = 0, veilSeen = 0, veilTick = Date.now(), veilTool = null, veilWaiting = false, veilFocus = null;
+const NUDGE_EVERY = 3 * 60 * 1000, ASKED_KEY = "bj-nudge-shown";   /* once per visit: remembered for this tab until it's closed */
+let nudgeSeen = 0;
+const nudgeDone = () => { try { return !!sessionStorage.getItem(ASKED_KEY); } catch (e) { return false; } };
+document.body.appendChild($("nudge"));
+function showNudge() {
+  nudgeSeen = 0;
+  if (navigator.webdriver && !window.BJ_TEST_VEIL) return;   // automated tests run without it
+  try { sessionStorage.setItem(ASKED_KEY, "1"); } catch (e) {}
+  $("nudge").hidden = false;
+}
+function closeNudge() { $("nudge").hidden = true; nudgeSeen = 0; }
+$("nudge-x").addEventListener("click", closeNudge);
 const veilBusy = () => { try { return !$("scr-drill").hidden && (phase === "answer" || phase === "pinyin"); } catch (e) { return false; } };
 function showVeil(force) {
   if (navigator.webdriver && !window.BJ_TEST_VEIL) return;   // automated tests run without it
@@ -2009,6 +2039,7 @@ function showVeil(force) {
   if (!force && Date.now() - veilAt < VEIL_GAP) return;
   if (veilBusy()) { veilWaiting = true; return; }
   veilWaiting = false; veilAt = Date.now(); veilSeen = 0;
+  $("nudge").hidden = true;
   veilFocus = document.activeElement;
   [...document.body.children].forEach(n => { if (n.id !== "veil" && n.tagName !== "SCRIPT") n.inert = true; });
   $("veil").hidden = false;
@@ -2051,9 +2082,14 @@ setInterval(() => {   /* three minutes of the page on screen, counted only while
   veilSeen += dt;
   if (veilWaiting && !veilBusy()) showVeil(true);
   else if (veilSeen >= VEIL_EVERY) showVeil(true);
+  if (veilSnoozed() && !nudgeDone() && $("scr-scribe").hidden && $("nudge").hidden && $("veil").hidden) {   /* the week off: the small window instead, once per visit */
+    nudgeSeen += dt;
+    if (nudgeSeen >= NUDGE_EVERY) showNudge();
+  }
 }, 1000);
 function veilOnShow(id) {   /* opening the Word Driller or the Scribe (or switching between them) brings the veil up */
   const tool = id === "scr-scribe" ? "scribe" : "driller";
+  if (tool === "scribe") $("nudge").hidden = true;   /* the small window is the Word Driller's only */
   if (tool !== veilTool) { veilTool = tool; showVeil(false); }
 }
 function show(id) {
