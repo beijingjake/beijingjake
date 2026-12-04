@@ -515,12 +515,21 @@ body.scribing footer { color: #6d685f; }
 .intro-title { padding-bottom: 0; }
 .intro-btns { width: 100%; }
 .intro-big { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 16px; width: 100%; }
-.big-btn { display: flex; align-items: center; justify-content: center; min-height: 132px; padding: 22px 28px; border: 2px solid var(--cobalt); border-radius: 6px; background: var(--cobalt); color: var(--on-cobalt); font-weight: 800; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.12; letter-spacing: -.01em; text-align: center; text-wrap: balance; text-decoration: none; transition: transform .2s, box-shadow .2s; }
-.big-btn.alt { background: transparent; color: var(--cobalt); }
-.big-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -18px rgba(29, 79, 163, .7); }
+/* the two ways in: ink and vermilion, square corners, outside the blue on purpose */
+.big-btn { position: relative; display: flex; align-items: center; justify-content: center; min-height: 140px; padding: 30px 34px; border-radius: 0; background: #121212; color: #f2efe8; text-decoration: none; text-align: center; transition: background .25s, transform .25s; }
+.big-btn .bb-t { font-weight: 900; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+.big-btn .bb-n { position: absolute; left: 16px; top: 14px; font: 500 11px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .22em; opacity: .6; }
+.big-btn .bb-a { position: absolute; right: 18px; bottom: 12px; font-size: 22px; line-height: 1; transition: transform .25s; }
+.big-btn.alt { background: #c8372d; color: #fff8f0; }
+.big-btn.alt b { font-weight: 900; }
+.big-btn.alt em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.22em; letter-spacing: -.01em; }
+.big-btn:hover { background: #000; transform: translateY(-2px); }
+.big-btn.alt:hover { background: #b02d24; }
+.big-btn:hover .bb-a, .big-btn:focus-visible .bb-a { transform: translateX(5px); }
 .big-btn:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+@media (prefers-color-scheme: dark) { .big-btn { background: #f2efe8; color: #121212; } .big-btn:hover { background: #fff; } .big-btn.alt { background: #d9483c; color: #fff8f0; } .big-btn.alt:hover { background: #c8372d; } }
 .intro-duo { display: grid; gap: 20px; align-items: start; }
-@media (max-width: 640px) { .intro-big { grid-template-columns: 1fr; gap: 12px; } .big-btn { min-height: 104px; font-size: 26px; } }
+@media (max-width: 640px) { .intro-big { grid-template-columns: 1fr; gap: 12px; } .big-btn { min-height: 112px; } .big-btn .bb-t { font-size: 30px; } }
 @media (min-width: 960px) {
   body.intro-wide .wrap { max-width: 1180px; }
   body.intro-wide #scr-intro > * { max-width: none; }
@@ -643,8 +652,8 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     </a>
     <div class="intro-btns">
       <div class="intro-big">
-        <a class="big-btn" id="modules-btn" href="#modules">Modules</a>
-        <a class="big-btn alt" id="scribe-btn" href="#scribe">Chinese Character Scribe Tool</a>
+        <a class="big-btn" id="modules-btn" href="#modules"><span class="bb-n" aria-hidden="true">01</span><span class="bb-t">Modules</span><span class="bb-a" aria-hidden="true">→</span></a>
+        <a class="big-btn alt" id="scribe-btn" href="#scribe"><span class="bb-n" aria-hidden="true">02</span><span class="bb-t"><b>Chinese Character</b> <em>Scribe Tool</em></span><span class="bb-a" aria-hidden="true">→</span></a>
       </div>
       <button class="btn ghost intro-cta" id="how-btn" data-open="help" type="button">How it works</button>
     </div>
