@@ -361,6 +361,155 @@ legend { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transfor
 footer { font-size: 14px; color: var(--muted); }
 footer .zh { font-family: var(--font-zh); }
 @media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } .seal { animation: none; } }
+/* ================= Scribe: writing sheets, posters and phone backgrounds ================= */
+body.scribing { background: #f2efe8; }
+body.scribing #appbar, body.scribing .fret { display: none !important; }
+body.scribing footer { color: #6d685f; }
+.scribe {
+  --sc-ink: #121212; --sc-soft: #6d685f; --sc-hair: rgba(18, 18, 18, .16); --sc-bg: #f2efe8; --sc-red: #c8372d;
+  --sc-serif: "Instrument Serif", "EB Garamond", "Cormorant Garamond", "Bodoni 72", Didot, Georgia, serif;
+  --sc-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  color: var(--sc-ink); display: flex; flex-direction: column; gap: clamp(30px, 4.5vw, 64px);
+}
+@media (prefers-color-scheme: dark) {
+  body.scribing { background: #0f0f0e; }
+  body.scribing footer { color: #9d978b; }
+  .scribe { --sc-ink: #ece7dc; --sc-soft: #9d978b; --sc-hair: rgba(236, 231, 220, .16); --sc-bg: #0f0f0e; --sc-red: #e0574c; }
+}
+@media (min-width: 960px) {
+  #scr-scribe { width: min(1240px, calc(100vw - 48px)); margin-left: calc(50% - min(620px, 50vw - 24px)); }
+}
+.sc-top { display: flex; justify-content: space-between; gap: 16px; font: 500 11px/1 var(--sc-mono); letter-spacing: .18em; text-transform: uppercase; }
+.sc-top a { color: var(--sc-ink); text-decoration: none; padding-bottom: 4px; border-bottom: 1px solid transparent; transition: border-color .25s; }
+.sc-top a:hover { border-color: var(--sc-ink); }
+.sc-top a:focus-visible, .sc-link:focus-visible { outline: 2px solid var(--sc-red); outline-offset: 4px; }
+
+/* the opening: title, the vertical 抄写 chāoxiě and the quote */
+.sc-hero { display: grid; gap: clamp(18px, 2.4vw, 30px); padding-bottom: clamp(30px, 4.5vw, 60px); border-bottom: 1px solid var(--sc-hair); }
+.sc-kicker { margin: 0; font: 500 11px/1.5 var(--sc-mono); letter-spacing: .24em; text-transform: uppercase; color: var(--sc-soft); }
+.sc-titlerow { display: flex; align-items: flex-start; gap: clamp(14px, 2vw, 30px); }
+.sc-title { margin: 0; font-family: var(--sc-serif); font-weight: 400; font-size: clamp(84px, 16vw, 224px); line-height: .8; letter-spacing: -.04em; color: var(--sc-ink); }
+.sc-vert { writing-mode: vertical-rl; display: flex; align-items: center; gap: 10px; margin: 0; padding-top: .35em; }
+.sc-vert-zh { font-family: var(--font-zh); font-size: clamp(20px, 2.6vw, 34px); letter-spacing: .3em; color: var(--sc-red); }
+.sc-vert-py { font: 500 11px/1 var(--sc-mono); letter-spacing: .24em; color: var(--sc-soft); }
+.sc-quote { margin: 0; position: relative; padding-left: .75em; max-width: 24em; font-family: var(--sc-serif); font-style: italic; font-size: clamp(25px, 3.5vw, 46px); line-height: 1.12; }
+.sc-quote::before { content: "\201C"; position: absolute; left: -.06em; top: -.1em; font-size: 1.7em; line-height: 1; color: var(--sc-red); font-style: normal; }
+.sc-quote p { margin: 0; }
+.sc-quote span { display: block; opacity: 0; transform: translateY(.45em); animation: scIn 1s cubic-bezier(.2, .7, .1, 1) forwards; }
+.sc-quote span:nth-child(2) { animation-delay: .28s; }
+.sc-quote span:nth-child(3) { animation-delay: .56s; }
+.sc-quote cite { display: block; margin-top: 18px; font: 500 11px/1 var(--sc-mono); font-style: normal; letter-spacing: .22em; text-transform: uppercase; color: var(--sc-soft); opacity: 0; animation: scIn 1s .9s forwards; }
+@keyframes scIn { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sc-quote span, .sc-quote cite { animation: none; opacity: 1; transform: none; } }
+
+/* controls on the left, the sheet on the right */
+.sc-grid { display: grid; gap: clamp(30px, 4vw, 72px); }
+@media (min-width: 960px) {
+  .sc-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: start; }
+  .sc-stage { position: sticky; top: 24px; }
+}
+@media (max-width: 959px) { .sc-stage { order: -1; } }
+.sc-controls { display: flex; flex-direction: column; min-width: 0; }
+.sc-step { border-top: 1px solid var(--sc-hair); padding: 20px 0 28px; display: grid; gap: 14px; min-width: 0; }
+.sc-lab { margin: 0; display: flex; gap: 14px; align-items: baseline; font: 500 11px/1 var(--sc-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--sc-ink); }
+.sc-n { color: var(--sc-red); }
+.sc-small { margin: 0; font-size: 13px; line-height: 1.45; color: var(--sc-soft); }
+.sc-tip { margin: 0; font: italic 19px/1.3 var(--sc-serif); color: var(--sc-ink); }
+.sc-select { position: relative; }
+.sc-select select { -webkit-appearance: none; appearance: none; width: 100%; margin: 0; padding: 6px 30px 9px 0; font: 400 clamp(21px, 2.2vw, 27px)/1.2 var(--sc-serif); color: var(--sc-ink); background: transparent; border: 0; border-bottom: 1px solid var(--sc-ink); border-radius: 0; cursor: pointer; text-overflow: ellipsis; }
+.sc-select select:focus-visible { outline: 2px solid var(--sc-red); outline-offset: 4px; }
+.sc-select select option, .sc-select select optgroup { color: #121212; background: #fff; font-family: var(--font-ui); font-size: 15px; }
+.sc-select::after { content: ""; position: absolute; right: 6px; top: 50%; width: 8px; height: 8px; border-right: 1px solid var(--sc-ink); border-bottom: 1px solid var(--sc-ink); transform: translateY(-80%) rotate(45deg); pointer-events: none; }
+
+/* segmented choices: hairline boxes that butt together */
+.sc-seg { display: flex; flex-wrap: wrap; padding: 0 1px 1px 0; }
+.sc-seg input, .sc-tpls input { position: absolute; opacity: 0; pointer-events: none; }
+.sc-seg label { display: inline-flex; align-items: center; gap: 8px; margin: 0 -1px -1px 0; padding: 11px 14px; border: 1px solid var(--sc-hair); font: 500 11px/1 var(--sc-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sc-ink); cursor: pointer; transition: background .2s, color .2s; }
+.sc-seg label:hover { background: rgba(127, 127, 127, .08); }
+.sc-seg input:checked + label { position: relative; z-index: 1; background: var(--sc-ink); border-color: var(--sc-ink); color: var(--sc-bg); }
+.sc-seg input:focus-visible + label, .sc-tpls input:focus-visible + label { position: relative; z-index: 2; outline: 2px solid var(--sc-red); outline-offset: 2px; }
+.sc-sw { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .45); }
+.sc-field { display: grid; gap: 8px; }
+.sc-fl, .sc-rl { font: 500 11px/1.2 var(--sc-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--sc-soft); }
+
+/* the words: a contact sheet */
+.sc-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 500 11px/1.5 var(--sc-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sc-soft); }
+.sc-link { all: unset; cursor: pointer; color: var(--sc-ink); border-bottom: 1px solid var(--sc-hair); }
+.sc-link:hover { border-color: var(--sc-ink); }
+.sc-words { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); border-top: 1px solid var(--sc-hair); border-left: 1px solid var(--sc-hair); max-height: 452px; overflow-y: auto; overscroll-behavior: contain; }
+.sc-word { position: relative; border-right: 1px solid var(--sc-hair); border-bottom: 1px solid var(--sc-hair); transition: background .2s; }
+.sc-pick { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 3px; width: 100%; min-height: 108px; padding: 14px 12px 12px; cursor: pointer; color: var(--sc-ink); }
+.sc-pick:focus-visible { outline: 2px solid var(--sc-red); outline-offset: -5px; }
+.sc-wz { font-family: var(--font-zh); font-size: 30px; line-height: 1.1; padding-right: 22px; overflow-wrap: anywhere; }
+.sc-wp { font: 500 12px/1.3 var(--sc-mono); color: var(--sc-soft); }
+.sc-we { font: italic 15px/1.2 var(--sc-serif); color: var(--sc-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-word.on { background: var(--sc-ink); }
+.sc-word.on .sc-pick, .sc-word.on .sc-wp, .sc-word.on .sc-we, .sc-word.on .sc-say { color: var(--sc-bg); }
+.sc-say { all: unset; position: absolute; top: 8px; right: 6px; width: 30px; height: 30px; display: grid; place-items: center; cursor: pointer; color: var(--sc-ink); opacity: .65; }
+.sc-say:hover { opacity: 1; }
+.sc-say:focus-visible { outline: 2px solid var(--sc-red); opacity: 1; }
+.sc-say svg { width: 16px; height: 16px; }
+
+/* the three settings */
+.sc-tpls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sc-tpls label { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 14px 14px 16px; border: 1px solid var(--sc-hair); cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.sc-tpls label:hover { border-color: var(--sc-soft); }
+.sc-tpls input:checked + label { border-color: var(--sc-ink); box-shadow: inset 0 0 0 1px var(--sc-ink); }
+.sc-spec { display: flex; align-items: baseline; gap: 8px; font-size: 56px; line-height: 1; }
+.sc-spec small { font: 500 11px/1 var(--sc-mono); color: var(--sc-soft); letter-spacing: .08em; }
+.sc-f-classic > span { font-family: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-weight: 500; }
+.sc-f-comrade > span { font-family: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", serif; font-weight: 900; color: #b3241f; }
+.sc-f-calligraphist > span { font-family: "Ma Shan Zheng", "Kaiti SC", "STKaiti", "KaiTi", serif; }
+.sc-tname { font: 400 21px/1.1 var(--sc-serif); }
+.sc-tdesc { font-size: 13px; line-height: 1.4; color: var(--sc-soft); }
+@media (max-width: 640px) {
+  .sc-tpls { grid-template-columns: 1fr; }
+  .sc-tpls label { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: center; }
+  .sc-spec { grid-row: span 2; font-size: 46px; }
+}
+
+/* sliders: a hairline and a square */
+.sc-range { display: grid; gap: 4px; }
+.sc-rl { display: flex; justify-content: space-between; gap: 12px; }
+.sc-range output { color: var(--sc-ink); font-variant-numeric: tabular-nums; }
+.sc-range input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; margin: 0; background: transparent; cursor: pointer; }
+.sc-range input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: var(--sc-ink); }
+.sc-range input[type="range"]::-moz-range-track { height: 1px; background: var(--sc-ink); }
+.sc-range input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 15px; margin-top: -7px; border: 0; border-radius: 0; background: var(--sc-ink); }
+.sc-range input[type="range"]::-moz-range-thumb { width: 15px; height: 15px; border: 0; border-radius: 0; background: var(--sc-ink); }
+.sc-range input[type="range"]:focus-visible { outline: 2px solid var(--sc-red); outline-offset: 2px; }
+.sc-scale { display: flex; justify-content: space-between; font: 500 10px/1 var(--sc-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sc-soft); }
+.sc-sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+/* the sheet */
+.sc-stage { display: grid; gap: 16px; justify-items: center; min-width: 0; }
+.sc-sheet { width: 100%; display: flex; justify-content: center; }
+.sc-paper { display: block; max-width: 100%; background: #fff; box-shadow: 0 1px 0 rgba(0, 0, 0, .05), 0 46px 80px -46px rgba(24, 18, 10, .5), 0 18px 38px -26px rgba(24, 18, 10, .28); }
+.sc-cap { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; font: 500 11px/1 var(--sc-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--sc-soft); }
+.sc-pg { all: unset; cursor: pointer; padding: 8px 10px; font: 500 15px/1 var(--sc-mono); color: var(--sc-ink); }
+.sc-pg:focus-visible { outline: 2px solid var(--sc-red); }
+.sc-pg[disabled] { opacity: .2; cursor: default; }
+.sc-actions { display: flex; gap: 10px; width: 100%; }
+.sc-btn { flex: 1; display: inline-flex; justify-content: center; align-items: center; padding: 19px 22px; border: 1px solid var(--sc-ink); border-radius: 0; background: var(--sc-ink); color: var(--sc-bg); font: 500 12px/1 var(--sc-mono); letter-spacing: .24em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .25s, border-color .25s, color .25s; }
+.sc-btn.ghost { flex: 0 0 auto; background: transparent; color: var(--sc-ink); }
+.sc-btn:hover { background: var(--sc-red); border-color: var(--sc-red); color: #fff; }
+.sc-btn:focus-visible { outline: 2px solid var(--sc-red); outline-offset: 3px; }
+.sc-btn[disabled] { opacity: .35; cursor: default; background: var(--sc-ink); border-color: var(--sc-ink); color: var(--sc-bg); }
+.sc-note { margin: 0; min-height: 1.3em; text-align: center; font: italic 17px/1.3 var(--sc-serif); color: var(--sc-soft); }
+.sc-notes { border-top: 1px solid var(--sc-hair); padding: 20px 0 6px; display: grid; gap: 14px; }
+.sc-notes ol { margin: 0; padding: 0; list-style: none; counter-reset: scn; display: grid; gap: 9px; }
+.sc-notes li { counter-increment: scn; display: grid; grid-template-columns: 28px 1fr; font-size: 14px; line-height: 1.45; color: var(--sc-ink); }
+.sc-notes li::before { content: counter(scn, decimal-leading-zero); font: 500 11px/1.9 var(--sc-mono); color: var(--sc-red); }
+.sc-lock { display: grid; gap: 12px; padding: 18px; border: 1px solid var(--sc-ink); }
+.sc-lock p { margin: 0; }
+.sc-off { opacity: .25; pointer-events: none; filter: grayscale(1); user-select: none; }
+.sc-jump { justify-self: start; font: 500 11px/1 var(--sc-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--sc-ink); text-decoration: none; border-bottom: 1px solid var(--sc-hair); padding-bottom: 4px; }
+@media (min-width: 960px) { .sc-jump { display: none; } }
+
+/* ways in: the first screen and each module */
+.scribe-cta .zh { font-family: var(--font-zh); font-weight: 500; }
+.scribe-link { font-weight: 700; color: var(--cobalt); text-decoration: none; align-self: flex-start; }
+.scribe-link:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -408,6 +557,7 @@ footer .zh { font-family: var(--font-zh); }
     </a>
     <div class="intro-btns">
       <a class="btn intro-cta" id="modules-btn" href="#modules">Modules</a>
+      <a class="btn ghost intro-cta scribe-cta" id="scribe-btn" href="#scribe">Scribe</a>
       <button class="btn ghost intro-cta" id="how-btn" data-open="help" type="button">How it works</button>
     </div>
     <a class="progress-link signed-out-only" href="../progress">Your Word Driller progress <span aria-hidden="true">→</span></a>
@@ -498,10 +648,100 @@ footer .zh { font-family: var(--font-zh); }
       <p class="lede" id="m-desc"></p>
     </header>
     <div class="card" id="m-body"></div>
+    <a class="scribe-link" id="m-scribe" href="#scribe">Practise writing these words in the Scribe <span aria-hidden="true">→</span></a>
     <div class="support-nudge" id="m-support" hidden>
       <p>Enjoying the Word Driller? It's free, and a coffee on Ko-fi helps keep it that way</p>
       <a class="btn small" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support the project</a>
       <button class="nudge-x" id="m-support-x" type="button" aria-label="Hide this">×</button>
+    </div>
+  </section>
+
+  <!-- Scribe: writing practice sheets, posters and phone backgrounds -->
+  <section id="scr-scribe" class="scribe" hidden>
+    <nav class="sc-top" aria-label="Scribe">
+      <a href="#">← Word Driller</a>
+      <a href="../">Beijing Jake</a>
+    </nav>
+    <header class="sc-hero">
+      <p class="sc-kicker">Beijing Jake · Word Driller · Tool Nº 02</p>
+      <div class="sc-titlerow">
+        <h1 class="sc-title">Scribe</h1>
+        <p class="sc-vert"><span class="sc-vert-zh" lang="zh-CN">抄写</span><span class="sc-vert-py">chāoxiě</span></p>
+      </div>
+      <blockquote class="sc-quote">
+        <p><span>Practise writing here</span><span>Print me off and use me as a poster</span><span>Or put me as your phone background and you’ll never forget me</span></p>
+        <cite>— The Scribe</cite>
+      </blockquote>
+    </header>
+
+    <div class="sc-grid">
+      <div class="sc-controls">
+        <section class="sc-step" aria-labelledby="sc-l1">
+          <h2 class="sc-lab" id="sc-l1"><span class="sc-n">01</span>Module</h2>
+          <div class="sc-select"><select id="sc-mod" aria-labelledby="sc-l1"></select></div>
+          <div class="sc-lock" id="sc-lock" hidden>
+            <p>Log in or create a free account to use this module. Your progress follows you to any device</p>
+            <p><a class="sc-btn" href="../account.html">Log in / Sign up</a></p>
+            <p class="sc-small">Free without an account: the HSK 1–3 trial and HSK 1</p>
+          </div>
+        </section>
+        <div id="sc-rest">
+          <section class="sc-step" aria-labelledby="sc-l2">
+            <h2 class="sc-lab" id="sc-l2"><span class="sc-n">02</span>Chunk</h2>
+            <div class="sc-seg" id="sc-size" role="radiogroup" aria-label="Words in a chunk"></div>
+            <div class="sc-select"><select id="sc-chunk" aria-labelledby="sc-l2"></select></div>
+          </section>
+          <section class="sc-step" aria-labelledby="sc-l3">
+            <h2 class="sc-lab" id="sc-l3"><span class="sc-n">03</span>Words</h2>
+            <p class="sc-tip">Before you start, get to know the tones. Tap the speaker on each word</p>
+            <div class="sc-meta"><span id="sc-count" aria-live="polite"></span><span><button type="button" class="sc-link" id="sc-all">All</button> · <button type="button" class="sc-link" id="sc-none">None</button></span></div>
+            <div class="sc-words" id="sc-words"></div>
+          </section>
+          <section class="sc-step" aria-labelledby="sc-l4">
+            <h2 class="sc-lab" id="sc-l4"><span class="sc-n">04</span>Setting</h2>
+            <div class="sc-tpls" role="radiogroup" aria-labelledby="sc-l4">
+              <input type="radio" name="sc-tpl" id="sc-tpl-classic" value="classic"><label for="sc-tpl-classic"><span class="sc-spec sc-f-classic"><span lang="zh-CN">字</span><small>zì</small></span><span class="sc-tname">Classic Setting</span><span class="sc-tdesc">Clean type, crop marks and a title block. The original</span></label>
+              <input type="radio" name="sc-tpl" id="sc-tpl-comrade" value="comrade"><label for="sc-tpl-comrade"><span class="sc-spec sc-f-comrade"><span lang="zh-CN">字</span><small>zì</small></span><span class="sc-tname">The Comrade</span><span class="sc-tdesc">Poster lettering, stars and red ink to trace over</span></label>
+              <input type="radio" name="sc-tpl" id="sc-tpl-calligraphist" value="calligraphist"><label for="sc-tpl-calligraphist"><span class="sc-spec sc-f-calligraphist"><span lang="zh-CN">字</span><small>zì</small></span><span class="sc-tname">The Calligraphist</span><span class="sc-tdesc">Brush script, one ink stroke and a seal</span></label>
+            </div>
+          </section>
+          <section class="sc-step" aria-labelledby="sc-l5">
+            <h2 class="sc-lab" id="sc-l5"><span class="sc-n">05</span>Composition</h2>
+            <label class="sc-range"><span class="sc-rl"><span>Words per page</span><output id="sc-per-o"></output></span><input type="range" id="sc-per" min="1" max="10" step="1"><span class="sc-scale"><span>1</span><span>5 works best</span><span>10</span></span></label>
+            <label class="sc-range"><span class="sc-rl"><span>Density · on the page</span><output id="sc-dens-o"></output></span><input type="range" id="sc-dens" min="1" max="30" step="1"><span class="sc-scale"><span>Sparse</span><span>Packed</span></span></label>
+            <div class="sc-sizes">
+              <label class="sc-range"><span class="sc-rl"><span>Smallest</span><output id="sc-smin-o"></output></span><input type="range" id="sc-smin" min="10" max="60" step="1"></label>
+              <label class="sc-range"><span class="sc-rl"><span>Largest</span><output id="sc-smax-o"></output></span><input type="range" id="sc-smax" min="24" max="110" step="1"></label>
+            </div>
+            <p class="sc-small">Every word appears at least once at the largest size, so you can see every stroke. Each word gets the same share of the page</p>
+            <div class="sc-field"><span class="sc-fl">Spacing</span><div class="sc-seg" id="sc-space" role="radiogroup" aria-label="Spacing"></div></div>
+            <div class="sc-field"><span class="sc-fl">Ink</span><div class="sc-seg" id="sc-ink" role="radiogroup" aria-label="Ink colour"></div></div>
+          </section>
+          <section class="sc-step" aria-labelledby="sc-l6">
+            <h2 class="sc-lab" id="sc-l6"><span class="sc-n">06</span>Format</h2>
+            <div class="sc-seg" id="sc-fmt" role="radiogroup" aria-labelledby="sc-l6"></div>
+            <p class="sc-small" id="sc-fmt-note"></p>
+            <a class="sc-jump" href="#sc-stage" id="sc-jump">See your sheet ↑</a>
+          </section>
+          <aside class="sc-notes" aria-labelledby="sc-notes-h">
+            <h2 class="sc-lab" id="sc-notes-h"><span class="sc-n">—</span>Notes</h2>
+            <ol>
+            <li>We recommend printing double-sided and writing straight onto the characters</li>
+            <li>Paper conscious? Save it as a PDF and write on it on your iPad</li>
+            <li>Phone background saves the page you’re looking at. Set it as your wallpaper from your photos</li>
+            <li>Shuffle for a fresh layout. Every one is different</li>
+          </ol>
+        </aside>
+        </div>
+      </div>
+
+      <div class="sc-stage" id="sc-stage">
+        <div class="sc-sheet"><canvas id="sc-canvas" class="sc-paper" role="img" aria-label="Preview of your writing sheet"></canvas></div>
+        <div class="sc-cap"><button type="button" class="sc-pg" id="sc-prev" aria-label="Previous page">←</button><span id="sc-caption" aria-live="polite"></span><button type="button" class="sc-pg" id="sc-next" aria-label="Next page">→</button></div>
+        <p class="sc-note" id="sc-fit" role="status"></p>
+        <div class="sc-actions"><button type="button" class="sc-btn ghost" id="sc-shuffle">Shuffle ↻</button><button type="button" class="sc-btn" id="sc-download">Download</button></div>
+        <p class="sc-note" id="sc-status" role="status" aria-live="polite"></p>
+      </div>
     </div>
   </section>
 
@@ -741,6 +981,10 @@ footer .zh { font-family: var(--font-zh); }
       <p>Aim for 100% in one try, on a whole module or on a chunk. Then do it three ways: English → Chinese, Chinese → English, and picking the pinyin from the Chinese characters. Get all three right in one try and you've done it every which way. You'll get a certificate, and those words will really stick. Track it all on your progress page.</p>
       <h3>Before you start</h3>
       <p>Pick the direction and which words. All takes you through the whole module. In order splits the list alphabetically by pinyin into chunks you can work through and tick off. Random gives you a quick random set. Once a test starts, its direction and pinyin setting stay the same until it's finished, on every device</p>
+    </div>
+    <div class="faq">
+      <h3>The Scribe</h3>
+      <p>Make your own writing practice sheets. Pick a module and a chunk, then choose how many words go on each page. Five works best. Every word appears at least once at the largest size so you can see each stroke, and each word gets the same share of the page. Choose a setting: Classic Setting, The Comrade or The Calligraphist. Download A4 sheets to write on, an A3 poster for the wall, or a phone background so the words stay in front of you. We recommend printing double-sided. Paper conscious? Save the PDF and write on it on your iPad</p>
     </div>
     <div class="faq">
       <h3>Study first</h3>
@@ -1416,8 +1660,9 @@ function finishRound() {
 const isPhone = () => window.matchMedia("(max-width: 640px)").matches;
 function closePhoneMenu() { const m = $("d-menu"); if (m) { m.hidden = true; $("d-menu-btn").setAttribute("aria-expanded", "false"); } }
 function show(id) {
-  ["scr-intro", "scr-modules", "scr-locked", "scr-group", "scr-module", "scr-drill"].forEach(s => { $(s).hidden = s !== id; });
-  $("appbar").hidden = id === "scr-modules" || id === "scr-intro" || id === "scr-locked";
+  ["scr-intro", "scr-modules", "scr-locked", "scr-group", "scr-module", "scr-drill", "scr-scribe"].forEach(s => { $(s).hidden = s !== id; });
+  $("appbar").hidden = id === "scr-modules" || id === "scr-intro" || id === "scr-locked" || id === "scr-scribe";
+  document.body.classList.toggle("scribing", id === "scr-scribe");
   document.body.classList.toggle("drilling", id === "scr-drill");
   closePhoneMenu();
   $("review").hidden = true;
@@ -1625,6 +1870,7 @@ function showModuleScreen() {
   if (m.tagZh) { const z = el("span", "zh", m.tagZh); z.lang = "zh-CN"; eb.append(z, " " + (m.tagPy || "") + " · " + (m.tag || "")); }
   else eb.textContent = m.tag || "";
   $("m-title").textContent = m.title;
+  $("m-scribe").href = "#scribe/" + href(m.id).slice(1);
   $("m-desc").textContent = m.blurb || ""; $("m-desc").hidden = !m.blurb;
   const box = $("m-body"); box.textContent = "";
   const row = el("div", "row");
@@ -1908,6 +2154,7 @@ function route() {
   const m = id ? modById(id) : null;
   const g = !m && id ? groupById(id) : null;
   if (/^code=/i.test(id)) { if (!useCode(id.slice(5), null)) { showIntro(); const msg = document.querySelector("#code-form-intro .code-msg"); if (msg) msg.textContent = decodeCode(id.slice(5)).error; } return; }
+  if (id === "scribe" || id.startsWith("scribe/")) { showScribe(id.slice(7)); return; }
   if (!id) showIntro();
   else if (id === "modules") showModules();
   else if (m) openModule(m);
@@ -2952,6 +3199,530 @@ window.BJ_DRILL = {
     } else if (!testing) { const y = window.scrollY; route(); window.scrollTo(0, y); }
   }
 };
+/* ================= Scribe: writing sheets, posters and phone backgrounds =================
+   Pick a module and a chunk. The chosen words are shuffled and split into pages (5 per page by default;
+   the last page takes whatever is left). Each page scatters its words across the sheet: every word the
+   same number of times, and every word at least once at the largest size so you can see each stroke.
+   The same seed always gives the same pages, so the preview is exactly what you download. */
+const SC_KEY = "bj-scribe";
+const SC_FONTS = "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fira+Sans+Condensed:wght@500;600&family=Instrument+Serif:ital@0;1&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@500&family=Noto+Sans+TC:wght@500&family=Noto+Serif+SC:wght@900&family=Noto+Serif+TC:wght@900&family=ZCOOL+QingKe+HuangYou&display=swap";
+const SC_FMT = {
+  a4: { name: "A4 sheet", W: 595.28, H: 841.89, pdf: [595.28, 841.89], px: 3 },
+  a3: { name: "A3 poster", W: 595.28, H: 841.89, pdf: [841.89, 1190.55], px: 3.6 },   // the A4 composition, enlarged
+  phone: { name: "Phone background", W: 390, H: 844, px: 3 }
+};
+const SC_TPL = {
+  classic: { name: "Classic Setting", wt: 500, ink: "#111111",
+    zh: '"Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif',
+    zhT: '"Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif' },
+  comrade: { name: "The Comrade", wt: 900, ink: "#b3241f",   /* heavy Song: slogan lettering, with every stroke standard */
+    zh: '"Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif',
+    zhT: '"Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", serif' },
+  calligraphist: { name: "The Calligraphist", wt: 400, ink: "#1c1a17",
+    zh: '"Ma Shan Zheng", "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif CJK SC", serif',
+    zhT: '"Ma Shan Zheng", "Kaiti TC", "BiauKai", "DFKai-SB", "Noto Serif CJK TC", serif' }
+};
+const SC_INK = { own: null, ink: "#111111", graphite: "#a6a6a6", vermilion: "#c8372d", cobalt: "#1d4fa3" };
+const SC_SPACE = { tight: 4, airy: 12, room: 24 };
+const SC_SIZES = [10, 25, 50, 100];
+const SC_SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+const SC_COND = '"Fira Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
+const SC_GARA = '"EB Garamond", Garamond, Georgia, serif';
+const SC_RED = "#b3241f";
+const SC_DEF = { mod: "hsk-1", size: 10, chunk: 0, off: [], tpl: "classic", per: 5, dens: 25, smin: 18, smax: 64, space: "airy", ink: "own", fmt: "a4", seed: 20261203 };
+let SC = Object.assign({}, SC_DEF, readJSON(SC_KEY, {}));
+let scPage = 0, scBuilt = false, scTok = 0, scTimer = 0, scCss = null;
+const scSave = () => writeJSON(SC_KEY, SC);
+const scClamp = (v, lo, hi, d) => { v = Math.round(+v); return Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };
+function scTidy() {
+  if (!SC_SIZES.includes(+SC.size)) SC.size = 10; else SC.size = +SC.size;
+  if (!SC_TPL[SC.tpl]) SC.tpl = "classic";
+  if (!(SC.ink in SC_INK)) SC.ink = "own";
+  if (!SC_SPACE[SC.space]) SC.space = "airy";
+  if (!SC_FMT[SC.fmt]) SC.fmt = "a4";
+  if (!Array.isArray(SC.off)) SC.off = [];
+  SC.per = scClamp(SC.per, 1, 10, 5); SC.dens = scClamp(SC.dens, 1, 30, 25);
+  SC.smin = scClamp(SC.smin, 10, 60, 18); SC.smax = scClamp(SC.smax, 24, 110, 64);
+  if (SC.smin > SC.smax) SC.smin = SC.smax;
+  SC.seed = scClamp(SC.seed, 0, 2147483646, 20261203);
+}
+
+/* ---------- the words and the pages ---------- */
+const scMod = () => { const m = modById(SC.mod); return m && m.words.length ? m : (modById("hsk-1") || MODULES[0]); };
+function scPart() {
+  const parts = chunksOf(scMod(), SC.size);
+  SC.chunk = Math.max(0, Math.min(+SC.chunk || 0, parts.length - 1));
+  return parts[SC.chunk] || [];
+}
+function scWords() { const m = scMod(), off = new Set(SC.off), map = wmap(m); return scPart().filter(k => !off.has(k)).map(k => map.get(k)).filter(Boolean); }
+function scRng(seed) {   /* mulberry32: small, fast and the same everywhere */
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function scShuffle(a, rng) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function scPages() {   /* shuffled, then split: 50 words at 9 a page makes five pages of 9 and a last page of 5 */
+  const ws = scWords(); if (!ws.length) return [];
+  const order = scShuffle(ws, scRng(SC.seed ^ 0x5bd1e995)), out = [];
+  for (let i = 0; i < order.length; i += SC.per) out.push(order.slice(i, i + SC.per));
+  return out;
+}
+function scGloss(en) {   /* "to like; to be fond of" → "like" */
+  let s = String(en || "").split(/[;；,，/]/)[0].replace(/\([^)]*\)|（[^）]*）|\[[^\]]*\]/g, "").trim();
+  s = s.replace(/^to\s+/i, "").replace(/^(a|an)\s+/i, "").trim();
+  if (s.length > 14) s = s.replace(/\s+(for|indicating|used|expressing|denoting|marking|showing|of|that|which)\b.*$/i, "").trim() || s;   // "measure word for books" → "measure word"
+  return s || String(en || "").trim();
+}
+
+/* ---------- type and measuring ---------- */
+function scGeom() {
+  if (SC.fmt === "phone") return { W: 390, H: 844, crop: 18, x0: 28, x1: 362, hTop: 262, hBot: 330, rule: 340, bodyTop: 356, foot: 752, k: 1.45, fk: 1.25, bk: 0.78 };   // the clock sits above, the torch and camera below
+  return { W: 595.28, H: 841.89, crop: 28, x0: 56, x1: 539.28, hTop: 48, hBot: 92, rule: 102, bodyTop: 118, foot: 793.89, k: 1, fk: 1, bk: 1 };
+}
+function scType() {
+  if (SC.tpl === "comrade") return { lab: s => "600 " + s + "px " + SC_COND, lat: s => "500 " + s + "px " + SC_COND, py: s => "500 " + s + "px " + SC_COND, up: true, tr: 0.8, labS: 5.6, valS: 7.8, labC: SC_RED, valC: "#161616", pyC: SC_RED, line: SC_RED, outer: 1.4, inner: 0.6 };
+  if (SC.tpl === "calligraphist") return { lab: s => "italic 400 " + s + "px " + SC_GARA, lat: s => "500 " + s + "px " + SC_GARA, py: s => "italic 400 " + s + "px " + SC_GARA, up: false, tr: 0.1, labS: 7, valS: 8.8, labC: "#8c857b", valC: "#1c1a17", pyC: "#3a3631", line: "#8c857b", outer: 0.6, inner: 0.4 };
+  return { lab: s => "700 " + s + "px " + SC_SANS, lat: s => "400 " + s + "px " + SC_SANS, py: s => "400 " + s + "px " + SC_SANS, up: true, tr: 1.1, labS: 5.2, valS: 7.6, labC: "#8f8f8f", valC: "#111111", pyC: "#2b2b2b", line: "#1d1d1d", outer: 0.8, inner: 0.45 };
+}
+const scZh = (s) => { const t = SC_TPL[SC.tpl]; return t.wt + " " + s.toFixed(2) + "px " + (settings.script === "trad" && t.zhT ? t.zhT : t.zh); };
+const scMeas = document.createElement("canvas").getContext("2d");
+function scW(text, font, tr) { scMeas.font = font; return scMeas.measureText(text).width + (tr || 0) * Math.max(0, [...text].length - 1); }
+function scSpaced(c, text, x, y, tr) { if (!tr) { c.fillText(text, x, y); return; } for (const ch of text) { c.fillText(ch, x, y); x += c.measureText(ch).width + tr; } }
+function scFit(text, font, tr, max) {   /* cut at a whole word if possible */
+  if (scW(text, font, tr) <= max) return text;
+  const parts = text.split(" ");
+  while (parts.length > 1 && parts[parts.length - 2] !== "") { parts.pop(); const t = parts.join(" ").replace(/[\s,;:·-]+$/, "") + "…"; if (scW(t, font, tr) <= max) return t; }
+  let t = [...text];
+  while (t.length > 1 && scW(t.join("") + "…", font, tr) > max) t.pop();
+  return t.join("").trim() + "…";
+}
+
+/* ---------- composing a page ---------- */
+function scRows(cells, avail) {   /* the title block: as few rows as fit, with the cells shared out evenly */
+  const n = cells.length, nat = cells.map(c => c.nat);
+  let r = 1, used = 0;
+  nat.forEach(w => { if (used && used + w > avail + 0.01) { r++; used = 0; } used += w; });
+  const sum = (a, b) => { let s = 0; for (let i = a; i < b; i++) s += nat[i]; return s; };
+  let best = null;
+  const go = (start, left, cuts) => {
+    if (left === 1) {
+      const all = cuts.concat(n); let prev = 0, worst = 0; const cnt = [];
+      for (const c of all) { const s = sum(prev, c); if (c === prev || s > avail + 0.01) return; worst = Math.max(worst, s); cnt.push(c - prev); prev = c; }
+      const score = (Math.max(...cnt) - Math.min(...cnt)) * 10000 + worst;
+      if (!best || score < best.score) best = { score, cuts: all };
+      return;
+    }
+    for (let c = start + 1; c <= n - left + 1; c++) go(c, left - 1, cuts.concat(c));
+  };
+  if (r <= 5) go(0, r, []);
+  const cutsAt = best ? best.cuts : null, rows = [];
+  if (cutsAt) { let prev = 0; cutsAt.forEach(c => { rows.push(cells.slice(prev, c)); prev = c; }); }
+  else { let row = []; used = 0; cells.forEach((c, i) => { if (row.length && used + nat[i] > avail + 0.01) { rows.push(row); row = []; used = 0; } row.push(c); used += nat[i]; }); if (row.length) rows.push(row); }
+  rows.forEach(rw => { const tot = rw.reduce((a, c) => a + c.nat, 0); let x = 0; rw.forEach(c => { c.w = c.nat / tot * avail; c.x = x; x += c.w; }); });
+  return rows;
+}
+function scFoot(G, ty, words, pageNo, pages) {
+  const k = G.fk, phone = SC.fmt === "phone", cells = [{ lab: "Project", val: [["Beijing Jake"]] }];
+  if (!phone) cells.push({ lab: "Drawing", val: [["Character practice"]] });   // a phone background keeps the title block slim
+  words.forEach(w => cells.push({ lab: scGloss(w[2]), val: [[zhOf(w), 1], ["  " + w[1]]] }));
+  if (!phone) cells.push({ lab: "Sheet", val: [[String(pageNo).padStart(2, "0") + " / " + String(pages).padStart(2, "0")]] });
+  const labS = ty.labS * k, valS = ty.valS * k, padX = 7 * k, rowH = 28 * k, avail = G.x1 - G.x0;
+  cells.forEach(c => {
+    const lw = scW(ty.up ? c.lab.toUpperCase() : c.lab, ty.lab(labS), ty.tr * k);
+    const vw = c.val.reduce((a, p) => a + scW(p[0], p[1] ? scZh(valS) : ty.lat(valS)), 0);
+    c.nat = Math.min(avail, Math.max(Math.min(lw, 72 * k), vw) + padX * 2 + (SC.tpl === "comrade" && c.lab === "Project" ? 8 * k : 0));
+  });
+  const rows = scRows(cells, avail);
+  rows.forEach(rw => rw.forEach(c => { c.x += G.x0; }));
+  return { rows, labS, valS, padX, rowH, top: G.foot - rows.length * rowH };
+}
+function scHead(G, ty, words, rng) {   /* the key at the top: each word's pinyin, scattered */
+  const k = G.k, out = [], boxes = [], right = G.x1 - (SC.tpl === "calligraphist" ? 42 * k : 0);
+  let hi = 13 * k, lo = 9.5 * k;
+  const lines = Math.max(1, Math.floor((G.hBot - G.hTop) / (hi * 1.5)));
+  const need = words.reduce((a, w) => a + scW(w[1], ty.py(hi)) + 18 * k, 0), room = (right - G.x0) * lines * 0.72;
+  if (need > room) { const f = Math.max(0.62, room / need); hi *= f; lo *= f; }
+  scShuffle(words, rng).forEach((w, i) => {
+    const s = lo + rng() * (hi - lo), wd = scW(w[1], ty.py(s));
+    const cands = [];
+    for (let t = 0; t < 320 && cands.length < 10; t++) {
+      const x = G.x0 + rng() * Math.max(1, right - G.x0 - wd), y = G.hTop + s + rng() * Math.max(1, G.hBot - G.hTop - s);
+      const b = [x - 9 * k, y - s - 3 * k, x + wd + 9 * k, y + 4 * k];
+      if (boxes.every(p => b[2] <= p[0] || b[0] >= p[2] || b[3] <= p[1] || b[1] >= p[3])) cands.push({ x, y, b });
+    }
+    let pos = null, best = -1;
+    cands.forEach(cd => {   /* the spot furthest along from the others, so the key spreads across the top */
+      const cx = cd.x + wd / 2;
+      let near = out.length ? Infinity : 1;
+      out.forEach(o => { near = Math.min(near, Math.abs(cx - (o.x + o.w / 2)) + 0.5 * Math.abs(cd.y - o.y)); });
+      const sc = near * (0.85 + 0.3 * rng());
+      if (sc > best) { best = sc; pos = cd; }
+    });
+    if (!pos) { const x = G.x0 + ((i * 97 * k) % Math.max(1, right - G.x0 - wd)); pos = { x, y: G.hBot, b: [x, G.hBot - s, x + wd, G.hBot] }; }
+    boxes.push(pos.b); out.push({ t: w[1], x: pos.x, y: pos.y, s, w: wd });
+  });
+  return out;
+}
+function scPlace(words, counts, lo, hi, pad, A, rng) {
+  /* each word: one copy at the largest size, the rest shared across three smaller sizes */
+  const lv = hi - lo < 2 ? [lo] : [lo, lo + (hi - lo) / 3, lo + (hi - lo) * 2 / 3], list = [];
+  words.forEach((w, i) => {
+    const zh = zhOf(w), mix = scShuffle(lv, rng);
+    list.push({ t: zh, wi: i, s: hi, hero: true });
+    for (let c = 1; c < counts[i]; c++) list.push({ t: zh, wi: i, s: mix[(c - 1) % mix.length], hero: false });
+  });
+  const order = scShuffle(list, rng).sort((a, b) => b.s - a.s || (b.hero - a.hero));
+  const W = A.x1 - A.x0, H = A.y1 - A.y0, diag = Math.hypot(W, H), cx0 = (A.x0 + A.x1) / 2, cy0 = (A.y0 + A.y1) / 2;
+  const placed = []; let heroesOk = true;
+  for (const it of order) {
+    let s = it.s, pos = null;
+    for (let tries = 0; tries < (it.hero ? 1 : 5) && !pos; tries++) {
+      if (tries) s *= 0.86;
+      if (!it.hero && s < lo * 0.55) break;
+      let w = scW(it.t, scZh(s));
+      if (w > W) { s *= W / w * 0.98; w = scW(it.t, scZh(s)); }
+      const h = s * 1.08;
+      if (h > H) { s *= H / h * 0.98; continue; }
+      const cands = [];
+      for (let t = 0; t < 460 && cands.length < 16; t++) {
+        const x = A.x0 + rng() * (W - w), y = A.y0 + h / 2 + rng() * (H - h);
+        const b = [x, y - h / 2, x + w, y + h / 2];
+        if (placed.every(p => b[2] + pad <= p.b[0] || b[0] - pad >= p.b[2] || b[3] + pad <= p.b[1] || b[1] - pad >= p.b[3])) cands.push({ x, y, w, b });
+      }
+      let best = null, bestScore = -Infinity;
+      for (const c of cands) {   /* plenty of air around it, its own copies kept apart, a light pull from the edges */
+        const cx = c.x + c.w / 2;
+        let near = diag, same = diag;
+        for (const p of placed) { const d = Math.hypot(cx - p.cx, c.y - p.y); if (d < near) near = d; if (p.wi === it.wi && d < same) same = d; }
+        const score = (near + 0.7 * same - 0.12 * Math.hypot(cx - cx0, c.y - cy0)) * (0.88 + 0.24 * rng());
+        if (score > bestScore) { bestScore = score; best = c; }
+      }
+      pos = best;
+    }
+    if (pos) placed.push({ t: it.t, wi: it.wi, s, x: pos.x, y: pos.y, b: pos.b, cx: pos.x + pos.w / 2, hero: it.hero });
+    else if (it.hero) heroesOk = false;
+  }
+  return { items: placed, heroesOk, placed: placed.length };
+}
+function scBody(G, words, rng, top, bot) {
+  const k = words.length;
+  if (!k) return { items: [], asked: 0, placed: 0, shrunk: false, raised: false };
+  const n = Math.max(SC.dens, k), counts = words.map(() => Math.floor(n / k));
+  scShuffle(words.map((_, i) => i), rng).slice(0, n - counts[0] * k).forEach(i => counts[i]++);   // any extra copies go to random words, one each
+  const hi0 = Math.max(SC.smin, SC.smax) * G.bk, lo0 = SC.smin * G.bk, pad = SC_SPACE[SC.space] * G.bk;
+  const A = { x0: G.x0, x1: G.x1, y0: top, y1: bot };
+  let res = null;
+  for (let a = 0; a < 8; a++) {   /* if the big ones can't all fit, bring the largest size down a little and try again */
+    const hi = hi0 * Math.pow(0.9, a), lo = Math.min(lo0, hi * 0.8);
+    res = scPlace(words, counts, lo, hi, pad, A, rng);
+    if (res.heroesOk) return Object.assign(res, { asked: n, shrunk: a > 0, raised: SC.dens < k });
+  }
+  return Object.assign(res, { asked: n, shrunk: true, raised: SC.dens < k });
+}
+function scLayout(pi, pages) {
+  const G = scGeom(), ty = scType(), words = pages[pi] || [];
+  const rng = scRng((SC.seed + (pi + 1) * 104729) >>> 0);
+  const foot = scFoot(G, ty, words, pi + 1, pages.length);
+  const head = scHead(G, ty, words, rng);
+  const body = scBody(G, words, rng, G.bodyTop, foot.top - 14 * G.k);
+  return { G, ty, words, foot, head, body };
+}
+
+/* ---------- drawing ---------- */
+function scStar(c, x, y, r, col) {
+  c.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.4 : r; c.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); }
+  c.closePath(); c.fillStyle = col; c.fill();
+}
+function scLine(c, x0, y0, x1, y1, lw) { c.lineWidth = lw; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); }
+const SC_CHROME = {
+  classic(c, G) {   /* crop marks and a hairline */
+    const m = G.crop, L = 16 * G.k;
+    c.strokeStyle = "#1d1d1d"; c.lineWidth = 0.6 * G.k;
+    [[m, m, 1, 1], [G.W - m, m, -1, 1], [m, G.H - m, 1, -1], [G.W - m, G.H - m, -1, -1]].forEach(([x, y, dx, dy]) => { c.beginPath(); c.moveTo(x, y + dy * L); c.lineTo(x, y); c.lineTo(x + dx * L, y); c.stroke(); });
+    scLine(c, G.x0, G.rule, G.x1, G.rule, 0.6 * G.k);
+  },
+  comrade(c, G) {   /* stars for crop marks, a red bar and a double rule */
+    const m = G.crop, k = G.k;
+    [[m, m], [G.W - m, m], [m, G.H - m], [G.W - m, G.H - m]].forEach(([x, y]) => scStar(c, x, y, 5.4 * k, SC_RED));
+    c.fillStyle = SC_RED;
+    c.fillRect(m + 12 * k, m - 1.6 * k, G.W - 2 * m - 24 * k, 3.2 * k);
+    c.fillRect(m + 12 * k, G.H - m - 0.5 * k, G.W - 2 * m - 24 * k, 1 * k);
+    c.strokeStyle = SC_RED;
+    scLine(c, G.x0, G.rule, G.x1, G.rule, 2.2 * k);
+    scLine(c, G.x0, G.rule + 3.6 * k, G.x1, G.rule + 3.6 * k, 0.6 * k);
+  },
+  calligraphist(c, G) {   /* one tapering brush stroke and a seal: 习字 xízì, "practise characters" */
+    const k = G.k, ink = "#1c1a17", N = 90, len = G.x1 - G.x0;
+    const th = (t) => (0.3 + 2.4 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.06)), 0.5) * (1 - 0.5 * t)) * k;
+    const wob = (t) => (Math.sin(t * 8.3 + 0.6) * 0.45 + Math.sin(t * 21.7) * 0.18) * k;
+    c.save(); c.fillStyle = ink; c.globalAlpha = 0.92; c.beginPath();
+    for (let i = 0; i <= N; i++) { const t = i / N; c.lineTo(G.x0 + len * t, G.rule + wob(t) - th(t) / 2); }
+    for (let i = N; i >= 0; i--) { const t = i / N; c.lineTo(G.x0 + len * t, G.rule + wob(t) + th(t) / 2); }
+    c.closePath(); c.fill();
+    c.globalAlpha = 0.4; c.strokeStyle = ink; c.lineWidth = 0.32 * k;
+    for (let j = 0; j < 3; j++) { const a = 0.6 + j * 0.06, b = 0.985 - j * 0.03, dy = (j - 1) * 0.85 * k; c.beginPath(); c.moveTo(G.x0 + len * a, G.rule + wob(a) + dy); c.lineTo(G.x0 + len * b, G.rule + wob(b) + dy); c.stroke(); }
+    c.restore();
+    const s = 27 * k;
+    c.save(); c.translate(G.x1 - s / 2, G.hTop + s / 2 - 2 * k); c.rotate(-0.05);
+    c.fillStyle = "#b8322a"; c.fillRect(-s / 2, -s / 2, s, s);
+    c.strokeStyle = "#fbf3ea"; c.lineWidth = 0.9 * k; c.strokeRect(-s / 2 + 2.3 * k, -s / 2 + 2.3 * k, s - 4.6 * k, s - 4.6 * k);
+    c.fillStyle = "#fbf3ea"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.font = "400 " + (10.6 * k).toFixed(2) + 'px "Ma Shan Zheng", "Kaiti SC", "STKaiti", "KaiTi", serif';
+    c.fillText("习", 0, -s * 0.2); c.fillText("字", 0, s * 0.22);
+    c.restore();
+  }
+};
+function scDraw(c, P, px) {
+  const { G, ty } = P;
+  c.setTransform(px, 0, 0, px, 0, 0);
+  c.fillStyle = "#ffffff"; c.fillRect(0, 0, G.W, G.H);
+  c.textAlign = "left";
+  SC_CHROME[SC.tpl](c, G);
+  c.textAlign = "left"; c.textBaseline = "alphabetic"; c.fillStyle = ty.pyC;
+  P.head.forEach(h => { c.font = ty.py(h.s); c.fillText(h.t, h.x, h.y); });
+  c.textBaseline = "middle"; c.fillStyle = SC_INK[SC.ink] || SC_TPL[SC.tpl].ink;
+  P.body.items.forEach(it => { c.font = scZh(it.s); c.fillText(it.t, it.x, it.y); });
+  const F = P.foot, k = G.fk;
+  c.strokeStyle = ty.line; c.textBaseline = "alphabetic";
+  F.rows.forEach((r, ri) => {
+    const y = F.top + ri * F.rowH;
+    scLine(c, G.x0, y, G.x1, y, (ri ? ty.inner : ty.outer) * k);
+    r.forEach((cell, ci) => {
+      if (ci) scLine(c, cell.x, y, cell.x, y + F.rowH, ty.inner * k);
+      let lx = cell.x + F.padX;
+      if (SC.tpl === "comrade" && cell.lab === "Project") { scStar(c, lx + 2.6 * k, y + 8 * k, 2.8 * k, SC_RED); lx += 8 * k; }
+      const lf = ty.lab(F.labS), lt = scFit(ty.up ? cell.lab.toUpperCase() : cell.lab, lf, ty.tr * k, cell.x + cell.w - F.padX - lx);
+      c.fillStyle = ty.labC; c.font = lf; scSpaced(c, lt, lx, y + 10 * k, ty.tr * k);
+      let x = cell.x + F.padX; const maxX = cell.x + cell.w - F.padX;
+      c.fillStyle = ty.valC;
+      cell.val.forEach(([t, zh]) => {
+        if (x >= maxX) return;
+        const f = zh ? scZh(F.valS) : ty.lat(F.valS), tt = scFit(t, f, 0, maxX - x);
+        c.font = f; c.fillText(tt, x, y + 21.5 * k); x += scW(tt, f);
+      });
+    });
+  });
+  const yb = F.top + F.rows.length * F.rowH;
+  scLine(c, G.x0, yb, G.x1, yb, ty.outer * k);
+}
+
+/* ---------- fonts ---------- */
+function scLoadCss() {
+  if (!scCss) scCss = new Promise(ok => {
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = SC_FONTS;
+    const t = setTimeout(ok, 4000);
+    l.onload = l.onerror = () => { clearTimeout(t); ok(); };
+    document.head.appendChild(l);
+  });
+  return scCss;
+}
+async function scFonts(text) {
+  await scLoadCss();
+  const jobs = [document.fonts.load(scZh(40), text || "字")];
+  if (SC.tpl === "comrade") jobs.push(document.fonts.load("600 20px " + SC_COND, "PROJECT"), document.fonts.load("500 20px " + SC_COND, "Beijing Jake xǐhuan"));
+  if (SC.tpl === "calligraphist") jobs.push(document.fonts.load("italic 400 20px " + SC_GARA, "Project xǐhuan"), document.fonts.load("500 20px " + SC_GARA, "Beijing Jake"), document.fonts.load('400 20px "Ma Shan Zheng"', "习字"));
+  try { await Promise.race([Promise.all(jobs), new Promise(r => setTimeout(r, 3500))]); } catch (e) {}
+}
+const scText = (pages) => pages.flat().map(zhOf).join("").slice(0, 600) + "习字";
+
+/* ---------- the screen ---------- */
+async function scRender() {
+  const tok = ++scTok, pages = scPages();
+  await scFonts(scText(pages));
+  if (tok !== scTok || $("scr-scribe").hidden) return;
+  scPage = Math.max(0, Math.min(scPage, pages.length - 1));
+  const cv = $("sc-canvas"), G = scGeom();
+  const maxW = cv.parentElement.clientWidth || 360, maxH = Math.max(340, window.innerHeight - 250);   // the page buttons stay in view
+  const cssW = Math.floor(Math.min(maxW, maxH * G.W / G.H));
+  cv.style.width = cssW + "px"; cv.style.height = Math.round(cssW * G.H / G.W) + "px";
+  const px = cssW * Math.min(3, window.devicePixelRatio || 1) / G.W;
+  cv.width = Math.round(G.W * px); cv.height = Math.round(G.H * px);
+  const c = cv.getContext("2d");
+  let P = null;
+  if (pages.length) { P = scLayout(scPage, pages); scDraw(c, P, px); }
+  else { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#fff"; c.fillRect(0, 0, cv.width, cv.height); }
+  scCaption(P, pages);
+}
+const scSoon = (ms) => { clearTimeout(scTimer); scTimer = setTimeout(scRender, ms == null ? 60 : ms); };
+function scCaption(P, pages) {
+  const n = pages.length, two = (v) => String(v).padStart(2, "0");
+  $("sc-prev").disabled = scPage <= 0; $("sc-next").disabled = scPage >= n - 1;
+  $("sc-caption").textContent = n ? "Page " + two(scPage + 1) + " / " + two(n) + " · " + SC_FMT[SC.fmt].name : "No words chosen";
+  let fit = "";
+  if (!n) fit = "Pick at least one word";
+  else if (P && P.body.placed < P.body.asked) fit = "Fitted " + P.body.placed + " of " + P.body.asked + ". Make the characters smaller, the spacing tighter or the density lower to fit them all";
+  else if (P && P.body.shrunk) fit = "The largest size came down a little so every word fits big at least once";
+  else if (P && P.body.raised) fit = "Raised to " + P.body.asked + " so every word on this page appears";
+  $("sc-fit").textContent = fit;
+  $("sc-download").disabled = !n || isLocked(scMod());
+  $("sc-download").textContent = SC.fmt === "phone" ? "Download this page" : n > 1 ? "Download " + n + " pages" : "Download";
+  const ws = scWords().length;
+  $("sc-count").textContent = plural(ws, "word") + " · " + SC.per + " per page · " + plural(n, "page");
+  $("sc-canvas").setAttribute("aria-label", n ? "Preview of page " + (scPage + 1) + " of " + n + ": " + (P ? P.words.map(w => zhOf(w) + " " + w[1]).join(", ") : "") : "Empty sheet: no words chosen");
+}
+function scName() {
+  const m = scMod(), part = scPart(), tail = SC.fmt === "phone" ? " - page " + (scPage + 1) : "";
+  return ("Beijing Jake Scribe - " + fullTitle(m) + " - " + chunkName(SC.chunk, SC.size, part.length) + " - " + SC_TPL[SC.tpl].name + tail).replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
+}
+const scBlob = (cv, type, q) => new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error("canvas")), type, q));
+async function scDownload() {
+  const pages = scPages(); if (!pages.length || isLocked(scMod())) return;
+  const btn = $("sc-download"), st = $("sc-status"); btn.disabled = true; st.textContent = "Making your file…";
+  try {
+    await scFonts(scText(pages));
+    const F = SC_FMT[SC.fmt], name = scName(), W = Math.round(F.W * F.px), H = Math.round(F.H * F.px);
+    if (SC.fmt === "phone") {
+      const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      scDraw(cv.getContext("2d"), scLayout(scPage, pages), F.px);
+      const blob = await scBlob(cv, "image/png");
+      if (window.matchMedia("(pointer: coarse)").matches && navigator.canShare && typeof File === "function") {
+        try {
+          const file = new File([blob], name + ".png", { type: "image/png" });
+          if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); st.textContent = "Choose Save Image, then set it as your wallpaper from your photos"; return; }
+        } catch (e) { if (e && e.name === "AbortError") { st.textContent = ""; return; } }
+      }
+      saveBlob(blob, name + ".png");
+      st.textContent = "Saved. Set it as your wallpaper from your photos";
+    } else {
+      const images = [];
+      for (let i = 0; i < pages.length; i++) {
+        const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        scDraw(cv.getContext("2d"), scLayout(i, pages), F.px);
+        images.push(new Uint8Array(await (await scBlob(cv, "image/jpeg", 0.92)).arrayBuffer()));
+      }
+      const bytes = buildPdf(images, W, H, F.pdf[0], F.pdf[1], "Beijing Jake Scribe · " + fullTitle(scMod()), []);
+      saveBlob(new Blob([bytes], { type: "application/pdf" }), name + ".pdf");
+      st.textContent = "Done. " + plural(pages.length, "page") + " in your downloads";
+    }
+  } catch (e) { st.textContent = "Sorry, that didn't work in this browser"; }
+  finally { btn.disabled = !scPages().length || isLocked(scMod()); }
+}
+const SC_SPEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.3 6.5a8 8 0 0 1 0 11"/></svg>';
+function scRadios(box, name, opts, swatches) {
+  box.textContent = "";
+  opts.forEach(([v, t]) => {
+    const i = el("input"); i.type = "radio"; i.name = name; i.id = name + "-" + v; i.value = v;
+    const l = el("label"); l.htmlFor = i.id;
+    if (swatches) { const d = el("span", "sc-sw"); d.dataset.ink = v; d.setAttribute("aria-hidden", "true"); l.appendChild(d); }
+    l.append(t); box.append(i, l);
+    i.addEventListener("change", () => { if (i.checked) scSet(name, v); });
+  });
+}
+const scCheck = (name, v) => { const i = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (i) i.checked = true; };
+function scSet(name, v) {
+  if (name === "sc-size") { SC.size = +v; SC.chunk = 0; SC.off = []; scPage = 0; scSave(); scFillChunks(); scFillWords(); }
+  else if (name === "sc-tpl") { SC.tpl = v; scSwatches(); }
+  else if (name === "sc-space") SC.space = v;
+  else if (name === "sc-ink") SC.ink = v;
+  else if (name === "sc-fmt") { SC.fmt = v; scPage = 0; scFmtNote(); }
+  scSave(); scSoon(0);
+}
+function scSwatches() { document.querySelectorAll("#sc-ink .sc-sw").forEach(d => { d.style.background = SC_INK[d.dataset.ink] || SC_TPL[SC.tpl].ink; }); }
+function scFmtNote() {
+  $("sc-fmt-note").textContent = SC.fmt === "a4" ? "Prints on A4. Every page in one PDF, ready to print double-sided"
+    : SC.fmt === "a3" ? "The same sheet at poster size. Every page in one A3 PDF"
+    : "Sized for your lock screen, with room for the clock. Saves the page you're looking at";
+}
+function scFillModules() {
+  const sel = $("sc-mod"), groups = new Map(); sel.textContent = "";
+  MODULES.forEach(m => {
+    const root = m.group ? groupById(m.group.split("/")[0]) : null, key = root ? root.title : "More lists";
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(m);
+  });
+  groups.forEach((ms, title) => {
+    const og = el("optgroup"); og.label = title;
+    ms.forEach(m => { const o = el("option", "", fullTitle(m) + " · " + plural(m.words.length, "word") + (isLocked(m) ? "  🔒" : "")); o.value = m.id; og.appendChild(o); });
+    sel.appendChild(og);
+  });
+  sel.value = scMod().id;
+}
+function scFillChunks() {
+  const m = scMod(), parts = chunksOf(m, SC.size), map = wmap(m), sel = $("sc-chunk"); sel.textContent = "";
+  parts.forEach((p, i) => {
+    const a = map.get(p[0]), b = map.get(p[p.length - 1]);
+    const o = el("option", "", chunkName(i, SC.size, p.length) + "  ·  " + (a ? a[1] : "") + (p.length > 1 && b ? " → " + b[1] : "")); o.value = String(i); sel.appendChild(o);
+  });
+  scPart(); sel.value = String(SC.chunk);
+  scCheck("sc-size", String(SC.size));
+}
+function scFillWords() {
+  const m = scMod(), map = wmap(m), box = $("sc-words"), off = new Set(SC.off); box.textContent = "";
+  scPart().forEach(k => {
+    const w = map.get(k); if (!w) return;
+    const cell = el("div", "sc-word" + (off.has(k) ? "" : " on"));
+    const b = el("button", "sc-pick"); b.type = "button"; b.setAttribute("aria-pressed", String(!off.has(k)));
+    const z = el("span", "sc-wz", zhOf(w)); z.lang = LANG();
+    b.append(z, el("span", "sc-wp", w[1]), el("span", "sc-we", scGloss(w[2])));
+    b.addEventListener("click", () => {
+      const now = new Set(SC.off);
+      if (now.has(k)) now.delete(k); else now.add(k);
+      SC.off = [...now]; scSave();
+      cell.classList.toggle("on", !now.has(k)); b.setAttribute("aria-pressed", String(!now.has(k)));
+      scSoon();
+    });
+    const say = el("button", "sc-say"); say.type = "button"; say.innerHTML = SC_SPEAK;
+    say.setAttribute("aria-label", "Hear " + zhOf(w) + " " + w[1]);
+    say.addEventListener("click", (e) => { e.stopPropagation(); speak(w[0]); });
+    cell.append(b, say); box.appendChild(cell);
+  });
+}
+function scRange(id, key, fmt) {
+  const r = $(id), o = $(id + "-o");
+  r.value = SC[key]; o.textContent = fmt(SC[key]);
+  r.oninput = () => {
+    SC[key] = +r.value;
+    if (key === "smin" && SC.smin > SC.smax) { SC.smax = SC.smin; $("sc-smax").value = SC.smax; $("sc-smax-o").textContent = SC.smax + " pt"; }
+    if (key === "smax" && SC.smax < SC.smin) { SC.smin = SC.smax; $("sc-smin").value = SC.smin; $("sc-smin-o").textContent = SC.smin + " pt"; }
+    o.textContent = fmt(SC[key]); scSave(); scSoon(40);
+  };
+}
+function scBuild() {
+  scBuilt = true;
+  scRadios($("sc-size"), "sc-size", SC_SIZES.map(n => [String(n), n + " words"]));
+  scRadios($("sc-space"), "sc-space", [["tight", "Tight"], ["airy", "Airy"], ["room", "Room to annotate"]]);
+  scRadios($("sc-ink"), "sc-ink", [["own", "The setting's own"], ["ink", "Ink"], ["graphite", "Graphite"], ["vermilion", "Vermilion"], ["cobalt", "Cobalt"]], true);
+  scRadios($("sc-fmt"), "sc-fmt", [["a4", "A4 sheet"], ["a3", "A3 poster"], ["phone", "Phone background"]]);
+  document.querySelectorAll('input[name="sc-tpl"]').forEach(i => i.addEventListener("change", () => { if (i.checked) scSet("sc-tpl", i.value); }));
+  $("sc-mod").addEventListener("change", () => { SC.mod = $("sc-mod").value; SC.chunk = 0; SC.off = []; scPage = 0; scSave(); scSyncAll(); });
+  $("sc-chunk").addEventListener("change", () => { SC.chunk = +$("sc-chunk").value; SC.off = []; scPage = 0; scSave(); scFillWords(); scSoon(0); });
+  $("sc-all").addEventListener("click", () => { SC.off = []; scSave(); scFillWords(); scSoon(0); });
+  $("sc-none").addEventListener("click", () => { SC.off = scPart().slice(); scSave(); scFillWords(); scSoon(0); });
+  $("sc-prev").addEventListener("click", () => { if (scPage > 0) { scPage--; scSoon(0); } });
+  $("sc-next").addEventListener("click", () => { scPage++; scSoon(0); });
+  $("sc-shuffle").addEventListener("click", () => { SC.seed = Math.floor(Math.random() * 2147483646); scSave(); scSoon(0); });
+  $("sc-download").addEventListener("click", scDownload);
+  $("sc-jump").addEventListener("click", (e) => { e.preventDefault(); $("sc-stage").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  window.addEventListener("resize", () => { if (!$("scr-scribe").hidden) scSoon(120); });
+  try { document.fonts.addEventListener("loadingdone", () => { if (!$("scr-scribe").hidden) scSoon(80); }); } catch (e) {}
+}
+function scSyncAll() {
+  scTidy();
+  const m = scMod(); SC.mod = m.id;
+  scFillModules(); scFillChunks(); scFillWords();
+  scCheck("sc-tpl", SC.tpl); scCheck("sc-space", SC.space); scCheck("sc-ink", SC.ink); scCheck("sc-fmt", SC.fmt);
+  scSwatches(); scFmtNote();
+  scRange("sc-per", "per", v => String(v));
+  scRange("sc-dens", "dens", v => String(v));
+  scRange("sc-smin", "smin", v => v + " pt");
+  scRange("sc-smax", "smax", v => v + " pt");
+  const locked = isLocked(m);
+  $("sc-lock").hidden = !locked;
+  ["sc-rest", "sc-stage"].forEach(id => { const e = $(id); e.classList.toggle("sc-off", locked); if (locked) e.setAttribute("inert", ""); else e.removeAttribute("inert"); });
+  scSave(); scSoon(0);
+}
+function showScribe(param) {
+  const fresh = $("scr-scribe").hidden;
+  leaveForList();
+  const m = param ? modById(param) : null;
+  if (m && m.id !== SC.mod) { SC.mod = m.id; SC.chunk = 0; SC.off = []; scPage = 0; }
+  document.title = "Scribe · Word Driller · Beijing Jake";
+  show("scr-scribe");
+  scLoadCss();
+  if (!scBuilt) scBuild();
+  scSyncAll();
+  if (fresh) window.scrollTo(0, 0);
+}
 try { if (window.BJSync) window.BJSync.start(); } catch (e) {}
 route();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("../sw.js").catch(() => {});
