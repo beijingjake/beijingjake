@@ -22,7 +22,7 @@ window.BJ_GROUPS = [
     "order": 90,
     "soon": true,
     "title": "Community lists",
-    "blurb": "Lists made by learners and reviewed by Beijing Jake: regional slang, vocab from films, words for a feeling. Make your own under My lists and press Share"
+    "blurb": "Lists made by learners and reviewed by Beijing Jake: regional slang, vocab from films, words for a feeling. Coming soon"
   },
   {
     "id": "gcse",

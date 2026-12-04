@@ -511,58 +511,35 @@ body.scribing footer { color: #6d685f; }
 .scribe-cta .zh { font-family: var(--font-zh); font-weight: 500; }
 .scribe-link { font-weight: 700; color: var(--cobalt); text-decoration: none; align-self: flex-start; }
 .scribe-link:hover { text-decoration: underline; }
-/* ===== the Scribe, front and centre: a feature card beside the title, framed in ink ===== */
-.intro-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; grid-template-areas: "eye ." "title feat" "lede feat" "prog feat"; column-gap: 44px; row-gap: 12px; align-items: start; }
-.intro-hero > .eyebrow { grid-area: eye; }
-.intro-hero > .intro-title { grid-area: title; }
-.intro-hero > .intro-lede { grid-area: lede; }
-.intro-hero > .myprogress-btn { grid-area: prog; }
-@media (min-width: 960px) { #scr-intro > .intro-hero { max-width: none; padding-left: calc((100% - 680px) / 2); } }
-@media (min-width: 1200px) { #scr-intro > .intro-hero { width: calc(100% + 130px); margin-right: -130px; } }   /* the card reaches out past the column, into the space on the right */
-.feat { grid-area: feat; align-self: stretch; position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 8px; min-height: 236px; padding: 24px 26px 22px; color: var(--ink); text-decoration: none; transition: transform .3s cubic-bezier(.2, 1.3, .4, 1); -webkit-tap-highlight-color: transparent; }
-.feat-paper { position: absolute; inset: 0; z-index: -2; background: #fffaf1; border-radius: 4px; overflow: hidden; }
-.feat-paper i { position: absolute; font-style: normal; font-family: var(--font-zh); color: var(--ink); opacity: .07; line-height: 1; user-select: none; }
-.feat-frame { position: absolute; left: -6px; top: -6px; width: calc(100% + 12px); height: calc(100% + 12px); z-index: -1; overflow: visible; pointer-events: none; }
-.feat-frame path { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.feat-frame .main { stroke-width: 3.4; }
-.feat-frame .dry { stroke-width: 1.2; opacity: .5; }
-.feat-tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font: 700 11px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .24em; text-transform: uppercase; color: var(--seal); }
-.feat-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--seal); animation: feat-pulse 2.2s ease-in-out infinite; }
-.feat-title { margin: auto 0 0; padding-top: 18px; display: flex; flex-direction: column; line-height: 1; }
-.feat-title b { font-size: clamp(22px, 2.2vw, 31px); font-weight: 800; letter-spacing: -.01em; }
-.feat-title em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(40px, 4vw, 60px); line-height: .92; color: var(--seal); letter-spacing: -.015em; }
-.feat-sub { margin: 4px 0 0; padding-right: 58px; font-size: 13px; color: var(--muted); letter-spacing: .01em; }
-.feat-go { position: absolute; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-size: 22px; line-height: 1; transition: transform .3s cubic-bezier(.2, 1.4, .4, 1), background .25s; }
-.feat-logo { position: absolute; right: 26px; top: -6px; width: 84px; height: 112px; pointer-events: none; }
-.feat-logo .ripe-hang { position: absolute; left: 0; top: 0; width: 84px; height: 112px; transform-origin: 50% 0; animation: ripe-sway 5.2s ease-in-out infinite; }
-.feat-logo .ripe-body { position: absolute; inset: 0; animation: ripe-ripen 1.6s .2s cubic-bezier(.2, .7, .2, 1) both; }
-.feat-logo svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 10px rgba(160, 52, 12, .28)); }
-.feat:hover, .feat:focus-visible { transform: translateY(-3px) rotate(-.4deg); outline: none; }
-.feat:hover .feat-go, .feat:focus-visible .feat-go { transform: translateX(4px) scale(1.06); background: var(--seal); color: #fff; }
-.feat:focus-visible .feat-frame .main { stroke: var(--cobalt); stroke-width: 4.4; }
-.feat.picked .ripe-hang { animation: ripe-drop .42s cubic-bezier(.55, 0, .8, .3) forwards; }
-@keyframes ripe-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
-@keyframes ripe-ripen { from { transform: scale(.72); filter: hue-rotate(55deg) saturate(.55); } to { transform: none; filter: none; } }
-@keyframes ripe-drop { to { transform: translateY(140px) rotate(16deg); opacity: 0; } }
-@keyframes feat-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
-@media (prefers-reduced-motion: reduce) { .feat-logo .ripe-hang, .feat-logo .ripe-body, .feat-tag::before { animation: none !important; } }
-@media (prefers-color-scheme: dark) { .feat-paper { background: #151d31; } .feat-paper i { opacity: .09; } }
-@media (max-width: 900px) {
-  .intro-hero { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "eye" "title" "lede" "prog" "feat"; }
-  .feat { min-height: 200px; margin: 10px 6px 4px; }
-  .feat-logo { right: 18px; width: 70px; height: 94px; }
-  .feat-logo .ripe-hang { width: 70px; height: 94px; }
+/* ===== the first screen: two plain, equal rectangles, and room to breathe on a big screen ===== */
+.intro-title { padding-bottom: 0; }
+.intro-btns { width: 100%; }
+.intro-big { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 16px; width: 100%; }
+.big-btn { display: flex; align-items: center; justify-content: center; min-height: 132px; padding: 22px 28px; border: 2px solid var(--cobalt); border-radius: 6px; background: var(--cobalt); color: var(--on-cobalt); font-weight: 800; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.12; letter-spacing: -.01em; text-align: center; text-wrap: balance; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.big-btn.alt { background: transparent; color: var(--cobalt); }
+.big-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -18px rgba(29, 79, 163, .7); }
+.big-btn:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+.intro-duo { display: grid; gap: 20px; align-items: start; }
+@media (max-width: 640px) { .intro-big { grid-template-columns: 1fr; gap: 12px; } .big-btn { min-height: 104px; font-size: 26px; } }
+@media (min-width: 960px) {
+  body.intro-wide .wrap { max-width: 1180px; }
+  body.intro-wide #scr-intro > * { max-width: none; }
+  .intro-title { font-size: clamp(76px, 8.4vw, 118px); }
+  .intro-lede { font-size: 26px; max-width: none; }
+  .intro-duo { grid-template-columns: 1fr 1fr; }
 }
-.feat-title small { font: 700 11px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 .sc-top .sc-brand { display: inline-flex; align-items: center; gap: 10px; }
 .sc-top .sc-brand .bj-seal { width: 22px; height: 22px; border-radius: 4px; font-size: 13px; box-shadow: none; }
-.intro-pair { display: flex; flex-wrap: wrap; gap: 10px; }
-.upload-cta { background: var(--seal); border-color: var(--seal); color: #fff; gap: 6px; box-shadow: 0 10px 20px -14px rgba(184, 50, 42, .9); }
-.upload-cta span { font-weight: 400; font-size: 1.15em; line-height: 1; }
-.upload-cta:hover { filter: brightness(1.08); }
 .sc-upload { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 18px; border: 1px solid var(--sc-red); color: var(--sc-red); text-decoration: none; font: 500 12px/1 var(--sc-mono); letter-spacing: .22em; text-transform: uppercase; transition: background .25s, color .25s; }
 .sc-upload span { font-size: 16px; letter-spacing: 0; }
-.sc-upload:hover, .sc-upload:focus-visible { background: var(--sc-red); color: #fff; outline: none; }
+a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color: #fff; outline: none; }
+.sc-upload.soon { cursor: default; opacity: .75; }
+.sc-upload em { font-style: normal; padding: 4px 8px; border: 1px solid currentColor; font-size: 10px; letter-spacing: .16em; }
+/* Upload my own vocab, inside Modules: red, and coming soon */
+.upload-soon { display: inline-flex; align-items: center; gap: 12px; justify-self: start; padding: 13px 18px 13px 20px; border: 0; border-radius: 999px; background: var(--seal); color: #fff; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; box-shadow: 0 10px 20px -14px rgba(184, 50, 42, .9); }
+.upload-soon .plus { font-weight: 400; font-size: 22px; line-height: 1; }
+.upload-soon em { font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .22); }
+.upload-soon:focus-visible { outline: 3px solid var(--seal); outline-offset: 3px; }
 /* ================= My lists ================= */
 .mine-box { display: grid; gap: 10px; }
 .mine-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
@@ -656,16 +633,7 @@ body.scribing footer { color: #6d685f; }
     </div>
     <header class="intro-hero">
       <span class="eyebrow">Beijing Jake's</span>
-      <h1 class="intro-title">Word Driller<svg class="brush" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M5 11 C 45 5, 110 4, 195 9"/><path class="dry" pathLength="100" d="M14 14 C 60 10, 120 9, 186 12"/></svg></h1>
-            <a class="feat" id="scribe-fruit" href="#scribe" aria-label="Feature: Beijing Jake's Chinese Character Scribe Tool, to help you write and retain words">
-        <span class="feat-paper" aria-hidden="true"><i style="left:44%;top:7%;font-size:30px">写</i><i style="left:70%;top:46%;font-size:64px">笔</i><i style="left:58%;top:12%;font-size:20px">墨</i></span>
-        <svg class="feat-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="main" d="M7 9 C 110 3, 260 7, 395 5 C 398 80, 395 190, 397 293 C 290 297, 130 294, 5 296 C 3 210, 6 110, 3 3"/><path class="dry" d="M14 15 C 140 11, 270 13, 388 12 M391 22 C 392 120, 390 210, 392 286"/></svg>
-        <span class="feat-tag">Feature</span>
-        <span class="feat-logo" aria-hidden="true"><span class="ripe-hang"><span class="ripe-body"><svg viewBox="0 0 170 220"><defs><radialGradient id="feat-g" cx="34%" cy="36%" r="74%"><stop offset="0" stop-color="#ffc06a"/><stop offset=".42" stop-color="#ff7d22"/><stop offset=".8" stop-color="#e2501a"/><stop offset="1" stop-color="#b3330e"/></radialGradient></defs><path d="M85 0 V62" stroke="#3b2a1f" stroke-width="5" stroke-linecap="round"/><path fill="url(#feat-g)" d="M85 70 C 112 64, 140 70, 156 90 C 170 108, 170 148, 154 170 C 138 190, 112 198, 85 198 C 58 198, 32 190, 16 170 C 0 148, 0 108, 14 90 C 30 70, 58 64, 85 70 Z"/><path d="M36 94 C 26 108, 23 124, 26 138" stroke="#fff" stroke-opacity=".34" stroke-width="8" stroke-linecap="round" fill="none"/><g transform="translate(85 72) rotate(45)" fill="#2f5d33"><path d="M0 0 C 8 -11, 24 -12, 33 -3 C 26 6, 12 8, 0 0 Z"/><path transform="rotate(90)" d="M0 0 C 8 -11, 24 -12, 33 -3 C 26 6, 12 8, 0 0 Z"/><path transform="rotate(180)" d="M0 0 C 8 -11, 24 -12, 33 -3 C 26 6, 12 8, 0 0 Z"/><path transform="rotate(270)" d="M0 0 C 8 -11, 24 -12, 33 -3 C 26 6, 12 8, 0 0 Z"/><circle r="5" fill="#3b2a1f"/></g></svg></span></span></span>
-        <p class="feat-title"><small>Beijing Jake's</small><b>Chinese Character</b><em>Scribe Tool</em></p>
-        <p class="feat-sub">To help you write and retain words</p>
-        <span class="feat-go" aria-hidden="true">→</span>
-      </a>
+      <h1 class="intro-title">Word Driller</h1>
       <p class="intro-lede">Designed carefully to maximise results</p>
       <a class="btn myprogress-btn signed-in-only" id="myprogress-btn" href="../progress" hidden>My progress <span aria-hidden="true">→</span></a>
     </header>
@@ -674,13 +642,14 @@ body.scribing footer { color: #6d685f; }
       <span class="cb-sub" id="continue-sub"></span>
     </a>
     <div class="intro-btns">
-      <div class="intro-pair">
-        <a class="btn intro-cta" id="modules-btn" href="#modules">Modules</a>
-        <a class="btn intro-cta upload-cta" id="upload-btn" href="#lists/new"><span aria-hidden="true">＋</span> Upload my own vocab</a>
+      <div class="intro-big">
+        <a class="big-btn" id="modules-btn" href="#modules">Modules</a>
+        <a class="big-btn alt" id="scribe-btn" href="#scribe">Chinese Character Scribe Tool</a>
       </div>
       <button class="btn ghost intro-cta" id="how-btn" data-open="help" type="button">How it works</button>
     </div>
     <a class="progress-link signed-out-only" href="../progress">Your Word Driller progress <span aria-hidden="true">→</span></a>
+    <div class="intro-duo">
     <div class="acct-box" id="acct-box" hidden>
       <span class="acct-title">Save your progress</span>
       <span class="hint" id="acct-note"></span>
@@ -694,6 +663,7 @@ body.scribing footer { color: #6d685f; }
       </div>
       <p class="hint code-msg" role="status"></p>
     </form>
+    </div>
     <div class="install-box" id="install-box" hidden>
       <button class="btn ghost install-btn" id="install-btn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>
@@ -874,6 +844,12 @@ body.scribing footer { color: #6d685f; }
     <div class="row" style="justify-content:space-between">
       <a class="back" id="ls-back" href="#modules">← Modules</a>
       <a href="../" class="home-btn" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
+    </div>
+    <div class="card locked-card" id="ls-lock" hidden>
+      <p class="locked-icon" aria-hidden="true">🔒</p>
+      <h1>Log in to upload your own vocab</h1>
+      <p class="sub">It's free. Your lists save to your account and follow you to any device</p>
+      <a class="btn" href="../account.html">Log in / Sign up</a>
     </div>
     <div id="ls-home" class="stack" style="gap:18px">
       <header>
@@ -1180,8 +1156,8 @@ body.scribing footer { color: #6d685f; }
       <p>Pick the direction and which words. All takes you through the whole module. In order splits the list alphabetically by pinyin into chunks you can work through and tick off. Random gives you a quick random set. Once a test starts, its direction and pinyin setting stay the same until it's finished, on every device</p>
     </div>
     <div class="faq">
-      <h3>My lists</h3>
-      <p>Make your own modules from any words: slang from a regional dialect, vocab from a film, words for a feeling. Paste or upload them, one per line. Characters alone are fine: the pinyin and English are filled in from the CC-CEDICT dictionary for you to check. Your lists appear in the Word Driller and the Scribe. They stay private unless you choose Share, which sends the list to Beijing Jake for review. Good ones may be added for everyone, with credit to you</p>
+      <h3>Upload your own vocab</h3>
+      <p>Coming soon. You'll be able to upload your own words, from slang to song lyrics, practise them in Beijing Jake's Word Driller and write them in the Scribe Tool. You'll need to log in, and it stays free</p>
     </div>
     <div class="faq">
       <h3>The Scribe, our Scribing Aid</h3>
@@ -1864,6 +1840,8 @@ function show(id) {
   ["scr-intro", "scr-modules", "scr-locked", "scr-group", "scr-module", "scr-drill", "scr-scribe", "scr-lists"].forEach(s => { $(s).hidden = s !== id; });
   $("appbar").hidden = id === "scr-modules" || id === "scr-intro" || id === "scr-locked" || id === "scr-scribe" || id === "scr-lists";
   document.body.classList.toggle("scribing", id === "scr-scribe");
+  document.body.classList.toggle("intro-wide", id === "scr-intro");
+  setMusicZone(id === "scr-drill" ? "drill" : ["scr-modules", "scr-group", "scr-module", "scr-locked"].includes(id) ? "lobby" : "off");
   document.body.classList.toggle("drilling", id === "scr-drill");
   closePhoneMenu();
   $("review").hidden = true;
@@ -1996,7 +1974,6 @@ function renderContinue() {
 }
 function showIntro() {
   leaveForList();
-  $("scribe-fruit").classList.remove("picked");
   document.title = "Beijing Jake's Word Driller";
   renderContinue();
   show("scr-intro");
@@ -2360,7 +2337,7 @@ function route() {
   const g = !m && id ? groupById(id) : null;
   if (/^code=/i.test(id)) { if (!useCode(id.slice(5), null)) { showIntro(); const msg = document.querySelector("#code-form-intro .code-msg"); if (msg) msg.textContent = decodeCode(id.slice(5)).error; } return; }
   if (id === "scribe" || id.startsWith("scribe/")) { showScribe(id.slice(7)); return; }
-  if (id === "lists" || id.startsWith("lists/")) { showLists(id.slice(6)); return; }
+  if (id === "lists" || id.startsWith("lists/")) { if (LISTS_READY) showLists(id.slice(6)); else showModules(); return; }
   if (!id) showIntro();
   else if (id === "modules") showModules();
   else if (m) openModule(m);
@@ -2369,12 +2346,7 @@ function route() {
   else showModules();
 }
 window.addEventListener("hashchange", route);
-$("scribe-fruit").addEventListener("click", (e) => {   /* pick the fruit: it drops, then the Scribe opens */
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || e.metaKey || e.ctrlKey) return;
-  e.preventDefault();
-  $("scribe-fruit").classList.add("picked");
-  setTimeout(() => { location.hash = "#scribe"; }, 400);
-});
+
 $("d-menu-btn").addEventListener("click", () => { const m = $("d-menu"); m.hidden = !m.hidden; $("d-menu-btn").setAttribute("aria-expanded", String(!m.hidden)); });
 $("pm-help").addEventListener("click", () => { closePhoneMenu(); $("help-open").click(); });
 $("pm-settings").addEventListener("click", () => { closePhoneMenu(); $("settings-open").click(); });
@@ -2659,10 +2631,24 @@ function audioCtx() {
   }
   return actx;
 }
+/* Where the music plays: silent on the first screen and in the Scribe, quietly (10%) while you pick a module,
+   then at your own volume once a test starts */
+var musicZone = "off";
+function musicLevel() {
+  if (!settings.music || musicZone === "off") return 0;
+  return musicZone === "lobby" ? curve(Math.min(settings.musicVol, 0.1)) : curve(settings.musicVol);
+}
+function setMusicZone(z) {
+  if (z === musicZone) return;
+  musicZone = z;
+  if (!actx) return;
+  if (z !== "off") startMusic();
+  applyVolumes();
+}
 function applyVolumes(now) {
   if (!actx) return;
   const t = actx.currentTime;
-  [[musicGain, settings.music ? curve(settings.musicVol) : 0], [sfxGain, settings.sfx ? curve(settings.sfxVol) : 0]].forEach(([g, v]) => {
+  [[musicGain, musicLevel()], [sfxGain, settings.sfx ? curve(settings.sfxVol) : 0]].forEach(([g, v]) => {
     g.gain.cancelScheduledValues(t);
     if (now) g.gain.setValueAtTime(v, t); else g.gain.setTargetAtTime(v, t, 0.04);
   });
@@ -2708,6 +2694,7 @@ function playThroughSilentSwitch() {
 const fxUrl = (kind, name) => "audio/" + kind + "/" + name + ".mp3";
 function preloadFx() { if (!audioCtx()) return; Object.keys(SFX).forEach(kind => SFX[kind].forEach(n => loadSound(fxUrl(kind, n)).catch(() => {}))); }
 function startMusic(again) {
+  if (musicZone === "off") return;   // no music until you open Modules
   if (!settings.music || musicSrc || (musicDone && !again) || !audioCtx() || actx.state !== "running") return;
   musicDone = true;
   loadSound(MUSIC_URL).then(buf => {
@@ -3958,6 +3945,9 @@ function showScribe(param) {
    Each one becomes a module, so the Word Driller and the Scribe treat it like any other list.
    Deleted lists leave a small marker for 90 days, so another device doesn't bring them back. */
 const LS_KEY = "bj-my-lists", LS_MAX_WORDS = 500, LS_MAX_LISTS = 60;
+/* Upload my own vocab is on the roadmap, not ready yet (Jake, 4 Dec 2026). While this is false the buttons say
+   Coming soon, the list screens stay closed and no lists appear as modules. Flip it to true to switch it all on. */
+const LISTS_READY = false;
 const LS_SHARE_KEY = "d6d3d8b0-dfff-477b-abdd-59b58eaf6c07";   // Web3Forms, the same public key as the contact form
 let LS = readJSON(LS_KEY, { v: 1, lists: [] });
 if (!LS || !Array.isArray(LS.lists)) LS = { v: 1, lists: [] };
@@ -3971,6 +3961,7 @@ function lsSaveLocal() { writeJSON(LS_KEY, LS); }
 /* Each list as a module */
 function lsModules() {
   for (let i = MODULES.length - 1; i >= 0; i--) if (MODULES[i].mine) { alphaCache.delete(MODULES[i].id); MODULES.splice(i, 1); }
+  if (!LISTS_READY) { MINE_ONLY = new Set(); return; }
   const only = new Set();
   lsAlive().forEach(l => {
     const words = (l.words || []).filter(w => Array.isArray(w) && w[0] && w[1] && w[2]).map(w => normWord([String(w[0]), String(w[1]), String(w[2]), String(w[3] || "")]));
@@ -4074,6 +4065,7 @@ function lsMerge(remote, uid) {
 }
 let lsSyncing = null;
 async function lsSync() {
+  if (!LISTS_READY) return;
   if (!window.BJSync || !BJSync.pullLists || !BJSync.hasSession()) { lsWhere = "device"; lsRefresh(); return; }
   if (lsSyncing) return lsSyncing;
   lsSyncing = (async () => {
@@ -4135,6 +4127,15 @@ function lsRenderHome() {
 }
 function renderMineBox() {
   const box = $("mine-box"); box.textContent = "";
+  if (!LISTS_READY) {   /* in red, inside Modules, and honest that it's coming */
+    const b = el("button", "upload-soon"); b.type = "button";
+    const plus = el("span", "plus", "＋"); plus.setAttribute("aria-hidden", "true");
+    b.append(plus, "Upload my own vocab", el("em", "", "Coming soon"));
+    const note = el("p", "hint", ""); note.setAttribute("role", "status");
+    b.addEventListener("click", () => { note.textContent = "Coming soon. Upload your own words, from slang to song lyrics, and practise them here and in the Scribe Tool"; });
+    box.append(b, note);
+    return;
+  }
   const ls = lsAlive();
   const head = el("div", "mine-head"); head.append(el("h2", "sec-h", "My lists"));
   if (ls.length) { const a = el("a", "", "Manage →"); a.href = "#lists"; head.append(a); }
@@ -4148,6 +4149,9 @@ function renderMineBox() {
 function showLists(sub) {
   leaveForList();
   show("scr-lists");
+  const locked = !loggedIn();   /* a login wall, not a paywall */
+  $("ls-lock").hidden = !locked;
+  if (locked) { $("ls-home").hidden = true; $("ls-edit").hidden = true; document.title = "Log in to upload your own vocab · Beijing Jake's Word Driller"; window.scrollTo(0, 0); return; }
   const parts = (sub || "").split("/");
   $("ls-home").hidden = !!parts[0]; $("ls-edit").hidden = !parts[0];
   if (!parts[0]) { document.title = "My lists · Beijing Jake's Word Driller"; $("ls-back").href = "#modules"; $("ls-back").textContent = "← Modules"; lsRenderHome(); lsSync(); }
@@ -4293,7 +4297,8 @@ $("le-file").addEventListener("change", () => {
   rd.readAsText(f); $("le-file").value = "";
 });
 lsModules();
-setTimeout(lsSync, 1200);
+if (LISTS_READY) setTimeout(lsSync, 1200);
+else { const u = document.querySelector(".sc-upload"); if (u) { const sp = el("span", "sc-upload soon"); sp.setAttribute("aria-disabled", "true"); sp.innerHTML = '<span aria-hidden="true">＋</span> Upload my own vocab <em>Coming soon</em>'; u.replaceWith(sp); } }
 try { if (window.BJSync) window.BJSync.start(); } catch (e) {}
 route();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("../sw.js").catch(() => {});
