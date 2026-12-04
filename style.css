@@ -210,3 +210,20 @@ nav.zone-nav a.home { background: var(--brand); color: var(--on-brand); }
 .bj-badge:hover .bj-seal { transform: rotate(-6deg) scale(1.06); }
 .bj-badge:focus-visible { outline: 3px solid #1d4fa3; outline-offset: 4px; border-radius: 8px; }
 .home-btn .bj-seal { width: 22px; height: 22px; border-radius: 5px; font-size: 14px; background: #fff; color: #1d4fa3; box-shadow: none; }
+
+/* Word Driller, the main event: a full-width jade tile; the other five line up beneath without gaps */
+.zones { grid-template-columns: repeat(2, 1fr); }
+.zones a.featured { grid-column: 1 / -1; min-height: 140px; flex-direction: column; gap: 8px; background: var(--jade); border: 0; color: #fff; box-shadow: 0 18px 30px -22px rgba(31, 122, 84, .85); transition: transform .2s, background .2s; }
+.zones a.featured .kick { font: 600 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .24em; text-transform: uppercase; opacity: .85; }
+.zones a.featured .label { font-size: clamp(32px, 7vw, 48px); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.zones a.featured .arrow { position: absolute; right: 20px; bottom: 16px; font-size: 24px; line-height: 1; transition: transform .2s; }
+.zones a.featured:hover { background: #196446; border: 0; transform: translateY(-2px); }
+.zones a.featured:hover .arrow, .zones a.featured:focus-visible .arrow { transform: translateX(5px); }
+.zones a:last-child { grid-column: 1 / -1; }
+@media (min-width: 560px) {
+  .zones { grid-template-columns: repeat(6, 1fr); }
+  .zones a { grid-column: span 2; }
+  .zones a.featured { grid-column: 1 / -1; min-height: 170px; }
+  .zones a:nth-child(5), .zones a:nth-child(6) { grid-column: span 3; }
+}
+@media (prefers-color-scheme: dark) { .zones a.featured { background: #2d9b6e; } .zones a.featured:hover { background: #258a60; } }
