@@ -382,16 +382,31 @@ legend { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transfor
 .veil { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 22px; background: rgba(9, 11, 17, .86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); animation: veilIn .35s ease-out; }
 .veil[hidden] { display: none; }
 @keyframes veilIn { from { opacity: 0; } to { opacity: 1; } }
-.veil-card { width: min(470px, 100%); display: grid; gap: 22px; justify-items: center; text-align: center; }
-.veil-kick { margin: 0; font: 700 13px/1.4 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; color: #c9d3e6; }
-.veil-yes { display: grid; gap: 8px; width: 100%; box-sizing: border-box; padding: 26px 24px; border-radius: 20px; background: #72a4f2; color: #0b1730; text-decoration: none; box-shadow: 0 18px 40px -18px rgba(114, 164, 242, .9); transition: transform .15s, background .15s; }
+.veil-card:focus { outline: none; }
+.veil-card { width: min(760px, 100%); display: grid; gap: 4px; justify-items: center; text-align: center; color: #e6e9f0; }
+.veil-head { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; }
+.veil-head span { display: block; }
+.veil-arrows { display: block; width: 100%; height: auto; color: #c9d3e6; margin: 6px 0 2px; }
+.veil-choices { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; width: 100%; align-items: start; }
+.veil-yes { display: grid; gap: 10px; justify-items: center; box-sizing: border-box; padding: 30px 24px 28px; border-radius: 20px; background: #72a4f2; color: #0b1730; text-decoration: none; box-shadow: 0 18px 40px -18px rgba(114, 164, 242, .9); transition: transform .15s, background .15s; }
 .veil-yes:hover, .veil-yes:focus-visible { background: #8bb5f5; transform: translateY(-2px); }
 .veil-yes:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-.veil-yes-1 { font-size: 17px; font-weight: 600; line-height: 1.35; }
-.veil-yes-2 { font-size: 26px; font-weight: 800; line-height: 1.2; }
-.veil-no { font: 600 14px/1 inherit; font-family: inherit; color: #e6e9f0; background: transparent; border: 1px solid rgba(255, 255, 255, .32); border-radius: 999px; padding: 10px 18px; cursor: pointer; }
+.veil-yes-1 { font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: .08em; }
+.veil-yes-2 { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.veil-yes-3 { font-size: 16px; font-style: italic; line-height: 1.4; max-width: 36ch; }
+.veil-no { display: grid; gap: 6px; justify-items: center; box-sizing: border-box; width: 100%; padding: 18px 16px; font-family: inherit; color: #e6e9f0; background: transparent; border: 1px solid rgba(255, 255, 255, .32); border-radius: 16px; cursor: pointer; transition: border-color .15s; }
 .veil-no:hover, .veil-no:focus-visible { border-color: #fff; }
 .veil-no:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.veil-no-1 { font-size: 17px; font-weight: 800; letter-spacing: .08em; }
+.veil-no-2 { font-size: 14px; font-weight: 600; }
+.veil-no-3 { font-size: 13px; color: #b9c2d6; line-height: 1.35; }
+@media (max-width: 600px) {
+  .veil { align-items: start; overflow-y: auto; }
+  .veil-head { font-size: 20px; margin-bottom: 14px; }
+  .veil-arrows { display: none; }
+  .veil-choices { grid-template-columns: 1fr; gap: 14px; }
+  .veil-yes-1 { font-size: 38px; }
+}
 /* After Support the project: a small window in the Word Driller every 3 minutes, while the veil is off for the week */
 .nudge { position: fixed; right: 18px; bottom: 18px; z-index: 9000; width: min(340px, calc(100vw - 36px)); box-sizing: border-box; padding: 16px 46px 16px 18px; border-radius: 16px; border: 1px solid var(--line); border-left: 4px solid var(--seal); background: var(--surface); color: var(--ink); box-shadow: 0 18px 40px -16px rgba(9, 11, 17, .45); animation: nudgeIn .3s ease-out; }
 .nudge[hidden] { display: none; }
@@ -911,7 +926,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
             <div class="sc-field" id="sc-once-row" hidden><span class="sc-fl">Show</span><div class="sc-seg sc-ticks" id="sc-once" role="group" aria-label="Show"></div></div>
             <label class="sc-range" id="sc-per-row"><span class="sc-rl"><span>Words per page</span><output id="sc-per-o"></output></span><input type="range" id="sc-per" min="1" max="10" step="1"><span class="sc-scale"><span>1</span><span>5 works best</span><span>10</span></span></label>
             <div class="sc-once-only" hidden>
-              <label class="sc-range"><span class="sc-rl"><span>Words per page</span><output id="sc-oper-o"></output></span><input type="range" id="sc-oper" min="2" max="60" step="1"><span class="sc-scale"><span>2 · huge</span><span>60 · small</span></span></label>
+              <label class="sc-range"><span class="sc-rl"><span>Words per page</span><output id="sc-oper-o"></output></span><input type="range" id="sc-oper" min="2" max="300" step="1"><span class="sc-scale"><span>2 · huge</span><span>300 · tiny</span></span></label>
               <label class="sc-range"><span class="sc-rl"><span>Size</span><output id="sc-osize-o"></output></span><input type="range" id="sc-osize" min="30" max="100" step="5"><span class="sc-scale"><span>Smaller</span><span>As big as fits</span></span></label>
               <p class="sc-small">Equally spaced in a grid. More words per page makes them smaller; Size shrinks them further, leaving more room around each word</p>
             </div>
@@ -1196,13 +1211,25 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
   </section>
 
   <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="veil-h" hidden>
-    <div class="veil-card">
-      <p class="veil-kick" id="veil-h">This service is run by volunteers</p>
-      <a class="veil-yes" id="veil-yes" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">
-        <span class="veil-yes-1">You are generous, you support free education.</span>
-        <span class="veil-yes-2">Support the project</span>
-      </a>
-      <button class="veil-no" id="veil-no" type="button">OK Scrooge</button>
+    <div class="veil-card" id="veil-card" tabindex="-1">
+      <p class="veil-head" id="veil-h"><span>This service is run by one person, for free.</span><span>Your donations keep it running.</span></p>
+      <svg class="veil-arrows" viewBox="0 0 760 74" aria-hidden="true" focusable="false">
+        <defs><marker id="veil-ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M1 1 L11 6 L1 11 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></marker></defs>
+        <path d="M352 6 L226 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" marker-end="url(#veil-ah)"/>
+        <path d="M408 6 L608 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" marker-end="url(#veil-ah)"/>
+      </svg>
+      <div class="veil-choices">
+        <a class="veil-yes" id="veil-yes" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">
+          <span class="veil-yes-1">DONATE</span>
+          <span class="veil-yes-2">and support the project</span>
+          <span class="veil-yes-3">(You are a sublime example of a human being)</span>
+        </a>
+        <button class="veil-no" id="veil-no" type="button">
+          <span class="veil-no-1">DO NOT DONATE</span>
+          <span class="veil-no-2">Continue to use for free</span>
+          <span class="veil-no-3">(unless you're struggling)</span>
+        </button>
+      </div>
     </div>
   </div>
   <div class="nudge" id="nudge" role="status" hidden>
@@ -2015,6 +2042,7 @@ function finishRound() {
   stopAudio();
   closeRound(ST); saveProgress();
   showModuleScreen();
+  showVeil("round");   /* the moment they've just got something out of it */
 }
 
 /* ================= screens ================= */
@@ -2022,11 +2050,11 @@ function finishRound() {
 const isPhone = () => window.matchMedia("(max-width: 640px)").matches;
 function closePhoneMenu() { const m = $("d-menu"); if (m) { m.hidden = true; $("d-menu-btn").setAttribute("aria-expanded", "false"); } }
 /* ================= Support the project =================
-   A veil whenever you open the Word Driller or the Scribe, and again every 4 minutes it's open (on screen).
-   It never cuts into an answer you're giving: it waits for the next break.
-   Support the project opens Ko-fi and plays one of Jake's thank-you clips. For the next week the veil comes once per visit
-   (on opening) instead of every 4 minutes. OK Scrooge plays one of his "no" clips and ends that week: every 4 minutes again.
-   Clips play at 30%, picked at random, never the same twice running.
+   The Wikipedia model: ask at the door and once more after value has been delivered, never in the middle of studying.
+   The veil comes once per visit when you open the Word Driller or the Scribe, and once more when you finish your first round
+   of the visit. A visit is one browser tab (sessionStorage), so a reload doesn't bring it back.
+   Donate opens Ko-fi and plays one of Jake's thank-you clips; for the next week the after-a-round ask is skipped.
+   Do not donate plays one of his "no" clips and ends that week. Clips play at 30%, picked at random, never the same twice running.
    During that week, a small window ("Did you actually donate?…") comes up once per visit in the Word Driller
    (not the Scribe), after 3 minutes on screen. No sound, no blocking: it sits in a corner until closed.
    Clips: drill/audio/support-yes/<name>.mp3 and drill/audio/support-no/<name>.mp3, listed here by name. */
@@ -2035,12 +2063,13 @@ const SUPPORT_CLIPS = {
   "support-no": ["awww", "bible-quote", "cold-baked-beans", "hayvere", "ok-scrooge", "spare-a-pound-guvnor", "we-hope-you-reconsider", "you-sure"]
 };
 const VEIL_SNOOZE_KEY = "bj-veil-thanks", VEIL_SNOOZE = 7 * 86400000;   /* after Support the project: a week of once per visit */
-const VEIL_VISIT_KEY = "bj-veil-visit";   /* this tab has had its once-per-visit veil */
-const veilVisitDone = () => { try { return !!sessionStorage.getItem(VEIL_VISIT_KEY); } catch (e) { return false; } };
+const VEIL_VISIT_KEY = "bj-veil-visit", VEIL_ROUND_KEY = "bj-veil-round";   /* this tab has had its opening veil / its after-a-round veil */
+const veilSeenThisVisit = (k) => { try { return !!sessionStorage.getItem(k); } catch (e) { return false; } };
+const veilVisitDone = () => veilSeenThisVisit(VEIL_VISIT_KEY);
 const veilSnoozed = () => { try { return Date.now() < (+localStorage.getItem(VEIL_SNOOZE_KEY) || 0); } catch (e) { return false; } };
 let veilLastClip = {};
 document.body.appendChild($("veil"));   /* straight under <body>, so everything else can be made inert while it's up */
-const VEIL_EVERY = 4 * 60 * 1000, VEIL_GAP = 3000, VEIL_VOL = 0.3;
+const VEIL_VOL = 0.3;
 let veilAt = 0, veilSeen = 0, veilTick = Date.now(), veilTool = null, veilWaiting = false, veilFocus = null;
 const NUDGE_EVERY = 3 * 60 * 1000, ASKED_KEY = "bj-nudge-shown";   /* once per visit: remembered for this tab until it's closed */
 let nudgeSeen = 0;
@@ -2055,43 +2084,49 @@ function showNudge() {
 function closeNudge() { $("nudge").hidden = true; nudgeSeen = 0; }
 $("nudge-x").addEventListener("click", closeNudge);
 const veilBusy = () => { try { return !$("scr-drill").hidden && (phase === "answer" || phase === "pinyin"); } catch (e) { return false; } };
-function showVeil(force) {
+function showVeil(why) {   /* why: "open" (opening a tool) or "round" (a round just finished) */
   if (navigator.webdriver && !window.BJ_TEST_VEIL) return;   // automated tests run without it
-  if (!$("veil").hidden || (veilSnoozed() && veilVisitDone())) return;   /* said yes this week: once per visit */
-  if (!force && Date.now() - veilAt < VEIL_GAP) return;
-  if (veilBusy()) { veilWaiting = true; return; }
+  if (!$("veil").hidden) return;
+  const key = why === "round" ? VEIL_ROUND_KEY : VEIL_VISIT_KEY;
+  if (veilSeenThisVisit(key) || (why === "round" && veilSnoozed())) return;   /* once each per visit; donors this week skip the second */
+  if (veilBusy()) { veilWaiting = why; return; }
   veilWaiting = false; veilAt = Date.now(); veilSeen = 0;
-  try { sessionStorage.setItem(VEIL_VISIT_KEY, "1"); } catch (e) {}
+  try { sessionStorage.setItem(key, "1"); } catch (e) {}
   $("nudge").hidden = true;
   veilFocus = document.activeElement;
   [...document.body.children].forEach(n => { if (n.id !== "veil" && n.tagName !== "SCRIPT") n.inert = true; });
   $("veil").hidden = false;
   try { stopAudio(); } catch (e) {}
-  setTimeout(() => $("veil-yes").focus({ preventScroll: true }), 30);
+  setTimeout(() => $("veil-card").focus({ preventScroll: true }), 30);   /* not on Donate: an Enter meant for the test mustn't open Ko-fi */
   if (audioCtx()) Object.keys(SUPPORT_CLIPS).forEach(k => SUPPORT_CLIPS[k].forEach(n => loadSound(fxUrl(k, n)).catch(() => {})));
 }
 function closeVeil(kind) {
   $("veil").hidden = true; veilSeen = 0; veilTick = Date.now();
   try {
     if (kind === "support-yes") localStorage.setItem(VEIL_SNOOZE_KEY, String(Date.now() + VEIL_SNOOZE));
-    else localStorage.removeItem(VEIL_SNOOZE_KEY);   /* OK Scrooge: back to every 4 minutes */
+    else localStorage.removeItem(VEIL_SNOOZE_KEY);   /* Do not donate: the after-a-round ask is back */
   } catch (e) {}
   [...document.body.children].forEach(n => { n.inert = false; });
   playSupportClip(kind);
   if (veilFocus && veilFocus.focus && document.contains(veilFocus)) try { veilFocus.focus({ preventScroll: true }); } catch (e) {}
 }
+let supportLive = 0;   /* a support clip is loading or playing: leaving the tab (Ko-fi opens in a new one) mustn't cut it off */
+function supportDone() { supportLive = Math.max(0, supportLive - 1); if (!supportLive && document.hidden) quietAway(); }
 function playSupportClip(kind) {   /* a random clip at 30%, through its own volume so the effects slider doesn't change it */
   const list = SUPPORT_CLIPS[kind] || [];
   if (!list.length || !settings.sfx || !audioCtx()) return;
+  let fin = false; const done = () => { if (!fin) { fin = true; supportDone(); } };
+  supportLive++; setTimeout(done, 15000);   // never hold the sound open for long
   let pick = Math.floor(Math.random() * list.length);
   if (list.length > 1 && pick === veilLastClip[kind]) pick = (pick + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
   veilLastClip[kind] = pick;
   const url = fxUrl(kind, list[pick]);
   const go = () => loadSound(url).then(buf => {
     const src = actx.createBufferSource(), g = actx.createGain();
-    g.gain.value = VEIL_VOL; src.buffer = buf; src.connect(g); g.connect(actx.destination); src.start();
-  }).catch(() => {});
-  if (actx.state === "running") go(); else actx.resume().then(go).catch(() => {});
+    g.gain.value = VEIL_VOL; src.buffer = buf; src.connect(g); g.connect(actx.destination);
+    src.onended = done; src.start();
+  }).catch(done);
+  if (actx.state === "running") go(); else actx.resume().then(go).catch(done);
 }
 $("veil-yes").addEventListener("click", () => closeVeil("support-yes"));   // the link opens Ko-fi in a new tab
 $("veil-no").addEventListener("click", () => closeVeil("support-no"));
@@ -2099,24 +2134,24 @@ $("veil").addEventListener("keydown", (e) => {   /* keep Tab inside the veil; Es
   if (e.key === "Escape") { e.preventDefault(); return; }
   if (e.key !== "Tab") return;
   const a = $("veil-yes"), b = $("veil-no");
-  if (e.shiftKey && document.activeElement === a) { e.preventDefault(); b.focus(); }
+  if (document.activeElement === $("veil-card")) { e.preventDefault(); (e.shiftKey ? b : a).focus(); }
+  else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); b.focus(); }
   else if (!e.shiftKey && document.activeElement === b) { e.preventDefault(); a.focus(); }
 });
 setInterval(() => {   /* three minutes of the page on screen, counted only while the veil is down */
   const now = Date.now(), dt = now - veilTick; veilTick = now;
   if (document.hidden || !$("veil").hidden || dt > 5000) return;
   veilSeen += dt;
-  if (veilWaiting && !veilBusy()) showVeil(true);
-  else if (veilSeen >= VEIL_EVERY) showVeil(true);
+  if (veilWaiting && !veilBusy()) showVeil(veilWaiting);
   if (veilSnoozed() && !nudgeDone() && $("scr-scribe").hidden && $("nudge").hidden && $("veil").hidden) {   /* the week off: the small window instead, once per visit */
     nudgeSeen += dt;
     if (nudgeSeen >= NUDGE_EVERY) showNudge();
   }
 }, 1000);
-function veilOnShow(id) {   /* opening the Word Driller or the Scribe (or switching between them) brings the veil up */
+function veilOnShow(id) {   /* opening the Word Driller or the Scribe brings the veil up, once per visit */
   const tool = id === "scr-scribe" ? "scribe" : "driller";
   if (tool === "scribe") $("nudge").hidden = true;   /* the small window is the Word Driller's only */
-  if (tool !== veilTool) { veilTool = tool; showVeil(false); }
+  if (tool !== veilTool) { veilTool = tool; showVeil("open"); }
 }
 function show(id) {
   veilOnShow(id);
@@ -3189,7 +3224,7 @@ function quietAway() {
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
   try { if (player) player.pause(); } catch (e) {}
   try { if (iosKeepAlive) iosKeepAlive.pause(); } catch (e) {}
-  try { if (actx && actx.state === "running") actx.suspend(); } catch (e) {}
+  try { if (actx && actx.state === "running" && !(typeof supportLive !== "undefined" && supportLive)) actx.suspend(); } catch (e) {}
 }
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) return quietAway();
@@ -3871,7 +3906,7 @@ const SC_COND = '"Fira Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial,
 const SC_GARA = '"EB Garamond", Garamond, Georgia, serif';
 const SC_RED = "#b3241f";
 const SC_DEF = { mod: "hsk-1", size: 10, chunk: 0, off: [], tpl: "classic", per: 5, dens: 25, smin: 18, smax: 64, space: "airy", ink: "own", fmt: "a4", order: "alpha", seed: 20261203, pyUnder: false, grid: "none", layout: "scatter", once: ["zh", "py"], oper: 12, osize: 100 };
-const SC_ONCE_MAX = 60;   /* Just once: the most words on a page that stay legible on A4 with all three lines */
+const SC_ONCE_MAX = 300;   /* Just once: the most words on a page that stay legible on A4 with all three lines */
 let SC = Object.assign({}, SC_DEF, readJSON(SC_KEY, {}));
 let scPage = 0, scBuilt = false, scTok = 0, scTimer = 0, scCss = null;
 const scSave = () => writeJSON(SC_KEY, SC);
@@ -4204,7 +4239,7 @@ function scOnce(G, ty, words, top, bot) {
   const text = (wd, x) => x === "zh" ? zhOf(wd) : x === "py" ? wd[1] : scGloss(wd[2]);
   const unitW = words.map(wd => Math.max(...f.map(x => scW(text(wd, x), fonts[x](100 * rel[x])) / 100)));
   let best = null;
-  for (let cols = 1; cols <= Math.min(10, n); cols++) {
+  for (let cols = 1; cols <= Math.min(24, n); cols++) {
     const rows = Math.ceil(n / cols), cw = (W - gap * (cols - 1)) / cols, ch = (H - gap * (rows - 1)) / rows;
     const s = Math.min(ch / unitH, ...unitW.map(u => cw / Math.max(u, 0.01)), 230 * k);
     if (!best || s > best.s) best = { s, cols, rows, cw, ch };
@@ -4216,7 +4251,7 @@ function scOnce(G, ty, words, top, bot) {
     let y = cy - s * unitH / 2;
     f.forEach(x => { const q = s * rel[x]; y += q * lh[x]; items.push({ t: text(wd, x), font: fonts[x](q), x: cx, y: y - q * (lh[x] - 1) * 0.55 - (x === "zh" ? q * 0.12 : 0), kind: x }); });
   });
-  return { items, s };
+  return { items, s, smallest: Math.min(...f.map(x => s * rel[x])), smallKind: f.reduce((a, x) => rel[x] < rel[a] ? x : a, f[0]) };
 }
 
 /* ---------- drawing ---------- */
@@ -4394,6 +4429,10 @@ function scCaption(P, pages) {
   else if (P && P.body.placed < P.body.asked) fit = "Fitted " + P.body.placed + " of " + P.body.asked + ". Make the characters smaller, the spacing tighter or the density lower to fit them all";
   else if (P && P.body.shrunk) fit = "The largest size came down a little so every word fits big at least once";
   else if (P && P.body.raised) fit = "Raised to " + P.body.asked + " so every word on this page appears";
+  if (!fit && P && P.once && SC.fmt !== "phone") {   /* very many words: say when a line gets too small to read */
+    const pt = P.once.smallest * (SC.fmt === "a3" ? Math.SQRT2 : 1), nm = { zh: "characters", py: "pinyin", en: "English" }[P.once.smallKind];
+    if (pt < 5) fit = "At this size the " + nm + " prints at " + pt.toFixed(1) + " pt, hard to read. Fewer words per page, a bigger Size or fewer lines (Characters only fits the most) will help";
+  }
   if (!fit && scIsOnce() && SC.size && SC.size < SC.oper) fit = "Your chunk is " + SC.size + " words, so a page can't hold more. Pick a bigger chunk or Whole module to fit " + SC.oper;
   $("sc-fit").textContent = fit;
   $("sc-download").disabled = !n || isLocked(scMod());
