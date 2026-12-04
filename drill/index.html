@@ -371,6 +371,20 @@ dialog::backdrop { background: rgba(10, 18, 35, .55); }
 fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 legend { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0; margin-bottom: 8px; }
 .danger-zone { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+/* Support the project: a veil over the Word Driller and the Scribe */
+.veil { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 22px; background: rgba(9, 11, 17, .86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); animation: veilIn .35s ease-out; }
+.veil[hidden] { display: none; }
+@keyframes veilIn { from { opacity: 0; } to { opacity: 1; } }
+.veil-card { width: min(470px, 100%); display: grid; gap: 22px; justify-items: center; text-align: center; }
+.veil-kick { margin: 0; font: 700 13px/1.4 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; color: #c9d3e6; }
+.veil-yes { display: grid; gap: 8px; width: 100%; box-sizing: border-box; padding: 26px 24px; border-radius: 20px; background: #72a4f2; color: #0b1730; text-decoration: none; box-shadow: 0 18px 40px -18px rgba(114, 164, 242, .9); transition: transform .15s, background .15s; }
+.veil-yes:hover, .veil-yes:focus-visible { background: #8bb5f5; transform: translateY(-2px); }
+.veil-yes:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.veil-yes-1 { font-size: 17px; font-weight: 600; line-height: 1.35; }
+.veil-yes-2 { font-size: 26px; font-weight: 800; line-height: 1.2; }
+.veil-no { font: 600 14px/1 inherit; font-family: inherit; color: #e6e9f0; background: transparent; border: 1px solid rgba(255, 255, 255, .32); border-radius: 999px; padding: 10px 18px; cursor: pointer; }
+.veil-no:hover, .veil-no:focus-visible { border-color: #fff; }
+.veil-no:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .danger-zone.top { border-top: 0; padding-top: 0; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
 .faq { display: flex; flex-direction: column; gap: 4px; }
 .faq ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
@@ -457,12 +471,13 @@ body.scribing footer { color: #6d685f; }
 .sc-word { position: relative; border-right: 1px solid var(--sc-hair); border-bottom: 1px solid var(--sc-hair); transition: background .2s; }
 .sc-pick { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 3px; width: 100%; min-height: 108px; padding: 14px 12px 12px; cursor: pointer; color: var(--sc-ink); }
 .sc-pick:focus-visible { outline: 2px solid var(--sc-red); outline-offset: -5px; }
-.sc-wz { font-family: var(--font-zh); font-size: 30px; line-height: 1.1; padding-right: 22px; overflow-wrap: anywhere; }
+.sc-wz { font-family: var(--font-zh); font-size: 30px; line-height: 1.1; overflow-wrap: anywhere; }
+.sc-wp { padding-right: 30px; }
 .sc-wp { font: 500 12px/1.3 var(--sc-mono); color: var(--sc-soft); }
 .sc-we { font: italic 15px/1.2 var(--sc-serif); color: var(--sc-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sc-word.on { background: var(--sc-ink); }
+.sc-word.on { background: var(--sc-ink); box-shadow: inset -1px -1px 0 rgba(128, 128, 128, .55); }   /* the dividing lines stay visible on a chosen card, so each speaker clearly belongs to its own word */
 .sc-word.on .sc-pick, .sc-word.on .sc-wp, .sc-word.on .sc-we, .sc-word.on .sc-say { color: var(--sc-bg); }
-.sc-say { all: unset; position: absolute; top: 8px; right: 6px; width: 30px; height: 30px; display: grid; place-items: center; cursor: pointer; color: var(--sc-ink); opacity: .65; }
+.sc-say { all: unset; position: absolute; top: 46px; right: 8px; width: 30px; height: 30px; display: grid; place-items: center; cursor: pointer; color: var(--sc-ink); opacity: .65; }
 .sc-say:hover { opacity: 1; }
 .sc-say:focus-visible { outline: 2px solid var(--sc-red); opacity: 1; }
 .sc-say svg { width: 16px; height: 16px; }
@@ -557,6 +572,10 @@ body.scribing footer { color: #6d685f; }
 .sc-top .sc-brand .bj-seal { width: 22px; height: 22px; border-radius: 4px; font-size: 13px; box-shadow: none; }
 .sc-upload { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 18px; border: 1px solid var(--sc-red); color: var(--sc-red); text-decoration: none; font: 500 12px/1 var(--sc-mono); letter-spacing: .22em; text-transform: uppercase; transition: background .25s, color .25s; }
 .sc-upload span { font-size: 16px; letter-spacing: 0; }
+.sc-tick { all: unset; cursor: pointer; padding: 9px 14px; border: 1px solid var(--sc-hair); font: 500 11px/1 var(--sc-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--sc-ink); }
+.sc-tick[aria-pressed="true"] { background: var(--sc-ink); color: var(--sc-bg); }
+.sc-tick:focus-visible { outline: 2px solid var(--sc-red); outline-offset: 2px; }
+.sc-ticks { gap: 0; }
 .sc-grid-row { display: flex; gap: 14px; align-items: flex-start; margin-top: 12px; }
 .sc-grid-pv { width: 92px; height: auto; flex: none; box-shadow: 0 6px 18px -10px rgba(0, 0, 0, .6); background: #fff; }
 .sc-grid-row .sc-small { margin: 0; }
@@ -612,6 +631,9 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
 @media (max-width: 600px) { .ls-add1-row { grid-template-columns: 1fr 1fr; } .ls-add1-row input:nth-child(3) { grid-column: 1 / -1; } .ls-add1-row .btn { grid-column: 1 / -1; } }
 .ls-table td.hz input { font-family: var(--font-zh); font-size: 20px; min-width: 64px; width: 100%; padding: 4px 6px; }
 .ls-dirty { color: var(--amber); font-weight: 700; }
+.ls-table tr.fresh td { animation: lsFresh 2.2s ease-out; }
+@keyframes lsFresh { 0%, 40% { background: rgba(114, 164, 242, .28); } 100% { background: transparent; } }
+.ls-add1 { padding: 12px 0 4px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .ls-add1 input { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
 
 .ls-field { display: grid; gap: 6px; font-weight: 700; font-size: 15px; }
@@ -864,17 +886,20 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
           </section>
           <section class="sc-step" aria-labelledby="sc-l5">
             <h2 class="sc-lab" id="sc-l5"><span class="sc-n">05</span>Composition</h2>
+            <div class="sc-field"><span class="sc-fl">Layout</span><div class="sc-seg" id="sc-layout" role="radiogroup" aria-label="Layout"></div></div>
+            <p class="sc-small" id="sc-layout-note"></p>
+            <div class="sc-field" id="sc-once-row" hidden><span class="sc-fl">Show</span><div class="sc-seg sc-ticks" id="sc-once" role="group" aria-label="Show"></div></div>
             <label class="sc-range"><span class="sc-rl"><span>Words per page</span><output id="sc-per-o"></output></span><input type="range" id="sc-per" min="1" max="10" step="1"><span class="sc-scale"><span>1</span><span>5 works best</span><span>10</span></span></label>
-            <label class="sc-range"><span class="sc-rl"><span>Density · on the page</span><output id="sc-dens-o"></output></span><input type="range" id="sc-dens" min="1" max="30" step="1"><span class="sc-scale"><span>Sparse</span><span>Packed</span></span></label>
-            <div class="sc-sizes">
+            <label class="sc-range sc-scatter-only"><span class="sc-rl"><span>Density · on the page</span><output id="sc-dens-o"></output></span><input type="range" id="sc-dens" min="1" max="30" step="1"><span class="sc-scale"><span>Sparse</span><span>Packed</span></span></label>
+            <div class="sc-scatter-only"><div class="sc-sizes">
               <label class="sc-range"><span class="sc-rl"><span>Smallest</span><output id="sc-smin-o"></output></span><input type="range" id="sc-smin" min="10" max="60" step="1"></label>
               <label class="sc-range"><span class="sc-rl"><span>Largest</span><output id="sc-smax-o"></output></span><input type="range" id="sc-smax" min="24" max="110" step="1"></label>
             </div>
             <p class="sc-small">Every word appears at least once at the largest size, so you can see every stroke. Each word gets the same share of the page</p>
-            <div class="sc-field"><span class="sc-fl">Spacing</span><div class="sc-seg" id="sc-space" role="radiogroup" aria-label="Spacing"></div></div>
+            <div class="sc-field"><span class="sc-fl">Spacing</span><div class="sc-seg" id="sc-space" role="radiogroup" aria-label="Spacing"></div></div></div>
             <div class="sc-field"><span class="sc-fl">Ink</span><div class="sc-seg" id="sc-ink" role="radiogroup" aria-label="Ink colour"></div></div>
-            <div class="sc-field"><span class="sc-fl">Pinyin</span><div class="sc-seg" id="sc-pyu" role="radiogroup" aria-label="Pinyin"></div></div>
-            <p class="sc-small">Under each character is handy for a phone background, where the key is small</p>
+            <div class="sc-scatter-only"><div class="sc-field"><span class="sc-fl">Pinyin</span><div class="sc-seg" id="sc-pyu" role="radiogroup" aria-label="Pinyin"></div></div>
+            <p class="sc-small">Under each character is handy for a phone background, where the key is small</p></div>
           </section>
           <section class="sc-step" aria-labelledby="sc-l6">
             <h2 class="sc-lab" id="sc-l6"><span class="sc-n">06</span>Format</h2>
@@ -969,7 +994,6 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         <p class="hint" id="le-empty-words" hidden>No words yet. Find them above, or add them one by one below</p>
         <p class="hint" id="le-review-note">Check the pinyin and English: you know your list best. Where we already teach a word, our meaning is accepted too</p>
         <div class="row" style="gap:8px"><button class="btn ghost small" id="le-drop-hsk1" type="button" hidden></button></div>
-        <div class="table-wrap"><table class="ls-table"><thead><tr><th>Chinese</th><th>Pinyin</th><th>English</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="le-rows"></tbody></table></div>
         <form class="ls-add1" id="le-add1" autocomplete="off">
           <span class="ls-add1-h">Add a word by hand</span>
           <div class="ls-add1-row">
@@ -979,7 +1003,9 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
             <button class="btn ghost small" type="submit">Add</button>
           </div>
           <span class="hint">Leave pinyin or English empty and we'll fill them in from the dictionary. Tone numbers work: ni3 hao3</span>
+          <span class="hint ls-msg" id="le-add1-msg" role="status" aria-live="polite"></span>
         </form>
+        <div class="table-wrap"><table class="ls-table"><thead><tr><th>Chinese</th><th>Pinyin</th><th>English</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="le-rows"></tbody></table></div>
         <div class="row" style="gap:10px">
           <button class="btn" id="le-save" type="button">Save list</button>
           <button class="btn ghost" id="le-cancel" type="button">Cancel</button>
@@ -1139,6 +1165,16 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     <p class="hint" id="rv-empty" hidden>Nothing here yet</p>
   </section>
 
+  <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="veil-h" hidden>
+    <div class="veil-card">
+      <p class="veil-kick" id="veil-h">This service is run by volunteers</p>
+      <a class="veil-yes" id="veil-yes" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">
+        <span class="veil-yes-1">You are generous, you support free education.</span>
+        <span class="veil-yes-2">Support the project <span aria-hidden="true">🙂</span></span>
+      </a>
+      <button class="veil-no" id="veil-no" type="button">OK Scrooge <span aria-hidden="true">☹️</span></button>
+    </div>
+  </div>
   <footer><a href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:none">♥ Support the project</a><br>Made by <a href="../" style="color:inherit">Beijing Jake</a>. <span class="zh" lang="zh-CN">加油</span> jiāyóu !<br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="../privacy" style="color:inherit">Privacy</a></footer>
 </main>
 
@@ -1269,7 +1305,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     </div>
     <div class="faq">
       <h3>The Scribe, our Scribing Aid</h3>
-      <p>Make your own writing practice sheets. Pick a module and a chunk, then choose how many words go on each page. Five works best. Every word appears at least once at the largest size so you can see each stroke, and each word gets the same share of the page. Choose a style: Classic, The Comrade or The Calligraphist. Put the pinyin under every character if you like: handy for a phone background. Download A4 sheets to write on, an A3 poster for the wall, or a phone background so the words stay in front of you. We recommend printing double-sided. Paper conscious? Save the PDF and write on it on your iPad</p>
+      <p>Make your own writing practice sheets. Pick a module and a chunk, then choose how many words go on each page. Five works best. Every word appears at least once at the largest size so you can see each stroke, and each word gets the same share of the page. Choose a style: Classic, The Comrade or The Calligraphist. Put the pinyin under every character if you like: handy for a phone background. Choose a layout: Default scatters every word to trace, Arranged is a six-box path from reading the words aloud to writing them from memory, and Just once shows each word once, as big as the page allows, with any mix of characters, pinyin and English. Words come alphabetically, in their list's own order (handy for a song) or shuffled. Download A4 sheets to write on, an A3 poster for the wall, or a phone background so the words stay in front of you. We recommend printing double-sided. Paper conscious? Save the PDF and write on it on your iPad</p>
     </div>
     <div class="faq">
       <h3>Study first</h3>
@@ -1950,7 +1986,78 @@ function finishRound() {
 /* Phones: a slimmer test screen. Options sit behind one thin button; the test actions move to the bottom */
 const isPhone = () => window.matchMedia("(max-width: 640px)").matches;
 function closePhoneMenu() { const m = $("d-menu"); if (m) { m.hidden = true; $("d-menu-btn").setAttribute("aria-expanded", "false"); } }
+/* ================= Support the project =================
+   A veil whenever you open the Word Driller or the Scribe, and again every 4 minutes it's open (on screen).
+   It never cuts into an answer you're giving: it waits for the next break.
+   Support the project opens Ko-fi, plays one of Jake's thank-you clips and switches the veil off on this device for a week.
+   OK Scrooge plays one of his "no" clips, and the veil keeps coming. Clips play at 30%, picked at random, never the same twice running.
+   Clips: drill/audio/support-yes/<name>.mp3 and drill/audio/support-no/<name>.mp3, listed here by name. */
+const SUPPORT_CLIPS = {
+  "support-yes": ["thanks-01", "thanks-02", "thanks-03", "thanks-04", "thanks-05", "thanks-06", "thanks-07", "thanks-08", "thanks-09", "thanks-10", "thanks-11"],
+  "support-no": ["awww", "bible-quote", "cold-baked-beans", "hayvere", "ok-scrooge", "spare-a-pound-guvnor", "we-hope-you-reconsider", "you-sure"]
+};
+const VEIL_SNOOZE_KEY = "bj-veil-thanks", VEIL_SNOOZE = 7 * 86400000;   /* after Support the project: a week off */
+const veilSnoozed = () => { try { return Date.now() < (+localStorage.getItem(VEIL_SNOOZE_KEY) || 0); } catch (e) { return false; } };
+let veilLastClip = {};
+document.body.appendChild($("veil"));   /* straight under <body>, so everything else can be made inert while it's up */
+const VEIL_EVERY = 4 * 60 * 1000, VEIL_GAP = 3000, VEIL_VOL = 0.3;
+let veilAt = 0, veilSeen = 0, veilTick = Date.now(), veilTool = null, veilWaiting = false, veilFocus = null;
+const veilBusy = () => { try { return !$("scr-drill").hidden && (phase === "answer" || phase === "pinyin"); } catch (e) { return false; } };
+function showVeil(force) {
+  if (navigator.webdriver && !window.BJ_TEST_VEIL) return;   // automated tests run without it
+  if (!$("veil").hidden || veilSnoozed()) return;
+  if (!force && Date.now() - veilAt < VEIL_GAP) return;
+  if (veilBusy()) { veilWaiting = true; return; }
+  veilWaiting = false; veilAt = Date.now(); veilSeen = 0;
+  veilFocus = document.activeElement;
+  [...document.body.children].forEach(n => { if (n.id !== "veil" && n.tagName !== "SCRIPT") n.inert = true; });
+  $("veil").hidden = false;
+  try { stopAudio(); } catch (e) {}
+  setTimeout(() => $("veil-yes").focus({ preventScroll: true }), 30);
+  if (audioCtx()) Object.keys(SUPPORT_CLIPS).forEach(k => SUPPORT_CLIPS[k].forEach(n => loadSound(fxUrl(k, n)).catch(() => {})));
+}
+function closeVeil(kind) {
+  $("veil").hidden = true; veilSeen = 0; veilTick = Date.now();
+  if (kind === "support-yes") { try { localStorage.setItem(VEIL_SNOOZE_KEY, String(Date.now() + VEIL_SNOOZE)); } catch (e) {} }
+  [...document.body.children].forEach(n => { n.inert = false; });
+  playSupportClip(kind);
+  if (veilFocus && veilFocus.focus && document.contains(veilFocus)) try { veilFocus.focus({ preventScroll: true }); } catch (e) {}
+}
+function playSupportClip(kind) {   /* a random clip at 30%, through its own volume so the effects slider doesn't change it */
+  const list = SUPPORT_CLIPS[kind] || [];
+  if (!list.length || !settings.sfx || !audioCtx()) return;
+  let pick = Math.floor(Math.random() * list.length);
+  if (list.length > 1 && pick === veilLastClip[kind]) pick = (pick + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+  veilLastClip[kind] = pick;
+  const url = fxUrl(kind, list[pick]);
+  const go = () => loadSound(url).then(buf => {
+    const src = actx.createBufferSource(), g = actx.createGain();
+    g.gain.value = VEIL_VOL; src.buffer = buf; src.connect(g); g.connect(actx.destination); src.start();
+  }).catch(() => {});
+  if (actx.state === "running") go(); else actx.resume().then(go).catch(() => {});
+}
+$("veil-yes").addEventListener("click", () => closeVeil("support-yes"));   // the link opens Ko-fi in a new tab
+$("veil-no").addEventListener("click", () => closeVeil("support-no"));
+$("veil").addEventListener("keydown", (e) => {   /* keep Tab inside the veil; Escape doesn't dismiss it: it's a choice */
+  if (e.key === "Escape") { e.preventDefault(); return; }
+  if (e.key !== "Tab") return;
+  const a = $("veil-yes"), b = $("veil-no");
+  if (e.shiftKey && document.activeElement === a) { e.preventDefault(); b.focus(); }
+  else if (!e.shiftKey && document.activeElement === b) { e.preventDefault(); a.focus(); }
+});
+setInterval(() => {   /* three minutes of the page on screen, counted only while the veil is down */
+  const now = Date.now(), dt = now - veilTick; veilTick = now;
+  if (document.hidden || !$("veil").hidden || dt > 5000) return;
+  veilSeen += dt;
+  if (veilWaiting && !veilBusy()) showVeil(true);
+  else if (veilSeen >= VEIL_EVERY) showVeil(true);
+}, 1000);
+function veilOnShow(id) {   /* opening the Word Driller or the Scribe (or switching between them) brings the veil up */
+  const tool = id === "scr-scribe" ? "scribe" : "driller";
+  if (tool !== veilTool) { veilTool = tool; showVeil(false); }
+}
 function show(id) {
+  veilOnShow(id);
   ["scr-intro", "scr-modules", "scr-locked", "scr-group", "scr-module", "scr-drill", "scr-scribe", "scr-lists"].forEach(s => { $(s).hidden = s !== id; });
   $("appbar").hidden = id === "scr-modules" || id === "scr-intro" || id === "scr-locked" || id === "scr-scribe" || id === "scr-lists";
   document.body.classList.toggle("scribing", id === "scr-scribe");
@@ -2970,8 +3077,17 @@ function playFx(kind) {
   let pick = Math.floor(Math.random() * list.length);
   if (list.length > 1 && pick === lastFx[kind]) pick = (pick + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
   lastFx[kind] = pick;
-  const url = fxUrl(kind, list[pick]), buf = audioBufs.get(url);
-  if (!buf) { preloadFx(); return; }
+  let url = fxUrl(kind, list[pick]), buf = audioBufs.get(url);
+  if (!buf) {   /* not downloaded yet (quick answers straight after starting): play one that is, or this one if it arrives in time */
+    const ready = list.map(n => fxUrl(kind, n)).filter(u => audioBufs.get(u));
+    if (ready.length) { url = ready[Math.floor(Math.random() * ready.length)]; buf = audioBufs.get(url); }
+    else {
+      preloadFx();
+      const token = ctl, asked = performance.now();
+      loadSound(url).then(b => { if (b && token === ctl && performance.now() - asked < 1500) { audioBufs.set(url, b); playFx(kind); } }).catch(() => {});
+      return;
+    }
+  }
   stopFx();
   const src = actx.createBufferSource(); src.buffer = buf; src.connect(sfxGain);
   src.onended = () => { if (fxSrc === src) { fxSrc = null; } };
@@ -3575,6 +3691,7 @@ $("review-btn").addEventListener("click", () => { $("review").hidden = false; re
 $("review-close").addEventListener("click", () => { $("review").hidden = true; });
 ["rv-wrong", "rv-right", "rv-pinyin"].forEach(id => $(id).addEventListener("change", renderReview));
 document.addEventListener("keydown", (e) => {
+  if (!$("veil").hidden) return;   /* the veil asks for a choice: no shortcuts behind it */
   if ($("scr-drill").hidden || e.metaKey || e.ctrlKey || e.altKey || document.querySelector("dialog[open]")) return;
   const typing = document.activeElement && document.activeElement.tagName === "INPUT" && document.activeElement.type === "text";
   if (phase === "pinyin" && /^[1-6]$/.test(e.key)) { pickPinyin(+e.key - 1); e.preventDefault(); }
@@ -3685,7 +3802,7 @@ const SC_SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif';
 const SC_COND = '"Fira Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
 const SC_GARA = '"EB Garamond", Garamond, Georgia, serif';
 const SC_RED = "#b3241f";
-const SC_DEF = { mod: "hsk-1", size: 10, chunk: 0, off: [], tpl: "classic", per: 5, dens: 25, smin: 18, smax: 64, space: "airy", ink: "own", fmt: "a4", order: "alpha", seed: 20261203, pyUnder: false, grid: "none" };
+const SC_DEF = { mod: "hsk-1", size: 10, chunk: 0, off: [], tpl: "classic", per: 5, dens: 25, smin: 18, smax: 64, space: "airy", ink: "own", fmt: "a4", order: "alpha", seed: 20261203, pyUnder: false, grid: "none", layout: "scatter", once: ["zh", "py"] };
 let SC = Object.assign({}, SC_DEF, readJSON(SC_KEY, {}));
 let scPage = 0, scBuilt = false, scTok = 0, scTimer = 0, scCss = null;
 const scSave = () => writeJSON(SC_KEY, SC);
@@ -3697,7 +3814,10 @@ function scTidy() {
   if (!SC_SPACE[SC.space]) SC.space = "airy";
   if (!SC_FMT[SC.fmt]) SC.fmt = "a4";
   if (!Array.isArray(SC.off)) SC.off = [];
-  if (SC.order !== "random") SC.order = "alpha";
+  if (!["alpha", "random", "list"].includes(SC.order)) SC.order = "alpha";
+  if (!["scatter", "path", "once"].includes(SC.layout)) SC.layout = "scatter";
+  SC.once = Array.isArray(SC.once) ? ["zh", "py", "en"].filter(f => SC.once.includes(f)) : ["zh", "py"];
+  if (!SC.once.length) SC.once = ["zh"];
   SC.pyUnder = SC.pyUnder === true;
   if (!["none", "tian", "mi"].includes(SC.grid)) SC.grid = "none";
   SC.per = scClamp(SC.per, 1, 10, 5); SC.dens = scClamp(SC.dens, 1, 30, 25);
@@ -3708,8 +3828,8 @@ function scTidy() {
 
 /* ---------- the words and the pages ---------- */
 const scMod = () => { const m = modById(SC.mod); return m && m.words.length ? m : (modById("hsk-1") || MODULES[0]); };
-function scChunks(m) {   /* alphabetical by pinyin, or one fixed shuffle per module, so chunk 3 is always the same words */
-  const ks = SC.order === "random" ? scShuffle(alphaKeys(m), scRng(fnv("bj-scribe:" + m.id))) : alphaKeys(m), out = [];
+function scChunks(m) {   /* alphabetical by pinyin, the list's own order (a song stays in song order), or one fixed shuffle per module */
+  const ks = SC.order === "random" ? scShuffle(alphaKeys(m), scRng(fnv("bj-scribe:" + m.id))) : SC.order === "list" ? m.words.map(w => w[0]) : alphaKeys(m), out = [];
   if (!SC.size) return ks.length ? [ks] : [];
   for (let i = 0; i < ks.length; i += SC.size) out.push(ks.slice(i, i + SC.size));
   return out;
@@ -3787,14 +3907,14 @@ function scRows(cells, avail) {   /* the title block: as few rows as fit, with t
   rows.forEach(rw => { const tot = rw.reduce((a, c) => a + c.nat, 0); let x = 0; rw.forEach(c => { c.w = c.nat / tot * avail; c.x = x; x += c.w; }); });
   return rows;
 }
-function scFoot(G, ty, words, pageNo, pages) {
+function scFoot(G, ty, words, pageNo, pages, noVocab) {
   /* line one: who made it, what it's for, which module, chunk and sheet. Then the vocab */
   const k = G.fk, phone = SC.fmt === "phone", two = (v) => String(v).padStart(2, "0"), m = scMod(), nChunks = scChunks(m).length;
   const meta = [{ lab: "Lovingly made by", val: [["Beijing Jake"]] }];
   if (!phone) meta.push({ lab: "The painstaking study of", val: [["Writing Chinese and correct tones"]] });   // a phone background keeps the title block slim
   meta.push({ lab: "Module", val: [[fullTitle(m)]] });
-  if (!phone) meta.push({ lab: "Chunk (" + (SC.order === "random" ? "random" : "alphabetical") + ")", val: [[SC.size ? two(SC.chunk + 1) + " / " + two(nChunks) : "Whole module"]] }, { lab: "Sheet", val: [[two(pageNo) + " / " + two(pages)]] });
-  const vocab = words.map(w => ({ lab: scGloss(w[2]), val: [[zhOf(w), 1], ["  " + w[1]]], word: true }));
+  if (!phone) meta.push({ lab: "Chunk (" + (SC.order === "random" ? "random" : SC.order === "list" ? "in order" : "alphabetical") + ")", val: [[SC.size ? two(SC.chunk + 1) + " / " + two(nChunks) : "Whole module"]] }, { lab: "Sheet", val: [[two(pageNo) + " / " + two(pages)]] });
+  const vocab = noVocab ? [] : words.map(w => ({ lab: scGloss(w[2]), val: [[zhOf(w), 1], ["  " + w[1]]], word: true }));
   const labS = ty.labS * k, valS = ty.valS * k, padX = 7 * k, rowH = 24 * k, avail = G.x1 - G.x0;
   meta.concat(vocab).forEach(c => {
     const lw = scW(ty.up ? c.lab.toUpperCase() : c.lab, ty.lab(labS), ty.tr * k);
@@ -3918,10 +4038,112 @@ function scBody(G, words, rng, top, bot) {
 function scLayout(pi, pages) {
   const G = scGeom(), ty = scType(), words = pages[pi] || [];
   const rng = scRng((SC.seed + (pi + 1) * 104729) >>> 0);
+  const lay = SC.layout === "path" && SC.fmt === "phone" ? "once" : SC.layout;   /* the path is a printed worksheet: a phone background shows each word once instead */
+  if (lay !== "scatter") {   /* Arranged (the path) and Just once: no scattered key, no answers in the title block */
+    const foot = scFoot(G, ty, words, pi + 1, pages.length, true), none = { items: [], placed: words.length, asked: words.length };
+    const bot = foot.top - 14 * G.k;
+    return lay === "path" ? { G, ty, words, foot, head: [], body: none, path: scPath(G, ty, words, bot) }
+      : { G, ty, words, foot, head: [], body: none, once: scOnce(G, ty, words, G.rule + 10 * G.k, bot) };
+  }
   const foot = scFoot(G, ty, words, pi + 1, pages.length);
   const head = scHead(G, ty, words, rng);
   const body = scBody(G, words, rng, G.bodyTop, foot.top - 14 * G.k);
   return { G, ty, words, foot, head, body };
+}
+
+/* ---------- Arranged: follow the path. Six boxes, each showing some of each word and asking for the rest ---------- */
+const SC_PATH = [
+  { l: "A", show: ["zh"], ask: "Write the pinyin and English: your first go" },
+  { l: "B", show: ["zh", "py", "en"], ask: "Read them aloud" },
+  { l: "C", show: ["zh", "en"], ask: "Write the pinyin" },
+  { l: "D", show: ["zh", "py"], ask: "Write the English" },
+  { l: "E", show: ["py", "en"], ask: "Write the Hanzi" },
+  { l: "F", show: ["zh"], ask: "Write the pinyin and English again" }
+];
+const SC_FIELD = { zh: "Hanzi", py: "Pinyin", en: "English" };
+function scPath(G, ty, words, bot) {
+  const k = G.k, phone = SC.fmt === "phone", cols = phone ? 2 : 3, rows = phone ? 3 : 2, gap = (phone ? 8 : 12) * k;
+  const top = G.bodyTop, w = (G.x1 - G.x0 - gap * (cols - 1)) / cols, h = (bot - top - gap * (rows - 1)) / rows;
+  return SC_PATH.map((p, i) => ({ ...p, x: G.x0 + (i % cols) * (w + gap), y: top + Math.floor(i / cols) * (h + gap), w, h }));
+}
+function scDrawPath(c, P) {
+  const { G, ty } = P, k = G.k, words = P.words, ink = SC_INK[SC.ink] || SC_TPL[SC.tpl].ink, n = Math.max(1, words.length);
+  /* in the key's place: what the sheet is for */
+  const lead = "Follow the path to master these words", lf = ty.py(12.5 * k);
+  c.textAlign = "center"; c.textBaseline = "alphabetic"; c.fillStyle = ty.pyC; c.font = lf;
+  c.fillText(lead, G.W / 2, (G.hTop + G.hBot) / 2 + 2 * k);
+  const trail = SC_PATH.map(p => p.l).join("  →  "), tf = ty.lab(ty.labS * 1.15 * k);
+  c.fillStyle = ty.labC; c.font = tf; c.fillText(trail, G.W / 2, (G.hTop + G.hBot) / 2 + 17 * k);
+  c.textAlign = "left";
+  P.path.forEach(b => {
+    c.strokeStyle = ty.line; scLine(c, b.x, b.y, b.x + b.w, b.y, ty.outer * k);
+    /* the box's letter, what it shows and what to do */
+    const pad = 6 * k, badge = 15 * k;
+    c.fillStyle = ty.line === "#1d1d1d" ? "#1d1d1d" : ty.line; c.fillRect(b.x, b.y + 5 * k, badge, badge);
+    c.fillStyle = "#ffffff"; c.font = ty.lab(8.5 * k); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(b.l, b.x + badge / 2, b.y + 5 * k + badge / 2 + 0.5 * k);
+    c.textAlign = "left"; c.textBaseline = "alphabetic";
+    const title = b.show.map(f => SC_FIELD[f]).join(" · "), hf = ty.lab(ty.labS * 1.35 * k);
+    c.fillStyle = ty.valC; c.font = hf; scSpaced(c, scFit(ty.up ? title.toUpperCase() : title, hf, ty.tr * k, b.w - badge - pad), b.x + badge + pad, b.y + 12 * k, ty.tr * k);
+    const af = "italic " + (6.6 * k).toFixed(2) + "px " + SC_GARA;
+    c.fillStyle = ty.labC; c.font = af; c.fillText(scFit(b.ask, af, 0, b.w - badge - pad), b.x + badge + pad, b.y + 21 * k);
+    /* the words: numbered, what's shown in full, what's asked as a line to write on (Hanzi as small writing boxes) */
+    const y0 = b.y + 30 * k, rh = (b.y + b.h - y0) / n, numW = 11 * k, cx = b.x + numW, cw = b.w - numW;
+    words.forEach((wd, i) => {
+      const ry = y0 + i * rh, zhS = Math.min(rh * 0.5, 34 * k), subS = Math.max(5 * k, Math.min(rh * 0.2, 9.5 * k));
+      c.fillStyle = ty.labC; c.font = ty.lab(Math.max(5.5 * k, Math.min(rh * 0.18, 8 * k))); c.fillText(String(i + 1), b.x + 1 * k, ry + zhS * 0.8);
+      const show = (f) => b.show.includes(f), chars = [...stripZh(zhOf(wd))].filter(ch => CJK.test(ch));
+      if (show("zh")) {
+        let s = zhS; const f = (q) => scZh(q); while (s > 6 * k && scW(zhOf(wd), f(s)) > cw) s *= 0.9;
+        c.fillStyle = ink; c.font = f(s); c.fillText(zhOf(wd), cx, ry + s * 0.88);
+      } else {   /* a little 田字格 box for each character */
+        const bs = Math.min(zhS, cw / Math.max(1, chars.length) - 2 * k);
+        chars.forEach((_, q) => {
+          const bx = cx + q * (bs + 2 * k), by = ry + 1 * k;
+          c.strokeStyle = ty.line; c.lineWidth = 0.5 * k; c.setLineDash([]); c.strokeRect(bx, by, bs, bs);
+          c.strokeStyle = "rgba(128, 128, 128, .55)"; c.lineWidth = 0.35 * k; c.setLineDash([1.6 * k, 1.6 * k]);
+          c.beginPath(); c.moveTo(bx + bs / 2, by); c.lineTo(bx + bs / 2, by + bs); c.moveTo(bx, by + bs / 2); c.lineTo(bx + bs, by + bs / 2); c.stroke();
+          c.setLineDash([]);
+        });
+      }
+      /* pinyin and English underneath, or lines to write them on */
+      const ly = ry + zhS + subS * 1.25, half = (cw - 6 * k) / 2;
+      [["py", cx, half], ["en", cx + half + 6 * k, half]].forEach(([f, x, wdt]) => {
+        if (show(f)) {
+          const font = f === "py" ? ty.py(subS) : af.replace(/[\d.]+px/, (subS * 1.05).toFixed(2) + "px"), t = f === "py" ? wd[1] : scGloss(wd[2]);
+          c.fillStyle = f === "py" ? ty.pyC : ty.valC; c.font = font; c.fillText(scFit(t, font, 0, wdt), x, ly);
+        } else {
+          c.strokeStyle = "rgba(128, 128, 128, .7)"; scLine(c, x, ly + 1.5 * k, x + wdt, ly + 1.5 * k, 0.45 * k);
+          c.fillStyle = "rgba(128, 128, 128, .8)"; c.font = ty.lab(4.6 * k); c.fillText(f === "py" ? "PINYIN" : "ENGLISH", x, ly + 6.5 * k);
+        }
+      });
+    });
+  });
+}
+
+/* ---------- Just once: each word once, all the same size, as big as the page allows ---------- */
+function scOnce(G, ty, words, top, bot) {
+  const k = G.k, f = SC.once, gap = 10 * k, W = G.x1 - G.x0, H = bot - top - 6 * k, n = Math.max(1, words.length);
+  const has = (x) => f.includes(x), main = has("zh") ? "zh" : has("py") ? "py" : "en";
+  const rel = { zh: 1, py: main === "py" ? 1 : 0.36, en: main === "en" ? 1 : main === "py" ? 0.55 : 0.3 };   // sizes relative to the main line
+  const lh = { zh: 1.12, py: 1.45, en: 1.4 };
+  const unitH = f.reduce((a, x) => a + rel[x] * lh[x], 0);
+  const fonts = { zh: (q) => scZh(q), py: (q) => ty.py(q), en: (q) => "italic " + q.toFixed(2) + "px " + SC_GARA };
+  const text = (wd, x) => x === "zh" ? zhOf(wd) : x === "py" ? wd[1] : scGloss(wd[2]);
+  const unitW = words.map(wd => Math.max(...f.map(x => scW(text(wd, x), fonts[x](100 * rel[x])) / 100)));
+  let best = null;
+  for (let cols = 1; cols <= Math.min(5, n); cols++) {
+    const rows = Math.ceil(n / cols), cw = (W - gap * (cols - 1)) / cols, ch = (H - gap * (rows - 1)) / rows;
+    const s = Math.min(ch / unitH, ...unitW.map(u => cw / Math.max(u, 0.01)), 230 * k);
+    if (!best || s > best.s) best = { s, cols, rows, cw, ch };
+  }
+  const { s, cols, rows, cw, ch } = best, used = rows * ch + (rows - 1) * gap, y0 = top + (H - used) / 2;
+  const items = [];
+  words.forEach((wd, i) => {
+    const cx = G.x0 + (i % cols) * (cw + gap) + cw / 2, cy = y0 + Math.floor(i / cols) * (ch + gap) + ch / 2;
+    let y = cy - s * unitH / 2;
+    f.forEach(x => { const q = s * rel[x]; y += q * lh[x]; items.push({ t: text(wd, x), font: fonts[x](q), x: cx, y: y - q * (lh[x] - 1) * 0.55 - (x === "zh" ? q * 0.12 : 0), kind: x }); });
+  });
+  return { items, s };
 }
 
 /* ---------- drawing ---------- */
@@ -3977,6 +4199,12 @@ function scDraw(c, P, px) {
   SC_CHROME[SC.tpl](c, G);
   c.textAlign = "left"; c.textBaseline = "alphabetic"; c.fillStyle = ty.pyC;
   P.head.forEach(h => { c.font = ty.py(h.s); c.fillText(h.t, h.x, h.y); });
+  if (P.path) scDrawPath(c, P);
+  if (P.once) {
+    c.textAlign = "center"; c.textBaseline = "alphabetic";
+    P.once.items.forEach(it => { c.fillStyle = it.kind === "zh" ? (SC_INK[SC.ink] || SC_TPL[SC.tpl].ink) : it.kind === "py" ? ty.pyC : ty.valC; c.font = it.font; c.fillText(it.t, it.x, it.y); });
+    c.textAlign = "left";
+  }
   c.textBaseline = "middle"; c.fillStyle = SC_INK[SC.ink] || SC_TPL[SC.tpl].ink;
   P.body.items.forEach(it => { c.font = scZh(it.s); c.fillText(it.t, it.x, it.y); });
   if (SC.pyUnder) {   /* pinyin under each character, in the setting's pinyin colour */
@@ -4161,14 +4389,26 @@ function scSet(name, v) {
   else if (name === "sc-space") SC.space = v;
   else if (name === "sc-pyu") SC.pyUnder = v === "under";
   else if (name === "sc-grid") SC.grid = v;
+  else if (name === "sc-layout") { SC.layout = v; scLayoutUI(); }
   else if (name === "sc-ink") SC.ink = v;
   else if (name === "sc-fmt") { SC.fmt = v; scPage = 0; scFmtNote(); }
   scGridNote();
   scSave(); scSoon(0);
 }
 function scSwatches() { document.querySelectorAll("#sc-ink .sc-sw").forEach(d => { d.style.background = SC_INK[d.dataset.ink] || SC_TPL[SC.tpl].ink; }); }
+function scLayoutUI() {
+  const phone = SC.fmt === "phone";
+  $("sc-layout-note").textContent = SC.layout === "path" && phone ? "Arranged is a worksheet for A4 or A3. As a phone background it shows each word once"
+    : SC.layout === "path" ? "Follow the path to master these words: six boxes, from reading them aloud to writing them from memory"
+    : SC.layout === "once" ? "Each word just once, all the same size, as big as the page allows"
+    : "Every word scattered at different sizes, to trace and copy";
+  $("sc-once-row").hidden = !(SC.layout === "once" || (SC.layout === "path" && phone));
+  document.querySelectorAll("#sc-once .sc-tick").forEach(b => b.setAttribute("aria-pressed", String(SC.once.includes(b.dataset.f))));
+  document.querySelectorAll(".sc-scatter-only").forEach(n => { n.hidden = SC.layout !== "scatter"; });
+}
 function scGridNote() {
   const phone = SC.fmt === "phone";
+  scLayoutUI();
   document.querySelectorAll('input[name="sc-grid"]').forEach(i => { i.disabled = phone && i.value !== "none"; });
   $("sc-grid-note").textContent = phone ? "Practice grids come with the A4 and A3 PDFs"
     : SC.grid === "none" ? "Add a page of writing boxes after every sheet, 6 across and 8 down"
@@ -4200,7 +4440,7 @@ function scFillChunks() {
   const m = scMod(), parts = scChunks(m), map = wmap(m), sel = $("sc-chunk"); sel.textContent = "";
   parts.forEach((p, i) => {
     const a = map.get(p[0]), b = map.get(p[p.length - 1]);
-    const label = !SC.size ? scChunkName(i, p.length) + "  ·  " + (SC.order === "random" ? "shuffled" : "A to Z")
+    const label = !SC.size ? scChunkName(i, p.length) + "  ·  " + (SC.order === "random" ? "shuffled" : SC.order === "list" ? "in order" : "A to Z")
       : SC.order === "random" ? "Chunk " + (i + 1) + " of " + parts.length + "  ·  " + p.slice(0, 3).map(k => (map.get(k) || [])[1]).join(", ") + (p.length > 3 ? "…" : "")
       : chunkName(i, SC.size, p.length) + "  ·  " + (a ? a[1] : "") + (p.length > 1 && b ? " → " + b[1] : "");
     const o = el("option", "", label); o.value = String(i); sel.appendChild(o);
@@ -4242,9 +4482,20 @@ function scRange(id, key, fmt) {
 function scBuild() {
   scBuilt = true;
   scRadios($("sc-size"), "sc-size", SC_SIZES.map(n => [String(n), n ? n + " words" : "Whole module"]));
-  scRadios($("sc-order"), "sc-order", [["alpha", "Alphabetical"], ["random", "Random"]]);
+  scRadios($("sc-order"), "sc-order", [["alpha", "Alphabetical"], ["list", "In order"], ["random", "Random"]]);
   scRadios($("sc-space"), "sc-space", [["tight", "Tight"], ["airy", "Airy"], ["room", "Room to annotate"]]);
   scRadios($("sc-pyu"), "sc-pyu", [["key", "Key only"], ["under", "Under each character"]]);
+  scRadios($("sc-layout"), "sc-layout", [["scatter", "Default"], ["path", "Arranged"], ["once", "Just once"]]);
+  const ob = $("sc-once"); ob.textContent = "";
+  [["zh", "Characters"], ["py", "Pinyin"], ["en", "English"]].forEach(([v, t]) => {   /* any mix of the three, at least one */
+    const b = el("button", "sc-tick", t); b.type = "button"; b.dataset.f = v;
+    b.addEventListener("click", () => {
+      const on = new Set(SC.once);
+      if (on.has(v)) { if (on.size === 1) return; on.delete(v); } else on.add(v);
+      SC.once = ["zh", "py", "en"].filter(f => on.has(f)); scLayoutUI(); scSave(); scSoon(0);
+    });
+    ob.appendChild(b);
+  });
   scRadios($("sc-grid"), "sc-grid", [["none", "None"], ["tian", "田字格 tiánzìgé"], ["mi", "米字格 mǐzìgé"]]);
   scRadios($("sc-ink"), "sc-ink", [["own", "The style's own"], ["ink", "Ink"], ["graphite", "Graphite"], ["vermilion", "Vermilion"], ["cobalt", "Cobalt"]], true);
   scRadios($("sc-fmt"), "sc-fmt", [["a4", "A4 sheet"], ["a3", "A3 poster"], ["phone", "Phone background"]]);
@@ -4265,7 +4516,7 @@ function scSyncAll() {
   scTidy();
   const m = scMod(); SC.mod = m.id;
   scFillModules(); scFillChunks(); scFillWords();
-  scCheck("sc-tpl", SC.tpl); scCheck("sc-space", SC.space); scCheck("sc-pyu", SC.pyUnder ? "under" : "key"); scCheck("sc-grid", SC.grid); scCheck("sc-ink", SC.ink); scCheck("sc-fmt", SC.fmt);
+  scCheck("sc-tpl", SC.tpl); scCheck("sc-space", SC.space); scCheck("sc-pyu", SC.pyUnder ? "under" : "key"); scCheck("sc-grid", SC.grid); scCheck("sc-layout", SC.layout); scLayoutUI(); scCheck("sc-ink", SC.ink); scCheck("sc-fmt", SC.fmt);
   scSwatches(); scFmtNote();
   scRange("sc-per", "per", v => String(v));
   scRange("sc-dens", "dens", v => String(v));
@@ -4899,7 +5150,13 @@ function lsSave() {
   if (!title) { msg.textContent = "Give your list a name"; $("le-title").focus(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   if (!lsDraft || !lsDraft.length) { msg.textContent = "Add some words first"; return; }
   const need = lsDraft.filter(w => !w.py || !w.en);
-  if (need.length) { msg.textContent = "Add the pinyin and English for " + need.slice(0, 5).map(w => w.zh).join(", ") + (need.length > 5 ? " and " + (need.length - 5) + " more" : ""); return; }
+  if (need.length) {
+    msg.textContent = "Add the pinyin and English for " + need.slice(0, 5).map(w => w.zh).join(", ") + (need.length > 5 ? " and " + (need.length - 5) + " more" : "") + ". They're marked in red";
+    lsFlash(need[0].zh);
+    const tr = $("le-rows").children[lsDraft.indexOf(need[0])], inp = tr && tr.querySelector(need[0].py ? "td:nth-child(3) input" : "td:nth-child(2) input");
+    if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 400);
+    return;
+  }
   const parts = [];
   for (let i = 0; i < lsDraft.length; i += LS_MAX_WORDS) parts.push(lsDraft.slice(i, i + LS_MAX_WORDS));
   const old = lsEditId ? lsById(lsEditId) : null, now = Date.now();
@@ -4977,18 +5234,29 @@ $("le-drop-hsk1").addEventListener("click", () => {
 });
 $("le-add1").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const zi = $("le-add1-zh"), z = lsFold(zi.value.trim());
-  if (!z || !reHan.test(z)) { zi.focus(); lsSaveNote("Type the characters first"); return; }
-  const py = tidyPinyin($("le-add1-py").value), en = $("le-add1-en").value.trim();
-  const r = await lsFind(z.match(reHanStart) ? z.match(reHanStart)[1] : z, "list", { whole: true });
+  const zi = $("le-add1-zh"), msg = $("le-add1-msg"), raw = lsFold(zi.value.trim());
+  msg.className = "hint ls-msg";
+  if (!raw || !reHan.test(raw)) { zi.focus(); msg.classList.add("bad"); msg.textContent = "Type the characters first"; return; }
+  /* a whole line typed into the first box ("英特纳雄耐尔 yīngtènàxióngnài'ěr the Internationale") works too */
+  const line = lsParseLine(raw)[0] || { zh: raw, py: "", en: "" };
+  const z = line.zh, py = tidyPinyin($("le-add1-py").value) || line.py, en = $("le-add1-en").value.trim() || line.en;
+  const r = await lsFind(z, "list", { whole: true });
   const w = r.words[0] || { zh: z, py: "", en: "", trad: "", also: [], src: "" };
   if (py) { w.py = py; w.options = null; w.guess = false; }
   if (en) { if (w.en && !sameMeaning(w.en, en) && !w.also.some(a => sameMeaning(a, en))) w.also.unshift(w.en); w.en = en; w.src = "you"; w.mine = true; w.also = w.also.filter(a => !sameMeaning(a, en)); }
   const m = lsMergeWords([w]);
-  if (!m.added) { lsSaveNote("That word's already in your list"); return; }
+  if (!m.added) { msg.classList.add("bad"); msg.textContent = w.zh + " is already in your list"; lsFlash(w.zh); return; }
   ["le-add1-zh", "le-add1-py", "le-add1-en"].forEach(id => { $(id).value = ""; });
-  zi.focus(); lsDirty(); lsRenderRows();
+  lsDirty(); lsRenderRows(); lsFlash(w.zh);
+  msg.textContent = "Added " + w.zh + (w.py ? " " + w.py : "") + (w.en ? ", " + w.en : "") + " ✓" + (!w.py || !w.en ? " Add its " + (!w.py && !w.en ? "pinyin and English" : !w.py ? "pinyin" : "English") + " in the list below" : "") + ". Press Save list when you're done";
+  zi.focus({ preventScroll: true });
 });
+function lsFlash(zh) {   /* show where a word is in the table */
+  const i = lsDraft.findIndex(w => w.zh === zh), tr = i >= 0 ? $("le-rows").children[i] : null;
+  if (!tr) return;
+  tr.classList.remove("fresh"); void tr.offsetWidth; tr.classList.add("fresh");
+  tr.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
 $("sh-send").addEventListener("click", lsSendShare);
 $("le-file").addEventListener("change", () => { const f = $("le-file").files && $("le-file").files[0]; $("le-file").value = ""; if (f) lsTakeFile(f); });
 (function dropZone() {
