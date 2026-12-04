@@ -557,6 +557,9 @@ body.scribing footer { color: #6d685f; }
 .sc-top .sc-brand .bj-seal { width: 22px; height: 22px; border-radius: 4px; font-size: 13px; box-shadow: none; }
 .sc-upload { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 18px; border: 1px solid var(--sc-red); color: var(--sc-red); text-decoration: none; font: 500 12px/1 var(--sc-mono); letter-spacing: .22em; text-transform: uppercase; transition: background .25s, color .25s; }
 .sc-upload span { font-size: 16px; letter-spacing: 0; }
+.sc-grid-row { display: flex; gap: 14px; align-items: flex-start; margin-top: 12px; }
+.sc-grid-pv { width: 92px; height: auto; flex: none; box-shadow: 0 6px 18px -10px rgba(0, 0, 0, .6); background: #fff; }
+.sc-grid-row .sc-small { margin: 0; }
 a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color: #fff; outline: none; }
 .sc-upload.soon { cursor: default; opacity: .75; }
 .sc-upload em { font-style: normal; padding: 4px 8px; border: 1px solid currentColor; font-size: 10px; letter-spacing: .16em; }
@@ -877,6 +880,11 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
             <h2 class="sc-lab" id="sc-l6"><span class="sc-n">06</span>Format</h2>
             <div class="sc-seg" id="sc-fmt" role="radiogroup" aria-labelledby="sc-l6"></div>
             <p class="sc-small" id="sc-fmt-note"></p>
+          </section>
+          <section class="sc-step" aria-labelledby="sc-l7">
+            <h2 class="sc-lab" id="sc-l7"><span class="sc-n">07</span>Practice grid</h2>
+            <div class="sc-seg" id="sc-grid" role="radiogroup" aria-labelledby="sc-l7"></div>
+            <div class="sc-grid-row"><canvas id="sc-grid-pv" class="sc-grid-pv" hidden aria-hidden="true"></canvas><p class="sc-small" id="sc-grid-note"></p></div>
             <a class="sc-jump" href="#sc-stage" id="sc-jump">See your sheet ↑</a>
           </section>
           <aside class="sc-notes" aria-labelledby="sc-notes-h">
@@ -3677,7 +3685,7 @@ const SC_SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif';
 const SC_COND = '"Fira Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
 const SC_GARA = '"EB Garamond", Garamond, Georgia, serif';
 const SC_RED = "#b3241f";
-const SC_DEF = { mod: "hsk-1", size: 10, chunk: 0, off: [], tpl: "classic", per: 5, dens: 25, smin: 18, smax: 64, space: "airy", ink: "own", fmt: "a4", order: "alpha", seed: 20261203, pyUnder: false };
+const SC_DEF = { mod: "hsk-1", size: 10, chunk: 0, off: [], tpl: "classic", per: 5, dens: 25, smin: 18, smax: 64, space: "airy", ink: "own", fmt: "a4", order: "alpha", seed: 20261203, pyUnder: false, grid: "none" };
 let SC = Object.assign({}, SC_DEF, readJSON(SC_KEY, {}));
 let scPage = 0, scBuilt = false, scTok = 0, scTimer = 0, scCss = null;
 const scSave = () => writeJSON(SC_KEY, SC);
@@ -3691,6 +3699,7 @@ function scTidy() {
   if (!Array.isArray(SC.off)) SC.off = [];
   if (SC.order !== "random") SC.order = "alpha";
   SC.pyUnder = SC.pyUnder === true;
+  if (!["none", "tian", "mi"].includes(SC.grid)) SC.grid = "none";
   SC.per = scClamp(SC.per, 1, 10, 5); SC.dens = scClamp(SC.dens, 1, 30, 25);
   SC.smin = scClamp(SC.smin, 10, 60, 18); SC.smax = scClamp(SC.smax, 24, 110, 64);
   if (SC.smin > SC.smax) SC.smin = SC.smax;
@@ -4001,6 +4010,42 @@ function scDraw(c, P, px) {
   c.fillStyle = ty.labC; c.font = sf; scSpaced(c, sig, G.W / 2 - scW(sig, sf, str) / 2, yb + 13 * k, str);
 }
 
+/* A practice page to go with each sheet: 6 boxes across, 8 down. 田字格 tiánzìgé splits each box with a dashed cross,
+   米字格 mǐzìgé adds both diagonals. Same crop marks and colours as the setting, and the signature at the foot */
+function scDrawGrid(c, px, kind) {
+  const G = scGeom(), ty = scType(), k = G.k;
+  c.setTransform(px, 0, 0, px, 0, 0);
+  c.fillStyle = "#ffffff"; c.fillRect(0, 0, G.W, G.H);
+  SC_CHROME[SC.tpl](c, G);
+  const cols = 6, rows = 8, top = G.bodyTop, bot = G.foot - 6 * k;
+  const cell = Math.min((G.x1 - G.x0) / cols, (bot - top) / rows), w = cell * cols, h = cell * rows;
+  const x0 = (G.W - w) / 2, y0 = top + (bot - top - h) / 2;
+  const guide = SC.tpl === "comrade" ? "rgba(179, 36, 31, .42)" : SC.tpl === "calligraphist" ? "#b3a999" : "#a3a3a3";
+  c.strokeStyle = guide; c.lineWidth = 0.45 * k; c.setLineDash([2.4 * k, 2.4 * k]);
+  for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+    const x = x0 + q * cell, y = y0 + r * cell;
+    c.beginPath();
+    c.moveTo(x + cell / 2, y); c.lineTo(x + cell / 2, y + cell);
+    c.moveTo(x, y + cell / 2); c.lineTo(x + cell, y + cell / 2);
+    if (kind === "mi") { c.moveTo(x, y); c.lineTo(x + cell, y + cell); c.moveTo(x + cell, y); c.lineTo(x, y + cell); }
+    c.stroke();
+  }
+  c.setLineDash([]); c.strokeStyle = ty.line;
+  for (let q = 0; q <= cols; q++) scLine(c, x0 + q * cell, y0, x0 + q * cell, y0 + h, (q === 0 || q === cols ? ty.outer : ty.inner * 1.4) * k);
+  for (let r = 0; r <= rows; r++) scLine(c, x0, y0 + r * cell, x0 + w, y0 + r * cell, (r === 0 || r === rows ? ty.outer : ty.inner * 1.4) * k);
+  const sig = ty.up ? "BEIJINGJAKE.UK  ·  BEIJING JAKE'S SCRIBE TOOL" : "beijingjake.uk  ·  Beijing Jake's Scribe Tool", sf = ty.lab(ty.labS * 0.95), str = ty.tr * k;
+  c.textAlign = "left"; c.textBaseline = "alphabetic"; c.fillStyle = ty.labC; c.font = sf;
+  scSpaced(c, sig, G.W / 2 - scW(sig, sf, str) / 2, Math.min(G.H - G.crop - 4 * k, y0 + h + 22 * k), str);
+}
+function scGridPreview() {   /* the little picture next to the choice */
+  const cv = $("sc-grid-pv"); if (!cv) return;
+  const on = SC.grid !== "none" && SC.fmt !== "phone";
+  cv.hidden = !on; if (!on) return;
+  const F = SC_FMT.a4, px = 0.42, fmt = SC.fmt; cv.width = Math.round(F.W * px); cv.height = Math.round(F.H * px);
+  if (fmt === "phone") return;
+  scDrawGrid(cv.getContext("2d"), px, SC.grid);
+}
+
 /* ---------- fonts ---------- */
 function scLoadCss() {
   if (!scCss) scCss = new Promise(ok => {
@@ -4050,7 +4095,7 @@ function scCaption(P, pages) {
   else if (P && P.body.raised) fit = "Raised to " + P.body.asked + " so every word on this page appears";
   $("sc-fit").textContent = fit;
   $("sc-download").disabled = !n || isLocked(scMod());
-  $("sc-download").textContent = SC.fmt === "phone" ? "Download this page" : n > 1 ? "Download " + n + " pages" : "Download";
+  $("sc-download").textContent = SC.fmt === "phone" ? "Download this page" : SC.grid !== "none" ? "Download " + plural(n, "sheet") + " + grids" : n > 1 ? "Download " + n + " pages" : "Download";
   const ws = scWords().length;
   $("sc-count").textContent = plural(ws, "word") + " · " + SC.per + " per page · " + plural(n, "page");
   $("sc-canvas").setAttribute("aria-label", n ? "Preview of page " + (scPage + 1) + " of " + n + ": " + (P ? P.words.map(w => zhOf(w) + " " + w[1]).join(", ") : "") : "Empty sheet: no words chosen");
@@ -4079,16 +4124,20 @@ async function scDownload() {
       saveBlob(blob, name + ".png");
       st.textContent = "Saved. Set it as your wallpaper from your photos";
     } else {
-      const images = [];
+      const images = []; let scGridJpg = null;
       for (let i = 0; i < pages.length; i++) {
         const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
         scDraw(cv.getContext("2d"), scLayout(i, pages), F.px);
         images.push(new Uint8Array(await (await scBlob(cv, "image/jpeg", pages.length > 40 ? 0.85 : 0.92)).arrayBuffer()));   // a whole module runs to hundreds of sheets, so keep the file a sensible size
         if (pages.length > 8) st.textContent = "Making sheet " + (i + 1) + " of " + pages.length + "…";
+        if (SC.grid !== "none") {   /* its practice grid straight after, so printed double-sided it's on the back */
+          if (!scGridJpg) { const g = document.createElement("canvas"); g.width = W; g.height = H; scDrawGrid(g.getContext("2d"), F.px, SC.grid); scGridJpg = new Uint8Array(await (await scBlob(g, "image/jpeg", 0.9)).arrayBuffer()); }
+          images.push(scGridJpg);
+        }
       }
       const bytes = buildPdf(images, W, H, F.pdf[0], F.pdf[1], "Beijing Jake's Scribe Tool · " + fullTitle(scMod()), []);
       saveBlob(new Blob([bytes], { type: "application/pdf" }), name + ".pdf");
-      st.textContent = "Done. " + plural(pages.length, "page") + " in your downloads";
+      st.textContent = "Done. " + plural(images.length, "page") + " in your downloads" + (SC.grid !== "none" ? ", each sheet followed by its practice grid. Print double-sided" : "");
     }
   } catch (e) { st.textContent = "Sorry, that didn't work in this browser"; }
   finally { btn.disabled = !scPages().length || isLocked(scMod()); }
@@ -4111,12 +4160,23 @@ function scSet(name, v) {
   else if (name === "sc-tpl") { SC.tpl = v; scSwatches(); }
   else if (name === "sc-space") SC.space = v;
   else if (name === "sc-pyu") SC.pyUnder = v === "under";
+  else if (name === "sc-grid") SC.grid = v;
   else if (name === "sc-ink") SC.ink = v;
   else if (name === "sc-fmt") { SC.fmt = v; scPage = 0; scFmtNote(); }
+  scGridNote();
   scSave(); scSoon(0);
 }
 function scSwatches() { document.querySelectorAll("#sc-ink .sc-sw").forEach(d => { d.style.background = SC_INK[d.dataset.ink] || SC_TPL[SC.tpl].ink; }); }
+function scGridNote() {
+  const phone = SC.fmt === "phone";
+  document.querySelectorAll('input[name="sc-grid"]').forEach(i => { i.disabled = phone && i.value !== "none"; });
+  $("sc-grid-note").textContent = phone ? "Practice grids come with the A4 and A3 PDFs"
+    : SC.grid === "none" ? "Add a page of writing boxes after every sheet, 6 across and 8 down"
+    : (SC.grid === "tian" ? "田字格 tiánzìgé: each box split into four" : "米字格 mǐzìgé: each box split into eight") + ". Every sheet gets one straight after it: print double-sided and it's on the back";
+  scGridPreview();
+}
 function scFmtNote() {
+  setTimeout(scGridNote, 0);
   $("sc-fmt-note").textContent = SC.fmt === "a4" ? "Prints on A4. Every page in one PDF, ready to print double-sided"
     : SC.fmt === "a3" ? "The same sheet at poster size. Every page in one A3 PDF"
     : "Sized for your lock screen, with room for the clock. Saves the page you're looking at";
@@ -4185,6 +4245,7 @@ function scBuild() {
   scRadios($("sc-order"), "sc-order", [["alpha", "Alphabetical"], ["random", "Random"]]);
   scRadios($("sc-space"), "sc-space", [["tight", "Tight"], ["airy", "Airy"], ["room", "Room to annotate"]]);
   scRadios($("sc-pyu"), "sc-pyu", [["key", "Key only"], ["under", "Under each character"]]);
+  scRadios($("sc-grid"), "sc-grid", [["none", "None"], ["tian", "田字格 tiánzìgé"], ["mi", "米字格 mǐzìgé"]]);
   scRadios($("sc-ink"), "sc-ink", [["own", "The style's own"], ["ink", "Ink"], ["graphite", "Graphite"], ["vermilion", "Vermilion"], ["cobalt", "Cobalt"]], true);
   scRadios($("sc-fmt"), "sc-fmt", [["a4", "A4 sheet"], ["a3", "A3 poster"], ["phone", "Phone background"]]);
   document.querySelectorAll('input[name="sc-tpl"]').forEach(i => i.addEventListener("change", () => { if (i.checked) scSet("sc-tpl", i.value); }));
@@ -4204,7 +4265,7 @@ function scSyncAll() {
   scTidy();
   const m = scMod(); SC.mod = m.id;
   scFillModules(); scFillChunks(); scFillWords();
-  scCheck("sc-tpl", SC.tpl); scCheck("sc-space", SC.space); scCheck("sc-pyu", SC.pyUnder ? "under" : "key"); scCheck("sc-ink", SC.ink); scCheck("sc-fmt", SC.fmt);
+  scCheck("sc-tpl", SC.tpl); scCheck("sc-space", SC.space); scCheck("sc-pyu", SC.pyUnder ? "under" : "key"); scCheck("sc-grid", SC.grid); scCheck("sc-ink", SC.ink); scCheck("sc-fmt", SC.fmt);
   scSwatches(); scFmtNote();
   scRange("sc-per", "per", v => String(v));
   scRange("sc-dens", "dens", v => String(v));
