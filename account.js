@@ -561,6 +561,27 @@
     clearLocal();
     setStatus("out");
   }
+  /* ---------- your own word lists: one row per account in word_lists (made with the SQL in the Tech helpdesk brief) ---------- */
+  const noTable = (e) => /PGRST205|42P01/.test(String(e && e.code)) || /does not exist|could not find the table/i.test(String(e && e.message));
+  async function uidNow() {
+    if (!hasSession()) return null;
+    await loadClient();
+    if (user) return user.id;
+    const { data } = await client.auth.getSession();
+    return data && data.session && data.session.user ? data.session.user.id : null;
+  }
+  async function pullLists() {   /* null: not signed in, or the account can't hold lists yet */
+    const id = await uidNow(); if (!id) return null;
+    const { data, error } = await client.from("word_lists").select("lists").eq("user_id", id).maybeSingle();
+    if (error) { if (noTable(error)) return null; throw error; }
+    return { uid: id, lists: data && Array.isArray(data.lists) ? data.lists : [] };
+  }
+  async function pushLists(lists) {
+    const id = await uidNow(); if (!id) return false;
+    const { error } = await client.from("word_lists").upsert({ user_id: id, lists, updated_at: new Date().toISOString() });
+    if (error) { if (noTable(error)) return false; throw error; }
+    return true;
+  }
   async function exportData() {
     await loadClient();
     const { data, error } = await client.auth.getUser();
@@ -569,10 +590,13 @@
     if (e2) throw e2;
     const modules = {};
     (rows || []).forEach(r => { modules[r.module] = { saved: r.updated_at, progress: r.data }; });
+    let lists = [];
+    try { const r = await client.from("word_lists").select("lists, updated_at").eq("user_id", user.id).maybeSingle(); if (r.data && Array.isArray(r.data.lists)) lists = r.data.lists.filter(l => l && !l.deleted); } catch (e) {}
     return {
       exported: new Date().toISOString(),
       account: { email: data.user.email, created: data.user.created_at, last_sign_in: data.user.last_sign_in_at },
-      word_driller_progress: modules
+      word_driller_progress: modules,
+      your_word_lists: lists
     };
   }
 
@@ -630,7 +654,7 @@
   window.BJSync = {
     touch, reset, start, on, init, sync, push,
     status: () => status, hasSession, storedUser, pendingEmail, clearPending: () => store.del(PENDING_KEY),
-    signUp, signIn, resendWelcome, sendReset, verifyLink, setPassword, afterSignIn, signOut, deleteAccount, exportData, describeError,
+    pullLists, pushLists, signUp, signIn, resendWelcome, sendReset, verifyLink, setPassword, afterSignIn, signOut, deleteAccount, exportData, describeError,
     _test: { mergeModule, localEntries, canon, meta: () => meta, readLocal }
   };
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Word Driller · Beijing Jake</title>
+<title>Beijing Jake's Word Driller</title>
 <meta name="theme-color" content="#1d4fa3">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Word Driller">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Noto+Serif+SC:wght@500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
 <style>
 /* Word Driller. Blue-and-white porcelain palette. Word lists live in modules.js. */
 :root {
@@ -392,8 +392,9 @@ body.scribing footer { color: #6d685f; }
 .sc-vert { writing-mode: vertical-rl; display: flex; align-items: center; gap: 10px; margin: 0; padding-top: .35em; }
 .sc-vert-zh { font-family: var(--font-zh); font-size: clamp(20px, 2.6vw, 34px); letter-spacing: .3em; color: var(--sc-red); }
 .sc-vert-py { font: 500 11px/1 var(--sc-mono); letter-spacing: .24em; color: var(--sc-soft); }
-.sc-quote { margin: 0; position: relative; padding-left: .75em; max-width: 24em; font-family: var(--sc-serif); font-style: italic; font-size: clamp(25px, 3.5vw, 46px); line-height: 1.12; }
-.sc-quote::before { content: "\201C"; position: absolute; left: -.06em; top: -.1em; font-size: 1.7em; line-height: 1; color: var(--sc-red); font-style: normal; }
+.sc-quote { margin: 0; position: relative; max-width: 24em; font-family: var(--sc-serif); font-style: italic; font-size: clamp(25px, 3.5vw, 46px); line-height: 1.12; }
+.sc-quote q-m { color: var(--sc-red); }
+.sc-quote span:first-child q-m { display: inline-block; width: .44em; margin-left: -.44em; text-align: right; padding-right: .04em; box-sizing: border-box; }   /* the opening mark hangs in the margin, so all three lines start level */
 .sc-quote p { margin: 0; }
 .sc-quote span { display: block; opacity: 0; transform: translateY(.45em); animation: scIn 1s cubic-bezier(.2, .7, .1, 1) forwards; }
 .sc-quote span:nth-child(2) { animation-delay: .28s; }
@@ -510,13 +511,120 @@ body.scribing footer { color: #6d685f; }
 .scribe-cta .zh { font-family: var(--font-zh); font-weight: 500; }
 .scribe-link { font-weight: 700; color: var(--cobalt); text-decoration: none; align-self: flex-start; }
 .scribe-link:hover { text-decoration: underline; }
+/* ===== the Scribe, front and centre: a feature card beside the title, framed in ink ===== */
+.intro-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; grid-template-areas: "eye ." "title feat" "lede feat" "prog feat"; column-gap: 44px; row-gap: 12px; align-items: start; }
+.intro-hero > .eyebrow { grid-area: eye; }
+.intro-hero > .intro-title { grid-area: title; }
+.intro-hero > .intro-lede { grid-area: lede; }
+.intro-hero > .myprogress-btn { grid-area: prog; }
+@media (min-width: 960px) { #scr-intro > .intro-hero { max-width: none; padding-left: calc((100% - 680px) / 2); } }
+@media (min-width: 1200px) { #scr-intro > .intro-hero { width: calc(100% + 130px); margin-right: -130px; } }   /* the card reaches out past the column, into the space on the right */
+.feat { grid-area: feat; align-self: stretch; position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 8px; min-height: 236px; padding: 24px 26px 22px; color: var(--ink); text-decoration: none; transition: transform .3s cubic-bezier(.2, 1.3, .4, 1); -webkit-tap-highlight-color: transparent; }
+.feat-paper { position: absolute; inset: 0; z-index: -2; background: #fffaf1; border-radius: 4px; overflow: hidden; }
+.feat-paper i { position: absolute; font-style: normal; font-family: var(--font-zh); color: var(--ink); opacity: .07; line-height: 1; user-select: none; }
+.feat-frame { position: absolute; left: -6px; top: -6px; width: calc(100% + 12px); height: calc(100% + 12px); z-index: -1; overflow: visible; pointer-events: none; }
+.feat-frame path { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.feat-frame .main { stroke-width: 3.4; }
+.feat-frame .dry { stroke-width: 1.2; opacity: .5; }
+.feat-tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font: 700 11px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .24em; text-transform: uppercase; color: var(--seal); }
+.feat-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--seal); animation: feat-pulse 2.2s ease-in-out infinite; }
+.feat-title { margin: auto 0 0; padding-top: 18px; display: flex; flex-direction: column; line-height: 1; }
+.feat-title b { font-size: clamp(22px, 2.2vw, 31px); font-weight: 800; letter-spacing: -.01em; }
+.feat-title em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(40px, 4vw, 60px); line-height: .92; color: var(--seal); letter-spacing: -.015em; }
+.feat-sub { margin: 4px 0 0; padding-right: 58px; font-size: 13px; color: var(--muted); letter-spacing: .01em; }
+.feat-go { position: absolute; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-size: 22px; line-height: 1; transition: transform .3s cubic-bezier(.2, 1.4, .4, 1), background .25s; }
+.feat-logo { position: absolute; right: 26px; top: -6px; width: 84px; height: 112px; pointer-events: none; }
+.feat-logo .ripe-hang { position: absolute; left: 0; top: 0; width: 84px; height: 112px; transform-origin: 50% 0; animation: ripe-sway 5.2s ease-in-out infinite; }
+.feat-logo .ripe-body { position: absolute; inset: 0; animation: ripe-ripen 1.6s .2s cubic-bezier(.2, .7, .2, 1) both; }
+.feat-logo svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 10px rgba(160, 52, 12, .28)); }
+.feat:hover, .feat:focus-visible { transform: translateY(-3px) rotate(-.4deg); outline: none; }
+.feat:hover .feat-go, .feat:focus-visible .feat-go { transform: translateX(4px) scale(1.06); background: var(--seal); color: #fff; }
+.feat:focus-visible .feat-frame .main { stroke: var(--cobalt); stroke-width: 4.4; }
+.feat.picked .ripe-hang { animation: ripe-drop .42s cubic-bezier(.55, 0, .8, .3) forwards; }
+@keyframes ripe-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes ripe-ripen { from { transform: scale(.72); filter: hue-rotate(55deg) saturate(.55); } to { transform: none; filter: none; } }
+@keyframes ripe-drop { to { transform: translateY(140px) rotate(16deg); opacity: 0; } }
+@keyframes feat-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .feat-logo .ripe-hang, .feat-logo .ripe-body, .feat-tag::before { animation: none !important; } }
+@media (prefers-color-scheme: dark) { .feat-paper { background: #151d31; } .feat-paper i { opacity: .09; } }
+@media (max-width: 900px) {
+  .intro-hero { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "eye" "title" "lede" "prog" "feat"; }
+  .feat { min-height: 200px; margin: 10px 6px 4px; }
+  .feat-logo { right: 18px; width: 70px; height: 94px; }
+  .feat-logo .ripe-hang { width: 70px; height: 94px; }
+}
+.feat-title small { font: 700 11px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.sc-top .sc-brand { display: inline-flex; align-items: center; gap: 10px; }
+.sc-top .sc-brand .bj-seal { width: 22px; height: 22px; border-radius: 4px; font-size: 13px; box-shadow: none; }
+.intro-pair { display: flex; flex-wrap: wrap; gap: 10px; }
+.upload-cta { background: var(--seal); border-color: var(--seal); color: #fff; gap: 6px; box-shadow: 0 10px 20px -14px rgba(184, 50, 42, .9); }
+.upload-cta span { font-weight: 400; font-size: 1.15em; line-height: 1; }
+.upload-cta:hover { filter: brightness(1.08); }
+.sc-upload { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 18px; border: 1px solid var(--sc-red); color: var(--sc-red); text-decoration: none; font: 500 12px/1 var(--sc-mono); letter-spacing: .22em; text-transform: uppercase; transition: background .25s, color .25s; }
+.sc-upload span { font-size: 16px; letter-spacing: 0; }
+.sc-upload:hover, .sc-upload:focus-visible { background: var(--sc-red); color: #fff; outline: none; }
+/* ================= My lists ================= */
+.mine-box { display: grid; gap: 10px; }
+.mine-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.mine-head a { font-weight: 700; color: var(--cobalt); text-decoration: none; font-size: 15px; }
+.mine-make { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; padding: 18px 20px; border: 2px dashed var(--cobalt); border-radius: 12px; background: var(--cobalt-soft); color: var(--ink); text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.mine-make:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(29, 79, 163, .6); }
+.mine-make .plus { grid-row: span 2; width: 46px; height: 46px; border-radius: 50%; background: var(--cobalt); color: var(--on-cobalt); display: grid; place-items: center; font-size: 28px; line-height: 1; }
+.mine-make b { font-size: 18px; }
+.mine-make span { font-size: 14px; color: var(--muted); }
+.ls-new { align-self: flex-start; font-size: 18px; padding: 12px 26px; }
+.ls-field { display: grid; gap: 6px; font-weight: 700; font-size: 15px; }
+.ls-field em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 13px; }
+.ls-field input, .ls-field textarea, .ls-field select { font: inherit; font-weight: 400; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.ls-field textarea { font-family: var(--font-zh), var(--font-ui); line-height: 1.6; resize: vertical; min-height: 160px; }
+.ls-field input:focus-visible, .ls-field textarea:focus-visible, .ls-field select:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 1px; }
+.ls-file { position: relative; overflow: hidden; display: inline-flex; align-items: center; }
+.ls-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ls-msg:empty { display: none; }
+.ls-msg.bad { color: var(--bad); }
+.ls-h2 { margin: 0; font-size: 20px; }
+.ls-table { width: 100%; border-collapse: collapse; }
+.ls-table th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 6px 6px; border-bottom: 1px solid var(--line); }
+.ls-table td { padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ls-table td.hz { font-family: var(--font-zh); font-size: 24px; white-space: nowrap; }
+.ls-table input, .ls-table select { width: 100%; min-width: 90px; font: inherit; font-size: 15px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.ls-table tr.need input:placeholder-shown { border-color: var(--bad); background: var(--bad-soft); }
+.ls-table .src { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+.ls-table .src.warn { color: var(--amber); }
+.ls-x { font: inherit; font-size: 20px; line-height: 1; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 6px 8px; }
+.ls-x:hover { color: var(--bad); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ls-del { color: var(--bad); align-self: flex-start; }
+.ls-card { display: grid; gap: 10px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.ls-card h3 { margin: 0; font-size: 19px; }
+.ls-card .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+.ls-chip { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--cobalt-soft); color: var(--cobalt); }
+.ls-chip.sent { background: var(--amber-soft); color: var(--amber); }
+.ls-chip.live { background: var(--good-soft); color: var(--good); }
+.ls-card .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ls-card .acts .btn { font-size: 14px; padding: 7px 14px; text-decoration: none; }
+.ls-preview { font-family: var(--font-zh); font-size: 17px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ls-tick { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; }
+.ls-tick input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--cobalt); flex: none; }
+.ls-done .big-line { margin: 0; font-size: 26px; font-weight: 700; color: var(--good); }
+.ls-done .btn { text-decoration: none; }
+.mine-edit { font-weight: 700; color: var(--cobalt); text-decoration: none; align-self: flex-start; }
+.sc-newlist { justify-self: start; font: 500 11px/1 var(--sc-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--sc-red); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+
+/* the Beijing Jake badge: 京 jīng on porcelain blue, top left of every page */
+.bj-badge { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; text-decoration: none; color: inherit; font-weight: 800; font-size: 16px; letter-spacing: -.005em; line-height: 1.1; }
+.bj-seal { flex: none; width: 34px; height: 34px; border-radius: 7px; background: #1d4fa3; color: #fff; display: grid; place-items: center; font-family: "Noto Serif SC", "Songti SC", serif; font-weight: 700; font-size: 21px; line-height: 1; box-shadow: inset 0 0 0 2px #1d4fa3, inset 0 0 0 3.5px rgba(255, 255, 255, .6); transition: transform .25s cubic-bezier(.2, 1.5, .4, 1); }
+.bj-badge small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin-top: 2px; }
+.bj-badge:hover .bj-seal { transform: rotate(-6deg) scale(1.06); }
+.bj-badge:focus-visible { outline: 3px solid #1d4fa3; outline-offset: 4px; border-radius: 8px; }
+.home-btn .bj-seal { width: 22px; height: 22px; border-radius: 5px; font-size: 14px; background: #fff; color: #1d4fa3; box-shadow: none; }
 </style>
 </head>
 <body>
 
 <main class="wrap">
   <div class="appbar" id="appbar">
-    <a href="../" class="home-btn" aria-label="Beijing Jake home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a>
+    <a href="../" class="home-btn" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
     <div class="tools">
       <button class="icon-btn" id="help-open" type="button" aria-label="Help and FAQs">?</button>
       <button class="icon-btn" id="settings-open" type="button" aria-label="Settings">
@@ -528,6 +636,7 @@ body.scribing footer { color: #6d685f; }
 
   <!-- Intro: the first thing you see -->
   <section id="scr-intro" class="stack" style="gap:22px" hidden>
+    <a class="bj-badge" href="../" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake<small>Word Driller</small></span></a>
     <nav class="zone-nav" aria-label="Site">
       <a class="home" href="../">Home</a>
       <a href="../contact">Contact</a>
@@ -548,6 +657,15 @@ body.scribing footer { color: #6d685f; }
     <header class="intro-hero">
       <span class="eyebrow">Beijing Jake's</span>
       <h1 class="intro-title">Word Driller<svg class="brush" viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M5 11 C 45 5, 110 4, 195 9"/><path class="dry" pathLength="100" d="M14 14 C 60 10, 120 9, 186 12"/></svg></h1>
+            <a class="feat" id="scribe-fruit" href="#scribe" aria-label="Feature: Beijing Jake's Chinese Character Scribe Tool, to help you write and retain words">
+        <span class="feat-paper" aria-hidden="true"><i style="left:44%;top:7%;font-size:30px">写</i><i style="left:70%;top:46%;font-size:64px">笔</i><i style="left:58%;top:12%;font-size:20px">墨</i></span>
+        <svg class="feat-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="main" d="M7 9 C 110 3, 260 7, 395 5 C 398 80, 395 190, 397 293 C 290 297, 130 294, 5 296 C 3 210, 6 110, 3 3"/><path class="dry" d="M14 15 C 140 11, 270 13, 388 12 M391 22 C 392 120, 390 210, 392 286"/></svg>
+        <span class="feat-tag">Feature</span>
+        <span class="feat-logo" aria-hidden="true"><span class="ripe-hang"><span class="ripe-body"><svg viewBox="0 0 170 220"><defs><radialGradient id="feat-g" cx="34%" cy="36%" r="74%"><stop offset="0" stop-color="#ffc06a"/><stop offset=".42" stop-color="#ff7d22"/><stop offset=".8" stop-color="#e2501a"/><stop offset="1" stop-color="#b3330e"/></radialGradient></defs><path d="M85 0 V62" stroke="#3b2a1f" stroke-width="5" stroke-linecap="round"/><path fill="url(#feat-g)" d="M85 70 C 112 64, 140 70, 156 90 C 170 108, 170 148, 154 170 C 138 190, 112 198, 85 198 C 58 198, 32 190, 16 170 C 0 148, 0 108, 14 90 C 30 70, 58 64, 85 70 Z"/><path d="M36 94 C 26 108, 23 124, 26 138" stroke="#fff" stroke-opacity=".34" stroke-width="8" stroke-linecap="round" fill="none"/><g transform="translate(85 72) rotate(45)" fill="#2f5d33"><path d="M0 0 C 8 -11, 24 -12, 33 -3 C 26 6, 12 8, 0 0 Z"/><path transform="rotate(90)" d="M0 0 C 8 -11, 24 -12, 33 -3 C 26 6, 12 8, 0 0 Z"/><path transform="rotate(180)" d="M0 0 C 8 -11, 24 -12, 33 -3 C 26 6, 12 8, 0 0 Z"/><path transform="rotate(270)" d="M0 0 C 8 -11, 24 -12, 33 -3 C 26 6, 12 8, 0 0 Z"/><circle r="5" fill="#3b2a1f"/></g></svg></span></span></span>
+        <p class="feat-title"><small>Beijing Jake's</small><b>Chinese Character</b><em>Scribe Tool</em></p>
+        <p class="feat-sub">To help you write and retain words</p>
+        <span class="feat-go" aria-hidden="true">→</span>
+      </a>
       <p class="intro-lede">Designed carefully to maximise results</p>
       <a class="btn myprogress-btn signed-in-only" id="myprogress-btn" href="../progress" hidden>My progress <span aria-hidden="true">→</span></a>
     </header>
@@ -556,8 +674,10 @@ body.scribing footer { color: #6d685f; }
       <span class="cb-sub" id="continue-sub"></span>
     </a>
     <div class="intro-btns">
-      <a class="btn intro-cta" id="modules-btn" href="#modules">Modules</a>
-      <a class="btn ghost intro-cta scribe-cta" id="scribe-btn" href="#scribe">Scribe</a>
+      <div class="intro-pair">
+        <a class="btn intro-cta" id="modules-btn" href="#modules">Modules</a>
+        <a class="btn intro-cta upload-cta" id="upload-btn" href="#lists/new"><span aria-hidden="true">＋</span> Upload my own vocab</a>
+      </div>
       <button class="btn ghost intro-cta" id="how-btn" data-open="help" type="button">How it works</button>
     </div>
     <a class="progress-link signed-out-only" href="../progress">Your Word Driller progress <span aria-hidden="true">→</span></a>
@@ -579,7 +699,7 @@ body.scribing footer { color: #6d685f; }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>
         Install the app
       </button>
-      <p class="hint" id="install-note">Use the Word Driller offline, straight from your Dock or home screen</p>
+      <p class="hint" id="install-note">Use Beijing Jake's Word Driller offline, straight from your Dock or home screen</p>
       <p class="install-steps" id="install-steps" role="status" hidden></p>
     </div>
   </section>
@@ -588,7 +708,7 @@ body.scribing footer { color: #6d685f; }
   <section id="scr-locked" class="stack" style="gap:18px" hidden>
     <div class="row" style="justify-content:space-between">
       <a class="back" href="#modules">← Modules</a>
-      <a href="../" class="home-btn" aria-label="Beijing Jake home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a>
+      <a href="../" class="home-btn" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
     </div>
     <div class="card locked-card">
       <p class="locked-icon" aria-hidden="true">🔒</p>
@@ -600,12 +720,12 @@ body.scribing footer { color: #6d685f; }
   </section>
   <section id="scr-modules" class="stack" style="gap:20px" hidden>
     <div class="row" style="justify-content:space-between">
-      <a class="back" href="#">← Word Driller</a>
-      <a href="../" class="home-btn" aria-label="Beijing Jake home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a>
+      <a class="back" href="#">← Beijing Jake's Word Driller</a>
+      <a href="../" class="home-btn" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
     </div>
     <header>
       <div class="title-row">
-        <h1>Modules</h1>
+        <div><span class="eyebrow">Beijing Jake's Word Driller</span><h1>Modules</h1></div>
         <div class="tools">
           <button class="icon-btn" data-open="help" type="button" aria-label="Help and FAQs">?</button>
           <button class="icon-btn" data-open="settings" type="button" aria-label="Settings">
@@ -615,6 +735,7 @@ body.scribing footer { color: #6d685f; }
       </div>
       <p class="lede">Pick a list</p>
     </header>
+    <div class="mine-box" id="mine-box"></div>
     <div class="module-list" id="featured-list"></div>
     <div class="tiles big" id="module-list"></div>
     <form class="code-form" id="code-form-mods" novalidate>
@@ -648,9 +769,10 @@ body.scribing footer { color: #6d685f; }
       <p class="lede" id="m-desc"></p>
     </header>
     <div class="card" id="m-body"></div>
-    <a class="scribe-link" id="m-scribe" href="#scribe">Practise writing these words in the Scribe <span aria-hidden="true">→</span></a>
+    <a class="mine-edit" id="m-edit" href="#lists" hidden>Edit this list <span aria-hidden="true">→</span></a>
+    <a class="scribe-link" id="m-scribe" href="#scribe">Practise writing these words in Beijing Jake's Scribe Tool <span aria-hidden="true">→</span></a>
     <div class="support-nudge" id="m-support" hidden>
-      <p>Enjoying the Word Driller? It's free, and a coffee on Ko-fi helps keep it that way</p>
+      <p>Enjoying Beijing Jake's Word Driller? It's free, and a coffee on Ko-fi helps keep it that way</p>
       <a class="btn small" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support the project</a>
       <button class="nudge-x" id="m-support-x" type="button" aria-label="Hide this">×</button>
     </div>
@@ -659,18 +781,18 @@ body.scribing footer { color: #6d685f; }
   <!-- Scribe: writing practice sheets, posters and phone backgrounds -->
   <section id="scr-scribe" class="scribe" hidden>
     <nav class="sc-top" aria-label="Scribe">
-      <a href="#">← Word Driller</a>
-      <a href="../">Beijing Jake</a>
+      <a href="#">← Beijing Jake's Word Driller</a>
+      <a href="../" class="sc-brand"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake</a>
     </nav>
     <header class="sc-hero">
-      <p class="sc-kicker">Beijing Jake · Word Driller · Tool Nº 02</p>
+      <p class="sc-kicker">Beijing Jake's Word Driller · Tool Nº 02</p>
       <div class="sc-titlerow">
         <h1 class="sc-title">Scribe</h1>
         <p class="sc-vert"><span class="sc-vert-zh" lang="zh-CN">抄写</span><span class="sc-vert-py">chāoxiě</span></p>
       </div>
       <blockquote class="sc-quote">
-        <p><span>Practise writing here</span><span>Print me off and use me as a poster</span><span>Or put me as your phone background and you’ll never forget me</span></p>
-        <cite>— The Scribe</cite>
+        <p><span><q-m>“</q-m>Practise writing here.</span><span>Print me off and even use me as a poster !</span><span>Or put me on your phone background and you’ll never forget me.<q-m>”</q-m></span></p>
+        <cite>— The wise words of Beijing Jake's Scribe Tool</cite>
       </blockquote>
     </header>
 
@@ -679,6 +801,7 @@ body.scribing footer { color: #6d685f; }
         <section class="sc-step" aria-labelledby="sc-l1">
           <h2 class="sc-lab" id="sc-l1"><span class="sc-n">01</span>Module</h2>
           <div class="sc-select"><select id="sc-mod" aria-labelledby="sc-l1"></select></div>
+          <a class="sc-upload" href="#lists/new"><span aria-hidden="true">＋</span> Upload my own vocab</a>
           <div class="sc-lock" id="sc-lock" hidden>
             <p>Log in or create a free account to use this module. Your progress follows you to any device</p>
             <p><a class="sc-btn" href="../account.html">Log in / Sign up</a></p>
@@ -689,6 +812,7 @@ body.scribing footer { color: #6d685f; }
           <section class="sc-step" aria-labelledby="sc-l2">
             <h2 class="sc-lab" id="sc-l2"><span class="sc-n">02</span>Chunk</h2>
             <div class="sc-seg" id="sc-size" role="radiogroup" aria-label="Words in a chunk"></div>
+            <div class="sc-seg" id="sc-order" role="radiogroup" aria-label="Order of the words"></div>
             <div class="sc-select"><select id="sc-chunk" aria-labelledby="sc-l2"></select></div>
           </section>
           <section class="sc-step" aria-labelledby="sc-l3">
@@ -742,6 +866,61 @@ body.scribing footer { color: #6d685f; }
         <div class="sc-actions"><button type="button" class="sc-btn ghost" id="sc-shuffle">Shuffle ↻</button><button type="button" class="sc-btn" id="sc-download">Download</button></div>
         <p class="sc-note" id="sc-status" role="status" aria-live="polite"></p>
       </div>
+    </div>
+  </section>
+
+  <!-- My lists: your own modules, for the Word Driller and the Scribe -->
+  <section id="scr-lists" class="stack" style="gap:20px" hidden>
+    <div class="row" style="justify-content:space-between">
+      <a class="back" id="ls-back" href="#modules">← Modules</a>
+      <a href="../" class="home-btn" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
+    </div>
+    <div id="ls-home" class="stack" style="gap:18px">
+      <header>
+        <span class="eyebrow">Beijing Jake's Word Driller · Scribe Tool</span>
+        <h1>My lists</h1>
+        <p class="lede">Make your own modules from any words you like: slang from a regional dialect, vocab from a film, words that sum up a feeling. Practise them in the Word Driller, write them in the Scribe, keep them private or share them with the community</p>
+      </header>
+      <button class="btn ls-new" id="ls-new" type="button">＋ Upload my own vocab</button>
+      <p class="hint" id="ls-where" role="status"></p>
+      <div class="stack" id="ls-cards" style="gap:12px"></div>
+    </div>
+    <div id="ls-edit" class="stack" style="gap:18px" hidden>
+      <header>
+        <span class="eyebrow" id="le-eyebrow">New list</span>
+        <h1 id="le-h">Upload your own vocab</h1>
+      </header>
+      <div class="card">
+        <label class="ls-field"><span>Name</span><input id="le-title" type="text" maxlength="60" placeholder="Sichuan slang, Words from In the Mood for Love, Feeling homesick…" autocomplete="off"></label>
+        <label class="ls-field"><span>What it's about <em>optional</em></span><input id="le-blurb" type="text" maxlength="160" placeholder="A line to remind you, or to tell others" autocomplete="off"></label>
+        <label class="ls-field"><span>Your words</span>
+          <textarea id="le-text" rows="8" spellcheck="false" placeholder="One word per line. Characters alone are fine: we fill in the pinyin and English for you to check.&#10;&#10;绝绝子&#10;打酱油&#10;内卷, nèijuǎn, rat race&#10;&#10;You can also paste straight from Pleco, Excel or Google Sheets"></textarea></label>
+        <div class="row" style="gap:10px">
+          <button class="btn" id="le-check" type="button">Check the words</button>
+          <label class="btn ghost ls-file">Upload a file<input id="le-file" type="file" accept=".txt,.csv,.tsv,text/plain,text/csv"></label>
+        </div>
+        <p class="hint">Text, CSV or TSV files. Up to 500 words. Pinyin and English come from the CC-CEDICT dictionary, so check them: you know your list best</p>
+        <p class="hint ls-msg" id="le-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="card" id="le-review" hidden>
+        <div class="row" style="justify-content:space-between"><h2 class="ls-h2" id="le-count"></h2><span class="hint" id="le-flags"></span></div>
+        <div class="table-wrap"><table class="ls-table"><thead><tr><th>Chinese</th><th>Pinyin</th><th>English</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="le-rows"></tbody></table></div>
+        <div class="row" style="gap:10px">
+          <button class="btn" id="le-save" type="button">Save list</button>
+          <button class="btn ghost" id="le-cancel" type="button">Cancel</button>
+        </div>
+        <p class="hint ls-msg" id="le-save-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="card ls-done" id="le-done" hidden>
+        <p class="big-line">Saved ✓</p>
+        <p class="hint" id="le-done-note"></p>
+        <div class="row" style="gap:10px">
+          <a class="btn" id="le-go-drill" href="#">Practise in Beijing Jake's Word Driller</a>
+          <a class="btn ghost" id="le-go-scribe" href="#scribe">Write it in Beijing Jake's Scribe Tool</a>
+        </div>
+        <button class="linkish" id="le-go-share" type="button">Share it with the community →</button>
+      </div>
+      <button class="linkish ls-del" id="le-delete" type="button" hidden>Delete this list</button>
     </div>
   </section>
 
@@ -972,6 +1151,24 @@ body.scribing footer { color: #6d685f; }
   </form>
 </dialog>
 
+<!-- Share a list with the community -->
+<dialog id="dlg-share" aria-labelledby="sh-h">
+  <form method="dialog" class="dlg">
+    <div class="dlg-head"><h2 id="sh-h">Share with the community</h2><button class="icon-btn" value="close" aria-label="Close">×</button></div>
+    <p>Send <b id="sh-title"></b> to Beijing Jake for review. Every list is checked by hand. If it's a good fit, it may be added to the Word Driller and the Scribe for everyone, with credit to you</p>
+    <label class="ls-field"><span>Credit me as <em>optional</em></span><input id="sh-name" type="text" maxlength="40" placeholder="Your name or handle"></label>
+    <label class="ls-field"><span>What kind of list is it?</span><select id="sh-kind"><option>Regional slang or dialect</option><option>From a film, TV show or song</option><option>A feeling or a mood</option><option>A topic or a hobby</option><option>Something else</option></select></label>
+    <label class="ls-field"><span>Anything Jake should know? <em>optional</em></span><textarea id="sh-note" rows="3" maxlength="600"></textarea></label>
+    <label class="ls-field"><span>Your email, so we can tell you <em>optional</em></span><input id="sh-email" type="email" maxlength="120" placeholder="you@example.com" autocomplete="email"></label>
+    <label class="ls-tick"><input type="checkbox" id="sh-ok"> I made this list or have the right to share it, and I'm happy for Beijing Jake to publish it with credit</label>
+    <p class="hint ls-msg" id="sh-msg" role="status" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn ghost" value="cancel">Cancel</button>
+      <button class="btn" id="sh-send" type="button">Send for review</button>
+    </div>
+  </form>
+</dialog>
+
 <!-- Help -->
 <dialog id="dlg-help" aria-labelledby="help-h">
   <form method="dialog" class="dlg">
@@ -983,7 +1180,11 @@ body.scribing footer { color: #6d685f; }
       <p>Pick the direction and which words. All takes you through the whole module. In order splits the list alphabetically by pinyin into chunks you can work through and tick off. Random gives you a quick random set. Once a test starts, its direction and pinyin setting stay the same until it's finished, on every device</p>
     </div>
     <div class="faq">
-      <h3>The Scribe</h3>
+      <h3>My lists</h3>
+      <p>Make your own modules from any words: slang from a regional dialect, vocab from a film, words for a feeling. Paste or upload them, one per line. Characters alone are fine: the pinyin and English are filled in from the CC-CEDICT dictionary for you to check. Your lists appear in the Word Driller and the Scribe. They stay private unless you choose Share, which sends the list to Beijing Jake for review. Good ones may be added for everyone, with credit to you</p>
+    </div>
+    <div class="faq">
+      <h3>The Scribe, our Scribing Aid</h3>
       <p>Make your own writing practice sheets. Pick a module and a chunk, then choose how many words go on each page. Five works best. Every word appears at least once at the largest size so you can see each stroke, and each word gets the same share of the page. Choose a setting: Classic Setting, The Comrade or The Calligraphist. Download A4 sheets to write on, an A3 poster for the wall, or a phone background so the words stay in front of you. We recommend printing double-sided. Paper conscious? Save the PDF and write on it on your iPad</p>
     </div>
     <div class="faq">
@@ -1660,8 +1861,8 @@ function finishRound() {
 const isPhone = () => window.matchMedia("(max-width: 640px)").matches;
 function closePhoneMenu() { const m = $("d-menu"); if (m) { m.hidden = true; $("d-menu-btn").setAttribute("aria-expanded", "false"); } }
 function show(id) {
-  ["scr-intro", "scr-modules", "scr-locked", "scr-group", "scr-module", "scr-drill", "scr-scribe"].forEach(s => { $(s).hidden = s !== id; });
-  $("appbar").hidden = id === "scr-modules" || id === "scr-intro" || id === "scr-locked" || id === "scr-scribe";
+  ["scr-intro", "scr-modules", "scr-locked", "scr-group", "scr-module", "scr-drill", "scr-scribe", "scr-lists"].forEach(s => { $(s).hidden = s !== id; });
+  $("appbar").hidden = id === "scr-modules" || id === "scr-intro" || id === "scr-locked" || id === "scr-scribe" || id === "scr-lists";
   document.body.classList.toggle("scribing", id === "scr-scribe");
   document.body.classList.toggle("drilling", id === "scr-drill");
   closePhoneMenu();
@@ -1694,7 +1895,7 @@ const href = (id) => "#" + id.split("/").map(encodeURIComponent).join("/");
 const FREE_MODULES = new Set(["hsk-1-3", "hsk-1"]);
 const AUTH_KEY = "sb-cimcloobozftzyxacfjh-auth-token";
 const loggedIn = () => { try { return !!localStorage.getItem(AUTH_KEY); } catch (e) { return false; } };
-const isLocked = (m) => !!m && !FREE_MODULES.has(m.id) && !loggedIn();
+const isLocked = (m) => !!m && !m.mine && !FREE_MODULES.has(m.id) && !loggedIn();
 const LOCK_TEXT = "🔒 Log in to unlock";
 function moduleCard(m, compact) {
   const a = el("a", "module-card" + (compact ? " compact" : "") + (m.all ? " all" : "") + (isLocked(m) ? " locked" : "")); a.href = href(m.id);
@@ -1744,10 +1945,11 @@ function showModules() {
   const feat = $("featured-list"); feat.textContent = "";
   MODULES.filter(m => m.featured).forEach(m => feat.appendChild(moduleCard(m, false)));   /* picked out at the top, also kept in their own group */
   feat.hidden = !feat.children.length;
+  renderMineBox();
   childGroups("").forEach(g => list.appendChild(groupCard(g)));
-  MODULES.filter(m => !m.group || !groupById(m.group)).forEach(m => list.appendChild(moduleCard(m, false)));
+  MODULES.filter(m => !m.mine && (!m.group || !groupById(m.group))).forEach(m => list.appendChild(moduleCard(m, false)));
   $("no-modules").hidden = MODULES.length > 0;
-  document.title = "Modules · Word Driller";
+  document.title = "Modules · Beijing Jake's Word Driller";
   show("scr-modules");
   window.scrollTo(0, 0);
 }
@@ -1794,7 +1996,8 @@ function renderContinue() {
 }
 function showIntro() {
   leaveForList();
-  document.title = "Word Driller · Beijing Jake";
+  $("scribe-fruit").classList.remove("picked");
+  document.title = "Beijing Jake's Word Driller";
   renderContinue();
   show("scr-intro");
   window.scrollTo(0, 0);
@@ -1804,7 +2007,7 @@ function showGroup(g) {
   const parent = g.parent ? groupById(g.parent) : null;
   $("g-back").href = parent ? href(parent.id) : "#modules";
   $("g-back").textContent = "← " + (parent ? parent.title : "Modules");
-  $("g-eyebrow").textContent = parent ? parent.title : "Word Driller";
+  $("g-eyebrow").textContent = parent ? parent.title : "Beijing Jake's Word Driller";
   $("g-title").textContent = g.title;
   $("g-desc").textContent = g.blurb || ""; $("g-desc").hidden = !g.blurb;
   const body = $("g-body"); body.textContent = "";
@@ -1832,14 +2035,14 @@ function showGroup(g) {
     body.appendChild(moduleCard(m, tests.length > 1));
   });
   if (mods.length) tileGrid();
-  document.title = g.title + " · Word Driller";
+  document.title = g.title + " · Beijing Jake's Word Driller";
   show("scr-group");
   window.scrollTo(0, 0);
 }
 function showLocked(m) {
   leaveForList();
   $("lk-title").textContent = fullTitle(m);
-  document.title = fullTitle(m) + " · Word Driller";
+  document.title = fullTitle(m) + " · Beijing Jake's Word Driller";
   show("scr-locked");
   window.scrollTo(0, 0);
 }
@@ -1861,7 +2064,7 @@ function showModuleScreen() {
   const m = M, s = ST;
   updateSupportNudge(s);
   if (!$("scr-drill").hidden) pauseRound();
-  document.title = fullTitle(m) + " · Word Driller";
+  document.title = fullTitle(m) + " · Beijing Jake's Word Driller";
   let g = m.group ? groupById(m.group) : null;
   if (g && g.direct) g = g.parent ? groupById(g.parent) : null;   // its group only holds this module, so go back one more
   $("m-back").href = g ? href(g.id) : "#modules";
@@ -1871,6 +2074,8 @@ function showModuleScreen() {
   else eb.textContent = m.tag || "";
   $("m-title").textContent = m.title;
   $("m-scribe").href = "#scribe/" + href(m.id).slice(1);
+  $("m-edit").hidden = !m.mine;
+  if (m.mine) { $("m-edit").href = "#lists/edit/" + encodeURIComponent(m.id); $("m-back").href = "#lists"; $("m-back").textContent = "← My lists"; }
   $("m-desc").textContent = m.blurb || ""; $("m-desc").hidden = !m.blurb;
   const box = $("m-body"); box.textContent = "";
   const row = el("div", "row");
@@ -2155,6 +2360,7 @@ function route() {
   const g = !m && id ? groupById(id) : null;
   if (/^code=/i.test(id)) { if (!useCode(id.slice(5), null)) { showIntro(); const msg = document.querySelector("#code-form-intro .code-msg"); if (msg) msg.textContent = decodeCode(id.slice(5)).error; } return; }
   if (id === "scribe" || id.startsWith("scribe/")) { showScribe(id.slice(7)); return; }
+  if (id === "lists" || id.startsWith("lists/")) { showLists(id.slice(6)); return; }
   if (!id) showIntro();
   else if (id === "modules") showModules();
   else if (m) openModule(m);
@@ -2163,6 +2369,12 @@ function route() {
   else showModules();
 }
 window.addEventListener("hashchange", route);
+$("scribe-fruit").addEventListener("click", (e) => {   /* pick the fruit: it drops, then the Scribe opens */
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || e.metaKey || e.ctrlKey) return;
+  e.preventDefault();
+  $("scribe-fruit").classList.add("picked");
+  setTimeout(() => { location.hash = "#scribe"; }, 400);
+});
 $("d-menu-btn").addEventListener("click", () => { const m = $("d-menu"); m.hidden = !m.hidden; $("d-menu-btn").setAttribute("aria-expanded", String(!m.hidden)); });
 $("pm-help").addEventListener("click", () => { closePhoneMenu(); $("help-open").click(); });
 $("pm-settings").addEventListener("click", () => { closePhoneMenu(); $("settings-open").click(); });
@@ -2391,7 +2603,7 @@ function recordedVoice() {
 function speak(text, onStart, slow) {
   const token = ++speakToken;
   try { if (canSpeak) window.speechSynthesis.cancel(); } catch (e) {}
-  const v = typeof Audio === "function" ? recordedVoice() : null;
+  const v = typeof Audio === "function" && !mineOnly(text) ? recordedVoice() : null;
   if (!v) return deviceSpeak(text, onStart, slow, token);
   if (!player) { player = new Audio(); player.preload = "auto"; }
   const p = player, rate = slow || settings.speed === "slow" ? 0.7 : 1;
@@ -2873,7 +3085,7 @@ async function tablePdf(o) {
     c.textBaseline = "alphabetic";
     let yy;
     if (p === 0) {
-      c.fillStyle = cobalt; c.font = "700 26px " + UI; c.fillText("BEIJING JAKE  ·  WORD DRILLER", MX, MTOP);
+      c.fillStyle = cobalt; c.font = "700 26px " + UI; c.fillText("BEIJING JAKE'S WORD DRILLER", MX, MTOP);
       c.fillStyle = ink; c.font = "700 66px " + UI; c.fillText(o.heading, MX, MTOP + 88);
       c.fillStyle = muted; c.font = "400 32px " + UI; subLines.forEach((t, i) => c.fillText(t, MX, MTOP + 145 + i * 42));
       if (o.score) {
@@ -2968,7 +3180,7 @@ function buildPdf(images, W, H, PW, PH, title, overlays) {
     begin(iid); put("<< /Type /XObject /Subtype /Image /Width " + W + " /Height " + H + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + img.length + " >>\nstream\n");
     put(img); put("\nendstream\nendobj\n");
   });
-  begin(infoId); put("<< /Title " + hex16(title) + " /Producer (Beijing Jake Word Driller) >>\nendobj\n");
+  begin(infoId); put("<< /Title " + hex16(title) + " /Producer (Beijing Jake's Word Driller) >>\nendobj\n");
   begin(fontR); put("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n");
   begin(fontB); put("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n");
   extra.forEach(([id, body]) => { begin(id); put(body + "\nendobj\n"); });
@@ -3229,7 +3441,7 @@ const SC_SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif';
 const SC_COND = '"Fira Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
 const SC_GARA = '"EB Garamond", Garamond, Georgia, serif';
 const SC_RED = "#b3241f";
-const SC_DEF = { mod: "hsk-1", size: 10, chunk: 0, off: [], tpl: "classic", per: 5, dens: 25, smin: 18, smax: 64, space: "airy", ink: "own", fmt: "a4", seed: 20261203 };
+const SC_DEF = { mod: "hsk-1", size: 10, chunk: 0, off: [], tpl: "classic", per: 5, dens: 25, smin: 18, smax: 64, space: "airy", ink: "own", fmt: "a4", order: "alpha", seed: 20261203 };
 let SC = Object.assign({}, SC_DEF, readJSON(SC_KEY, {}));
 let scPage = 0, scBuilt = false, scTok = 0, scTimer = 0, scCss = null;
 const scSave = () => writeJSON(SC_KEY, SC);
@@ -3241,6 +3453,7 @@ function scTidy() {
   if (!SC_SPACE[SC.space]) SC.space = "airy";
   if (!SC_FMT[SC.fmt]) SC.fmt = "a4";
   if (!Array.isArray(SC.off)) SC.off = [];
+  if (SC.order !== "random") SC.order = "alpha";
   SC.per = scClamp(SC.per, 1, 10, 5); SC.dens = scClamp(SC.dens, 1, 30, 25);
   SC.smin = scClamp(SC.smin, 10, 60, 18); SC.smax = scClamp(SC.smax, 24, 110, 64);
   if (SC.smin > SC.smax) SC.smin = SC.smax;
@@ -3249,8 +3462,13 @@ function scTidy() {
 
 /* ---------- the words and the pages ---------- */
 const scMod = () => { const m = modById(SC.mod); return m && m.words.length ? m : (modById("hsk-1") || MODULES[0]); };
+function scChunks(m) {   /* alphabetical by pinyin, or one fixed shuffle per module, so chunk 3 is always the same words */
+  const ks = SC.order === "random" ? scShuffle(alphaKeys(m), scRng(fnv("bj-scribe:" + m.id))) : alphaKeys(m), out = [];
+  for (let i = 0; i < ks.length; i += SC.size) out.push(ks.slice(i, i + SC.size));
+  return out;
+}
 function scPart() {
-  const parts = chunksOf(scMod(), SC.size);
+  const parts = scChunks(scMod());
   SC.chunk = Math.max(0, Math.min(+SC.chunk || 0, parts.length - 1));
   return parts[SC.chunk] || [];
 }
@@ -3321,15 +3539,18 @@ function scRows(cells, avail) {   /* the title block: as few rows as fit, with t
   return rows;
 }
 function scFoot(G, ty, words, pageNo, pages) {
-  const k = G.fk, phone = SC.fmt === "phone", cells = [{ lab: "Project", val: [["Beijing Jake"]] }];
-  if (!phone) cells.push({ lab: "Drawing", val: [["Character practice"]] });   // a phone background keeps the title block slim
-  words.forEach(w => cells.push({ lab: scGloss(w[2]), val: [[zhOf(w), 1], ["  " + w[1]]] }));
-  if (!phone) cells.push({ lab: "Sheet", val: [[String(pageNo).padStart(2, "0") + " / " + String(pages).padStart(2, "0")]] });
+  const k = G.fk, phone = SC.fmt === "phone", two = (v) => String(v).padStart(2, "0"), m = scMod(), nChunks = scChunks(m).length;
+  const cells = [{ lab: "Lovingly made by", val: [["Beijing Jake"]] }];
+  if (!phone) cells.push({ lab: "The painstaking study of", val: [["Writing Chinese and correct tones"]] });   // a phone background keeps the title block slim
+  words.forEach(w => cells.push({ lab: scGloss(w[2]), val: [[zhOf(w), 1], ["  " + w[1]]], word: true }));
+  if (!phone) cells.push({ lab: "Sheet", val: [[two(pageNo) + " / " + two(pages)]] });
+  cells.push({ lab: "Module", val: [[fullTitle(m)]] });
+  if (!phone) cells.push({ lab: "Chunk (" + (SC.order === "random" ? "random" : "alphabetical") + ")", val: [[two(SC.chunk + 1) + " / " + two(nChunks)]] });
   const labS = ty.labS * k, valS = ty.valS * k, padX = 7 * k, rowH = 28 * k, avail = G.x1 - G.x0;
   cells.forEach(c => {
     const lw = scW(ty.up ? c.lab.toUpperCase() : c.lab, ty.lab(labS), ty.tr * k);
     const vw = c.val.reduce((a, p) => a + scW(p[0], p[1] ? scZh(valS) : ty.lat(valS)), 0);
-    c.nat = Math.min(avail, Math.max(Math.min(lw, 72 * k), vw) + padX * 2 + (SC.tpl === "comrade" && c.lab === "Project" ? 8 * k : 0));
+    c.nat = Math.min(avail, Math.max(c.word ? Math.min(lw, 72 * k) : lw, vw) + padX * 2 + (SC.tpl === "comrade" && c.lab === "Lovingly made by" ? 8 * k : 0));
   });
   const rows = scRows(cells, avail);
   rows.forEach(rw => rw.forEach(c => { c.x += G.x0; }));
@@ -3490,7 +3711,7 @@ function scDraw(c, P, px) {
     r.forEach((cell, ci) => {
       if (ci) scLine(c, cell.x, y, cell.x, y + F.rowH, ty.inner * k);
       let lx = cell.x + F.padX;
-      if (SC.tpl === "comrade" && cell.lab === "Project") { scStar(c, lx + 2.6 * k, y + 8 * k, 2.8 * k, SC_RED); lx += 8 * k; }
+      if (SC.tpl === "comrade" && cell.lab === "Lovingly made by") { scStar(c, lx + 2.6 * k, y + 8 * k, 2.8 * k, SC_RED); lx += 8 * k; }
       const lf = ty.lab(F.labS), lt = scFit(ty.up ? cell.lab.toUpperCase() : cell.lab, lf, ty.tr * k, cell.x + cell.w - F.padX - lx);
       c.fillStyle = ty.labC; c.font = lf; scSpaced(c, lt, lx, y + 10 * k, ty.tr * k);
       let x = cell.x + F.padX; const maxX = cell.x + cell.w - F.padX;
@@ -3504,6 +3725,9 @@ function scDraw(c, P, px) {
   });
   const yb = F.top + F.rows.length * F.rowH;
   scLine(c, G.x0, yb, G.x1, yb, ty.outer * k);
+  /* every sheet carries its maker: the address, beneath the title block */
+  const sig = ty.up ? "BEIJINGJAKE.UK  ·  BEIJING JAKE'S SCRIBE TOOL" : "beijingjake.uk  ·  Beijing Jake's Scribe Tool", sf = ty.lab(F.labS * 0.95), str = ty.tr * k;
+  c.fillStyle = ty.labC; c.font = sf; scSpaced(c, sig, G.W / 2 - scW(sig, sf, str) / 2, yb + 13 * k, str);
 }
 
 /* ---------- fonts ---------- */
@@ -3562,7 +3786,7 @@ function scCaption(P, pages) {
 }
 function scName() {
   const m = scMod(), part = scPart(), tail = SC.fmt === "phone" ? " - page " + (scPage + 1) : "";
-  return ("Beijing Jake Scribe - " + fullTitle(m) + " - " + chunkName(SC.chunk, SC.size, part.length) + " - " + SC_TPL[SC.tpl].name + tail).replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
+  return ("Beijing Jake's Scribe Tool - " + fullTitle(m) + " - " + chunkName(SC.chunk, SC.size, part.length) + " - " + SC_TPL[SC.tpl].name + tail).replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
 }
 const scBlob = (cv, type, q) => new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error("canvas")), type, q));
 async function scDownload() {
@@ -3590,7 +3814,7 @@ async function scDownload() {
         scDraw(cv.getContext("2d"), scLayout(i, pages), F.px);
         images.push(new Uint8Array(await (await scBlob(cv, "image/jpeg", 0.92)).arrayBuffer()));
       }
-      const bytes = buildPdf(images, W, H, F.pdf[0], F.pdf[1], "Beijing Jake Scribe · " + fullTitle(scMod()), []);
+      const bytes = buildPdf(images, W, H, F.pdf[0], F.pdf[1], "Beijing Jake's Scribe Tool · " + fullTitle(scMod()), []);
       saveBlob(new Blob([bytes], { type: "application/pdf" }), name + ".pdf");
       st.textContent = "Done. " + plural(pages.length, "page") + " in your downloads";
     }
@@ -3611,6 +3835,7 @@ function scRadios(box, name, opts, swatches) {
 const scCheck = (name, v) => { const i = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (i) i.checked = true; };
 function scSet(name, v) {
   if (name === "sc-size") { SC.size = +v; SC.chunk = 0; SC.off = []; scPage = 0; scSave(); scFillChunks(); scFillWords(); }
+  else if (name === "sc-order") { SC.order = v; SC.chunk = 0; SC.off = []; scPage = 0; scSave(); scFillChunks(); scFillWords(); }
   else if (name === "sc-tpl") { SC.tpl = v; scSwatches(); }
   else if (name === "sc-space") SC.space = v;
   else if (name === "sc-ink") SC.ink = v;
@@ -3625,8 +3850,9 @@ function scFmtNote() {
 }
 function scFillModules() {
   const sel = $("sc-mod"), groups = new Map(); sel.textContent = "";
+  if (MODULES.some(m => m.mine)) groups.set("My lists", []);
   MODULES.forEach(m => {
-    const root = m.group ? groupById(m.group.split("/")[0]) : null, key = root ? root.title : "More lists";
+    const root = m.group ? groupById(m.group.split("/")[0]) : null, key = m.mine ? "My lists" : root ? root.title : "More lists";
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(m);
   });
@@ -3638,13 +3864,15 @@ function scFillModules() {
   sel.value = scMod().id;
 }
 function scFillChunks() {
-  const m = scMod(), parts = chunksOf(m, SC.size), map = wmap(m), sel = $("sc-chunk"); sel.textContent = "";
+  const m = scMod(), parts = scChunks(m), map = wmap(m), sel = $("sc-chunk"); sel.textContent = "";
   parts.forEach((p, i) => {
     const a = map.get(p[0]), b = map.get(p[p.length - 1]);
-    const o = el("option", "", chunkName(i, SC.size, p.length) + "  ·  " + (a ? a[1] : "") + (p.length > 1 && b ? " → " + b[1] : "")); o.value = String(i); sel.appendChild(o);
+    const label = SC.order === "random" ? "Chunk " + (i + 1) + " of " + parts.length + "  ·  " + p.slice(0, 3).map(k => (map.get(k) || [])[1]).join(", ") + (p.length > 3 ? "…" : "")
+      : chunkName(i, SC.size, p.length) + "  ·  " + (a ? a[1] : "") + (p.length > 1 && b ? " → " + b[1] : "");
+    const o = el("option", "", label); o.value = String(i); sel.appendChild(o);
   });
   scPart(); sel.value = String(SC.chunk);
-  scCheck("sc-size", String(SC.size));
+  scCheck("sc-size", String(SC.size)); scCheck("sc-order", SC.order);
 }
 function scFillWords() {
   const m = scMod(), map = wmap(m), box = $("sc-words"), off = new Set(SC.off); box.textContent = "";
@@ -3680,6 +3908,7 @@ function scRange(id, key, fmt) {
 function scBuild() {
   scBuilt = true;
   scRadios($("sc-size"), "sc-size", SC_SIZES.map(n => [String(n), n + " words"]));
+  scRadios($("sc-order"), "sc-order", [["alpha", "Alphabetical"], ["random", "Random"]]);
   scRadios($("sc-space"), "sc-space", [["tight", "Tight"], ["airy", "Airy"], ["room", "Room to annotate"]]);
   scRadios($("sc-ink"), "sc-ink", [["own", "The setting's own"], ["ink", "Ink"], ["graphite", "Graphite"], ["vermilion", "Vermilion"], ["cobalt", "Cobalt"]], true);
   scRadios($("sc-fmt"), "sc-fmt", [["a4", "A4 sheet"], ["a3", "A3 poster"], ["phone", "Phone background"]]);
@@ -3716,13 +3945,355 @@ function showScribe(param) {
   leaveForList();
   const m = param ? modById(param) : null;
   if (m && m.id !== SC.mod) { SC.mod = m.id; SC.chunk = 0; SC.off = []; scPage = 0; }
-  document.title = "Scribe · Word Driller · Beijing Jake";
+  document.title = "Beijing Jake's Scribe Tool";
   show("scr-scribe");
   scLoadCss();
   if (!scBuilt) scBuild();
   scSyncAll();
   if (fresh) window.scrollTo(0, 0);
 }
+/* ================= My lists: your own modules =================
+   A list is a name, an optional line about it, and words as [simplified, pinyin, English, traditional].
+   Lists live on this device (bj-my-lists) and, when you're signed in, in your account (word_lists).
+   Each one becomes a module, so the Word Driller and the Scribe treat it like any other list.
+   Deleted lists leave a small marker for 90 days, so another device doesn't bring them back. */
+const LS_KEY = "bj-my-lists", LS_MAX_WORDS = 500, LS_MAX_LISTS = 60;
+const LS_SHARE_KEY = "d6d3d8b0-dfff-477b-abdd-59b58eaf6c07";   // Web3Forms, the same public key as the contact form
+let LS = readJSON(LS_KEY, { v: 1, lists: [] });
+if (!LS || !Array.isArray(LS.lists)) LS = { v: 1, lists: [] };
+let lsWhere = "device", lsDraft = null, lsEditId = null, lsShareId = null;
+const BUILTIN_WORDS = new Set(MODULES.flatMap(m => m.words.map(w => w[0])));
+let MINE_ONLY = new Set();   /* words only your lists have: no recordings, so the device voice reads them */
+const lsAlive = () => LS.lists.filter(l => l && !l.deleted);
+const lsById = (id) => lsAlive().find(l => l.id === id) || null;
+function lsSaveLocal() { writeJSON(LS_KEY, LS); }
+
+/* Each list as a module */
+function lsModules() {
+  for (let i = MODULES.length - 1; i >= 0; i--) if (MODULES[i].mine) { alphaCache.delete(MODULES[i].id); MODULES.splice(i, 1); }
+  const only = new Set();
+  lsAlive().forEach(l => {
+    const words = (l.words || []).filter(w => Array.isArray(w) && w[0] && w[1] && w[2]).map(w => normWord([String(w[0]), String(w[1]), String(w[2]), String(w[3] || "")]));
+    if (!words.length) return;
+    words.forEach(w => { if (!BUILTIN_WORDS.has(w[0])) only.add(w[0]); });
+    MODULES.push({ id: l.id, title: l.title, blurb: l.blurb || "", tag: "My list", mine: true, words, cite: {}, extra: {} });
+  });
+  MINE_ONLY = only;
+}
+function mineOnly(text) { return MINE_ONLY.has(text); }
+
+/* ---------- reading what people paste ---------- */
+const HAN = "㐀-䶿一-鿿豈-﫿";
+const reHanStart = new RegExp("^([" + HAN + "][" + HAN + "·…/／]*)");
+const reOnlyHan = new RegExp("^[" + HAN + "]+([\\s,，、;；/]+[" + HAN + "]+)*$");
+const TONE = { a: "āáǎà", e: "ēéěè", i: "īíǐì", o: "ōóǒò", u: "ūúǔù", "ü": "ǖǘǚǜ" };
+function numToMark(syl) {   /* nei4 → nèi, lv3 → lǚ */
+  const m = syl.match(/^([a-zA-ZüÜv:]+)([1-5])$/); if (!m) return syl;
+  let s = m[1].replace(/u:|v/g, "ü").replace(/U:|V/g, "Ü"); const t = +m[2];
+  if (t === 5) return s;
+  const low = s.toLowerCase();
+  let i = low.indexOf("a"); if (i < 0) i = low.indexOf("e"); if (i < 0 && low.includes("ou")) i = low.indexOf("o");
+  if (i < 0) { for (let k = low.length - 1; k >= 0; k--) if ("iouü".includes(low[k])) { i = k; break; } }
+  if (i < 0) return s;
+  const mk = TONE[low[i]][t - 1];
+  return s.slice(0, i) + (s[i] === s[i].toUpperCase() && s[i] !== s[i].toLowerCase() ? mk.toUpperCase() : mk) + s.slice(i + 1);
+}
+const looksPinyin = (t) => /^[a-zA-Züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ'’:\s-]*[a-zA-Züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ1-5]$/.test(t) && (/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(t) || /[a-z]+[1-5]/i.test(t));
+function tidyPinyin(p) {
+  p = String(p || "").trim();
+  if (/[a-z][1-5]/i.test(p)) return p.split(/\s+/).map(numToMark).join("");   // numbered syllables join up, as in the HSK lists
+  return p;
+}
+function lsParse(text) {
+  const out = [], seen = new Set(); let skipped = 0, dupes = 0;
+  const add = (zh, py, en) => { if (seen.has(zh)) { dupes++; return; } seen.add(zh); out.push({ zh, py: tidyPinyin(py), en: (en || "").trim() }); };
+  String(text || "").replace(/\r/g, "").split("\n").forEach(raw => {
+    let line = raw.replace(/^﻿/, "").trim().replace(/^\d+\s*[.)、:]\s*/, "");
+    if (!line) return;
+    if (reOnlyHan.test(line)) { line.split(/[\s,，、;；/]+/).filter(Boolean).forEach(z => add(z, "", "")); return; }
+    let f = null;
+    if (line.includes("\t")) f = line.split("\t").map(x => x.trim());
+    else if (/[,，]/.test(line)) { f = line.split(/\s*[,，]\s*/); if (f.length > 3) f = [f[0], f[1], f.slice(2).join(", ")]; }
+    if (f && reHanStart.test(f[0])) {
+      const zh = f[0].match(reHanStart)[1];
+      if (f.length >= 3) add(zh, f[1], f.slice(2).filter(Boolean).join("; "));
+      else if (f.length === 2) { if (looksPinyin(f[1])) add(zh, f[1], ""); else add(zh, "", f[1]); }
+      else add(zh, "", "");
+      return;
+    }
+    const m = line.match(reHanStart);
+    if (!m) { skipped++; return; }
+    let rest = line.slice(m[1].length).replace(/^[\s:=|–—-]+/, "");
+    const toks = rest.split(/\s+/); let py = [];
+    while (toks.length && looksPinyin(toks[0])) py.push(toks.shift());
+    add(m[1], py.join(" "), toks.join(" ").replace(/^[\s:=|–—-]+/, ""));
+  });
+  return { words: out, skipped, dupes };
+}
+
+/* ---------- the dictionary: 64 small files, loaded only for the characters you use ---------- */
+const lsShards = new Map();
+function lsShard(ch) {
+  const n = ch.codePointAt(0) % 64;
+  if (!lsShards.has(n)) lsShards.set(n, fetch("dict/" + String(n).padStart(2, "0") + ".json").then(r => r.ok ? r.json() : { s: {}, t: {} }).catch(() => ({ s: {}, t: {} })));
+  return lsShards.get(n);
+}
+async function lsLook(zh) {   /* → { simp, trad, readings: [[pinyin, english]] } */
+  const sh = await lsShard(zh);
+  let simp = zh, trad = "";
+  if (!sh.s[zh] && sh.t[zh]) { simp = sh.t[zh]; trad = zh; }
+  const sh2 = simp === zh ? sh : await lsShard(simp);
+  const raw = sh2.s[simp];
+  return { simp, trad, readings: raw ? raw.split("||").map(r => r.split("|")) : [] };
+}
+async function lsFill(words) {
+  for (const w of words) {
+    w.src = ""; w.options = null;
+    const got = await lsLook(w.zh);
+    if (got.trad) { w.trad = got.trad; w.zh = got.simp; }
+    if (got.readings.length) {
+      if (got.readings.length > 1 && !w.py) w.options = got.readings;
+      if (!w.py) { w.py = got.readings[0][0]; w.src = "dict"; }
+      if (!w.en) { const r = got.readings.find(x => x[0].toLowerCase() === w.py.toLowerCase()) || got.readings[0]; w.en = r[1]; w.src = "dict"; }
+    } else if (!w.py && [...w.zh].length > 1) {   /* not in the dictionary: build the pinyin from each character, to check */
+      const parts = [];
+      for (const ch of w.zh) { const g = await lsLook(ch); parts.push(g.readings.length ? g.readings[0][0] : "?"); }
+      if (!parts.includes("?")) { w.py = parts.join(""); w.src = "guess"; }
+    }
+  }
+  const seen = new Set();
+  return words.filter(w => { if (seen.has(w.zh)) return false; seen.add(w.zh); return true; });
+}
+
+/* ---------- account sync ---------- */
+function lsMerge(remote, uid) {
+  const now = Date.now(), byId = new Map();
+  LS.lists.filter(l => l && (!l.acct || l.acct === uid)).forEach(l => byId.set(l.id, l));   /* lists from a different account leave this device */
+  (remote || []).forEach(r => { if (!r || !r.id) return; const l = byId.get(r.id); if (!l || (r.updated || 0) > (l.updated || 0)) byId.set(r.id, r); });
+  LS.lists = [...byId.values()].filter(l => !l.deleted || now - (l.updated || 0) < 90 * 86400000).map(l => Object.assign(l, { acct: uid }));
+}
+let lsSyncing = null;
+async function lsSync() {
+  if (!window.BJSync || !BJSync.pullLists || !BJSync.hasSession()) { lsWhere = "device"; lsRefresh(); return; }
+  if (lsSyncing) return lsSyncing;
+  lsSyncing = (async () => {
+    try {
+      const r = await BJSync.pullLists();
+      if (!r) { lsWhere = "device"; return; }
+      const before = JSON.stringify(LS.lists);
+      lsMerge(r.lists, r.uid);
+      lsSaveLocal();
+      if (JSON.stringify(r.lists) !== JSON.stringify(LS.lists)) await BJSync.pushLists(LS.lists);
+      lsWhere = "account";
+      if (before !== JSON.stringify(LS.lists)) lsModules();
+    } catch (e) { lsWhere = "offline"; }
+    finally { lsSyncing = null; lsRefresh(); }
+  })();
+  return lsSyncing;
+}
+function lsRefresh() {
+  if (!$("scr-lists").hidden && !$("ls-home").hidden) lsRenderHome();
+  if (!$("scr-modules").hidden) renderMineBox();
+}
+function lsStore(list) {
+  const i = LS.lists.findIndex(l => l.id === list.id);
+  if (i >= 0) LS.lists[i] = list; else LS.lists.unshift(list);
+  lsSaveLocal(); lsModules(); lsSync();
+}
+
+/* ---------- screens ---------- */
+const lsStatus = (l) => l.shared && l.shared.status === "live" ? ["Shared with the community", "live"] : l.shared ? ["Sent for review", "sent"] : ["Private", ""];
+function lsWhereText() {
+  return lsWhere === "account" ? "Saved to your account, on every device you sign in on"
+    : lsWhere === "offline" ? "Saved on this device. We'll save them to your account when you're back online"
+    : BJSync && BJSync.hasSession && BJSync.hasSession() ? "Saved on this device"
+    : "Saved on this device. Log in to keep your lists on all your devices";
+}
+function lsCard(l) {
+  const c = el("div", "ls-card"), [st, cls] = lsStatus(l);
+  c.append(el("h3", "", l.title));
+  const meta = el("div", "meta"); meta.append(el("span", "", plural(l.words.length, "word")), el("span", "ls-chip" + (cls ? " " + cls : ""), st));
+  c.append(meta);
+  if (l.blurb) c.append(el("p", "hint", l.blurb));
+  const pv = el("p", "ls-preview", l.words.slice(0, 12).map(w => w[0]).join("  ")); pv.lang = "zh-CN"; c.append(pv);
+  const acts = el("div", "acts");
+  const a1 = el("a", "btn", "Practise"); a1.href = href(l.id);
+  const a2 = el("a", "btn ghost", "Scribe"); a2.href = "#scribe/" + href(l.id).slice(1);
+  const a3 = el("a", "btn ghost", "Edit"); a3.href = "#lists/edit/" + encodeURIComponent(l.id);
+  const a4 = el("button", "btn ghost", l.shared ? "Shared ✓" : "Share"); a4.type = "button";
+  if (l.shared) a4.disabled = true; else a4.addEventListener("click", () => lsOpenShare(l.id));
+  acts.append(a1, a2, a3, a4); c.append(acts);
+  return c;
+}
+function lsRenderHome() {
+  const box = $("ls-cards"); box.textContent = "";
+  const ls = lsAlive();
+  if (!ls.length) box.append(el("p", "hint", "No lists yet. Make your first one: paste a few words and we'll do the rest"));
+  ls.forEach(l => box.append(lsCard(l)));
+  $("ls-where").textContent = lsWhereText();
+  $("ls-new").disabled = ls.length >= LS_MAX_LISTS;
+}
+function renderMineBox() {
+  const box = $("mine-box"); box.textContent = "";
+  const ls = lsAlive();
+  const head = el("div", "mine-head"); head.append(el("h2", "sec-h", "My lists"));
+  if (ls.length) { const a = el("a", "", "Manage →"); a.href = "#lists"; head.append(a); }
+  box.append(head);
+  ls.forEach(l => { const m = modById(l.id); if (m) box.append(moduleCard(m, true)); });
+  const mk = el("a", "mine-make"); mk.href = "#lists/new";
+  const plus = el("span", "plus", "＋"); plus.setAttribute("aria-hidden", "true");
+  mk.append(plus, el("b", "", ls.length ? "Upload more of my own vocab" : "Upload my own vocab"), el("span", "", "Upload or paste any words. Practise them here, write them in the Scribe, keep them private or share them"));
+  box.append(mk);
+}
+function showLists(sub) {
+  leaveForList();
+  show("scr-lists");
+  const parts = (sub || "").split("/");
+  $("ls-home").hidden = !!parts[0]; $("ls-edit").hidden = !parts[0];
+  if (!parts[0]) { document.title = "My lists · Beijing Jake's Word Driller"; $("ls-back").href = "#modules"; $("ls-back").textContent = "← Modules"; lsRenderHome(); lsSync(); }
+  else { $("ls-back").href = "#lists"; $("ls-back").textContent = "← My lists"; lsOpenEditor(parts[0] === "edit" ? parts.slice(1).join("/") : null); }
+  window.scrollTo(0, 0);
+}
+function lsOpenEditor(id) {
+  const l = id ? lsById(id) : null;
+  lsEditId = l ? l.id : null;
+  document.title = (l ? "Edit " + l.title : "Upload your own vocab") + " · Beijing Jake's Word Driller";
+  $("le-eyebrow").textContent = l ? "Edit list" : "New list";
+  $("le-h").textContent = l ? l.title : "Upload your own vocab";
+  $("le-title").value = l ? l.title : ""; $("le-blurb").value = l ? (l.blurb || "") : "";
+  $("le-text").value = l ? l.words.map(w => w[0] + "\t" + w[1] + "\t" + w[2]).join("\n") : "";
+  $("le-msg").textContent = ""; $("le-save-msg").textContent = "";
+  $("le-done").hidden = true; $("le-delete").hidden = !l;
+  lsDraft = l ? l.words.map(w => ({ zh: w[0], py: w[1], en: w[2], trad: w[3] || "", src: "" })) : null;
+  $("le-review").hidden = !lsDraft;
+  if (lsDraft) lsRenderRows();
+}
+function lsRenderRows() {
+  const body = $("le-rows"); body.textContent = "";
+  lsDraft.forEach((w, i) => {
+    const tr = el("tr"); if (!w.py || !w.en) tr.className = "need";
+    const td0 = el("td", "hz", w.zh); td0.lang = "zh-CN";
+    const td1 = el("td"), td2 = el("td"), td3 = el("td");
+    let pyIn;
+    if (w.options) {
+      pyIn = el("select"); pyIn.setAttribute("aria-label", "Pinyin for " + w.zh);
+      w.options.forEach(([p, e]) => { const o = el("option", "", p + " · " + e); o.value = p; pyIn.appendChild(o); });
+      pyIn.value = w.py;
+      pyIn.addEventListener("change", () => { const r = w.options.find(x => x[0] === pyIn.value); w.py = pyIn.value; if (r && w.src === "dict") { w.en = r[1]; enIn.value = r[1]; } });
+    } else {
+      pyIn = el("input"); pyIn.value = w.py; pyIn.placeholder = "pinyin"; pyIn.setAttribute("aria-label", "Pinyin for " + w.zh);
+      pyIn.addEventListener("input", () => { w.py = pyIn.value.trim(); tr.className = !w.py || !w.en ? "need" : ""; });
+      pyIn.addEventListener("change", () => { w.py = tidyPinyin(pyIn.value); pyIn.value = w.py; });
+    }
+    const enIn = el("input"); enIn.value = w.en; enIn.placeholder = "English"; enIn.setAttribute("aria-label", "English for " + w.zh);
+    enIn.addEventListener("input", () => { w.en = enIn.value.trim(); tr.className = !w.py || !w.en ? "need" : ""; });
+    td1.append(pyIn); td2.append(enIn);
+    if (w.src === "dict") td1.append(el("span", "src", w.options ? "More than one reading: pick one" : "From the dictionary"));
+    if (w.src === "guess") td1.append(el("span", "src warn", "Pieced together from each character: check it"));
+    if (!w.py && !w.en) td2.append(el("span", "src warn", "Not in the dictionary: add the pinyin and English"));
+    const x = el("button", "ls-x", "×"); x.type = "button"; x.setAttribute("aria-label", "Remove " + w.zh);
+    x.addEventListener("click", () => { lsDraft.splice(i, 1); lsRenderRows(); });
+    td3.append(x);
+    tr.append(td0, td1, td2, td3); body.appendChild(tr);
+  });
+  const need = lsDraft.filter(w => !w.py || !w.en).length;
+  $("le-count").textContent = plural(lsDraft.length, "word");
+  $("le-flags").textContent = need ? plural(need, "word") + " still need pinyin or English" : "All words ready";
+}
+async function lsCheck() {
+  const msg = $("le-msg"); msg.className = "hint ls-msg";
+  const p = lsParse($("le-text").value);
+  if (!p.words.length) { msg.textContent = "No Chinese characters found. Put one word per line, starting with the characters"; msg.classList.add("bad"); return; }
+  if (p.words.length > LS_MAX_WORDS) { msg.textContent = "That's " + p.words.length + " words. A list can hold up to " + LS_MAX_WORDS + ": split it into two"; msg.classList.add("bad"); return; }
+  msg.textContent = "Looking up " + plural(p.words.length, "word") + "…";
+  $("le-check").disabled = true;
+  try { lsDraft = await lsFill(p.words); }
+  finally { $("le-check").disabled = false; }
+  const notes = [plural(lsDraft.length, "word") + " found"];
+  if (p.dupes) notes.push(plural(p.dupes, "repeat") + " left out");
+  if (p.skipped) notes.push(plural(p.skipped, "line") + " without characters skipped");
+  msg.textContent = notes.join(" · ");
+  $("le-review").hidden = false; $("le-done").hidden = true;
+  lsRenderRows();
+  $("le-review").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function lsSave() {
+  const msg = $("le-save-msg"); msg.className = "hint ls-msg bad";
+  const title = $("le-title").value.trim().replace(/\s+/g, " ");
+  if (!title) { msg.textContent = "Give your list a name"; $("le-title").focus(); return; }
+  if (!lsDraft || !lsDraft.length) { msg.textContent = "Add some words first"; return; }
+  const need = lsDraft.filter(w => !w.py || !w.en);
+  if (need.length) { msg.textContent = "Add the pinyin and English for " + need.slice(0, 5).map(w => w.zh).join(", ") + (need.length > 5 ? " and " + (need.length - 5) + " more" : ""); return; }
+  if (!lsEditId && lsAlive().length >= LS_MAX_LISTS) { msg.textContent = "You've reached " + LS_MAX_LISTS + " lists. Delete one to make room"; return; }
+  const old = lsEditId ? lsById(lsEditId) : null, now = Date.now();
+  const list = { id: old ? old.id : "my-" + now.toString(36) + Math.random().toString(36).slice(2, 6), title, blurb: $("le-blurb").value.trim(),
+    words: lsDraft.map(w => [w.zh, w.py.trim(), w.en.trim(), w.trad || ""]), created: old ? old.created : now, updated: now, shared: old ? old.shared || null : null };
+  if (old && old.acct) list.acct = old.acct;
+  lsStore(list);
+  lsEditId = list.id;
+  msg.textContent = "";
+  $("le-review").hidden = true; $("le-done").hidden = false; $("le-delete").hidden = false;
+  $("le-h").textContent = list.title; $("le-eyebrow").textContent = "Edit list";
+  $("le-done-note").textContent = plural(list.words.length, "word") + ". It's in the Word Driller and the Scribe now, under My lists. " + lsWhereText();
+  $("le-go-drill").href = href(list.id);
+  $("le-go-scribe").href = "#scribe/" + href(list.id).slice(1);
+  $("le-go-share").hidden = !!list.shared;
+  if (location.hash !== "#lists/edit/" + encodeURIComponent(list.id)) history.replaceState(null, "", "#lists/edit/" + encodeURIComponent(list.id));
+}
+function lsDelete() {
+  const l = lsEditId && lsById(lsEditId); if (!l) return;
+  if (!window.confirm("Delete “" + l.title + "”? Your progress on it stays, but the list goes from every device")) return;
+  Object.assign(l, { deleted: true, updated: Date.now(), words: [], title: "", blurb: "" });
+  lsSaveLocal(); lsModules(); lsSync();
+  location.hash = "#lists";
+}
+function lsOpenShare(id) {
+  const l = lsById(id); if (!l) return;
+  lsShareId = id;
+  $("sh-title").textContent = "“" + l.title + "” (" + plural(l.words.length, "word") + ")";
+  $("sh-msg").textContent = ""; $("sh-ok").checked = false; $("sh-send").disabled = false;
+  try { const u = BJSync && BJSync.storedUser && BJSync.storedUser(); if (u && u.email && !$("sh-email").value) $("sh-email").value = u.email; } catch (e) {}
+  openDlg($("dlg-share"));
+}
+async function lsSendShare() {
+  const l = lsById(lsShareId), msg = $("sh-msg"); if (!l) return;
+  msg.className = "hint ls-msg bad";
+  if (!$("sh-ok").checked) { msg.textContent = "Please tick the box to say it's yours to share"; return; }
+  const email = $("sh-email").value.trim();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "That email doesn't look right"; return; }
+  $("sh-send").disabled = true; msg.className = "hint ls-msg"; msg.textContent = "Sending…";
+  const tsv = l.words.map(w => w[0] + "\t" + w[1] + "\t" + w[2]).join("\n");
+  const body = { access_key: LS_SHARE_KEY, subject: "Community list for review: " + l.title, from_name: "Beijing Jake's Word Driller",
+    "List": l.title, "About": l.blurb || "", "Kind": $("sh-kind").value, "Credit as": $("sh-name").value.trim() || "(no credit given)",
+    "Note": $("sh-note").value.trim(), "Words": plural(l.words.length, "word"), "The list (characters, pinyin, English)": tsv,
+    "To publish": "Paste this email into the Tech chat and ask for it to be added as a community module", "List id": l.id };
+  if (email) { body.email = email; body["Reply to"] = email; }
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.success === false) throw new Error("send");
+    l.shared = { status: "sent", at: Date.now() }; l.updated = Date.now();
+    lsStore(l);
+    msg.textContent = "Sent. Thank you\u00a0! Jake reviews every list by hand" + (email ? " and will email you" : "");
+    setTimeout(() => { closeDlg($("dlg-share")); lsRefresh(); $("le-go-share").hidden = true; }, 1600);
+  } catch (e) { msg.className = "hint ls-msg bad"; msg.textContent = "Couldn't send just now. Check your connection and try again"; $("sh-send").disabled = false; }
+}
+$("ls-new").addEventListener("click", () => { location.hash = "#lists/new"; });
+$("le-check").addEventListener("click", lsCheck);
+$("le-save").addEventListener("click", lsSave);
+$("le-cancel").addEventListener("click", () => { location.hash = "#lists"; });
+$("le-delete").addEventListener("click", lsDelete);
+$("le-go-share").addEventListener("click", () => { if (lsEditId) lsOpenShare(lsEditId); });
+$("sh-send").addEventListener("click", lsSendShare);
+$("le-file").addEventListener("change", () => {
+  const f = $("le-file").files && $("le-file").files[0]; if (!f) return;
+  if (f.size > 400000) { $("le-msg").textContent = "That file's too big. Lists hold up to 500 words"; return; }
+  const rd = new FileReader();
+  rd.onload = () => { $("le-text").value = String(rd.result || ""); if (!$("le-title").value) $("le-title").value = f.name.replace(/\.[^.]+$/, "").slice(0, 60); lsCheck(); };
+  rd.readAsText(f); $("le-file").value = "";
+});
+lsModules();
+setTimeout(lsSync, 1200);
 try { if (window.BJSync) window.BJSync.start(); } catch (e) {}
 route();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("../sw.js").catch(() => {});

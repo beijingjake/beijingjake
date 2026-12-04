@@ -18,6 +18,13 @@
 */
 window.BJ_GROUPS = [
   {
+    "id": "community",
+    "order": 90,
+    "soon": true,
+    "title": "Community lists",
+    "blurb": "Lists made by learners and reviewed by Beijing Jake: regional slang, vocab from films, words for a feeling. Make your own under My lists and press Share"
+  },
+  {
     "id": "gcse",
     "order": 1,
     "title": "GCSE",

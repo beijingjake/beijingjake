@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Word Driller progress | Beijing Jake</title>
+<title>Your progress · Beijing Jake's Word Driller</title>
 <link rel="canonical" href="https://beijingjake.uk/progress">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1B3A5C">
@@ -92,6 +92,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
 <main class="wrap">
   <div class="fret" aria-hidden="true"></div>
 
+  <a class="bj-badge" href="./" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
   <nav class="zone-nav" aria-label="Site">
     <a class="home" href="./">Home</a>
     <a href="drill/">Word Driller</a>
@@ -102,7 +103,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
   </nav>
 
   <header class="zone-head">
-    <h1 id="p-title">Word Driller progress</h1>
+    <h1 id="p-title">Beijing Jake's Word Driller: your progress</h1>
     <p class="lede" id="p-lede">Your modules, your attempts and the words that trip you up</p>
   </header>
 
@@ -120,7 +121,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
     </div>
     <div id="cert">
       <div class="c-mark" lang="zh-CN">京</div>
-      <div class="c-eyebrow">Beijing Jake · Word Driller</div>
+      <div class="c-eyebrow">Beijing Jake's Word Driller</div>
       <p class="c-title">Every which way</p>
       <p class="c-body">This certifies that</p>
       <div class="c-name" id="cert-name-out">&nbsp;</div>
@@ -164,9 +165,9 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
     const m = id && MODS.find(x => x.id === id);
     const body = $("p-body"); body.textContent = "";
     if (m) return renderModule(body, m, progress[m.id] || {}, cleared[m.id] || []);
-    $("p-title").textContent = "Word Driller progress";
+    $("p-title").textContent = "Beijing Jake's Word Driller: your progress";
     $("p-lede").textContent = "Your modules, your attempts and the words that trip you up";
-    document.title = "Word Driller progress | Beijing Jake";
+    document.title = "Your progress · Beijing Jake's Word Driller";
 
     const used = MODS.filter(x => { const s = progress[x.id]; return (s && (s.stage && s.stage !== "fresh" || s.best || (s.log && s.log.length))) || (cleared[x.id] || []).length; });
     const done = used.filter(x => { const s = progress[x.id] || {}; return s.stage === "done" || s.best; });
@@ -188,7 +189,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
       c.append(el("p", "", "No Word Driller progress on this device yet"),
         el("p", "", "Start a module and your attempts will show up here. Signed in on another device? Log in here and your progress comes with you"));
       const row = el("div", "row"); row.style.display = "flex"; row.style.gap = "10px"; row.style.flexWrap = "wrap";
-      const a1 = el("a", "btn", "Open the Word Driller"); a1.href = "drill/";
+      const a1 = el("a", "btn", "Open Beijing Jake's Word Driller"); a1.href = "drill/";
       const a2 = el("a", "btn ghost", "Log in / Sign up"); a2.href = "account"; a2.style.background = "transparent"; a2.style.color = "var(--brand)"; a2.style.border = "1px solid var(--brand)";
       row.append(a1, a2); c.appendChild(row); body.appendChild(c);
       return;
@@ -272,7 +273,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
 
   function renderModule(body, m, s, cl) {
     $("p-title").textContent = title(m);
-    document.title = title(m) + " · Word Driller progress | Beijing Jake";
+    document.title = title(m) + " · Your progress · Beijing Jake's Word Driller";
     const map = wordMap(m), have = new Set(m.words.map(w => w[0]));
     const nCleared = cl.filter(k => have.has(k)).length;
     const status = s.stage === "done" || s.best ? "Completed" + (s.best ? " in " + triesText(s.best.takes) : "") : "In progress";
@@ -280,7 +281,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
 
     const top = el("div", ""); top.style.display = "flex"; top.style.justifyContent = "space-between"; top.style.flexWrap = "wrap"; top.style.gap = "10px";
     const back = el("a", "back", "← All modules"); back.href = "#";
-    const open = el("a", "back", "Open in the Word Driller →"); open.href = "drill/#" + m.id.split("/").map(encodeURIComponent).join("/");
+    const open = el("a", "back", "Open in Beijing Jake's Word Driller →"); open.href = "drill/#" + m.id.split("/").map(encodeURIComponent).join("/");
     top.append(back, open); body.appendChild(top);
 
     const whole = waysOf(wholeAttempts(s));
