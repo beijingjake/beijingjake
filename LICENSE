@@ -1,18 +1,26 @@
 Copyright © 2026 Beijing Jake. All rights reserved.
 
-This website and the Beijing Jake Word Driller, including their code, design,
-text, images, audio and the way the word lists are selected, arranged and
-presented, belong to Beijing Jake.
+This website, Beijing Jake's Word Driller and Beijing Jake's Scribe Tool,
+including their code, design, text, images, audio and the way the word lists
+are selected, arranged and presented, belong to Beijing Jake.
 
-You are welcome to visit the site and use the Word Driller for your own study.
-You may not copy, reuse, change, republish or sell any part of it, in whole or
-in part, without written permission.
+You are welcome to visit the site and use the tools for your own study.
+You may not copy, reuse, change, republish or sell any part of them, in whole
+or in part, without written permission.
 
-Material from other people stays theirs. This includes the official HSK word
-lists, the AQA GCSE vocabulary and any credited sources. It is used with credit
-and is not covered by this notice.
+Material from other people stays theirs and is not covered by this notice.
+This includes the official HSK word lists, the AQA GCSE vocabulary and any
+credited sources, which are used with credit, and these files:
 
-drill/meanings.json is derived from CC-CEDICT (MDBG, CC BY-SA 4.0) and Open
-English WordNet (CC BY 4.0), and is shared under CC BY-SA 4.0.
+- drill/dict/ is derived from CC-CEDICT (MDBG, CC BY-SA 4.0) and is shared
+  under CC BY-SA 4.0.
+- drill/meanings.json is derived from CC-CEDICT and Open English WordNet
+  (CC BY 4.0), and is shared under CC BY-SA 4.0.
+- drill/pos.json was made with the help of Princeton WordNet 3.0
+  (WordNet licence, Princeton University).
+- supabase.js is the Supabase client library, under the MIT licence printed
+  at the top of that file.
+- drill/vendor/pdfjs/ is pdf.js by Mozilla, under the Apache License 2.0
+  in that folder.
 
 For permission, write to nihao@beijingjake.uk

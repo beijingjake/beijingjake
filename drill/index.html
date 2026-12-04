@@ -288,6 +288,21 @@ label.vol.off { opacity: .5; }
 .opt.right .key { background: var(--good); color: var(--surface); }
 .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
 .opt.wrong .key { background: var(--bad); color: var(--surface); }
+.opts.mc { margin-top: 2px; }
+.opts.mc .opt { min-height: 58px; }
+.opts.mc .opt .mc-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.opts.mc .opt .mc-zh { font-size: 26px; font-weight: 500; line-height: 1.15; }
+.opts.mc .opt .mc-py { font-size: 13px; font-weight: 500; color: var(--muted); }
+.opts.mc .opt .mc-en { font-size: 15.5px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+.opts.mc .opt.out { opacity: .32; text-decoration: line-through; }
+.opts.mc .opt.out .key { background: var(--line); color: var(--muted); }
+.mc-foot { margin-top: 6px; }
+small.rec { font-size: 11px; font-weight: 600; letter-spacing: .02em; opacity: .75; }
+.setup .seg small.rec, #dlg-settings .seg small.rec { display: block; margin-top: 1px; }
+.seg:has(small.rec) { align-items: center; }
+.seg label:has(small.rec) { border-radius: 18px; line-height: 1.2; }
+label.check { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-top: 10px; cursor: pointer; }
+label.check input { width: 17px; height: 17px; accent-color: var(--cobalt); margin: 0; }
 .pyline { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center; }
 .pyline .py { font-size: 26px; font-weight: 700; color: var(--cobalt); }
 .tag { font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
@@ -356,6 +371,7 @@ dialog::backdrop { background: rgba(10, 18, 35, .55); }
 fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 legend { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0; margin-bottom: 8px; }
 .danger-zone { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.danger-zone.top { border-top: 0; padding-top: 0; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
 .faq { display: flex; flex-direction: column; gap: 4px; }
 .faq ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
 footer { font-size: 14px; color: var(--muted); }
@@ -544,7 +560,7 @@ body.scribing footer { color: #6d685f; }
 a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color: #fff; outline: none; }
 .sc-upload.soon { cursor: default; opacity: .75; }
 .sc-upload em { font-style: normal; padding: 4px 8px; border: 1px solid currentColor; font-size: 10px; letter-spacing: .16em; }
-/* Upload my own vocab, inside Modules: red, and coming soon */
+/* The old red Coming soon button (used only if LISTS_READY is switched off) */
 .upload-soon { display: inline-flex; align-items: center; gap: 12px; justify-self: start; padding: 13px 18px 13px 20px; border: 0; border-radius: 999px; background: var(--seal); color: #fff; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; box-shadow: 0 10px 20px -14px rgba(184, 50, 42, .9); }
 .upload-soon .plus { font-weight: 400; font-size: 22px; line-height: 1; }
 .upload-soon em { font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .22); }
@@ -559,6 +575,38 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
 .mine-make b { font-size: 18px; }
 .mine-make span { font-size: 14px; color: var(--muted); }
 .ls-new { align-self: flex-start; font-size: 18px; padding: 12px 26px; }
+.upload-btn { display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; padding: 14px 24px 14px 20px; border-radius: 999px; background: var(--seal); color: #fff; font-weight: 800; font-size: 18px; text-decoration: none; box-shadow: 0 10px 22px -14px rgba(200, 55, 45, .9); }
+.upload-btn .plus { font-weight: 400; font-size: 24px; line-height: 1; }
+.upload-btn:hover { filter: brightness(1.06); }
+.upload-btn:focus-visible { outline: 3px solid var(--seal); outline-offset: 3px; }
+.upload-btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+.tile.mine-tile .tile-sub.cta { color: var(--seal); }
+.ls-drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 26px 18px; border: 2px dashed var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; transition: border-color .15s, background .15s; }
+.ls-drop:hover, .ls-drop.over { border-color: var(--seal); background: rgba(200, 55, 45, .06); }
+.ls-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ls-drop:focus-within { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.ls-drop b { font-size: 17px; }
+.ls-drop .hint { max-width: 46ch; }
+.ls-drop-icon { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--seal); color: #fff; font-size: 24px; line-height: 1; }
+.ls-mode { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ls-mode legend { font-weight: 700; font-size: 15px; padding: 0; margin-bottom: 6px; }
+.ls-table .also { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+.ls-table .also b { font-weight: 700; }
+.ls-add1 { display: grid; gap: 6px; }
+@media (max-width: 600px) {   /* each word as a small card: characters on the left, pinyin over English */
+  table.ls-table thead { display: none; }
+  table.ls-table tr { display: grid; grid-template-columns: 76px minmax(0, 1fr) 30px; grid-template-areas: "hz py x" "hz en x"; gap: 6px 10px; padding: 10px 10px; border-bottom: 1px solid var(--line); }
+  table.ls-table tr:last-child { border-bottom: 0; }
+  table.ls-table td { border: 0; padding: 0; }
+  table.ls-table td.hz { grid-area: hz; align-self: center; font-size: 22px; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
+  table.ls-table td.hz.long { font-size: 17px; }
+  table.ls-table td:nth-child(2) { grid-area: py; }
+  table.ls-table td:nth-child(3) { grid-area: en; }
+  table.ls-table td:nth-child(4) { grid-area: x; align-self: center; }
+}
+.ls-add1 label { font-weight: 700; font-size: 14px; }
+.ls-add1 input { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+
 .ls-field { display: grid; gap: 6px; font-weight: 700; font-size: 15px; }
 .ls-field em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 13px; }
 .ls-field input, .ls-field textarea, .ls-field select { font: inherit; font-weight: 400; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
@@ -803,7 +851,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
           <section class="sc-step" aria-labelledby="sc-l4">
             <h2 class="sc-lab" id="sc-l4"><span class="sc-n">04</span>Style</h2>
             <div class="sc-tpls" role="radiogroup" aria-labelledby="sc-l4">
-              <input type="radio" name="sc-tpl" id="sc-tpl-classic" value="classic"><label for="sc-tpl-classic"><span class="sc-spec sc-f-classic"><span lang="zh-CN">字</span><small>zì</small></span><span class="sc-tname">Classic</span><span class="sc-tdesc">Clean type, crop marks and a title block. The Beijing Jake original</span></label>
+              <input type="radio" name="sc-tpl" id="sc-tpl-classic" value="classic"><label for="sc-tpl-classic"><span class="sc-spec sc-f-classic"><span lang="zh-CN">字</span><small>zì</small></span><span class="sc-tname">Classic</span><span class="sc-tdesc">Clean type, crop marks and a title block. The original</span></label>
               <input type="radio" name="sc-tpl" id="sc-tpl-comrade" value="comrade"><label for="sc-tpl-comrade"><span class="sc-spec sc-f-comrade"><span lang="zh-CN">字</span><small>zì</small></span><span class="sc-tname">The Comrade</span><span class="sc-tdesc">Poster lettering, stars and red ink to trace over</span></label>
               <input type="radio" name="sc-tpl" id="sc-tpl-calligraphist" value="calligraphist"><label for="sc-tpl-calligraphist"><span class="sc-spec sc-f-calligraphist"><span lang="zh-CN">字</span><small>zì</small></span><span class="sc-tname">The Calligraphist</span><span class="sc-tdesc">Brush script, one ink stroke and a seal</span></label>
             </div>
@@ -819,6 +867,8 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
             <p class="sc-small">Every word appears at least once at the largest size, so you can see every stroke. Each word gets the same share of the page</p>
             <div class="sc-field"><span class="sc-fl">Spacing</span><div class="sc-seg" id="sc-space" role="radiogroup" aria-label="Spacing"></div></div>
             <div class="sc-field"><span class="sc-fl">Ink</span><div class="sc-seg" id="sc-ink" role="radiogroup" aria-label="Ink colour"></div></div>
+            <div class="sc-field"><span class="sc-fl">Pinyin</span><div class="sc-seg" id="sc-pyu" role="radiogroup" aria-label="Pinyin"></div></div>
+            <p class="sc-small">Under each character is handy for a phone background, where the key is small</p>
           </section>
           <section class="sc-step" aria-labelledby="sc-l6">
             <h2 class="sc-lab" id="sc-l6"><span class="sc-n">06</span>Format</h2>
@@ -862,34 +912,56 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     </div>
     <div id="ls-home" class="stack" style="gap:18px">
       <header>
-        <span class="eyebrow">Beijing Jake's Word Driller · Scribe Tool</span>
-        <h1>My lists</h1>
-        <p class="lede">Make your own modules from any words you like: slang from a regional dialect, vocab from a film, words that sum up a feeling. Practise them in the Word Driller, write them in the Scribe, keep them private or share them with the community</p>
+        <span class="eyebrow">Beijing Jake's Word Driller</span>
+        <h1>My own lists</h1>
+        <p class="lede">Your own words: a song, a film, a chapter of a textbook, slang from a city. Each list works just like HSK 1, and you can write it in the Scribe Tool too</p>
       </header>
-      <button class="btn ls-new" id="ls-new" type="button">＋ Upload my own vocab</button>
+      <a class="upload-btn" id="ls-new" href="#lists/new"><span class="plus" aria-hidden="true">＋</span>Upload my own vocab</a>
+      <p class="hint" id="ls-empty" hidden>Nothing here yet. Upload a word list, paste a song or drop in a PDF, and it becomes a module</p>
+      <div class="tiles big" id="ls-tiles"></div>
       <p class="hint" id="ls-where" role="status"></p>
-      <div class="stack" id="ls-cards" style="gap:12px"></div>
     </div>
     <div id="ls-edit" class="stack" style="gap:18px" hidden>
       <header>
-        <span class="eyebrow" id="le-eyebrow">New list</span>
-        <h1 id="le-h">Upload your own vocab</h1>
+        <span class="eyebrow" id="le-eyebrow">My own lists</span>
+        <h1 id="le-h">Upload my own vocab</h1>
+        <p class="lede" id="le-lede">A word list, a song, an article or a page of a textbook. We find the words and fill in the pinyin and English for you to check</p>
       </header>
-      <div class="card">
+      <div class="card stack" style="gap:14px">
         <label class="ls-field"><span>Name</span><input id="le-title" type="text" maxlength="60" placeholder="Sichuan slang, Words from In the Mood for Love, Feeling homesick…" autocomplete="off"></label>
         <label class="ls-field"><span>What it's about <em>optional</em></span><input id="le-blurb" type="text" maxlength="160" placeholder="A line to remind you, or to tell others" autocomplete="off"></label>
-        <label class="ls-field"><span>Your words</span>
-          <textarea id="le-text" rows="8" spellcheck="false" placeholder="One word per line. Characters alone are fine: we fill in the pinyin and English for you to check.&#10;&#10;绝绝子&#10;打酱油&#10;内卷, nèijuǎn, rat race&#10;&#10;You can also paste straight from Pleco, Excel or Google Sheets"></textarea></label>
-        <div class="row" style="gap:10px">
-          <button class="btn" id="le-check" type="button">Check the words</button>
-          <label class="btn ghost ls-file">Upload a file<input id="le-file" type="file" accept=".txt,.csv,.tsv,text/plain,text/csv"></label>
-        </div>
-        <p class="hint">Text, CSV or TSV files. Up to 500 words. Pinyin and English come from the CC-CEDICT dictionary, so check them: you know your list best</p>
+      </div>
+      <div class="card stack" id="le-add" style="gap:14px">
+        <h2 class="ls-h2" id="le-add-h">Add your words</h2>
+        <label class="ls-drop" id="le-drop">
+          <input id="le-file" type="file" accept=".pdf,.docx,.xlsx,.txt,.csv,.tsv,.md,.rtf,.htm,.html,application/pdf,text/plain,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          <span class="ls-drop-icon" aria-hidden="true">＋</span>
+          <b>Drop a file here, or choose one</b>
+          <span class="hint">PDF, Word, Excel, text or CSV. It's read on your device and never uploaded: we only save the words you keep</span>
+        </label>
+        <label class="ls-field"><span>Or paste</span>
+          <textarea id="le-text" rows="7" spellcheck="false" placeholder="A list, one word per line. Characters alone are fine:&#10;绝绝子&#10;打酱油 dǎjiàngyóu&#10;内卷, nèijuǎn, rat race&#10;&#10;Or running text, like a song or an article, and we'll split it into words"></textarea>
+        </label>
+        <fieldset class="ls-mode">
+          <legend>Read it as</legend>
+          <div class="seg">
+            <input type="radio" name="le-mode" id="le-mode-auto" value="auto" checked><label for="le-mode-auto">Let us decide</label>
+            <input type="radio" name="le-mode" id="le-mode-list" value="list"><label for="le-mode-list">A word list</label>
+            <input type="radio" name="le-mode" id="le-mode-text" value="text"><label for="le-mode-text">Running text, like a song</label>
+          </div>
+        </fieldset>
+        <div class="row" style="gap:10px"><button class="btn" id="le-check" type="button">Find the words</button></div>
         <p class="hint ls-msg" id="le-msg" role="status" aria-live="polite"></p>
       </div>
-      <div class="card" id="le-review" hidden>
-        <div class="row" style="justify-content:space-between"><h2 class="ls-h2" id="le-count"></h2><span class="hint" id="le-flags"></span></div>
+      <div class="card stack" id="le-review" style="gap:12px" hidden>
+        <div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="ls-h2" id="le-count"></h2><span class="hint" id="le-flags"></span></div>
+        <p class="hint" id="le-review-note">Check the pinyin and English: you know your list best. Where we already teach a word, our meaning is accepted too</p>
+        <div class="row" style="gap:8px"><button class="btn ghost small" id="le-drop-hsk1" type="button" hidden></button></div>
         <div class="table-wrap"><table class="ls-table"><thead><tr><th>Chinese</th><th>Pinyin</th><th>English</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="le-rows"></tbody></table></div>
+        <form class="ls-add1" id="le-add1" autocomplete="off">
+          <label for="le-add1-in">Add a word by hand</label>
+          <div class="row" style="gap:8px"><input id="le-add1-in" type="text" spellcheck="false" placeholder="英特纳雄耐尔 yīngtènàxióngnài'ěr the Internationale"><button class="btn ghost small" type="submit">Add</button></div>
+        </form>
         <div class="row" style="gap:10px">
           <button class="btn" id="le-save" type="button">Save list</button>
           <button class="btn ghost" id="le-cancel" type="button">Cancel</button>
@@ -900,12 +972,16 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         <p class="big-line">Saved ✓</p>
         <p class="hint" id="le-done-note"></p>
         <div class="row" style="gap:10px">
-          <a class="btn" id="le-go-drill" href="#">Practise in Beijing Jake's Word Driller</a>
-          <a class="btn ghost" id="le-go-scribe" href="#scribe">Write it in Beijing Jake's Scribe Tool</a>
+          <a class="btn" id="le-go-drill" href="#">Practise it</a>
+          <a class="btn ghost" id="le-go-scribe" href="#scribe">Write it in the Scribe Tool</a>
+          <a class="btn ghost" id="le-go-lists" href="#lists">My own lists</a>
         </div>
-        <button class="linkish" id="le-go-share" type="button">Share it with the community →</button>
       </div>
-      <button class="linkish ls-del" id="le-delete" type="button" hidden>Delete this list</button>
+      <div class="row" style="gap:18px">
+        <button class="linkish" id="le-go-share" type="button" hidden>Share it with the community →</button>
+        <span class="hint" id="le-shared" hidden>Sent to Beijing Jake for review ✓</span>
+        <button class="linkish ls-del" id="le-delete" type="button" hidden>Delete this list</button>
+      </div>
     </div>
   </section>
 
@@ -967,6 +1043,10 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
           <button class="btn" id="submit-btn" type="submit">Check</button>
           <button class="btn ghost" id="dunno-btn" type="button">Don't know</button>
         </form>
+      </div>
+      <div id="choice-block" hidden>
+        <div class="opts mc" id="mc-opts"></div>
+        <div class="row mc-foot"><button class="linkish" id="mc-dunno" type="button">Don't know</button></div>
       </div>
       <div id="self-block" class="row" hidden>
         <button class="btn" id="reveal-btn" type="button">Reveal the answer</button>
@@ -1048,6 +1128,11 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
 <dialog id="dlg-settings" aria-labelledby="set-h">
   <form method="dialog" class="dlg">
     <div class="dlg-head"><h2 id="set-h">Settings</h2><button class="icon-btn" value="close" aria-label="Close settings">×</button></div>
+    <div class="danger-zone top" id="reset-zone">
+      <h3 id="reset-h">This module</h3>
+      <p class="hint" id="reset-hint">Reset takes the module back to round zero with the full word list</p>
+      <button class="btn danger" id="reset-btn" type="button">Reset module</button>
+    </div>
 
     <fieldset id="fs-pinyin">
       <legend>Pinyin</legend>
@@ -1068,11 +1153,13 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     </fieldset>
 
     <fieldset>
-      <legend>Answer by</legend>
+      <legend>Answer type</legend>
       <div class="seg">
         <input type="radio" name="answer" id="an-type" value="type"><label for="an-type">Typing</label>
+        <input type="radio" name="answer" id="an-choice" value="choice"><label for="an-choice">Multiple choice <small class="rec">recommended for learning</small></label>
         <input type="radio" name="answer" id="an-self" value="self"><label for="an-self">Marking myself</label>
       </div>
+      <label class="check" id="mcpy-row"><input type="checkbox" id="set-mcpy"> With pinyin under the Chinese choices (English → Chinese)</label>
     </fieldset>
 
     <fieldset>
@@ -1113,12 +1200,6 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <p class="hint acct-status" id="acct-set-status" role="status" aria-live="polite"></p>
       <div class="row"><a class="btn ghost small" id="acct-set-btn" href="../account">Sign in</a></div>
     </fieldset>
-
-    <div class="danger-zone" id="reset-zone">
-      <h3 id="reset-h">This module</h3>
-      <p class="hint" id="reset-hint">Reset takes the module back to round zero with the full word list</p>
-      <button class="btn danger" id="reset-btn" type="button">Reset module</button>
-    </div>
 
     <div class="row"><button class="btn" value="close">Done</button></div>
   </form>
@@ -1162,15 +1243,15 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <h3>The goal: every which way</h3>
       <p>Aim for 100% in one try, on a whole module or on a chunk. Then do it three ways: English → Chinese, Chinese → English, and picking the pinyin from the Chinese characters. Get all three right in one try and you've done it every which way. You'll get a certificate, and those words will really stick. Track it all on your progress page.</p>
       <h3>Before you start</h3>
-      <p>Pick the direction and which words. All takes you through the whole module. In order splits the list alphabetically by pinyin into chunks you can work through and tick off. Random gives you a quick random set. Once a test starts, its direction and pinyin setting stay the same until it's finished, on every device</p>
+      <p>Pick the direction, the answer type and which words. All takes you through the whole module. In order splits the list alphabetically by pinyin into chunks you can work through and tick off. Random gives you a quick random set. Once a test starts, its direction and pinyin setting stay the same until it's finished, on every device</p>
     </div>
     <div class="faq">
       <h3>Upload your own vocab</h3>
-      <p>Coming soon. You'll be able to upload your own words, from slang to song lyrics, practise them in Beijing Jake's Word Driller and write them in the Scribe Tool. You'll need to log in, and it stays free</p>
+      <p>Make your own modules under My own lists. Drop in a PDF, Word, Excel or text file, or paste a word list, a song or an article. We split running text into words, fill in the pinyin and English from our lists and the CC-CEDICT dictionary, and you check them or add your own translations. Where we already teach a word, our meaning counts as right too. Each list works just like HSK 1, and in the Scribe Tool. Your file is read on your device and never uploaded: only the words you keep are saved. Up to 500 words a list and 60 lists. You'll need to log in, and it's free</p>
     </div>
     <div class="faq">
       <h3>The Scribe, our Scribing Aid</h3>
-      <p>Make your own writing practice sheets. Pick a module and a chunk, then choose how many words go on each page. Five works best. Every word appears at least once at the largest size so you can see each stroke, and each word gets the same share of the page. Choose a style: Classic, The Comrade or The Calligraphist. Download A4 sheets to write on, an A3 poster for the wall, or a phone background so the words stay in front of you. We recommend printing double-sided. Paper conscious? Save the PDF and write on it on your iPad</p>
+      <p>Make your own writing practice sheets. Pick a module and a chunk, then choose how many words go on each page. Five works best. Every word appears at least once at the largest size so you can see each stroke, and each word gets the same share of the page. Choose a style: Classic, The Comrade or The Calligraphist. Put the pinyin under every character if you like: handy for a phone background. Download A4 sheets to write on, an A3 poster for the wall, or a phone background so the words stay in front of you. We recommend printing double-sided. Paper conscious? Save the PDF and write on it on your iPad</p>
     </div>
     <div class="faq">
       <h3>Study first</h3>
@@ -1201,6 +1282,10 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <p>Your progress saves by itself as you go, so you can stop any time. A paused take can't complete the module though. Finish it to see which words to retry</p>
     </div>
     <div class="faq">
+      <h3>Multiple choice</h3>
+      <p>Recommended for learning. Pick the right answer from six. English → Chinese gives you six words with the same number of characters, with or without pinyin underneath. Chinese → English and Listening give you six meanings of the same kind of word: verbs with verbs, nouns with nouns. The hint rules out three wrong answers. Switch to typing when you're ready to test yourself properly</p>
+    </div>
+    <div class="faq">
       <h3>Typing answers</h3>
       <p>Close answers count and small typos are fine. If the marking gets it wrong press I actually knew it. For English → Chinese type the characters or the pinyin with tone marks or numbers, like ni3 hao3</p>
           <p>Other meanings of the word from the dictionary count as right too, and a good synonym of the meaning taught here counts as Close enough. Either way you'll see the exact meaning the module teaches</p>
@@ -1208,11 +1293,11 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     </div>
     <div class="faq">
       <h3>Settings</h3>
-      <p>Choose how pinyin shows, simplified or traditional characters, and typing or marking yourself. Pick a voice: 小雨 Xiǎo Yǔ, 阿杰 Ā Jié, 玉兰 Yùlán, 浩然 Hàorán, or mix them. Tap 🐢 to hear any word slowly. Reset a module there too</p>
+      <p>Reset a module at the top. Choose how pinyin shows, simplified or traditional characters, and typing, multiple choice or marking yourself. Pick a voice: 小雨 Xiǎo Yǔ, 阿杰 Ā Jié, 玉兰 Yùlán, 浩然 Hàorán, or mix them. Tap 🐢 to hear any word slowly</p>
     </div>
     <div class="faq">
       <h3>Keys</h3>
-      <p>1 to 6 picks the pinyin. Enter checks and moves on. Y or N marks yourself</p>
+      <p>1 to 6 picks the pinyin or a multiple-choice answer. Enter checks and moves on. Y or N marks yourself</p>
     </div>
     <div class="faq">
       <h3>Music and sound effects</h3>
@@ -1290,7 +1375,7 @@ function saveBlob(blob, name) {
 const SET_KEY = "bj-tester-settings", PROG_KEY = "bj-tester-progress";
 function readJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
 function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-const DEFAULTS = { dir: "ce", pinyin: "quiz", script: "simp", answer: "type", voice: "xiaomei", speed: "normal", audio: true, extras: true, pick: "", size: "10", custom: 20, chunk: "10", music: true, musicVol: 0.6, sfx: true, sfxVol: 0.9 };
+const DEFAULTS = { dir: "ce", pinyin: "quiz", script: "simp", answer: "type", mcPy: false, voice: "xiaomei", speed: "normal", audio: true, extras: true, pick: "", size: "10", custom: 20, chunk: "10", music: true, musicVol: 0.6, sfx: true, sfxVol: 0.9 };
 let settings = Object.assign({}, DEFAULTS, readJSON(SET_KEY, {}));
 /* Recorded voices (Google Chirp 3 HD), saved in drill/voice/<folder>/. Folder names are fixed; change only zh and py to rename */
 const VOICES = {
@@ -1708,7 +1793,9 @@ function useCode(text, msgEl) {
   if (r.error) { if (msgEl) msgEl.textContent = r.error; return false; }
   if (r.session) {
     const S = r.session;
-    Object.assign(settings, S.settings); saveSettings(); applyScript();
+    const keepChoice = settings.answer === "choice" && S.settings.answer === "type";   // a code only knows typing or marking yourself
+    Object.assign(settings, S.settings); if (keepChoice) settings.answer = "choice";
+    saveSettings(); applyScript();
     if (S.state && S.state.stage !== "fresh") { S.state.dir = S.settings.dir; S.state.py = S.settings.pinyin; }
     markCleared(r.m, S.done);
     const had = progress[r.m.id];
@@ -1905,6 +1992,13 @@ function moduleCard(m, compact) {
   return a;
 }
 function groupCard(g) {
+  if (g.id === "lists") {   /* My own lists: how many you've made, or an invitation to make one */
+    const mods = MODULES.filter(m => m.mine), t = el("a", "tile mine-tile"); t.href = "#lists";
+    t.appendChild(el("span", "tile-name", g.title));
+    t.appendChild(el("span", "tile-sub" + (mods.length ? "" : " cta"), mods.length ? plural(mods.length, "list") : "＋ Upload your own vocab"));
+    if (mods.some(isStarted)) t.appendChild(el("span", "tile-go", "Keep going !"));
+    return t;
+  }
   const one = g.direct && !g.soon ? groupModules(g.id)[0] : null;
   if (one) {   /* a group holding one module opens it straight away */
     const t = el("a", "tile" + (isLocked(one) ? " locked" : "")); t.href = href(one.id);
@@ -1928,6 +2022,12 @@ function groupCard(g) {
 function leaveForList() { if (!$("scr-drill").hidden) pauseRound(); M = null; ST = null; }
 function showModules() {
   leaveForList();
+  renderModulesGrid();
+  document.title = "Modules · Beijing Jake's Word Driller";
+  show("scr-modules");
+  window.scrollTo(0, 0);
+}
+function renderModulesGrid() {
   const list = $("module-list"); list.textContent = "";
   const feat = $("featured-list"); feat.textContent = "";
   MODULES.filter(m => m.featured).forEach(m => feat.appendChild(moduleCard(m, false)));   /* picked out at the top, also kept in their own group */
@@ -1936,9 +2036,6 @@ function showModules() {
   childGroups("").forEach(g => list.appendChild(groupCard(g)));
   MODULES.filter(m => !m.mine && (!m.group || !groupById(m.group))).forEach(m => list.appendChild(moduleCard(m, false)));
   $("no-modules").hidden = MODULES.length > 0;
-  document.title = "Modules · Beijing Jake's Word Driller";
-  show("scr-modules");
-  window.scrollTo(0, 0);
 }
 /* The module you were in most recently, if a test or its retries are still waiting */
 const signedIn = () => { try { return !!localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token"); } catch (e) { return false; } };
@@ -2061,7 +2158,7 @@ function showModuleScreen() {
   $("m-title").textContent = m.title;
   $("m-scribe").href = "#scribe/" + href(m.id).slice(1);
   $("m-edit").hidden = !m.mine;
-  if (m.mine) { $("m-edit").href = "#lists/edit/" + encodeURIComponent(m.id); $("m-back").href = "#lists"; $("m-back").textContent = "← My lists"; }
+  if (m.mine) { $("m-edit").href = "#lists/edit/" + encodeURIComponent(m.id); $("m-back").href = "#lists"; $("m-back").textContent = "← My own lists"; }
   $("m-desc").textContent = m.blurb || ""; $("m-desc").hidden = !m.blurb;
   const box = $("m-body"); box.textContent = "";
   const row = el("div", "row");
@@ -2180,6 +2277,22 @@ function setupPanel(n, codeFor) {
     return fs;
   };
   wrap.appendChild(seg("setup-dir", "Direction", [["ce", "Chinese → English"], ["ec", "English → Chinese"], ["listen", "Listening"]], settings.dir));
+  /* how you answer: typing, multiple choice (with or without pinyin for English → Chinese) or marking yourself */
+  const ansNow = ["type", "choice", "self"].includes(settings.answer) ? settings.answer : "type";
+  const ansFs = seg("setup-ans", "Answer type", [["type", "Typing"], ["choice", "Multiple choice"], ["self", "Marking myself"]], ansNow);
+  const mcLab = ansFs.querySelector('label[for="setup-ans-choice"]'); if (mcLab) mcLab.append(" ", el("small", "rec", "recommended for learning"));
+  const pyTick = el("label", "check"); pyTick.id = "setup-mcpy-row";
+  const pyIn = el("input"); pyIn.type = "checkbox"; pyIn.id = "setup-mcpy"; pyIn.checked = !!settings.mcPy;
+  pyTick.append(pyIn, " With pinyin under the Chinese choices");
+  ansFs.appendChild(pyTick);
+  wrap.appendChild(ansFs);
+  const syncAns = (e) => {
+    const a = (wrap.querySelector('input[name="setup-ans"]:checked') || {}).value || "type";
+    const d = (wrap.querySelector('input[name="setup-dir"]:checked') || {}).value || settings.dir;
+    pyTick.hidden = !(a === "choice" && d === "ec");
+    if (e && (e.target.name === "setup-ans" || e.target === pyIn)) { settings.answer = a; settings.mcPy = pyIn.checked; saveSettings(); }
+  };
+  wrap.addEventListener("change", syncAns); syncAns();
   const study = el("div", "study");
   const studyP = el("p", "", "Study first: print the list, read it through, then cover one side and test yourself on paper");
   const printBtn = el("button", "btn ghost small", "Print the list (PDF)"); printBtn.type = "button"; printBtn.id = "print-btn";
@@ -2403,6 +2516,110 @@ function pinyinOptions(w, m) {
   return shuffle([py, ...picks]);
 }
 
+/* ================= multiple choice =================
+   Six choices. English → Chinese: six words with the same number of characters, with or without pinyin.
+   Chinese → English and Listening: six meanings of the same kind of word (verbs with verbs, nouns with nouns),
+   from drill/pos.json (built by tools/build_pos.py). Wrong choices come from this module first, then from every
+   module, and never mean the same as the right answer. The hint rules out three wrong answers. */
+let POS = null;
+try { fetch("pos.json").then(r => r.ok ? r.json() : null).then(j => { POS = j; }).catch(() => {}); } catch (e) {}
+function posGuess(en) {   /* for words pos.json doesn't know, such as your own lists */
+  const g = String(en || "").split(/[;；,，/]/)[0].replace(/\([^)]*\)/g, " ").trim().toLowerCase();
+  if (/^(measure word|classifier)|measure word/.test(g)) return "mw";
+  if (/\b(particle|marker)\b/.test(g)) return "part";
+  if (/^(to|be|can|will|should|must) /.test(g)) return "v";
+  if (/^(i|me|you|he|him|she|her|it|we|us|they|them|this|that|these|those)$/.test(g)) return "pron";
+  if (/^(what|who|where|when|why|how|which)\b/.test(g)) return "q";
+  if (/^(very|too|quite|rather|so) /.test(g) || /(ful|ous|ive|able|ible|less|ish)$/.test(g)) return "a";
+  if (/^[a-z]+ly$/.test(g) && !/(family|fly|reply|supply|july|italy|belly|lily|rally|ally|jelly)$/.test(g)) return "r";
+  if (String(en).length > 28 && [...String(en)].length > 28 && /^[A-Z]/.test(String(en))) return "idiom";
+  return "n";
+}
+const posOf = (w) => (POS && POS[w[0]]) || posGuess(w[2]);
+const hanCount = (w) => [...stripZh(String(w[0]).split("/")[0])].filter(ch => CJK.test(ch)).length;
+let ALL_W = null;
+function allWords() {   /* every word in every module once, for wrong answers when a module is small */
+  if (ALL_W) return ALL_W;
+  const seen = new Map();
+  MODULES.forEach(m => m.words.forEach(w => { if (!seen.has(w[0])) seen.set(w[0], w); }));
+  return (ALL_W = [...seen.values()]);
+}
+const glossSet = (en) => new Set(glosses(String(en || "")).map(g => stripLead(norm(g))).filter(Boolean));
+function mcOptions(w, dir) {
+  const zhMode = dir === "ec", want = 5;
+  const mine = glossSet(w[2] + (M.extra && M.extra[w[0]] ? "; " + M.extra[w[0]] : ""));
+  const forms = new Set([w[0], w[7]].filter(Boolean).flatMap(f => [f, ...String(f).split("/")]).map(stripZh));
+  const len = hanCount(w), pos = posOf(w), picks = [], used = new Set(), seenEn = new Set([...mine]);
+  const fits = (x) => {
+    if (!x || x === w || used.has(x[0]) || forms.has(stripZh(x[0])) || (x[7] && forms.has(stripZh(x[7])))) return false;
+    const gs = glossSet(x[2]);
+    for (const g of gs) if (mine.has(g)) return false;   // it would be right too
+    if (!zhMode) { const k = stripLead(norm(x[2])); if (seenEn.has(k)) return false; }   // two choices that read the same
+    return true;
+  };
+  const take = (list, test) => {
+    for (const x of shuffle(list)) {
+      if (picks.length >= want) return;
+      if (test(x) && fits(x)) { picks.push(x); used.add(x[0]); seenEn.add(stripLead(norm(x[2]))); }
+    }
+  };
+  const all = allWords();
+  if (zhMode) {   /* the same number of characters, the same kind of word if possible */
+    take(M.words, x => hanCount(x) === len && posOf(x) === pos);
+    take(M.words, x => hanCount(x) === len);
+    take(all, x => hanCount(x) === len && posOf(x) === pos);
+    take(all, x => hanCount(x) === len);
+    take(all, x => Math.abs(hanCount(x) - len) === 1);
+    take(all, () => true);
+  } else {   /* the same kind of word: verbs with verbs, nouns with nouns */
+    take(M.words, x => posOf(x) === pos);
+    take(all, x => posOf(x) === pos);
+    take(M.words, () => true);
+    take(all, () => true);
+  }
+  return shuffle([{ w, right: true }, ...picks.map(x => ({ w: x, right: false }))]);
+}
+function showChoices() {
+  const box = $("mc-opts"); box.textContent = "";
+  const zhMode = cardDir === "ec", withPy = zhMode && settings.mcPy;
+  mcOptions(cur, cardDir).forEach((o, k) => {
+    const b = el("button", "opt"); b.type = "button";
+    b.dataset.right = o.right ? "1" : ""; b.dataset.key = o.w[0];
+    b.dataset.label = zhMode ? zhOf(o.w) : o.w[2];
+    const t = el("span", "mc-t");
+    if (zhMode) {
+      const z = el("span", "mc-zh"); setZh(z, zhOf(o.w)); t.append(z);
+      if (withPy) t.append(el("span", "mc-py", o.w[1]));
+    } else t.append(el("span", "mc-en", o.w[2]));
+    b.append(el("span", "key", String(k + 1)), t);
+    b.addEventListener("click", () => pickChoice(k));
+    box.appendChild(b);
+  });
+  $("mc-dunno").disabled = false;
+}
+function pickChoice(k) {
+  if (phase !== "answer" || settings.answer !== "choice") return;
+  const btns = [...document.querySelectorAll("#mc-opts .opt")];
+  const chosen = k < 0 ? null : btns[k];
+  if (k >= 0 && (!chosen || chosen.disabled)) return;
+  const ok = !!chosen && chosen.dataset.right === "1";
+  btns.forEach(b => { b.disabled = true; if (b.dataset.right === "1") b.classList.add("right"); else if (b === chosen) b.classList.add("wrong"); });
+  $("mc-dunno").disabled = true;
+  const r = res(); r.typed = chosen ? chosen.dataset.label : ""; r.mean = ok; r.by = !chosen ? "dunno" : ok ? "match" : "nomatch"; r.mc = true;
+  let note = "";
+  if (chosen && !ok) {   /* say what they picked, so the wrong answer teaches something too */
+    const x = wmap(M).get(chosen.dataset.key) || allWords().find(y => y[0] === chosen.dataset.key);
+    if (x) note = "You picked " + zhOf(x) + " " + x[1] + ", " + x[2] + ".";
+  }
+  phase = "result"; saveProgress(); updateStats();
+  playFx(ok ? "correct" : "incorrect");
+  showVerdict(note, false);
+}
+function mcHint() {   /* rule out three wrong answers, leaving the right one and two others */
+  const wrong = shuffle([...document.querySelectorAll("#mc-opts .opt:not(.out)")].filter(b => b.dataset.right !== "1"));
+  wrong.slice(0, Math.max(1, wrong.length - 2)).forEach(b => { b.classList.add("out"); b.disabled = true; b.setAttribute("aria-label", "Ruled out: " + b.dataset.label); });
+}
+
 /* ================= marking ================= */
 const STOP = new Set("to a an the of in on at for be is are am one ones someone something sth sb your my his her its it".split(" "));
 const norm = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
@@ -2475,6 +2692,7 @@ function judgeStrict(typed, en) {   // dictionary meanings: the whole meaning mu
 }
 /* Where the module's own meaning comes from */
 function srcLabel(m) {
+  if (m && m.mine) return "Your definition";
   const g = (m && m.group) || "";
   if (g.startsWith("hsk")) return "HSK definition";
   if (g.startsWith("gcse/aqa")) return "AQA definition";
@@ -2828,19 +3046,24 @@ function showCard() {
 }
 function openAnswer() {
   phase = "answer";
-  const self = settings.answer === "self";
+  const self = settings.answer === "self", choice = settings.answer === "choice";
   $("phase-answer").hidden = false;
-  $("ask-label").textContent = cardDir === "ec" ? "What's the Chinese?" : "What does it mean?";
+  $("ask-label").textContent = choice ? (cardDir === "ec" ? "Pick the Chinese" : "Pick the meaning") : cardDir === "ec" ? "What's the Chinese?" : "What does it mean?";
   const inp = $("ans-input");
   inp.placeholder = cardDir === "ec" ? "Characters or pinyin" : "Type the English meaning";
   inp.setAttribute("aria-label", cardDir === "ec" ? "Your answer in Chinese" : "English meaning");
-  $("type-block").hidden = self; $("self-block").hidden = !self;
+  $("type-block").hidden = self || choice; $("self-block").hidden = !self; $("choice-block").hidden = !choice;
   $("self-hint").textContent = cardDir === "ec" ? "Say or write it first" : "Say it in your head first";
   const lit = litOf(cur);
   $("hint-btn").hidden = cardDir === "ce" && !cur[3] && !lit;   // nothing to hint with
   $("hint-btn").textContent = cardDir === "listen" ? "Hint: show the pinyin" : lit ? "Hint: what it literally says"
     : cardDir === "ec" ? (cur[5] ? "Hint: see it used in a sentence" : "Hint: how many characters?") : "Hint: show it in a sentence";
-  if (self) { $("reveal-btn").disabled = false; $("reveal-btn").focus({ preventScroll: true }); }
+  if (choice) {
+    $("hint-btn").hidden = false; $("hint-btn").textContent = "Hint: rule out three wrong answers";
+    showChoices();
+    const first = document.querySelector("#mc-opts .opt"); if (first && !isPhone()) first.focus({ preventScroll: true });
+  }
+  else if (self) { $("reveal-btn").disabled = false; $("reveal-btn").focus({ preventScroll: true }); }
   else { inp.value = ""; inp.disabled = false; $("submit-btn").disabled = false; $("dunno-btn").disabled = false; inp.focus({ preventScroll: true }); }
 }
 function pickPinyin(k) {
@@ -2905,7 +3128,9 @@ function showVerdict(note, waiting) {
   $("v-src").textContent = srcLabel(M);
   const mx = MORE && MORE[cur[0] + "|" + cur[1]];
   $("v-dict").hidden = !(mx && mx[0]); $("v-dict-text").textContent = (mx && mx[0]) || "";
-  $("v-also").hidden = !(mx && mx[2]); $("v-also-text").textContent = (mx && mx[2]) || "";
+  const myAlso = M.mine && M.extra && M.extra[cur[0]] ? M.extra[cur[0]].split(/\s*;;\s*/).join("; ") : "";   // your own list: our meanings count too
+  const alsoText = [myAlso, (mx && mx[2]) || ""].filter(Boolean).join("; ");
+  $("v-also").hidden = !alsoText; $("v-also-text").textContent = alsoText;
   const n = $("v-note"); n.textContent = note || ""; n.hidden = !note;
   const lit = litOf(cur); $("v-lit").hidden = !lit; $("lit-text").textContent = lit;
   const ex = settings.extras;
@@ -2928,7 +3153,7 @@ function showVerdict(note, waiting) {
       : r.mean ? "Correct" : (r.typed ? "Not quite" : "Here's the answer");
     $("self-mark-row").hidden = true; $("next-row").hidden = false;
     $("next-btn").textContent = ST.pos + 1 >= ST.pool.length ? "See results" : "Next word";
-    $("mean-override").textContent = r.mean ? "Actually, mark it wrong" : "I actually knew it";
+    $("mean-override").textContent = r.mean ? "Actually, mark it wrong" : r.mc && r.by !== "dunno" ? "I misclicked. Count it as right" : "I actually knew it";
     $("next-btn").focus({ preventScroll: true });
   }
   if (!answerSpoken && settings.audio && (cardDir === "ec" || (cardDir === "ce" && cardPy === "hide"))) afterFx(() => speak(cur[0]));
@@ -3200,6 +3425,7 @@ function updateResetZone() {
 function syncSettings() {
   document.querySelectorAll('#dlg-settings .seg input[type="radio"]').forEach(i => { i.checked = settings[i.name] === i.value; });
   $("set-audio").checked = !!settings.audio; $("set-extras").checked = !!settings.extras;
+  $("set-mcpy").checked = !!settings.mcPy; $("mcpy-row").hidden = settings.answer !== "choice";
   $("set-music-mute").checked = !settings.music; $("set-sfx-mute").checked = !settings.sfx;
   $("music-vol").value = Math.round(settings.musicVol * 100); $("sfx-vol").value = Math.round(settings.sfxVol * 100);
   showVolumes();
@@ -3225,6 +3451,7 @@ document.querySelectorAll('#dlg-settings .seg input[type="radio"]').forEach(i =>
   settings[i.name] = i.value; saveSettings(); applyScript(); settingsChanged = true; syncSettings();
 }));
 $("set-audio").addEventListener("change", (e) => { settings.audio = e.target.checked; saveSettings(); settingsChanged = true; });
+$("set-mcpy").addEventListener("change", (e) => { settings.mcPy = e.target.checked; saveSettings(); settingsChanged = true; });
 $("set-extras").addEventListener("change", (e) => { settings.extras = e.target.checked; saveSettings(); settingsChanged = true; });
 function showVolumes() {
   $("music-vol-out").textContent = Math.round(settings.musicVol * 100) + "%";
@@ -3288,6 +3515,7 @@ $("hint-speak").addEventListener("click", () => speak(cur[3]));
 $("hint-btn").addEventListener("click", () => {
   if (phase !== "answer") return;
   res().hint = true; saveProgress();
+  if (settings.answer === "choice") { mcHint(); $("hint-btn").hidden = true; return; }
   const hz = $("hint-zh"), hp = $("hint-py"), he = $("hint-en");
   [hz, hp, he, $("hint-speak")].forEach(x => { x.hidden = true; });
   if (litOf(cur) && cardDir !== "listen") { he.textContent = "Literally: " + litOf(cur); he.hidden = false; }
@@ -3301,6 +3529,7 @@ $("hint-btn").addEventListener("click", () => {
   $("hint-box").hidden = false; $("hint-btn").hidden = true;
   if (settings.answer !== "self") $("ans-input").focus({ preventScroll: true });
 });
+$("mc-dunno").addEventListener("click", () => pickChoice(-1));
 $("listen-fallback").addEventListener("click", () => {
   if (phase !== "answer") return;
   res().hint = true; saveProgress();
@@ -3331,6 +3560,7 @@ document.addEventListener("keydown", (e) => {
   if ($("scr-drill").hidden || e.metaKey || e.ctrlKey || e.altKey || document.querySelector("dialog[open]")) return;
   const typing = document.activeElement && document.activeElement.tagName === "INPUT" && document.activeElement.type === "text";
   if (phase === "pinyin" && /^[1-6]$/.test(e.key)) { pickPinyin(+e.key - 1); e.preventDefault(); }
+  else if (phase === "answer" && settings.answer === "choice" && !typing && /^[1-6]$/.test(e.key)) { pickChoice(+e.key - 1); e.preventDefault(); }
   else if (phase === "answer" && settings.answer === "self" && !typing && (e.key === "Enter" || e.key === " ") && document.activeElement !== $("reveal-btn")) { reveal(); e.preventDefault(); }
   else if (phase === "reveal" && /^[yY]$/.test(e.key)) { selfMark(true); e.preventDefault(); }
   else if (phase === "reveal" && /^[nN]$/.test(e.key)) { selfMark(false); e.preventDefault(); }
@@ -3432,12 +3662,12 @@ const SC_TPL = {
 };
 const SC_INK = { own: null, ink: "#111111", graphite: "#a6a6a6", vermilion: "#c8372d", cobalt: "#1d4fa3" };
 const SC_SPACE = { tight: 4, airy: 12, room: 24 };
-const SC_SIZES = [10, 25, 50, 100];
+const SC_SIZES = [10, 25, 50, 100, 0];   /* 0 = the whole module on one run of sheets */
 const SC_SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif';
 const SC_COND = '"Fira Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
 const SC_GARA = '"EB Garamond", Garamond, Georgia, serif';
 const SC_RED = "#b3241f";
-const SC_DEF = { mod: "hsk-1", size: 10, chunk: 0, off: [], tpl: "classic", per: 5, dens: 25, smin: 18, smax: 64, space: "airy", ink: "own", fmt: "a4", order: "alpha", seed: 20261203 };
+const SC_DEF = { mod: "hsk-1", size: 10, chunk: 0, off: [], tpl: "classic", per: 5, dens: 25, smin: 18, smax: 64, space: "airy", ink: "own", fmt: "a4", order: "alpha", seed: 20261203, pyUnder: false };
 let SC = Object.assign({}, SC_DEF, readJSON(SC_KEY, {}));
 let scPage = 0, scBuilt = false, scTok = 0, scTimer = 0, scCss = null;
 const scSave = () => writeJSON(SC_KEY, SC);
@@ -3450,6 +3680,7 @@ function scTidy() {
   if (!SC_FMT[SC.fmt]) SC.fmt = "a4";
   if (!Array.isArray(SC.off)) SC.off = [];
   if (SC.order !== "random") SC.order = "alpha";
+  SC.pyUnder = SC.pyUnder === true;
   SC.per = scClamp(SC.per, 1, 10, 5); SC.dens = scClamp(SC.dens, 1, 30, 25);
   SC.smin = scClamp(SC.smin, 10, 60, 18); SC.smax = scClamp(SC.smax, 24, 110, 64);
   if (SC.smin > SC.smax) SC.smin = SC.smax;
@@ -3460,9 +3691,11 @@ function scTidy() {
 const scMod = () => { const m = modById(SC.mod); return m && m.words.length ? m : (modById("hsk-1") || MODULES[0]); };
 function scChunks(m) {   /* alphabetical by pinyin, or one fixed shuffle per module, so chunk 3 is always the same words */
   const ks = SC.order === "random" ? scShuffle(alphaKeys(m), scRng(fnv("bj-scribe:" + m.id))) : alphaKeys(m), out = [];
+  if (!SC.size) return ks.length ? [ks] : [];
   for (let i = 0; i < ks.length; i += SC.size) out.push(ks.slice(i, i + SC.size));
   return out;
 }
+const scChunkName = (i, len) => SC.size ? chunkName(i, SC.size, len) : "Whole module, " + len + " words";
 function scPart() {
   const parts = scChunks(scMod());
   SC.chunk = Math.max(0, Math.min(+SC.chunk || 0, parts.length - 1));
@@ -3540,7 +3773,7 @@ function scFoot(G, ty, words, pageNo, pages) {
   const meta = [{ lab: "Lovingly made by", val: [["Beijing Jake"]] }];
   if (!phone) meta.push({ lab: "The painstaking study of", val: [["Writing Chinese and correct tones"]] });   // a phone background keeps the title block slim
   meta.push({ lab: "Module", val: [[fullTitle(m)]] });
-  if (!phone) meta.push({ lab: "Chunk (" + (SC.order === "random" ? "random" : "alphabetical") + ")", val: [[two(SC.chunk + 1) + " / " + two(nChunks)]] }, { lab: "Sheet", val: [[two(pageNo) + " / " + two(pages)]] });
+  if (!phone) meta.push({ lab: "Chunk (" + (SC.order === "random" ? "random" : "alphabetical") + ")", val: [[SC.size ? two(SC.chunk + 1) + " / " + two(nChunks) : "Whole module"]] }, { lab: "Sheet", val: [[two(pageNo) + " / " + two(pages)]] });
   const vocab = words.map(w => ({ lab: scGloss(w[2]), val: [[zhOf(w), 1], ["  " + w[1]]], word: true }));
   const labS = ty.labS * k, valS = ty.valS * k, padX = 7 * k, rowH = 24 * k, avail = G.x1 - G.x0;
   meta.concat(vocab).forEach(c => {
@@ -3580,12 +3813,13 @@ function scHead(G, ty, words, rng) {   /* the key at the top: each word's pinyin
   return out;
 }
 function scPlace(words, counts, lo, hi, pad, A, rng) {
+  const G0 = scGeom(), ty0 = scType();
   /* each word: one copy at the largest size, the rest shared across three smaller sizes */
   const lv = hi - lo < 2 ? [lo] : [lo, lo + (hi - lo) / 3, lo + (hi - lo) * 2 / 3], list = [];
   words.forEach((w, i) => {
     const zh = zhOf(w), mix = scShuffle(lv, rng);
-    list.push({ t: zh, wi: i, s: hi, hero: true });
-    for (let c = 1; c < counts[i]; c++) list.push({ t: zh, wi: i, s: mix[(c - 1) % mix.length], hero: false });
+    list.push({ t: zh, py: w[1], wi: i, s: hi, hero: true });
+    for (let c = 1; c < counts[i]; c++) list.push({ t: zh, py: w[1], wi: i, s: mix[(c - 1) % mix.length], hero: false });
   });
   const order = scShuffle(list, rng).sort((a, b) => b.s - a.s || (b.hero - a.hero));
   const W = A.x1 - A.x0, H = A.y1 - A.y0, diag = Math.hypot(W, H), cx0 = (A.x0 + A.x1) / 2, cy0 = (A.y0 + A.y1) / 2;
@@ -3597,13 +3831,19 @@ function scPlace(words, counts, lo, hi, pad, A, rng) {
       if (!it.hero && s < lo * 0.55) break;
       let w = scW(it.t, scZh(s));
       if (w > W) { s *= W / w * 0.98; w = scW(it.t, scZh(s)); }
-      const h = s * 1.08;
+      let h = s * 1.08, cw = w, ps = 0;
+      if (SC.pyUnder) {   /* pinyin under the character: a line about a third of its size, never too small to read */
+        ps = Math.max(6.5 * G0.bk, s * 0.3);
+        const pw = scW(it.py, ty0.py(ps));
+        w = Math.max(cw, pw); h = s * 1.08 + ps * 1.25;
+        if (w > W) { s *= W / w * 0.98; continue; }
+      }
       if (h > H) { s *= H / h * 0.98; continue; }
       const cands = [];
       for (let t = 0; t < 460 && cands.length < 16; t++) {
         const x = A.x0 + rng() * (W - w), y = A.y0 + h / 2 + rng() * (H - h);
         const b = [x, y - h / 2, x + w, y + h / 2];
-        if (placed.every(p => b[2] + pad <= p.b[0] || b[0] - pad >= p.b[2] || b[3] + pad <= p.b[1] || b[1] - pad >= p.b[3])) cands.push({ x, y, w, b });
+        if (placed.every(p => b[2] + pad <= p.b[0] || b[0] - pad >= p.b[2] || b[3] + pad <= p.b[1] || b[1] - pad >= p.b[3])) cands.push({ x, y, w, b, cw, ps, h });
       }
       let best = null, bestScore = -Infinity;
       for (const c of cands) {   /* plenty of air around it, its own copies kept apart, a light pull from the edges */
@@ -3615,7 +3855,14 @@ function scPlace(words, counts, lo, hi, pad, A, rng) {
       }
       pos = best;
     }
-    if (pos) placed.push({ t: it.t, wi: it.wi, s, x: pos.x, y: pos.y, b: pos.b, cx: pos.x + pos.w / 2, hero: it.hero });
+    if (pos) {
+      const P = { t: it.t, wi: it.wi, s, x: pos.x, y: pos.y, b: pos.b, cx: pos.x + pos.w / 2, hero: it.hero };
+      if (SC.pyUnder) {   /* the character in the upper part of its box, the pinyin centred beneath */
+        const top = pos.y - pos.h / 2;
+        Object.assign(P, { x: pos.x + (pos.w - pos.cw) / 2, y: top + s * 0.54, py: it.py, ps: pos.ps, px: pos.x + pos.w / 2, pyY: top + s * 1.08 + pos.ps * 0.95 });
+      }
+      placed.push(P);
+    }
     else if (it.hero) heroesOk = false;
   }
   return { items: placed, heroesOk, placed: placed.length };
@@ -3699,6 +3946,11 @@ function scDraw(c, P, px) {
   P.head.forEach(h => { c.font = ty.py(h.s); c.fillText(h.t, h.x, h.y); });
   c.textBaseline = "middle"; c.fillStyle = SC_INK[SC.ink] || SC_TPL[SC.tpl].ink;
   P.body.items.forEach(it => { c.font = scZh(it.s); c.fillText(it.t, it.x, it.y); });
+  if (SC.pyUnder) {   /* pinyin under each character, in the setting's pinyin colour */
+    c.textAlign = "center"; c.textBaseline = "alphabetic"; c.fillStyle = ty.pyC;
+    P.body.items.forEach(it => { if (!it.py) return; c.font = ty.py(it.ps); c.fillText(it.py, it.px, it.pyY); });
+    c.textAlign = "left";
+  }
   const F = P.foot, k = G.fk;
   c.strokeStyle = ty.line; c.textBaseline = "alphabetic";
   F.rows.forEach((r, ri) => {
@@ -3781,7 +4033,7 @@ function scCaption(P, pages) {
 }
 function scName() {
   const m = scMod(), part = scPart(), tail = SC.fmt === "phone" ? " - page " + (scPage + 1) : "";
-  return ("Beijing Jake's Scribe Tool - " + fullTitle(m) + " - " + chunkName(SC.chunk, SC.size, part.length) + " - " + SC_TPL[SC.tpl].name + tail).replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
+  return ("Beijing Jake's Scribe Tool - " + fullTitle(m) + " - " + scChunkName(SC.chunk, part.length) + " - " + SC_TPL[SC.tpl].name + tail).replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
 }
 const scBlob = (cv, type, q) => new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error("canvas")), type, q));
 async function scDownload() {
@@ -3807,7 +4059,8 @@ async function scDownload() {
       for (let i = 0; i < pages.length; i++) {
         const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
         scDraw(cv.getContext("2d"), scLayout(i, pages), F.px);
-        images.push(new Uint8Array(await (await scBlob(cv, "image/jpeg", 0.92)).arrayBuffer()));
+        images.push(new Uint8Array(await (await scBlob(cv, "image/jpeg", pages.length > 40 ? 0.85 : 0.92)).arrayBuffer()));   // a whole module runs to hundreds of sheets, so keep the file a sensible size
+        if (pages.length > 8) st.textContent = "Making sheet " + (i + 1) + " of " + pages.length + "…";
       }
       const bytes = buildPdf(images, W, H, F.pdf[0], F.pdf[1], "Beijing Jake's Scribe Tool · " + fullTitle(scMod()), []);
       saveBlob(new Blob([bytes], { type: "application/pdf" }), name + ".pdf");
@@ -3833,6 +4086,7 @@ function scSet(name, v) {
   else if (name === "sc-order") { SC.order = v; SC.chunk = 0; SC.off = []; scPage = 0; scSave(); scFillChunks(); scFillWords(); }
   else if (name === "sc-tpl") { SC.tpl = v; scSwatches(); }
   else if (name === "sc-space") SC.space = v;
+  else if (name === "sc-pyu") SC.pyUnder = v === "under";
   else if (name === "sc-ink") SC.ink = v;
   else if (name === "sc-fmt") { SC.fmt = v; scPage = 0; scFmtNote(); }
   scSave(); scSoon(0);
@@ -3845,9 +4099,9 @@ function scFmtNote() {
 }
 function scFillModules() {
   const sel = $("sc-mod"), groups = new Map(); sel.textContent = "";
-  if (MODULES.some(m => m.mine)) groups.set("My lists", []);
+  if (MODULES.some(m => m.mine)) groups.set("My own lists", []);
   MODULES.forEach(m => {
-    const root = m.group ? groupById(m.group.split("/")[0]) : null, key = m.mine ? "My lists" : root ? root.title : "More lists";
+    const root = m.group ? groupById(m.group.split("/")[0]) : null, key = m.mine ? "My own lists" : root ? root.title : "More lists";
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(m);
   });
@@ -3862,7 +4116,8 @@ function scFillChunks() {
   const m = scMod(), parts = scChunks(m), map = wmap(m), sel = $("sc-chunk"); sel.textContent = "";
   parts.forEach((p, i) => {
     const a = map.get(p[0]), b = map.get(p[p.length - 1]);
-    const label = SC.order === "random" ? "Chunk " + (i + 1) + " of " + parts.length + "  ·  " + p.slice(0, 3).map(k => (map.get(k) || [])[1]).join(", ") + (p.length > 3 ? "…" : "")
+    const label = !SC.size ? scChunkName(i, p.length) + "  ·  " + (SC.order === "random" ? "shuffled" : "A to Z")
+      : SC.order === "random" ? "Chunk " + (i + 1) + " of " + parts.length + "  ·  " + p.slice(0, 3).map(k => (map.get(k) || [])[1]).join(", ") + (p.length > 3 ? "…" : "")
       : chunkName(i, SC.size, p.length) + "  ·  " + (a ? a[1] : "") + (p.length > 1 && b ? " → " + b[1] : "");
     const o = el("option", "", label); o.value = String(i); sel.appendChild(o);
   });
@@ -3902,9 +4157,10 @@ function scRange(id, key, fmt) {
 }
 function scBuild() {
   scBuilt = true;
-  scRadios($("sc-size"), "sc-size", SC_SIZES.map(n => [String(n), n + " words"]));
+  scRadios($("sc-size"), "sc-size", SC_SIZES.map(n => [String(n), n ? n + " words" : "Whole module"]));
   scRadios($("sc-order"), "sc-order", [["alpha", "Alphabetical"], ["random", "Random"]]);
   scRadios($("sc-space"), "sc-space", [["tight", "Tight"], ["airy", "Airy"], ["room", "Room to annotate"]]);
+  scRadios($("sc-pyu"), "sc-pyu", [["key", "Key only"], ["under", "Under each character"]]);
   scRadios($("sc-ink"), "sc-ink", [["own", "The style's own"], ["ink", "Ink"], ["graphite", "Graphite"], ["vermilion", "Vermilion"], ["cobalt", "Cobalt"]], true);
   scRadios($("sc-fmt"), "sc-fmt", [["a4", "A4 sheet"], ["a3", "A3 poster"], ["phone", "Phone background"]]);
   document.querySelectorAll('input[name="sc-tpl"]').forEach(i => i.addEventListener("change", () => { if (i.checked) scSet("sc-tpl", i.value); }));
@@ -3924,7 +4180,7 @@ function scSyncAll() {
   scTidy();
   const m = scMod(); SC.mod = m.id;
   scFillModules(); scFillChunks(); scFillWords();
-  scCheck("sc-tpl", SC.tpl); scCheck("sc-space", SC.space); scCheck("sc-ink", SC.ink); scCheck("sc-fmt", SC.fmt);
+  scCheck("sc-tpl", SC.tpl); scCheck("sc-space", SC.space); scCheck("sc-pyu", SC.pyUnder ? "under" : "key"); scCheck("sc-ink", SC.ink); scCheck("sc-fmt", SC.fmt);
   scSwatches(); scFmtNote();
   scRange("sc-per", "per", v => String(v));
   scRange("sc-dens", "dens", v => String(v));
@@ -3947,44 +4203,226 @@ function showScribe(param) {
   scSyncAll();
   if (fresh) window.scrollTo(0, 0);
 }
-/* ================= My lists: your own modules =================
-   A list is a name, an optional line about it, and words as [simplified, pinyin, English, traditional].
+/* ================= My own lists: upload your own vocab =================
+   A list is a name, an optional line about it, and words as [simplified, pinyin, English, traditional, also accepted].
+   "Also accepted" holds our own meanings for that word (from the modules, then CC-CEDICT), so they count as right too.
    Lists live on this device (bj-my-lists) and, when you're signed in, in your account (word_lists).
-   Each one becomes a module, so the Word Driller and the Scribe treat it like any other list.
+   Each one becomes a module in the group "lists" (My own lists), so the Word Driller and the Scribe treat it like HSK 1.
+   Files are read in the browser and never uploaded: only the words you keep are saved.
    Deleted lists leave a small marker for 90 days, so another device doesn't bring them back. */
-const LS_KEY = "bj-my-lists", LS_MAX_WORDS = 500, LS_MAX_LISTS = 60;
-/* Upload my own vocab is on the roadmap, not ready yet (Jake, 4 Dec 2026). While this is false the buttons say
-   Coming soon, the list screens stay closed and no lists appear as modules. Flip it to true to switch it all on. */
-const LISTS_READY = false;
+const LS_KEY = "bj-my-lists", LS_MAX_WORDS = 500, LS_MAX_LISTS = 60, LS_MAX_TEXT = 400000, LS_MAX_FILE = 30e6;
+const LISTS_READY = true;   /* false hides the lists and shows Coming soon instead */
 const LS_SHARE_KEY = "d6d3d8b0-dfff-477b-abdd-59b58eaf6c07";   // Web3Forms, the same public key as the contact form
 let LS = readJSON(LS_KEY, { v: 1, lists: [] });
 if (!LS || !Array.isArray(LS.lists)) LS = { v: 1, lists: [] };
-let lsWhere = "device", lsDraft = null, lsEditId = null, lsShareId = null;
+let lsWhere = "device", lsDraft = null, lsEditId = null, lsShareId = null, lsLastBatch = null;
 const BUILTIN_WORDS = new Set(MODULES.flatMap(m => m.words.map(w => w[0])));
 let MINE_ONLY = new Set();   /* words only your lists have: no recordings, so the device voice reads them */
 const lsAlive = () => LS.lists.filter(l => l && !l.deleted);
 const lsById = (id) => lsAlive().find(l => l.id === id) || null;
 function lsSaveLocal() { writeJSON(LS_KEY, LS); }
+if (LISTS_READY && !groupById("lists")) GROUPS.push({ id: "lists", order: 3.5, title: "My own lists", mine: true });
 
-/* Each list as a module */
+/* Each list as a module, in the group My own lists */
 function lsModules() {
   for (let i = MODULES.length - 1; i >= 0; i--) if (MODULES[i].mine) { alphaCache.delete(MODULES[i].id); MODULES.splice(i, 1); }
+  ALL_W = null;
   if (!LISTS_READY) { MINE_ONLY = new Set(); return; }
   const only = new Set();
   lsAlive().forEach(l => {
-    const words = (l.words || []).filter(w => Array.isArray(w) && w[0] && w[1] && w[2]).map(w => normWord([String(w[0]), String(w[1]), String(w[2]), String(w[3] || "")]));
+    const ok = (l.words || []).filter(w => Array.isArray(w) && w[0] && w[1] && w[2]);
+    const words = ok.map(w => normWord([String(w[0]), String(w[1]), String(w[2]), String(w[3] || "")]));
     if (!words.length) return;
+    const extra = {};
+    ok.forEach(w => { if (w[4]) extra[String(w[0])] = String(w[4]); });
     words.forEach(w => { if (!BUILTIN_WORDS.has(w[0])) only.add(w[0]); });
-    MODULES.push({ id: l.id, title: l.title, blurb: l.blurb || "", tag: "My list", mine: true, words, cite: {}, extra: {} });
+    MODULES.push({ id: l.id, group: "lists", title: l.title, blurb: l.blurb || "", tag: "My own list", mine: true, words, cite: {}, extra });
   });
   MINE_ONLY = only;
 }
 function mineOnly(text) { return MINE_ONLY.has(text); }
 
-/* ---------- reading what people paste ---------- */
-const HAN = "㐀-䶿一-鿿豈-﫿";
-const reHanStart = new RegExp("^([" + HAN + "][" + HAN + "·…/／]*)");
-const reOnlyHan = new RegExp("^[" + HAN + "]+([\\s,，、;；/]+[" + HAN + "]+)*$");
+/* ---------- reading files: everything happens on this device ---------- */
+function lsDecodeBytes(buf) {   /* UTF-8, UTF-16 with a byte-order mark, then GB18030 and Big5 for older Chinese files */
+  const u = new Uint8Array(buf);
+  if (u[0] === 0xff && u[1] === 0xfe) return new TextDecoder("utf-16le").decode(u);
+  if (u[0] === 0xfe && u[1] === 0xff) return new TextDecoder("utf-16be").decode(u);
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(u); } catch (e) {}
+  for (const enc of ["gb18030", "big5"]) { try { return new TextDecoder(enc, { fatal: true }).decode(u); } catch (e) {} }
+  return new TextDecoder("utf-8").decode(u);
+}
+function lsRtfText(rtf) {   /* a small RTF reader: text, paragraphs, tabs, table cells, \uN and \'hh, skipping fonts and pictures */
+  const cp = +((rtf.match(/\\ansicpg(\d+)/) || [])[1] || 1252);
+  const enc = { 936: "gbk", 950: "big5", 65001: "utf-8", 932: "shift_jis", 949: "euc-kr" }[cp] || "windows-1252";
+  const DEST = /^(fonttbl|colortbl|stylesheet|info|pict|object|header[lrf]?|footer[lrf]?|footnote|themedata|colorschememapping|datastore|latentstyles|listtable|listoverridetable|rsidtbl|generator|xmlnstbl|mmathPr|fldinst|pgdsctbl|listtext|pntext|pntxtb|pntxta|operator|author|title|comment|expandedcolortbl)$/;
+  let out = "", bytes = [], depth = 0, uc = 1, skipNext = 0, i = 0;
+  const skipAt = [];
+  const skipping = () => skipAt.length > 0 && depth >= skipAt[skipAt.length - 1];
+  const flush = () => { if (bytes.length) { try { out += new TextDecoder(enc).decode(new Uint8Array(bytes)); } catch (e) {} bytes = []; } };
+  while (i < rtf.length) {
+    const ch = rtf[i];
+    if (ch === "{") { flush(); depth++; i++; if (rtf.startsWith("\\*", i) && !skipping()) skipAt.push(depth); continue; }
+    if (ch === "}") { flush(); if (skipAt.length && skipAt[skipAt.length - 1] === depth) skipAt.pop(); depth--; i++; continue; }
+    if (ch === "\\") {
+      const m = /^\\([a-zA-Z]+)(-?\d+)? ?/.exec(rtf.slice(i, i + 48));
+      if (m) {
+        i += m[0].length;
+        const w = m[1], n = m[2] != null ? +m[2] : null;
+        if (DEST.test(w)) { if (!skipping()) skipAt.push(depth); continue; }
+        if (skipping()) continue;
+        if (/^(par|line|row|sect|page)$/.test(w)) { flush(); out += "\n"; }
+        else if (w === "tab" || w === "cell") { flush(); out += "\t"; }
+        else if (w === "uc") uc = n == null ? 1 : n;
+        else if (w === "u" && n != null) { flush(); out += String.fromCharCode(n < 0 ? n + 65536 : n); skipNext = uc; }
+        else if (w === "emdash") { flush(); out += "—"; } else if (w === "endash") { flush(); out += "–"; }
+        else if (w === "lquote" || w === "rquote") { flush(); out += "'"; } else if (w === "ldblquote" || w === "rdblquote") { flush(); out += '"'; }
+        continue;
+      }
+      const c2 = rtf[i + 1];
+      if (c2 === "'") { const hex = rtf.substr(i + 2, 2); i += 4; if (skipping()) continue; if (skipNext > 0) { skipNext--; continue; } bytes.push(parseInt(hex, 16)); continue; }
+      if (!skipping()) {
+        if (c2 === "\\" || c2 === "{" || c2 === "}") { flush(); out += c2; }
+        else if (c2 === "~") { flush(); out += " "; }
+        else if (c2 === "\n" || c2 === "\r") { flush(); out += "\n"; }
+      }
+      i += 2; continue;
+    }
+    if (ch === "\r" || ch === "\n") { i++; continue; }
+    if (skipping()) { i++; continue; }
+    if (skipNext > 0) { skipNext--; i++; continue; }
+    flush(); out += ch; i++;
+  }
+  flush();
+  return out;
+}
+async function lsUnzip(buf) {   /* the files inside a .docx or .xlsx (both are zip files) */
+  const u = new Uint8Array(buf), dv = new DataView(u.buffer, u.byteOffset, u.byteLength);
+  let e = -1;
+  for (let i = u.length - 22; i >= Math.max(0, u.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error("notzip");
+  const count = dv.getUint16(e + 10, true), files = {};
+  let p = dv.getUint32(e + 16, true);
+  for (let k = 0; k < count && dv.getUint32(p, true) === 0x02014b50; k++) {
+    const nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+    files[new TextDecoder().decode(u.subarray(p + 46, p + 46 + nlen))] = { method: dv.getUint16(p + 10, true), size: dv.getUint32(p + 20, true), off: dv.getUint32(p + 42, true) };
+    p += 46 + nlen + xlen + clen;
+  }
+  return {
+    names: Object.keys(files),
+    async read(name) {
+      const f = files[name]; if (!f) return null;
+      const start = f.off + 30 + dv.getUint16(f.off + 26, true) + dv.getUint16(f.off + 28, true), data = u.subarray(start, start + f.size);
+      if (f.method === 0) return data;
+      if (f.method !== 8 || typeof DecompressionStream !== "function") throw new Error("deflate");
+      return new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+    },
+    async text(name) { const b = await this.read(name); return b ? new TextDecoder().decode(b) : ""; }
+  };
+}
+const xmlText = (s) => s.replace(/&(lt|gt|amp|quot|apos|#\d+|#x[0-9a-f]+);/gi, (m, e) => e[0] === "#" ? String.fromCodePoint(/^#x/i.test(e) ? parseInt(e.slice(2), 16) : +e.slice(1)) : { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'" }[e.toLowerCase()]);
+function lsDocxText(xml) {   /* paragraphs become lines; table rows become lines with a tab between cells */
+  xml = xml.replace(/<w:delText\b[^>]*>[\s\S]*?<\/w:delText>|<w:instrText\b[^>]*>[\s\S]*?<\/w:instrText>/g, "");
+  xml = xml.replace(/<w:tc\b[\s\S]*?<\/w:tc>/g, (c) => c.replace(/<\/w:p>/g, " ").replace(/<\/w:tc>$/, "\u0001"));
+  return xmlText(xml.replace(/<w:tab\b[^>]*\/>/g, "\t").replace(/<w:(br|cr)\b[^>]*\/>/g, "\n").replace(/<\/w:p>|<\/w:tr>/g, "\n").replace(/<[^>]+>/g, ""))
+    .replace(/[ \t]*\u0001[ \t]*/g, "\t").replace(/\t+\n/g, "\n");
+}
+async function lsXlsxText(z) {   /* every sheet, a line per row, a tab between cells */
+  const ss = [], sx = await z.text("xl/sharedStrings.xml");
+  for (const m of sx.matchAll(/<si>([\s\S]*?)<\/si>/g)) ss.push(xmlText([...m[1].matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map(t => t[1]).join("")));
+  const sheets = z.names.filter(n => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a, b) => parseInt(a.match(/\d+/)) - parseInt(b.match(/\d+/)));
+  const out = [];
+  for (const name of sheets) {
+    for (const row of (await z.text(name)).matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) {
+      const cells = [];
+      for (const c of row[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+        const at = c[1], inner = c[2] || "", col = (at.match(/\br="([A-Z]+)/) || [])[1];
+        const idx = col ? [...col].reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1 : cells.length;
+        const v = /\bt="s"/.test(at) ? ss[+((inner.match(/<v>([\s\S]*?)<\/v>/) || [])[1])] || ""
+          : /\bt="inlineStr"/.test(at) ? xmlText([...inner.matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map(t => t[1]).join(""))
+          : xmlText((inner.match(/<v>([\s\S]*?)<\/v>/) || [])[1] || "");
+        while (cells.length < idx) cells.push("");
+        cells[idx] = String(v).replace(/[\t\r\n]+/g, " ").trim();
+      }
+      if (cells.some(Boolean)) out.push(cells.join("\t"));
+    }
+    out.push("");
+  }
+  return out.join("\n");
+}
+let lsPdfLib = null;
+async function lsPdfText(buf, onPage) {   /* Mozilla's pdf.js, kept in drill/vendor/pdfjs and loaded only when someone drops in a PDF */
+  if (!lsPdfLib) lsPdfLib = import("./vendor/pdfjs/pdf.min.mjs").then(m => { m.GlobalWorkerOptions.workerSrc = new URL("vendor/pdfjs/pdf.worker.min.mjs", location.href).href; return m; });
+  const pdfjs = await lsPdfLib;
+  const task = pdfjs.getDocument({ data: new Uint8Array(buf), cMapUrl: new URL("vendor/pdfjs/cmaps/", location.href).href, cMapPacked: true, isEvalSupported: false, disableFontFace: true });
+  const doc = await task.promise;
+  const lines = [], pages = Math.min(doc.numPages, 300), hanEnd = /[㐀-鿿豈-﫿]$/, hanStart = /^[㐀-鿿豈-﫿]/;
+  for (let p = 1; p <= pages; p++) {
+    const page = await doc.getPage(p), tc = await page.getTextContent(), rows = [];
+    tc.items.forEach(it => {   /* items on the same baseline make a line, sorted left to right */
+      if (!it.str || !it.str.trim()) return;
+      const x = it.transform[4], y = it.transform[5], h = Math.abs(it.transform[3]) || it.height || 10;
+      let r = rows.find(r => Math.abs(r.y - y) < Math.max(r.h, h) * 0.45);
+      if (!r) rows.push(r = { y, h, items: [] });
+      r.items.push({ x, w: it.width || 0, s: it.str, h });
+    });
+    rows.sort((a, b) => b.y - a.y).forEach(r => {
+      let line = "", end = null;
+      r.items.sort((a, b) => a.x - b.x).forEach(it => {
+        if (end != null) {
+          const gap = it.x - end;
+          if (gap > it.h * 1.1) line += "\t";   // a wide gap is a new column
+          else if (gap > it.h * 0.15 && !(hanEnd.test(line) && hanStart.test(it.s))) line += " ";
+        }
+        line += it.s; end = it.x + it.w;
+      });
+      lines.push(line.replace(/[  ]+/g, " ").trim());
+    });
+    lines.push("");
+    if (onPage) onPage(p, pages);
+    page.cleanup();
+  }
+  try { await task.destroy(); } catch (e) {}
+  return lines.join("\n");
+}
+async function lsReadFile(f, status) {   /* → plain text, whatever the file */
+  const name = (f.name || "").toLowerCase(), ext = (name.match(/\.([a-z0-9]+)$/) || [])[1] || "";
+  if (f.size > LS_MAX_FILE) throw new Error("That file's too big. Try a smaller one, or copy and paste the words");
+  if (/^(doc|pages|odt|key|ppt|pptx|numbers|xls|wps)$/.test(ext)) throw new Error("We can't read ." + ext + " files. Save it as a PDF, Word (.docx), Excel (.xlsx) or text file, or copy and paste the words");
+  if (/^(png|jpe?g|gif|heic|webp|tiff?)$/.test(ext) || /^image\//.test(f.type)) throw new Error("That's a picture, and we can't read words from pictures yet. Copy and paste the text instead");
+  const buf = await f.arrayBuffer(), head = new Uint8Array(buf.slice(0, 5));
+  const isPdf = head[0] === 0x25 && head[1] === 0x50 && head[2] === 0x44 && head[3] === 0x46, isZip = head[0] === 0x50 && head[1] === 0x4b;
+  if (isPdf || ext === "pdf") {
+    status("Reading the PDF…");
+    try { return await lsPdfText(buf, (p, n) => status("Reading the PDF: page " + p + " of " + n + "…")); }
+    catch (e) { throw new Error("We couldn't read that PDF. If it's a scan or a photo there's no text to find: copy and paste the words instead"); }
+  }
+  if (isZip || ext === "docx" || ext === "xlsx") {
+    let z;
+    try { z = await lsUnzip(buf); } catch (e) { throw new Error("We couldn't open that file. Save it again as .docx or .xlsx, or copy and paste the words"); }
+    try {
+      if (z.names.includes("word/document.xml")) return lsDocxText(await z.text("word/document.xml"));
+      if (z.names.includes("xl/workbook.xml")) return await lsXlsxText(z);
+    } catch (e) { throw new Error("This browser can't open that file. Copy and paste the words instead, or try another browser"); }
+    throw new Error("We can't read that kind of file. Save it as a PDF, Word, Excel or text file, or copy and paste the words");
+  }
+  const text = lsDecodeBytes(buf);
+  if (ext === "rtf" || /^\{\\rtf/.test(text)) return lsRtfText(text);
+  if (ext === "htm" || ext === "html" || /^\s*<(!doctype|html)/i.test(text)) {
+    const d = new DOMParser().parseFromString(text, "text/html");
+    d.querySelectorAll("script,style,noscript").forEach(n => n.remove());
+    d.querySelectorAll("br").forEach(n => n.replaceWith("\n"));
+    d.querySelectorAll("p,div,li,tr,h1,h2,h3,h4,h5,h6").forEach(n => n.append("\n"));
+    d.querySelectorAll("td,th").forEach(n => n.append("\t"));
+    return d.body ? d.body.textContent : "";
+  }
+  return text;
+}
+
+/* ---------- reading what people paste: word lists and running text ---------- */
+const HAN = "㐀-䶿一-鿿豈-﫿";
+const reHan = new RegExp("[" + HAN + "]"), reHanRun = new RegExp("[" + HAN + "]+", "g");
+const reHanStart = new RegExp("^([" + HAN + "](?:[" + HAN + "·…]|[/／](?=[" + HAN + "]))*)");
+const reOnlyHan = new RegExp("^[" + HAN + "]+([\\s,，、;；/／]+[" + HAN + "]+)*[\\s,，、;；。.]*$");
 const TONE = { a: "āáǎà", e: "ēéěè", i: "īíǐì", o: "ōóǒò", u: "ūúǔù", "ü": "ǖǘǚǜ" };
 function numToMark(syl) {   /* nei4 → nèi, lv3 → lǚ */
   const m = syl.match(/^([a-zA-ZüÜv:]+)([1-5])$/); if (!m) return syl;
@@ -3997,71 +4435,182 @@ function numToMark(syl) {   /* nei4 → nèi, lv3 → lǚ */
   const mk = TONE[low[i]][t - 1];
   return s.slice(0, i) + (s[i] === s[i].toUpperCase() && s[i] !== s[i].toLowerCase() ? mk.toUpperCase() : mk) + s.slice(i + 1);
 }
-const looksPinyin = (t) => /^[a-zA-Züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ'’:\s-]*[a-zA-Züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ1-5]$/.test(t) && (/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(t) || /[a-z]+[1-5]/i.test(t));
+const PY_MARKS = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/;
+const looksPinyin = (t) => /^[a-zA-Züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ'’:\s-]*[a-zA-Züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ1-5]$/.test(t) && (PY_MARKS.test(t) || /[a-z]+[1-5]/i.test(t));
 function tidyPinyin(p) {
-  p = String(p || "").trim();
+  p = String(p || "").trim().replace(/^[\[(（【]+|[\])）】]+$/g, "").trim();
   if (/[a-z][1-5]/i.test(p)) return p.split(/\s+/).map(numToMark).join("");   // numbered syllables join up, as in the HSK lists
   return p;
 }
-function lsParse(text) {
-  const out = [], seen = new Set(); let skipped = 0, dupes = 0;
-  const add = (zh, py, en) => { if (seen.has(zh)) { dupes++; return; } seen.add(zh); out.push({ zh, py: tidyPinyin(py), en: (en || "").trim() }); };
-  String(text || "").replace(/\r/g, "").split("\n").forEach(raw => {
-    let line = raw.replace(/^﻿/, "").trim().replace(/^\d+\s*[.)、:]\s*/, "");
-    if (!line) return;
-    if (reOnlyHan.test(line)) { line.split(/[\s,，、;；/]+/).filter(Boolean).forEach(z => add(z, "", "")); return; }
-    let f = null;
-    if (line.includes("\t")) f = line.split("\t").map(x => x.trim());
-    else if (/[,，]/.test(line)) { f = line.split(/\s*[,，]\s*/); if (f.length > 3) f = [f[0], f[1], f.slice(2).join(", ")]; }
-    if (f && reHanStart.test(f[0])) {
-      const zh = f[0].match(reHanStart)[1];
-      if (f.length >= 3) add(zh, f[1], f.slice(2).filter(Boolean).join("; "));
-      else if (f.length === 2) { if (looksPinyin(f[1])) add(zh, f[1], ""); else add(zh, "", f[1]); }
-      else add(zh, "", "");
-      return;
-    }
-    const m = line.match(reHanStart);
-    if (!m) { skipped++; return; }
-    let rest = line.slice(m[1].length).replace(/^[\s:=|–—-]+/, "");
-    const toks = rest.split(/\s+/); let py = [];
-    while (toks.length && looksPinyin(toks[0])) py.push(toks.shift());
-    add(m[1], py.join(" "), toks.join(" ").replace(/^[\s:=|–—-]+/, ""));
+/* PDFs (and text copied out of them) often use look-alike radicals: ⼼ for 心, ⼀ for 一. Fold them, and full-width letters, to the usual characters */
+const lsFold = (t) => String(t || "").replace(/[\u2e80-\u2fdf\uf900-\ufaff\uff01-\uff5e]/g, (c) => { const n = c.normalize("NFKC"); return n.length === 1 ? n : c; });
+const isPyTok = (t) => looksPinyin(tidyPinyin(String(t).replace(/[…⋯.·]+/g, "")));
+const cleanEn = (s) => String(s || "").replace(/^[\s:=|–—\-\t,，;；.。]+|[\s:=|–—\-\t,，;；]+$/g, "").replace(/\s+/g, " ").trim();
+/* "text" for song lyrics and articles, "list" for a word per line (with or without pinyin and English) */
+function lsDetect(text) {
+  const lines = String(text).split(/\n/).map(l => l.trim()).filter(l => reHan.test(l));
+  if (!lines.length) return "list";
+  let prose = 0, glossed = 0;
+  lines.forEach(l => {
+    const runs = l.match(reHanRun) || [], han = runs.join("").length;
+    const latin = l.replace(/[A-Za-züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ'’:]+[1-5]?/g, (m) => looksPinyin(m) ? "" : m);
+    if (/[A-Za-z]{3,}/.test(latin)) { glossed++; return; }
+    if ((/[，。！？；：]/.test(l) && han > 5) || runs.some(r => r.length >= 7)) prose++;
   });
-  return { words: out, skipped, dupes };
+  return prose >= Math.max(1, (lines.length - glossed) * 0.34) && glossed < lines.length * 0.5 ? "text" : "list";
+}
+/* One line of a word list → [{ zh, py, en, seg }]. seg: a long run to split into words if the dictionary doesn't know it whole */
+function lsParseLine(raw) {
+  let line = String(raw).replace(/^﻿/, "").trim()
+    .replace(/^[•·*●○◦▪■□✓✔→\->]+\s*/, "").replace(/^[(（]?\d{1,4}[.)）、:：]?\s+/, "").replace(/^\d{1,4}[.)、:：]\s*/, "").trim();
+  if (!line || !reHan.test(line)) return [];
+  if (reOnlyHan.test(line)) return (line.match(reHanRun) || []).map(z => ({ zh: z, py: "", en: "", seg: true }));
+  if (/[，。！？；：]/.test(line) && !/[A-Za-z]{3,}/.test(line.replace(/[A-Za-züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ'’:]+[1-5]?/g, (m) => looksPinyin(m) ? "" : m)))
+    return (line.match(reHanRun) || []).map(z => ({ zh: z, py: "", en: "", seg: true }));   // a sentence in the list: split it into words
+  let f = null;
+  if (line.includes("\t")) f = line.split("\t").map(x => x.trim()).filter(Boolean);
+  else if (/[,，]/.test(line) && reHanStart.test(line)) { f = line.split(/\s*[,，]\s*/); if (f.length > 3) f = [f[0], f[1], f.slice(2).join(", ")]; }
+  if (f && f.length > 1) {   /* cells: find the Chinese, the pinyin and the English, in any order */
+    const zhCell = f.find(c => reHanStart.test(c)) || f.find(c => reHan.test(c));
+    if (zhCell) {
+      const zh = (zhCell.match(reHanStart) || zhCell.match(reHanRun))[0];
+      const pyCell = f.find(c => c !== zhCell && isPyTok(c));
+      const en = f.filter(c => c !== zhCell && c !== pyCell && !reHan.test(c)).map(cleanEn).filter(Boolean).join("; ");
+      return [{ zh, py: pyCell ? tidyPinyin(pyCell) : "", en, seg: !en && [...zh].length > 4 }];
+    }
+  }
+  const m = line.match(reHanStart);
+  if (!m) {   /* English first, then the Chinese: "hello 你好 nǐ hǎo" */
+    const at = line.search(reHan), before = line.slice(0, at), zh = line.slice(at).match(reHanStart)[1];
+    const toks = line.slice(at + zh.length).trim().split(/\s+/).filter(Boolean), py = [];
+    while (toks.length && isPyTok(toks[0])) py.push(toks.shift());
+    return [{ zh, py: tidyPinyin(py.join(" ")), en: cleanEn(before + " " + toks.join(" ").split(reHan)[0]), seg: false }];
+  }
+  const zh = m[1];
+  const toks = line.slice(zh.length).replace(/^[\s:=|–—-]+/, "").split(/\s+/).filter(Boolean), py = [];
+  while (toks.length && isPyTok(toks[0])) py.push(toks.shift());
+  let en = toks.join(" ");
+  const hanAt = en.search(reHan); if (hanAt >= 0) en = en.slice(0, hanAt);   // an example sentence after the meaning
+  en = cleanEn(en.replace(/^[(（\[]|[)）\]]$/g, ""));
+  return [{ zh, py: tidyPinyin(py.join(" ")), en, seg: !en && !py.length && [...zh].length > 4 }];
 }
 
 /* ---------- the dictionary: 64 small files, loaded only for the characters you use ---------- */
-const lsShards = new Map();
-function lsShard(ch) {
-  const n = ch.codePointAt(0) % 64;
-  if (!lsShards.has(n)) lsShards.set(n, fetch("dict/" + String(n).padStart(2, "0") + ".json").then(r => r.ok ? r.json() : { s: {}, t: {} }).catch(() => ({ s: {}, t: {} })));
+const lsShards = new Map(), lsShardData = new Map();
+function lsShardN(n) {
+  if (!lsShards.has(n)) lsShards.set(n, fetch("dict/" + String(n).padStart(2, "0") + ".json").then(r => r.ok ? r.json() : { s: {}, t: {} }).catch(() => ({ s: {}, t: {} })).then(d => { lsShardData.set(n, d); return d; }));
   return lsShards.get(n);
 }
-async function lsLook(zh) {   /* → { simp, trad, readings: [[pinyin, english]] } */
-  const sh = await lsShard(zh);
-  let simp = zh, trad = "";
-  if (!sh.s[zh] && sh.t[zh]) { simp = sh.t[zh]; trad = zh; }
-  const sh2 = simp === zh ? sh : await lsShard(simp);
-  const raw = sh2.s[simp];
-  return { simp, trad, readings: raw ? raw.split("||").map(r => r.split("|")) : [] };
+const lsShard = (ch) => lsShardN(ch.codePointAt(0) % 64);
+const lsShardNow = (w) => lsShardData.get(w.codePointAt(0) % 64) || { s: {}, t: {} };
+const lsLoadFor = (strings) => Promise.all([...new Set(strings.flatMap(s => [...s].map(ch => ch.codePointAt(0) % 64)))].map(lsShardN));
+let BUILTIN = null;   /* every word our modules teach: characters (either script) → [[pinyin, English]] */
+function builtinMap() {
+  if (BUILTIN) return BUILTIN;
+  BUILTIN = new Map();
+  /* lowest level first, so a word with two readings starts with the one learners meet first: HSK 1 to 6, then GCSE, chengyu, and the mixed trial last */
+  const rank = (m) => /^hsk-\d$/.test(m.id) ? +m.id.slice(4) : m.id === "hsk-1-3" ? 99 : m.id.startsWith("aqa") ? 20 : 30;
+  MODULES.filter(m => !m.mine).slice().sort((a, b) => rank(a) - rank(b)).forEach(m => m.words.forEach(w => {
+    [w[0], w[7]].filter(Boolean).forEach(k => {
+      const a = BUILTIN.get(k) || [];
+      if (!a.some(x => x[1] === w[2])) a.push([w[1], w[2], w[0]]);
+      BUILTIN.set(k, a);
+    });
+  }));
+  return BUILTIN;
 }
-async function lsFill(words) {
-  for (const w of words) {
-    w.src = ""; w.options = null;
-    const got = await lsLook(w.zh);
-    if (got.trad) { w.trad = got.trad; w.zh = got.simp; }
-    if (got.readings.length) {
-      if (got.readings.length > 1 && !w.py) w.options = got.readings;
-      if (!w.py) { w.py = got.readings[0][0]; w.src = "dict"; }
-      if (!w.en) { const r = got.readings.find(x => x[0].toLowerCase() === w.py.toLowerCase()) || got.readings[0]; w.en = r[1]; w.src = "dict"; }
-    } else if (!w.py && [...w.zh].length > 1) {   /* not in the dictionary: build the pinyin from each character, to check */
-      const parts = [];
-      for (const ch of w.zh) { const g = await lsLook(ch); parts.push(g.readings.length ? g.readings[0][0] : "?"); }
-      if (!parts.includes("?")) { w.py = parts.join(""); w.src = "guess"; }
+const lsKnown = (w) => { if (builtinMap().has(w)) return true; const sh = lsShardNow(w); return !!(sh.s[w] || sh.t[w]); };
+function lsSegment(run) {   /* split running text into dictionary words: the fewest words, then the fewest single characters */
+  const ch = [...run], n = ch.length, best = new Array(n + 1).fill(null);
+  best[0] = { c: 0, s: 0, prev: -1 };
+  for (let i = 0; i < n; i++) {
+    if (!best[i]) continue;
+    for (let L = Math.min(8, n - i); L >= 1; L--) {
+      if (L > 1 && !lsKnown(ch.slice(i, i + L).join(""))) continue;
+      const c = best[i].c + 1, sg = best[i].s + (L === 1 ? 1 : 0), b = best[i + L];
+      if (!b || c < b.c || (c === b.c && sg < b.s)) best[i + L] = { c, s: sg, prev: i };
     }
   }
-  const seen = new Set();
-  return words.filter(w => { if (seen.has(w.zh)) return false; seen.add(w.zh); return true; });
+  const out = [];
+  for (let j = n; j > 0; j = best[j].prev) out.unshift(ch.slice(best[j].prev, j).join(""));
+  return out;
+}
+function lsLookNow(zh) {   /* → { simp, trad, readings: [[pinyin, English]] } once the files are loaded */
+  let sh = lsShardNow(zh), simp = zh, trad = "";
+  if (!sh.s[zh] && sh.t[zh]) { simp = sh.t[zh]; trad = zh; sh = lsShardNow(simp); }
+  const raw = sh.s[simp];
+  return { simp, trad, readings: raw ? raw.split("||").map(r => r.split("|")) : [] };
+}
+async function lsLook(zh) { await lsLoadFor([zh]); const g = lsLookNow(zh); if (g.simp !== zh) await lsLoadFor([g.simp]); return lsLookNow(zh); }
+const lsPyKey = (p) => String(p || "").toLowerCase().normalize("NFC").replace(/[\s'’·-]/g, "");   // tones kept: hǎo is not hào
+const sameMeaning = (a, b) => { const x = norm(String(a || "")), y = norm(String(b || "")); return !!x && x === y; };
+/* Text → words with pinyin, English and the meanings we'd also accept */
+async function lsFind(text, mode) {
+  text = lsFold(text);
+  const lines = String(text || "").replace(/\r/g, "").split("\n");
+  const how = mode === "auto" ? lsDetect(text) : mode;
+  let items = [];
+  if (how === "text") lines.forEach(l => (l.match(reHanRun) || []).forEach(z => items.push({ zh: z, py: "", en: "", seg: true })));
+  else lines.forEach(l => { items.push(...lsParseLine(l)); });
+  const skipped = how === "list" ? lines.filter(l => l.trim() && !reHan.test(l)).length : 0;
+  if (!items.length) return { how, words: [], skipped, dupes: 0 };
+  await lsLoadFor(items.map(it => it.zh));
+  const words = [];
+  items.forEach(it => {
+    if (it.seg && !lsKnown(it.zh)) lsSegment(it.zh).forEach(z => words.push({ zh: z, py: "", en: "" }));
+    else words.push({ zh: it.zh, py: it.py, en: it.en });
+  });
+  const firsts = words.map(w => lsLookNow(w.zh).simp);
+  await lsLoadFor(firsts);
+  const bi = builtinMap(), seen = new Map(); let dupes = 0;
+  const out = [];
+  for (const w of words) {
+    const got = lsLookNow(w.zh), simp = bi.has(w.zh) && !got.trad ? w.zh : got.simp;
+    let ours = bi.get(simp) || bi.get(w.zh) || null;
+    if (ours && w.py) {   /* you gave the reading: our entry for that reading first */
+      const k = ours.findIndex(o => lsPyKey(o[0]) === lsPyKey(w.py));
+      if (k > 0) ours = [ours[k], ...ours.filter((_, i) => i !== k)];
+    }
+    const zh = ours ? ours[0][2] : simp;
+    if (seen.has(zh)) {   /* a repeat: keep the first, but take a translation if this one has it */
+      const h = seen.get(zh); dupes++;
+      if (w.en && !h.en) { h.en = w.en; h.mine = true; }
+      continue;
+    }
+    const x = { zh, py: w.py, en: w.en, trad: got.trad || (ours && ours[0][2] !== w.zh ? w.zh : ""), mine: !!w.en, src: "", options: null, also: [] };
+    const dict = got.readings;
+    if (!x.py) {   /* our reading first; a word with several readings still gets the picker */
+      if (ours) x.py = ours[0][0];
+      else if (dict.length) x.py = dict[0][0];
+      const same = dict.find(r => lsPyKey(r[0]) === lsPyKey(x.py));
+      if (dict.length > 1 && same) { x.py = same[0]; x.options = dict; }
+    }
+    const dictFor = dict.find(r => lsPyKey(r[0]) === lsPyKey(x.py)) || (x.py ? null : dict[0]) || null;
+    if (!x.en) {
+      if (ours) { x.en = ours[0][1]; x.src = "ours"; }
+      else if (dictFor) { x.en = dictFor[1]; x.src = "dict"; }
+    } else x.src = "you";
+    /* what else counts as right: every meaning we teach for it, then the dictionary's, each said once */
+    const covered = new Set(glosses(x.en || "").map(g => norm(g)));
+    const addAlso = (m) => String(m || "").split(/\s*;\s*/).forEach(piece => {
+      const gs = glosses(piece).map(g => norm(g)).filter(Boolean);
+      if (!gs.length || gs.every(g => covered.has(g))) return;
+      gs.forEach(g => covered.add(g)); x.also.push(piece.trim());
+    });
+    /* only our meanings for the same reading: zhǎng's "to grow" isn't right for cháng, nor hào's "to like" for hǎo.
+       Tones first; letters alone if your tone marks differ from ours (yīdìng and yídìng) */
+    let same = (ours || []).filter(o => !x.py || lsPyKey(o[0]) === lsPyKey(x.py));
+    if (!same.length && ours) same = ours.filter(o => pyKey(o[0]) === pyKey(x.py));
+    same.forEach(o => addAlso(o[1]));
+    if (dictFor) addAlso(dictFor[1]);
+    if (!x.py && !dict.length && [...x.zh].length > 1) {   /* not in the dictionary: piece the pinyin together from each character, to check */
+      await lsLoadFor([x.zh]);
+      const parts = [...x.zh].map(ch => { const g = lsLookNow(ch); return g.readings.length ? g.readings[0][0] : "?"; });
+      if (!parts.includes("?")) { x.py = parts.join(""); x.src = x.src || "guess"; x.guess = true; }
+    }
+    seen.set(zh, x); out.push(x);
+  }
+  return { how, words: out, skipped, dupes };
 }
 
 /* ---------- account sync ---------- */
@@ -4093,7 +4642,7 @@ async function lsSync() {
 }
 function lsRefresh() {
   if (!$("scr-lists").hidden && !$("ls-home").hidden) lsRenderHome();
-  if (!$("scr-modules").hidden) renderMineBox();
+  if (!$("scr-modules").hidden) renderModulesGrid();
 }
 function lsStore(list) {
   const i = LS.lists.findIndex(l => l.id === list.id);
@@ -4102,107 +4651,82 @@ function lsStore(list) {
 }
 
 /* ---------- screens ---------- */
-const lsStatus = (l) => l.shared && l.shared.status === "live" ? ["Shared with the community", "live"] : l.shared ? ["Sent for review", "sent"] : ["Private", ""];
 function lsWhereText() {
   return lsWhere === "account" ? "Saved to your account, on every device you sign in on"
     : lsWhere === "offline" ? "Saved on this device. We'll save them to your account when you're back online"
-    : BJSync && BJSync.hasSession && BJSync.hasSession() ? "Saved on this device"
+    : window.BJSync && BJSync.hasSession && BJSync.hasSession() ? "Saved on this device"
     : "Saved on this device. Log in to keep your lists on all your devices";
 }
-function lsCard(l) {
-  const c = el("div", "ls-card"), [st, cls] = lsStatus(l);
-  c.append(el("h3", "", l.title));
-  const meta = el("div", "meta"); meta.append(el("span", "", plural(l.words.length, "word")), el("span", "ls-chip" + (cls ? " " + cls : ""), st));
-  c.append(meta);
-  if (l.blurb) c.append(el("p", "hint", l.blurb));
-  const pv = el("p", "ls-preview", l.words.slice(0, 12).map(w => w[0]).join("  ")); pv.lang = "zh-CN"; c.append(pv);
-  const acts = el("div", "acts");
-  const a1 = el("a", "btn", "Practise"); a1.href = href(l.id);
-  const a2 = el("a", "btn ghost", "Scribe"); a2.href = "#scribe/" + href(l.id).slice(1);
-  const a3 = el("a", "btn ghost", "Edit"); a3.href = "#lists/edit/" + encodeURIComponent(l.id);
-  const a4 = el("button", "btn ghost", l.shared ? "Shared ✓" : "Share"); a4.type = "button";
-  if (l.shared) a4.disabled = true; else a4.addEventListener("click", () => lsOpenShare(l.id));
-  acts.append(a1, a2, a3, a4); c.append(acts);
-  return c;
+function lsTile(m) {   /* like the HSK tiles: the name, the words and how it's going */
+  const t = el("a", "tile"); t.href = href(m.id);
+  t.appendChild(el("span", "tile-name", m.title));
+  t.appendChild(el("span", "tile-sub" + (isDone(m) ? " done" : ""), (isDone(m) ? "✓ " : "") + plural(m.words.length, "word")));
+  if (isStarted(m)) t.appendChild(el("span", "tile-go", "Keep going !"));
+  return t;
 }
 function lsRenderHome() {
-  const box = $("ls-cards"); box.textContent = "";
-  const ls = lsAlive();
-  if (!ls.length) box.append(el("p", "hint", "No lists yet. Make your first one: paste a few words and we'll do the rest"));
-  ls.forEach(l => box.append(lsCard(l)));
-  $("ls-where").textContent = lsWhereText();
-  $("ls-new").disabled = ls.length >= LS_MAX_LISTS;
+  const box = $("ls-tiles"); box.textContent = "";
+  const mods = MODULES.filter(m => m.mine);
+  mods.forEach(m => box.appendChild(lsTile(m)));
+  box.hidden = !mods.length; $("ls-empty").hidden = mods.length > 0;
+  const full = lsAlive().length >= LS_MAX_LISTS, nb = $("ls-new");
+  nb.setAttribute("aria-disabled", full ? "true" : "false");
+  $("ls-where").textContent = full ? "You've reached " + LS_MAX_LISTS + " lists. Delete one to make room" : mods.length ? lsWhereText() : "";
 }
-function renderMineBox() {
-  const box = $("mine-box"); box.textContent = "";
-  if (!LISTS_READY) {   /* in red, inside Modules, and honest that it's coming */
-    const b = el("button", "upload-soon"); b.type = "button";
-    const plus = el("span", "plus", "＋"); plus.setAttribute("aria-hidden", "true");
-    b.append(plus, "Upload my own vocab", el("em", "", "Coming soon"));
-    const note = el("p", "hint", ""); note.setAttribute("role", "status");
-    b.addEventListener("click", () => { note.textContent = "Coming soon. Upload your own words, from slang to song lyrics, and practise them here and in the Scribe Tool"; });
-    box.append(b, note);
-    return;
-  }
-  const ls = lsAlive();
-  const head = el("div", "mine-head"); head.append(el("h2", "sec-h", "My lists"));
-  if (ls.length) { const a = el("a", "", "Manage →"); a.href = "#lists"; head.append(a); }
-  box.append(head);
-  ls.forEach(l => { const m = modById(l.id); if (m) box.append(moduleCard(m, true)); });
-  const mk = el("a", "mine-make"); mk.href = "#lists/new";
-  const plus = el("span", "plus", "＋"); plus.setAttribute("aria-hidden", "true");
-  mk.append(plus, el("b", "", ls.length ? "Upload more of my own vocab" : "Upload my own vocab"), el("span", "", "Upload or paste any words. Practise them here, write them in the Scribe, keep them private or share them"));
-  box.append(mk);
-}
+function renderMineBox() { const box = $("mine-box"); box.textContent = ""; box.hidden = true; }   /* My own lists is a tile among the modules now */
 function showLists(sub) {
   leaveForList();
   show("scr-lists");
   const locked = !loggedIn();   /* a login wall, not a paywall */
   $("ls-lock").hidden = !locked;
-  if (locked) { $("ls-home").hidden = true; $("ls-edit").hidden = true; document.title = "Log in to upload your own vocab · Beijing Jake's Word Driller"; window.scrollTo(0, 0); return; }
+  if (locked) { $("ls-home").hidden = true; $("ls-edit").hidden = true; $("ls-back").href = "#modules"; $("ls-back").textContent = "← Modules"; document.title = "Log in to upload your own vocab · Beijing Jake's Word Driller"; window.scrollTo(0, 0); return; }
   const parts = (sub || "").split("/");
   $("ls-home").hidden = !!parts[0]; $("ls-edit").hidden = !parts[0];
-  if (!parts[0]) { document.title = "My lists · Beijing Jake's Word Driller"; $("ls-back").href = "#modules"; $("ls-back").textContent = "← Modules"; lsRenderHome(); lsSync(); }
-  else { $("ls-back").href = "#lists"; $("ls-back").textContent = "← My lists"; lsOpenEditor(parts[0] === "edit" ? parts.slice(1).join("/") : null); }
+  if (!parts[0]) { document.title = "My own lists · Beijing Jake's Word Driller"; $("ls-back").href = "#modules"; $("ls-back").textContent = "← Modules"; lsRenderHome(); lsSync(); }
+  else { $("ls-back").href = "#lists"; $("ls-back").textContent = "← My own lists"; lsOpenEditor(parts[0] === "edit" ? decodeURIComponent(parts.slice(1).join("/")) : null); }
   window.scrollTo(0, 0);
 }
 function lsOpenEditor(id) {
   const l = id ? lsById(id) : null;
-  lsEditId = l ? l.id : null;
-  document.title = (l ? "Edit " + l.title : "Upload your own vocab") + " · Beijing Jake's Word Driller";
-  $("le-eyebrow").textContent = l ? "Edit list" : "New list";
-  $("le-h").textContent = l ? l.title : "Upload your own vocab";
+  lsEditId = l ? l.id : null; lsLastBatch = null;
+  document.title = (l ? "Edit " + l.title : "Upload my own vocab") + " · Beijing Jake's Word Driller";
+  $("le-eyebrow").textContent = "My own lists";
+  $("le-h").textContent = l ? l.title : "Upload my own vocab";
+  $("le-lede").hidden = !!l;
+  $("le-add-h").textContent = l ? "Add more words" : "Add your words";
   $("le-title").value = l ? l.title : ""; $("le-blurb").value = l ? (l.blurb || "") : "";
-  $("le-text").value = l ? l.words.map(w => w[0] + "\t" + w[1] + "\t" + w[2]).join("\n") : "";
+  $("le-text").value = ""; $("le-mode-auto").checked = true;
   $("le-msg").textContent = ""; $("le-save-msg").textContent = "";
-  $("le-done").hidden = true; $("le-delete").hidden = !l;
-  lsDraft = l ? l.words.map(w => ({ zh: w[0], py: w[1], en: w[2], trad: w[3] || "", src: "" })) : null;
-  $("le-review").hidden = !lsDraft;
-  if (lsDraft) lsRenderRows();
+  $("le-done").hidden = true; $("le-delete").hidden = !l; $("le-go-share").hidden = !l || !!l.shared; $("le-shared").hidden = !(l && l.shared);
+  lsDraft = l ? l.words.map(w => ({ zh: w[0], py: w[1], en: w[2], trad: w[3] || "", also: w[4] ? String(w[4]).split(/\s*;;\s*/) : [], src: "", mine: true })) : [];
+  $("le-review").hidden = !lsDraft.length;
+  if (lsDraft.length) lsRenderRows();
 }
 function lsRenderRows() {
   const body = $("le-rows"); body.textContent = "";
   lsDraft.forEach((w, i) => {
     const tr = el("tr"); if (!w.py || !w.en) tr.className = "need";
-    const td0 = el("td", "hz", w.zh); td0.lang = "zh-CN";
+    const td0 = el("td", "hz" + ([...w.zh].length >= 4 ? " long" : ""), w.zh); td0.lang = "zh-CN";
     const td1 = el("td"), td2 = el("td"), td3 = el("td");
     let pyIn;
+    const enIn = el("input"); enIn.value = w.en; enIn.placeholder = "English"; enIn.setAttribute("aria-label", "English for " + w.zh);
     if (w.options) {
       pyIn = el("select"); pyIn.setAttribute("aria-label", "Pinyin for " + w.zh);
       w.options.forEach(([p, e]) => { const o = el("option", "", p + " · " + e); o.value = p; pyIn.appendChild(o); });
       pyIn.value = w.py;
-      pyIn.addEventListener("change", () => { const r = w.options.find(x => x[0] === pyIn.value); w.py = pyIn.value; if (r && w.src === "dict") { w.en = r[1]; enIn.value = r[1]; } });
+      pyIn.addEventListener("change", () => { const r = w.options.find(x => x[0] === pyIn.value); w.py = pyIn.value; if (r && (w.src === "dict" || w.src === "ours")) { w.en = r[1]; w.src = "dict"; enIn.value = r[1]; } });
     } else {
       pyIn = el("input"); pyIn.value = w.py; pyIn.placeholder = "pinyin"; pyIn.setAttribute("aria-label", "Pinyin for " + w.zh);
       pyIn.addEventListener("input", () => { w.py = pyIn.value.trim(); tr.className = !w.py || !w.en ? "need" : ""; });
       pyIn.addEventListener("change", () => { w.py = tidyPinyin(pyIn.value); pyIn.value = w.py; });
     }
-    const enIn = el("input"); enIn.value = w.en; enIn.placeholder = "English"; enIn.setAttribute("aria-label", "English for " + w.zh);
-    enIn.addEventListener("input", () => { w.en = enIn.value.trim(); tr.className = !w.py || !w.en ? "need" : ""; });
+    enIn.addEventListener("input", () => { w.en = enIn.value.trim(); if (w.src !== "you") { w.src = "you"; } tr.className = !w.py || !w.en ? "need" : ""; });
     td1.append(pyIn); td2.append(enIn);
     if (w.src === "dict") td1.append(el("span", "src", w.options ? "More than one reading: pick one" : "From the dictionary"));
-    if (w.src === "guess") td1.append(el("span", "src warn", "Pieced together from each character: check it"));
+    if (w.src === "ours") td1.append(el("span", "src", "As we teach it"));
+    if (w.guess) td1.append(el("span", "src warn", "Pieced together from each character: check it"));
     if (!w.py && !w.en) td2.append(el("span", "src warn", "Not in the dictionary: add the pinyin and English"));
+    if (w.src === "you" && w.also && w.also.length) { const a = el("span", "also"); a.append(el("b", "", "Also accepted: "), w.also.join("; ")); td2.append(a); }   // our meanings, where yours differs
     const x = el("button", "ls-x", "×"); x.type = "button"; x.setAttribute("aria-label", "Remove " + w.zh);
     x.addEventListener("click", () => { lsDraft.splice(i, 1); lsRenderRows(); });
     td3.append(x);
@@ -4210,47 +4734,96 @@ function lsRenderRows() {
   });
   const need = lsDraft.filter(w => !w.py || !w.en).length;
   $("le-count").textContent = plural(lsDraft.length, "word");
-  $("le-flags").textContent = need ? plural(need, "word") + " still need pinyin or English" : "All words ready";
+  $("le-flags").textContent = !lsDraft.length ? "" : need ? plural(need, "word") + " still need pinyin or English" : lsDraft.length > LS_MAX_WORDS ? "That's more than " + LS_MAX_WORDS + ": it'll save as " + Math.ceil(lsDraft.length / LS_MAX_WORDS) + " lists" : "All words ready";
+  const h1 = modById("hsk-1"), h1set = h1 ? new Set(h1.words.map(w => w[0])) : new Set();
+  const easy = lsDraft.filter(w => h1set.has(w.zh)).length, b = $("le-drop-hsk1");
+  b.hidden = !easy || lsDraft.length - easy < 1; b.textContent = "Leave out the " + plural(easy, "HSK 1 word");
+  $("le-review").hidden = !lsDraft.length;
 }
-async function lsCheck() {
+function lsMergeWords(words) {   /* add new words to the list being made; a word already there keeps its place */
+  const have = new Map(lsDraft.map(w => [w.zh, w])); let added = 0, already = 0;
+  words.forEach(w => {
+    const h = have.get(w.zh);
+    if (h) { already++; if (w.mine && w.en && !h.en) { h.en = w.en; h.src = "you"; } return; }
+    lsDraft.push(w); have.set(w.zh, w); added++;
+  });
+  return { added, already };
+}
+async function lsCheck(fromFile) {
   const msg = $("le-msg"); msg.className = "hint ls-msg";
-  const p = lsParse($("le-text").value);
-  if (!p.words.length) { msg.textContent = "No Chinese characters found. Put one word per line, starting with the characters"; msg.classList.add("bad"); return; }
-  if (p.words.length > LS_MAX_WORDS) { msg.textContent = "That's " + p.words.length + " words. A list can hold up to " + LS_MAX_WORDS + ": split it into two"; msg.classList.add("bad"); return; }
-  msg.textContent = "Looking up " + plural(p.words.length, "word") + "…";
+  let text = $("le-text").value;
+  if (text.length > LS_MAX_TEXT) { text = text.slice(0, LS_MAX_TEXT); }
+  if (!reHan.test(text)) { msg.textContent = "No Chinese characters found. Paste some words, a song or an article, or drop in a file"; msg.classList.add("bad"); return; }
+  const mode = (document.querySelector('input[name="le-mode"]:checked') || { value: "auto" }).value;
+  if (lsLastBatch && lsLastBatch.text === text) {   /* the same text again, read another way: replace what it added last time */
+    const drop = new Set(lsLastBatch.added);
+    lsDraft = lsDraft.filter(w => !drop.has(w.zh));
+  }
+  msg.textContent = "Finding the words…";
   $("le-check").disabled = true;
-  try { lsDraft = await lsFill(p.words); }
+  let r;
+  try { r = await lsFind(text, mode); }
+  catch (e) { msg.textContent = "Something went wrong reading that. Try again, or paste a shorter piece"; msg.classList.add("bad"); return; }
   finally { $("le-check").disabled = false; }
-  const notes = [plural(lsDraft.length, "word") + " found"];
-  if (p.dupes) notes.push(plural(p.dupes, "repeat") + " left out");
-  if (p.skipped) notes.push(plural(p.skipped, "line") + " without characters skipped");
+  if (!r.words.length) { msg.textContent = "No words found. Check it's in Chinese characters"; msg.classList.add("bad"); return; }
+  const before = new Set(lsDraft.map(w => w.zh));
+  const m = lsMergeWords(r.words);
+  lsLastBatch = { text, added: r.words.filter(w => !before.has(w.zh)).map(w => w.zh) };
+  const notes = [(r.how === "text" ? "Read as running text, split into words: " : "Read as a word list: ") + plural(m.added, "new word")];
+  if (m.already) notes.push(plural(m.already, "word") + " already in your list");
+  if (r.dupes) notes.push(plural(r.dupes, "repeat") + " left out");
+  if (r.skipped) notes.push(plural(r.skipped, "line") + " without characters skipped");
+  if (mode === "auto") notes.push(r.how === "text" ? "Was it a word list? Choose A word list and press Find the words again" : "Was it running text? Choose Running text and press Find the words again");
   msg.textContent = notes.join(" · ");
-  $("le-review").hidden = false; $("le-done").hidden = true;
+  if (!$("le-title").value.trim() && fromFile) $("le-title").value = fromFile.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").slice(0, 60);
+  $("le-done").hidden = true;
   lsRenderRows();
   $("le-review").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+async function lsTakeFile(f) {
+  const msg = $("le-msg"); msg.className = "hint ls-msg";
+  msg.textContent = "Reading " + f.name + "…";
+  try {
+    const text = await lsReadFile(f, (t) => { msg.textContent = t; });
+    if (!reHan.test(text)) { msg.textContent = "We couldn't find any Chinese characters in " + f.name + ". If it's a scan, copy and paste the words instead"; msg.classList.add("bad"); return; }
+    $("le-text").value = text.slice(0, LS_MAX_TEXT);
+    $("le-mode-auto").checked = true; lsLastBatch = null;
+    await lsCheck(f.name);
+  } catch (e) { msg.textContent = (e && e.message && !/^[a-z]+$/.test(e.message)) ? e.message : "We couldn't read that file. Copy and paste the words instead"; msg.classList.add("bad"); }
 }
 function lsSave() {
   const msg = $("le-save-msg"); msg.className = "hint ls-msg bad";
   const title = $("le-title").value.trim().replace(/\s+/g, " ");
-  if (!title) { msg.textContent = "Give your list a name"; $("le-title").focus(); return; }
+  if (!title) { msg.textContent = "Give your list a name"; $("le-title").focus(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   if (!lsDraft || !lsDraft.length) { msg.textContent = "Add some words first"; return; }
   const need = lsDraft.filter(w => !w.py || !w.en);
   if (need.length) { msg.textContent = "Add the pinyin and English for " + need.slice(0, 5).map(w => w.zh).join(", ") + (need.length > 5 ? " and " + (need.length - 5) + " more" : ""); return; }
-  if (!lsEditId && lsAlive().length >= LS_MAX_LISTS) { msg.textContent = "You've reached " + LS_MAX_LISTS + " lists. Delete one to make room"; return; }
+  const parts = [];
+  for (let i = 0; i < lsDraft.length; i += LS_MAX_WORDS) parts.push(lsDraft.slice(i, i + LS_MAX_WORDS));
   const old = lsEditId ? lsById(lsEditId) : null, now = Date.now();
-  const list = { id: old ? old.id : "my-" + now.toString(36) + Math.random().toString(36).slice(2, 6), title, blurb: $("le-blurb").value.trim(),
-    words: lsDraft.map(w => [w.zh, w.py.trim(), w.en.trim(), w.trad || ""]), created: old ? old.created : now, updated: now, shared: old ? old.shared || null : null };
-  if (old && old.acct) list.acct = old.acct;
-  lsStore(list);
-  lsEditId = list.id;
+  if (lsAlive().length - (old ? 1 : 0) + parts.length > LS_MAX_LISTS) { msg.textContent = "That would make more than " + LS_MAX_LISTS + " lists. Delete one to make room"; return; }
+  const made = parts.map((ws, k) => {
+    const keep = k === 0 && old;
+    const list = { id: keep ? old.id : "my-" + (now + k).toString(36) + Math.random().toString(36).slice(2, 6), title: parts.length > 1 ? title + " (" + (k + 1) + " of " + parts.length + ")" : title, blurb: $("le-blurb").value.trim(),
+      words: ws.map(w => [w.zh, String(w.py).trim(), String(w.en).trim(), w.trad || "", (w.also || []).filter(a => a && !sameMeaning(a, w.en)).join(";; ")]),
+      created: keep ? old.created : now, updated: now, shared: keep ? old.shared || null : null };
+    if (keep && old.acct) list.acct = old.acct;
+    lsStore(list);
+    return list;
+  });
+  const list = made[0];
+  lsEditId = list.id; lsLastBatch = null;
   msg.textContent = "";
   $("le-review").hidden = true; $("le-done").hidden = false; $("le-delete").hidden = false;
-  $("le-h").textContent = list.title; $("le-eyebrow").textContent = "Edit list";
-  $("le-done-note").textContent = plural(list.words.length, "word") + ". It's in the Word Driller and the Scribe now, under My lists. " + lsWhereText();
+  $("le-h").textContent = list.title; $("le-lede").hidden = true; $("le-add-h").textContent = "Add more words";
+  lsDraft = list.words.map(w => ({ zh: w[0], py: w[1], en: w[2], trad: w[3] || "", also: w[4] ? String(w[4]).split(/\s*;;\s*/) : [], src: "", mine: true }));
+  $("le-done-note").textContent = (made.length > 1 ? "Saved as " + made.length + " lists of up to " + LS_MAX_WORDS + " words. " : plural(list.words.length, "word") + ". ") + "It's in My own lists, ready to practise and to write in the Scribe Tool. " + lsWhereText();
   $("le-go-drill").href = href(list.id);
   $("le-go-scribe").href = "#scribe/" + href(list.id).slice(1);
   $("le-go-share").hidden = !!list.shared;
+  $("le-text").value = ""; $("le-msg").textContent = "";
   if (location.hash !== "#lists/edit/" + encodeURIComponent(list.id)) history.replaceState(null, "", "#lists/edit/" + encodeURIComponent(list.id));
+  $("le-done").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 function lsDelete() {
   const l = lsEditId && lsById(lsEditId); if (!l) return;
@@ -4286,24 +4859,37 @@ async function lsSendShare() {
     if (!r.ok || j.success === false) throw new Error("send");
     l.shared = { status: "sent", at: Date.now() }; l.updated = Date.now();
     lsStore(l);
-    msg.textContent = "Sent. Thank you\u00a0! Jake reviews every list by hand" + (email ? " and will email you" : "");
-    setTimeout(() => { closeDlg($("dlg-share")); lsRefresh(); $("le-go-share").hidden = true; }, 1600);
+    msg.textContent = "Sent. Thank you ! Jake reviews every list by hand" + (email ? " and will email you" : "");
+    setTimeout(() => { closeDlg($("dlg-share")); lsRefresh(); $("le-go-share").hidden = true; $("le-shared").hidden = false; }, 1600);
   } catch (e) { msg.className = "hint ls-msg bad"; msg.textContent = "Couldn't send just now. Check your connection and try again"; $("sh-send").disabled = false; }
 }
-$("ls-new").addEventListener("click", () => { location.hash = "#lists/new"; });
-$("le-check").addEventListener("click", lsCheck);
+$("le-check").addEventListener("click", () => lsCheck());
 $("le-save").addEventListener("click", lsSave);
 $("le-cancel").addEventListener("click", () => { location.hash = "#lists"; });
 $("le-delete").addEventListener("click", lsDelete);
 $("le-go-share").addEventListener("click", () => { if (lsEditId) lsOpenShare(lsEditId); });
-$("sh-send").addEventListener("click", lsSendShare);
-$("le-file").addEventListener("change", () => {
-  const f = $("le-file").files && $("le-file").files[0]; if (!f) return;
-  if (f.size > 400000) { $("le-msg").textContent = "That file's too big. Lists hold up to 500 words"; return; }
-  const rd = new FileReader();
-  rd.onload = () => { $("le-text").value = String(rd.result || ""); if (!$("le-title").value) $("le-title").value = f.name.replace(/\.[^.]+$/, "").slice(0, 60); lsCheck(); };
-  rd.readAsText(f); $("le-file").value = "";
+$("le-drop-hsk1").addEventListener("click", () => {
+  const h1 = modById("hsk-1"); if (!h1) return;
+  const set = new Set(h1.words.map(w => w[0])); lsDraft = lsDraft.filter(w => !set.has(w.zh)); lsRenderRows();
 });
+$("le-add1").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const inp = $("le-add1-in"), t = inp.value.trim(); if (!t || !reHan.test(t)) { inp.focus(); return; }
+  const r = await lsFind(t, "list"), m = lsMergeWords(r.words);
+  $("le-save-msg").className = "hint ls-msg"; $("le-save-msg").textContent = m.added ? "" : "That word's already in your list";
+  inp.value = ""; lsRenderRows();
+});
+$("sh-send").addEventListener("click", lsSendShare);
+$("le-file").addEventListener("change", () => { const f = $("le-file").files && $("le-file").files[0]; $("le-file").value = ""; if (f) lsTakeFile(f); });
+(function dropZone() {
+  const z = $("le-drop");
+  ["dragenter", "dragover"].forEach(t => z.addEventListener(t, (e) => { e.preventDefault(); z.classList.add("over"); }));
+  ["dragleave", "dragend"].forEach(t => z.addEventListener(t, () => z.classList.remove("over")));
+  z.addEventListener("drop", (e) => { e.preventDefault(); z.classList.remove("over"); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) lsTakeFile(f); });
+  /* dropping a file anywhere on the upload page goes to the drop zone, instead of the browser opening it */
+  document.addEventListener("dragover", (e) => { if (!$("ls-edit").hidden && !$("scr-lists").hidden) e.preventDefault(); });
+  document.addEventListener("drop", (e) => { if ($("ls-edit").hidden || $("scr-lists").hidden || z.contains(e.target)) return; e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) lsTakeFile(f); });
+})();
 lsModules();
 if (LISTS_READY) setTimeout(lsSync, 1200);
 else { const u = document.querySelector(".sc-upload"); if (u) { const sp = el("span", "sc-upload soon"); sp.setAttribute("aria-disabled", "true"); sp.innerHTML = '<span aria-hidden="true">＋</span> Upload my own vocab <em>Coming soon</em>'; u.replaceWith(sp); } }
