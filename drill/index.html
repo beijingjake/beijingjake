@@ -81,6 +81,13 @@ h1 { margin: 0; font-size: clamp(28px, 6vw, 38px); line-height: 1.1; text-wrap: 
 .icon-btn.sm svg { width: 16px; height: 16px; }
 .icon-btn.big { width: 84px; height: 84px; }
 .icon-btn.big svg { width: 38px; height: 38px; }
+.share-card { display: grid; gap: 12px; justify-items: start; }
+.share-card h2 { margin: 0; font-size: 20px; }
+.share-card .sub { margin: 0; }
+.share-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; width: 100%; }
+.share-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 10px; border-top: 1px solid var(--line); }
+.share-name { font-weight: 600; }
+.share-sent { margin: 0; color: var(--good); }
 .linkish { font: inherit; font-size: 14px; background: none; border: none; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
 .back { align-self: flex-start; color: var(--cobalt); font-weight: 700; text-decoration: none; font-size: 15px; }
 
@@ -523,6 +530,8 @@ body.scribing footer { color: #6d685f; }
 .sc-range input[type="range"]:focus-visible { outline: 2px solid var(--sc-red); outline-offset: 2px; }
 .sc-scale { display: flex; justify-content: space-between; font: 500 10px/1 var(--sc-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sc-soft); }
 .sc-sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.sc-once-only { display: grid; gap: 14px; min-width: 0; }
+.sc-once-only[hidden] { display: none; }
 
 /* the sheet */
 .sc-stage { display: grid; gap: 16px; justify-items: center; min-width: 0; }
@@ -900,7 +909,12 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
             <div class="sc-field"><span class="sc-fl">Layout</span><div class="sc-seg" id="sc-layout" role="radiogroup" aria-label="Layout"></div></div>
             <p class="sc-small" id="sc-layout-note"></p>
             <div class="sc-field" id="sc-once-row" hidden><span class="sc-fl">Show</span><div class="sc-seg sc-ticks" id="sc-once" role="group" aria-label="Show"></div></div>
-            <label class="sc-range"><span class="sc-rl"><span>Words per page</span><output id="sc-per-o"></output></span><input type="range" id="sc-per" min="1" max="10" step="1"><span class="sc-scale"><span>1</span><span>5 works best</span><span>10</span></span></label>
+            <label class="sc-range" id="sc-per-row"><span class="sc-rl"><span>Words per page</span><output id="sc-per-o"></output></span><input type="range" id="sc-per" min="1" max="10" step="1"><span class="sc-scale"><span>1</span><span>5 works best</span><span>10</span></span></label>
+            <div class="sc-once-only" hidden>
+              <label class="sc-range"><span class="sc-rl"><span>Words per page</span><output id="sc-oper-o"></output></span><input type="range" id="sc-oper" min="2" max="60" step="1"><span class="sc-scale"><span>2 · huge</span><span>60 · small</span></span></label>
+              <label class="sc-range"><span class="sc-rl"><span>Size</span><output id="sc-osize-o"></output></span><input type="range" id="sc-osize" min="30" max="100" step="5"><span class="sc-scale"><span>Smaller</span><span>As big as fits</span></span></label>
+              <p class="sc-small">Equally spaced in a grid. More words per page makes them smaller; Size shrinks them further, leaving more room around each word</p>
+            </div>
             <label class="sc-range sc-scatter-only"><span class="sc-rl"><span>Density · on the page</span><output id="sc-dens-o"></output></span><input type="range" id="sc-dens" min="1" max="30" step="1"><span class="sc-scale"><span>Sparse</span><span>Packed</span></span></label>
             <div class="sc-scatter-only"><div class="sc-sizes">
               <label class="sc-range"><span class="sc-rl"><span>Smallest</span><output id="sc-smin-o"></output></span><input type="range" id="sc-smin" min="10" max="60" step="1"></label>
@@ -967,6 +981,11 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <p class="hint" id="ls-empty" hidden>Nothing here yet. Upload a word list, paste a song or drop in a PDF, and it becomes a module</p>
       <div class="tiles big" id="ls-tiles"></div>
       <p class="hint" id="ls-where" role="status"></p>
+      <div class="card share-card" id="ls-share-box" hidden>
+        <h2>Share a list with the community</h2>
+        <p class="sub">Send one of your lists to Beijing Jake. Once it's checked, it goes into Community lists in Modules, for everyone to learn from.</p>
+        <ul class="share-rows" id="ls-share-rows"></ul>
+      </div>
     </div>
     <div id="ls-edit" class="stack" style="gap:18px" hidden>
       <header>
@@ -1033,7 +1052,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         </div>
       </div>
       <div class="row" style="gap:18px">
-        <button class="linkish" id="le-go-share" type="button" hidden>Share it with the community →</button>
+        <button class="btn small" id="le-go-share" type="button" hidden>Share it with the community →</button>
         <span class="hint" id="le-shared" hidden>Sent to Beijing Jake for review ✓</span>
         <button class="linkish ls-del" id="le-delete" type="button" hidden>Delete this list</button>
       </div>
@@ -1181,13 +1200,13 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <p class="veil-kick" id="veil-h">This service is run by volunteers</p>
       <a class="veil-yes" id="veil-yes" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">
         <span class="veil-yes-1">You are generous, you support free education.</span>
-        <span class="veil-yes-2">Support the project <span aria-hidden="true">🙂</span></span>
+        <span class="veil-yes-2">Support the project</span>
       </a>
-      <button class="veil-no" id="veil-no" type="button">OK Scrooge <span aria-hidden="true">☹️</span></button>
+      <button class="veil-no" id="veil-no" type="button">OK Scrooge</button>
     </div>
   </div>
   <div class="nudge" id="nudge" role="status" hidden>
-    <p class="nudge-q">Did you actually donate? The support is needed to keep this free forever&nbsp;<span aria-hidden="true">🙏</span></p>
+    <p class="nudge-q">Did you actually donate? The support is needed to keep this free forever</p>
     <p class="nudge-a">If you did donate, you are incredible.</p>
     <button class="nudge-x" id="nudge-x" type="button" aria-label="Close">×</button>
   </div>
@@ -2005,16 +2024,19 @@ function closePhoneMenu() { const m = $("d-menu"); if (m) { m.hidden = true; $("
 /* ================= Support the project =================
    A veil whenever you open the Word Driller or the Scribe, and again every 4 minutes it's open (on screen).
    It never cuts into an answer you're giving: it waits for the next break.
-   Support the project opens Ko-fi, plays one of Jake's thank-you clips and switches the veil off on this device for a week.
-   OK Scrooge plays one of his "no" clips, and the veil keeps coming. Clips play at 30%, picked at random, never the same twice running.
-   While the veil is off for that week, a small window ("Did you actually donate?…") comes up once per visit in the Word Driller
+   Support the project opens Ko-fi and plays one of Jake's thank-you clips. For the next week the veil comes once per visit
+   (on opening) instead of every 4 minutes. OK Scrooge plays one of his "no" clips and ends that week: every 4 minutes again.
+   Clips play at 30%, picked at random, never the same twice running.
+   During that week, a small window ("Did you actually donate?…") comes up once per visit in the Word Driller
    (not the Scribe), after 3 minutes on screen. No sound, no blocking: it sits in a corner until closed.
    Clips: drill/audio/support-yes/<name>.mp3 and drill/audio/support-no/<name>.mp3, listed here by name. */
 const SUPPORT_CLIPS = {
   "support-yes": ["thanks-01", "thanks-02", "thanks-03", "thanks-04", "thanks-05", "thanks-06", "thanks-07", "thanks-08", "thanks-09", "thanks-10", "thanks-11"],
   "support-no": ["awww", "bible-quote", "cold-baked-beans", "hayvere", "ok-scrooge", "spare-a-pound-guvnor", "we-hope-you-reconsider", "you-sure"]
 };
-const VEIL_SNOOZE_KEY = "bj-veil-thanks", VEIL_SNOOZE = 7 * 86400000;   /* after Support the project: a week off */
+const VEIL_SNOOZE_KEY = "bj-veil-thanks", VEIL_SNOOZE = 7 * 86400000;   /* after Support the project: a week of once per visit */
+const VEIL_VISIT_KEY = "bj-veil-visit";   /* this tab has had its once-per-visit veil */
+const veilVisitDone = () => { try { return !!sessionStorage.getItem(VEIL_VISIT_KEY); } catch (e) { return false; } };
 const veilSnoozed = () => { try { return Date.now() < (+localStorage.getItem(VEIL_SNOOZE_KEY) || 0); } catch (e) { return false; } };
 let veilLastClip = {};
 document.body.appendChild($("veil"));   /* straight under <body>, so everything else can be made inert while it's up */
@@ -2035,10 +2057,11 @@ $("nudge-x").addEventListener("click", closeNudge);
 const veilBusy = () => { try { return !$("scr-drill").hidden && (phase === "answer" || phase === "pinyin"); } catch (e) { return false; } };
 function showVeil(force) {
   if (navigator.webdriver && !window.BJ_TEST_VEIL) return;   // automated tests run without it
-  if (!$("veil").hidden || veilSnoozed()) return;
+  if (!$("veil").hidden || (veilSnoozed() && veilVisitDone())) return;   /* said yes this week: once per visit */
   if (!force && Date.now() - veilAt < VEIL_GAP) return;
   if (veilBusy()) { veilWaiting = true; return; }
   veilWaiting = false; veilAt = Date.now(); veilSeen = 0;
+  try { sessionStorage.setItem(VEIL_VISIT_KEY, "1"); } catch (e) {}
   $("nudge").hidden = true;
   veilFocus = document.activeElement;
   [...document.body.children].forEach(n => { if (n.id !== "veil" && n.tagName !== "SCRIPT") n.inert = true; });
@@ -2049,7 +2072,10 @@ function showVeil(force) {
 }
 function closeVeil(kind) {
   $("veil").hidden = true; veilSeen = 0; veilTick = Date.now();
-  if (kind === "support-yes") { try { localStorage.setItem(VEIL_SNOOZE_KEY, String(Date.now() + VEIL_SNOOZE)); } catch (e) {} }
+  try {
+    if (kind === "support-yes") localStorage.setItem(VEIL_SNOOZE_KEY, String(Date.now() + VEIL_SNOOZE));
+    else localStorage.removeItem(VEIL_SNOOZE_KEY);   /* OK Scrooge: back to every 4 minutes */
+  } catch (e) {}
   [...document.body.children].forEach(n => { n.inert = false; });
   playSupportClip(kind);
   if (veilFocus && veilFocus.focus && document.contains(veilFocus)) try { veilFocus.focus({ preventScroll: true }); } catch (e) {}
@@ -2279,6 +2305,12 @@ function showGroup(g) {
     body.appendChild(moduleCard(m, tests.length > 1));
   });
   if (mods.length) tileGrid();
+  if (g.id === "community") {   /* the way in to sharing your own */
+    const c = el("div", "card share-card");
+    c.append(el("h2", "", "Share your own list"), el("p", "sub", "Made a list of your own? Send it to Beijing Jake, and once it's checked it appears here for everyone."));
+    const a = el("a", "btn", "Share a list →"); a.href = "#lists"; c.appendChild(a);
+    body.appendChild(c);
+  }
   document.title = g.title + " · Beijing Jake's Word Driller";
   show("scr-group");
   window.scrollTo(0, 0);
@@ -3838,7 +3870,8 @@ const SC_SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif';
 const SC_COND = '"Fira Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
 const SC_GARA = '"EB Garamond", Garamond, Georgia, serif';
 const SC_RED = "#b3241f";
-const SC_DEF = { mod: "hsk-1", size: 10, chunk: 0, off: [], tpl: "classic", per: 5, dens: 25, smin: 18, smax: 64, space: "airy", ink: "own", fmt: "a4", order: "alpha", seed: 20261203, pyUnder: false, grid: "none", layout: "scatter", once: ["zh", "py"] };
+const SC_DEF = { mod: "hsk-1", size: 10, chunk: 0, off: [], tpl: "classic", per: 5, dens: 25, smin: 18, smax: 64, space: "airy", ink: "own", fmt: "a4", order: "alpha", seed: 20261203, pyUnder: false, grid: "none", layout: "scatter", once: ["zh", "py"], oper: 12, osize: 100 };
+const SC_ONCE_MAX = 60;   /* Just once: the most words on a page that stay legible on A4 with all three lines */
 let SC = Object.assign({}, SC_DEF, readJSON(SC_KEY, {}));
 let scPage = 0, scBuilt = false, scTok = 0, scTimer = 0, scCss = null;
 const scSave = () => writeJSON(SC_KEY, SC);
@@ -3857,6 +3890,7 @@ function scTidy() {
   SC.pyUnder = SC.pyUnder === true;
   if (!["none", "tian", "mi"].includes(SC.grid)) SC.grid = "none";
   SC.per = scClamp(SC.per, 1, 10, 5); SC.dens = scClamp(SC.dens, 1, 30, 25);
+  SC.oper = scClamp(SC.oper, 2, SC_ONCE_MAX, 12); SC.osize = scClamp(SC.osize, 30, 100, 100);
   SC.smin = scClamp(SC.smin, 10, 60, 18); SC.smax = scClamp(SC.smax, 24, 110, 64);
   if (SC.smin > SC.smax) SC.smin = SC.smax;
   SC.seed = scClamp(SC.seed, 0, 2147483646, 20261203);
@@ -3882,11 +3916,14 @@ function scRng(seed) {   /* mulberry32: small, fast and the same everywhere */
   return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 function scShuffle(a, rng) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+const scIsOnce = () => SC.layout === "once" || (SC.layout === "path" && SC.fmt === "phone");
+const scPerPage = () => scIsOnce() ? SC.oper : SC.per;   /* Just once has its own words per page, up to SC_ONCE_MAX */
 function scPages() {   /* split into pages: 50 words at 9 a page makes five pages of 9 and a last page of 5.
      Alphabetical keeps the alphabet across the pages (page 1 has the first words); random shuffles them */
   const ws = scWords(); if (!ws.length) return [];
   const order = SC.order === "random" ? scShuffle(ws, scRng(SC.seed ^ 0x5bd1e995)) : ws, out = [];
-  for (let i = 0; i < order.length; i += SC.per) out.push(order.slice(i, i + SC.per));
+  const per = scPerPage();
+  for (let i = 0; i < order.length; i += per) out.push(order.slice(i, i + per));
   return out;
 }
 function scGloss(en) {   /* "to like; to be fond of" → "like" */
@@ -4167,12 +4204,12 @@ function scOnce(G, ty, words, top, bot) {
   const text = (wd, x) => x === "zh" ? zhOf(wd) : x === "py" ? wd[1] : scGloss(wd[2]);
   const unitW = words.map(wd => Math.max(...f.map(x => scW(text(wd, x), fonts[x](100 * rel[x])) / 100)));
   let best = null;
-  for (let cols = 1; cols <= Math.min(5, n); cols++) {
+  for (let cols = 1; cols <= Math.min(10, n); cols++) {
     const rows = Math.ceil(n / cols), cw = (W - gap * (cols - 1)) / cols, ch = (H - gap * (rows - 1)) / rows;
     const s = Math.min(ch / unitH, ...unitW.map(u => cw / Math.max(u, 0.01)), 230 * k);
     if (!best || s > best.s) best = { s, cols, rows, cw, ch };
   }
-  const { s, cols, rows, cw, ch } = best, used = rows * ch + (rows - 1) * gap, y0 = top + (H - used) / 2;
+  const { cols, rows, cw, ch } = best, s = best.s * (SC.osize || 100) / 100, used = rows * ch + (rows - 1) * gap, y0 = top + (H - used) / 2;
   const items = [];
   words.forEach((wd, i) => {
     const cx = G.x0 + (i % cols) * (cw + gap) + cw / 2, cy = y0 + Math.floor(i / cols) * (ch + gap) + ch / 2;
@@ -4357,11 +4394,16 @@ function scCaption(P, pages) {
   else if (P && P.body.placed < P.body.asked) fit = "Fitted " + P.body.placed + " of " + P.body.asked + ". Make the characters smaller, the spacing tighter or the density lower to fit them all";
   else if (P && P.body.shrunk) fit = "The largest size came down a little so every word fits big at least once";
   else if (P && P.body.raised) fit = "Raised to " + P.body.asked + " so every word on this page appears";
+  if (!fit && scIsOnce() && SC.size && SC.size < SC.oper) fit = "Your chunk is " + SC.size + " words, so a page can't hold more. Pick a bigger chunk or Whole module to fit " + SC.oper;
   $("sc-fit").textContent = fit;
   $("sc-download").disabled = !n || isLocked(scMod());
   $("sc-download").textContent = SC.fmt === "phone" ? "Download this page" : SC.grid !== "none" ? "Download " + plural(n, "sheet") + " + grids" : n > 1 ? "Download " + n + " pages" : "Download";
   const ws = scWords().length;
-  $("sc-count").textContent = plural(ws, "word") + " · " + SC.per + " per page · " + plural(n, "page");
+  $("sc-count").textContent = plural(ws, "word") + " · " + scPerPage() + " per page · " + plural(n, "page");
+  if (P && P.once && SC.fmt !== "phone") {   /* Just once: say how big the main line prints */
+    const main = SC.once.includes("zh") ? "Characters" : SC.once.includes("py") ? "Pinyin" : "English";
+    $("sc-osize-o").textContent = SC.osize + "% · " + main.toLowerCase() + " " + Math.round(P.once.s * (SC.fmt === "a3" ? Math.SQRT2 : 1)) + " pt";
+  } else $("sc-osize-o").textContent = SC.osize + "%";
   $("sc-canvas").setAttribute("aria-label", n ? "Preview of page " + (scPage + 1) + " of " + n + ": " + (P ? P.words.map(w => zhOf(w) + " " + w[1]).join(", ") : "") : "Empty sheet: no words chosen");
 }
 function scName() {
@@ -4436,11 +4478,13 @@ function scLayoutUI() {
   const phone = SC.fmt === "phone";
   $("sc-layout-note").textContent = SC.layout === "path" && phone ? "Arranged is a worksheet for A4 or A3. As a phone background it shows each word once"
     : SC.layout === "path" ? "Follow the path to master these words: six boxes, from reading them aloud to writing them from memory"
-    : SC.layout === "once" ? "Each word just once, all the same size, as big as the page allows"
+    : SC.layout === "once" ? "Each word just once, all the same size, equally spaced"
     : "Every word scattered at different sizes, to trace and copy";
   $("sc-once-row").hidden = !(SC.layout === "once" || (SC.layout === "path" && phone));
   document.querySelectorAll("#sc-once .sc-tick").forEach(b => b.setAttribute("aria-pressed", String(SC.once.includes(b.dataset.f))));
   document.querySelectorAll(".sc-scatter-only").forEach(n => { n.hidden = SC.layout !== "scatter"; });
+  document.querySelectorAll(".sc-once-only").forEach(n => { n.hidden = !scIsOnce(); });
+  $("sc-per-row").hidden = scIsOnce();
 }
 function scGridNote() {
   const phone = SC.fmt === "phone";
@@ -4555,6 +4599,8 @@ function scSyncAll() {
   scCheck("sc-tpl", SC.tpl); scCheck("sc-space", SC.space); scCheck("sc-pyu", SC.pyUnder ? "under" : "key"); scCheck("sc-grid", SC.grid); scCheck("sc-layout", SC.layout); scLayoutUI(); scCheck("sc-ink", SC.ink); scCheck("sc-fmt", SC.fmt);
   scSwatches(); scFmtNote();
   scRange("sc-per", "per", v => String(v));
+  scRange("sc-oper", "oper", v => String(v));
+  scRange("sc-osize", "osize", v => v + "%");
   scRange("sc-dens", "dens", v => String(v));
   scRange("sc-smin", "smin", v => v + " pt");
   scRange("sc-smax", "smax", v => v + " pt");
@@ -5041,6 +5087,14 @@ function lsRenderHome() {
   const mods = MODULES.filter(m => m.mine);
   mods.forEach(m => box.appendChild(lsTile(m)));
   box.hidden = !mods.length; $("ls-empty").hidden = mods.length > 0;
+  const rows = $("ls-share-rows"); rows.textContent = "";
+  lsAlive().forEach(l => {
+    const li = el("li", "share-row"); li.appendChild(el("span", "share-name", l.title + " · " + plural(l.words.length, "word")));
+    if (l.shared) li.appendChild(el("span", "hint share-sent", "Sent for review ✓"));
+    else { const b = el("button", "btn small", "Share with the community →"); b.type = "button"; b.addEventListener("click", () => lsOpenShare(l.id)); li.appendChild(b); }
+    rows.appendChild(li);
+  });
+  $("ls-share-box").hidden = !lsAlive().length;
   const full = lsAlive().length >= LS_MAX_LISTS, nb = $("ls-new");
   nb.setAttribute("aria-disabled", full ? "true" : "false");
   $("ls-where").textContent = full ? "You've reached " + LS_MAX_LISTS + " lists. Delete one to make room" : mods.length ? lsWhereText() : "";
@@ -5256,7 +5310,7 @@ async function lsSendShare() {
     l.shared = { status: "sent", at: Date.now() }; l.updated = Date.now();
     lsStore(l);
     msg.textContent = "Sent. Thank you ! Jake reviews every list by hand" + (email ? " and will email you" : "");
-    setTimeout(() => { closeDlg($("dlg-share")); lsRefresh(); $("le-go-share").hidden = true; $("le-shared").hidden = false; }, 1600);
+    setTimeout(() => { closeDlg($("dlg-share")); lsRefresh(); $("le-go-share").hidden = true; $("le-shared").hidden = false; if (!$("ls-home").hidden) lsRenderHome(); }, 1600);
   } catch (e) { msg.className = "hint ls-msg bad"; msg.textContent = "Couldn't send just now. Check your connection and try again"; $("sh-send").disabled = false; }
 }
 $("le-check").addEventListener("click", () => lsCheck());

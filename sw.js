@@ -1,6 +1,6 @@
 // Keeps the site working offline. Network first, so updates show straight away.
 // Bump CACHE when you change what's in ASSETS.
-const CACHE = "bj-v51";
+const CACHE = "bj-v52";
 const ASSETS = [
   "./",
   "./index.html",
