@@ -20,9 +20,8 @@ window.BJ_GROUPS = [
   {
     "id": "community",
     "order": 90,
-    "soon": true,
     "title": "Community lists",
-    "blurb": "Lists made by learners and reviewed by Beijing Jake: regional slang, vocab from films, words for a feeling. Coming soon"
+    "blurb": "Lists made by learners and reviewed by Beijing Jake: songs, regional slang, vocab from films, words for a feeling. Make your own under My own lists and share it"
   },
   {
     "id": "gcse",
@@ -5738,6 +5737,503 @@ window.BJ_MODULES = [
       ["深入浅出", "shēn rù qiǎn chū", "Explain profound things in plain terms", "深入淺出"],
       ["大手大脚", "dà shǒu dà jiǎo", "Extravagant, wasteful with money", "大手大腳"],
       ["喜气洋洋", "xǐ qì yáng yáng", "Beaming with happiness", "喜氣洋洋"]
+    ]
+  },
+  {
+    "id": "community-my-motherland",
+    "group": "community",
+    "title": "My motherland – a great river",
+    "tag": "Community list",
+    "tagZh": "我的祖国",
+    "tagPy": "Wǒ de zǔguó",
+    "blurb": "Words from 我的祖国 Wǒ de zǔguó (My Motherland), the 1956 song from the film 上甘岭 Shànggānlǐng. Made by Beijing Jake",
+    "words": [
+      [
+        "一",
+        "yī",
+        "one",
+        ""
+      ],
+      [
+        "条",
+        "tiáo",
+        "measure word for long, thin things (rivers, roads, fish)",
+        "條"
+      ],
+      [
+        "大河",
+        "dàhé",
+        "great river",
+        ""
+      ],
+      [
+        "波浪",
+        "bōlàng",
+        "wave",
+        ""
+      ],
+      [
+        "宽",
+        "kuān",
+        "wide, broad",
+        "寬"
+      ],
+      [
+        "风",
+        "fēng",
+        "wind",
+        "風"
+      ],
+      [
+        "吹",
+        "chuī",
+        "to blow",
+        ""
+      ],
+      [
+        "稻",
+        "dào",
+        "rice (the crop), paddy",
+        ""
+      ],
+      [
+        "花香",
+        "huāxiāng",
+        "fragrance of flowers",
+        ""
+      ],
+      [
+        "两岸",
+        "liǎng'àn",
+        "both banks (of a river)",
+        "兩岸"
+      ],
+      [
+        "我",
+        "wǒ",
+        "I, me",
+        ""
+      ],
+      [
+        "家",
+        "jiā",
+        "home, family",
+        ""
+      ],
+      [
+        "就",
+        "jiù",
+        "then, just",
+        ""
+      ],
+      [
+        "在",
+        "zài",
+        "to be at; at, in",
+        ""
+      ],
+      [
+        "岸上",
+        "ànshàng",
+        "on the riverbank, ashore",
+        ""
+      ],
+      [
+        "住",
+        "zhù",
+        "to live, to reside",
+        ""
+      ],
+      [
+        "听",
+        "tīng",
+        "to listen",
+        "聽"
+      ],
+      [
+        "惯",
+        "guàn",
+        "used to, accustomed to",
+        "慣"
+      ],
+      [
+        "了",
+        "le",
+        "particle indicating completed action or change of state",
+        ""
+      ],
+      [
+        "艄公",
+        "shāogōng",
+        "boatman, helmsman",
+        ""
+      ],
+      [
+        "的",
+        "de",
+        "possessive or modifying particle",
+        ""
+      ],
+      [
+        "号子",
+        "hàozi",
+        "work chant (sung by boatmen)",
+        "號子"
+      ],
+      [
+        "看惯",
+        "kànguàn",
+        "to be used to the sight of",
+        "看慣"
+      ],
+      [
+        "船",
+        "chuán",
+        "boat",
+        ""
+      ],
+      [
+        "上",
+        "shàng",
+        "on, up, above",
+        ""
+      ],
+      [
+        "白",
+        "bái",
+        "white",
+        ""
+      ],
+      [
+        "帆",
+        "fān",
+        "sail",
+        ""
+      ],
+      [
+        "姑娘",
+        "gūniang",
+        "girl",
+        ""
+      ],
+      [
+        "好像",
+        "hǎoxiàng",
+        "to be like, to seem",
+        ""
+      ],
+      [
+        "花儿",
+        "huār",
+        "flower",
+        "花兒"
+      ],
+      [
+        "一样",
+        "yíyàng",
+        "the same, just like",
+        "一樣"
+      ],
+      [
+        "小伙儿",
+        "xiǎohuǒr",
+        "young man, lad",
+        "小伙兒"
+      ],
+      [
+        "心胸",
+        "xīnxiōng",
+        "heart, mind; breadth of mind",
+        ""
+      ],
+      [
+        "多",
+        "duō",
+        "many, much; how (as in how broad)",
+        ""
+      ],
+      [
+        "宽广",
+        "kuānguǎng",
+        "wide, broad",
+        "寬廣"
+      ],
+      [
+        "为了",
+        "wèile",
+        "for, in order to",
+        "為了"
+      ],
+      [
+        "开辟",
+        "kāipì",
+        "to open up, to create",
+        "開闢"
+      ],
+      [
+        "新天地",
+        "xīntiāndì",
+        "new world, new horizons",
+        ""
+      ],
+      [
+        "唤醒",
+        "huànxǐng",
+        "to wake, to rouse",
+        "喚醒"
+      ],
+      [
+        "沉睡",
+        "chénshuì",
+        "to be fast asleep, to lie dormant",
+        ""
+      ],
+      [
+        "高山",
+        "gāoshān",
+        "high mountain",
+        ""
+      ],
+      [
+        "让",
+        "ràng",
+        "to let, to make (something happen)",
+        "讓"
+      ],
+      [
+        "那",
+        "nà",
+        "that",
+        ""
+      ],
+      [
+        "河流",
+        "héliú",
+        "river",
+        ""
+      ],
+      [
+        "改变",
+        "gǎibiàn",
+        "to change",
+        "改變"
+      ],
+      [
+        "模样",
+        "múyàng",
+        "appearance, look",
+        "模樣"
+      ],
+      [
+        "这",
+        "zhè",
+        "this",
+        "這"
+      ],
+      [
+        "是",
+        "shì",
+        "to be",
+        ""
+      ],
+      [
+        "美丽",
+        "měilì",
+        "beautiful",
+        "美麗"
+      ],
+      [
+        "祖国",
+        "zǔguó",
+        "motherland",
+        "祖國"
+      ],
+      [
+        "生长",
+        "shēngzhǎng",
+        "to grow, to grow up",
+        "生長"
+      ],
+      [
+        "地方",
+        "dìfang",
+        "place",
+        ""
+      ],
+      [
+        "片",
+        "piàn",
+        "measure word for expanses (of land, sea)",
+        ""
+      ],
+      [
+        "辽阔",
+        "liáokuò",
+        "vast, extensive",
+        "遼闊"
+      ],
+      [
+        "土地",
+        "tǔdì",
+        "land, territory, soil",
+        ""
+      ],
+      [
+        "到处",
+        "dàochù",
+        "everywhere",
+        "到處"
+      ],
+      [
+        "都",
+        "dōu",
+        "all",
+        ""
+      ],
+      [
+        "有",
+        "yǒu",
+        "to have, there is",
+        ""
+      ],
+      [
+        "明媚",
+        "míngmèi",
+        "bright and beautiful (of scenery or weather)",
+        ""
+      ],
+      [
+        "风光",
+        "fēngguāng",
+        "scenery, view",
+        "風光"
+      ],
+      [
+        "好",
+        "hǎo",
+        "good",
+        ""
+      ],
+      [
+        "山",
+        "shān",
+        "mountain",
+        ""
+      ],
+      [
+        "水",
+        "shuǐ",
+        "water",
+        ""
+      ],
+      [
+        "大路",
+        "dàlù",
+        "main road",
+        ""
+      ],
+      [
+        "宽畅",
+        "kuānchàng",
+        "wide and open, spacious",
+        "寬暢"
+      ],
+      [
+        "朋友",
+        "péngyou",
+        "friend",
+        ""
+      ],
+      [
+        "来",
+        "lái",
+        "to come",
+        "來"
+      ],
+      [
+        "酒",
+        "jiǔ",
+        "wine, alcohol",
+        ""
+      ],
+      [
+        "若是",
+        "ruòshì",
+        "if",
+        ""
+      ],
+      [
+        "豺狼",
+        "cháiláng",
+        "jackals and wolves; cruel enemies",
+        ""
+      ],
+      [
+        "迎接",
+        "yíngjiē",
+        "to welcome, to greet",
+        ""
+      ],
+      [
+        "它的",
+        "tāde",
+        "its",
+        ""
+      ],
+      [
+        "猎枪",
+        "lièqiāng",
+        "hunting gun, shotgun",
+        "獵槍"
+      ],
+      [
+        "英雄",
+        "yīngxióng",
+        "hero",
+        ""
+      ],
+      [
+        "古老",
+        "gǔlǎo",
+        "ancient",
+        ""
+      ],
+      [
+        "青春",
+        "qīngchūn",
+        "youth",
+        ""
+      ],
+      [
+        "力量",
+        "lìliàng",
+        "strength, power",
+        ""
+      ],
+      [
+        "强大",
+        "qiángdà",
+        "strong, powerful",
+        "強大"
+      ],
+      [
+        "温暖",
+        "wēnnuǎn",
+        "warm",
+        "溫暖"
+      ],
+      [
+        "灿烂",
+        "cànlàn",
+        "brilliant, splendid",
+        "燦爛"
+      ],
+      [
+        "阳光",
+        "yángguāng",
+        "sunlight, sunshine",
+        "陽光"
+      ]
     ]
   }
 ];

@@ -604,7 +604,11 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
   table.ls-table td:nth-child(3) { grid-area: en; }
   table.ls-table td:nth-child(4) { grid-area: x; align-self: center; }
 }
-.ls-add1 label { font-weight: 700; font-size: 14px; }
+.ls-add1-h { font-weight: 700; font-size: 14px; }
+.ls-add1-row { display: grid; grid-template-columns: 1fr 1fr 1.4fr auto; gap: 8px; align-items: center; }
+@media (max-width: 600px) { .ls-add1-row { grid-template-columns: 1fr 1fr; } .ls-add1-row input:nth-child(3) { grid-column: 1 / -1; } .ls-add1-row .btn { grid-column: 1 / -1; } }
+.ls-table td.hz input { font-family: var(--font-zh); font-size: 20px; min-width: 64px; width: 100%; padding: 4px 6px; }
+.ls-dirty { color: var(--amber); font-weight: 700; }
 .ls-add1 input { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
 
 .ls-field { display: grid; gap: 6px; font-weight: 700; font-size: 15px; }
@@ -675,8 +679,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <a class="home" href="../">Home</a>
       <a href="../contact">Contact</a>
       <a href="../about">About</a>
-      <a href="../members">Members Zone</a>
-      <a href="../resources">Resources</a>
+      <a href="../resources">Useful links</a>
       <a href="../services">Work with me</a>
     </nav>
     <div class="title-row intro-tools">
@@ -955,12 +958,19 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       </div>
       <div class="card stack" id="le-review" style="gap:12px" hidden>
         <div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="ls-h2" id="le-count"></h2><span class="hint" id="le-flags"></span></div>
+        <p class="hint" id="le-empty-words" hidden>No words yet. Find them above, or add them one by one below</p>
         <p class="hint" id="le-review-note">Check the pinyin and English: you know your list best. Where we already teach a word, our meaning is accepted too</p>
         <div class="row" style="gap:8px"><button class="btn ghost small" id="le-drop-hsk1" type="button" hidden></button></div>
         <div class="table-wrap"><table class="ls-table"><thead><tr><th>Chinese</th><th>Pinyin</th><th>English</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="le-rows"></tbody></table></div>
         <form class="ls-add1" id="le-add1" autocomplete="off">
-          <label for="le-add1-in">Add a word by hand</label>
-          <div class="row" style="gap:8px"><input id="le-add1-in" type="text" spellcheck="false" placeholder="英特纳雄耐尔 yīngtènàxióngnài'ěr the Internationale"><button class="btn ghost small" type="submit">Add</button></div>
+          <span class="ls-add1-h">Add a word by hand</span>
+          <div class="ls-add1-row">
+            <input id="le-add1-zh" type="text" spellcheck="false" placeholder="Characters" aria-label="Characters" lang="zh-CN">
+            <input id="le-add1-py" type="text" spellcheck="false" placeholder="Pinyin (optional)" aria-label="Pinyin">
+            <input id="le-add1-en" type="text" placeholder="English (optional)" aria-label="English">
+            <button class="btn ghost small" type="submit">Add</button>
+          </div>
+          <span class="hint">Leave pinyin or English empty and we'll fill them in from the dictionary. Tone numbers work: ni3 hao3</span>
         </form>
         <div class="row" style="gap:10px">
           <button class="btn" id="le-save" type="button">Save list</button>
@@ -3638,7 +3648,7 @@ window.BJ_DRILL = {
   }
 };
 /* ================= Scribe: writing sheets, posters and phone backgrounds =================
-   Pick a module and a chunk. The chosen words are shuffled and split into pages (5 per page by default;
+   Pick a module and a chunk. The chosen words are split into pages (in alphabetical order, or shuffled for random) (5 per page by default;
    the last page takes whatever is left). Each page scatters its words across the sheet: every word the
    same number of times, and every word at least once at the largest size so you can see each stroke.
    The same seed always gives the same pages, so the preview is exactly what you download. */
@@ -3707,9 +3717,10 @@ function scRng(seed) {   /* mulberry32: small, fast and the same everywhere */
   return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 function scShuffle(a, rng) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
-function scPages() {   /* shuffled, then split: 50 words at 9 a page makes five pages of 9 and a last page of 5 */
+function scPages() {   /* split into pages: 50 words at 9 a page makes five pages of 9 and a last page of 5.
+     Alphabetical keeps the alphabet across the pages (page 1 has the first words); random shuffles them */
   const ws = scWords(); if (!ws.length) return [];
-  const order = scShuffle(ws, scRng(SC.seed ^ 0x5bd1e995)), out = [];
+  const order = SC.order === "random" ? scShuffle(ws, scRng(SC.seed ^ 0x5bd1e995)) : ws, out = [];
   for (let i = 0; i < order.length; i += SC.per) out.push(order.slice(i, i + SC.per));
   return out;
 }
@@ -3791,6 +3802,19 @@ function scHead(G, ty, words, rng) {   /* the key at the top: each word's pinyin
   const lines = Math.max(1, Math.floor((G.hBot - G.hTop) / (hi * 1.5)));
   const need = words.reduce((a, w) => a + scW(w[1], ty.py(hi)) + 18 * k, 0), room = (right - G.x0) * lines * 0.72;
   if (need > room) { const f = Math.max(0.62, room / need); hi *= f; lo *= f; }
+  if (SC.order !== "random") {   /* alphabetical: the key reads left to right in order, spread evenly over as many lines as it needs */
+    const s = (hi + lo) / 2, gap = 14 * k, widths = words.map(w => scW(w[1], ty.py(s)));
+    const rows = [[]]; let used = 0;
+    words.forEach((w, i) => { if (rows[rows.length - 1].length && used + widths[i] > right - G.x0) { rows.push([]); used = 0; } rows[rows.length - 1].push(i); used += widths[i] + gap; });
+    const lh = (G.hBot - G.hTop) / rows.length;
+    rows.forEach((r, ri) => {
+      const total = r.reduce((a, i) => a + widths[i], 0), space = r.length > 1 ? (right - G.x0 - total) / (r.length - 1) : 0;
+      let x = r.length > 1 ? G.x0 : G.x0 + (right - G.x0 - total) / 2;
+      const y = G.hTop + lh * ri + Math.min(lh, s * 1.6) / 2 + s * 0.35;
+      r.forEach(i => { out.push({ t: words[i][1], x, y, s, w: widths[i] }); x += widths[i] + space; });
+    });
+    return out;
+  }
   scShuffle(words, rng).forEach((w, i) => {
     const s = lo + rng() * (hi - lo), wd = scW(w[1], ty.py(s));
     const cands = [];
@@ -4545,7 +4569,7 @@ async function lsLook(zh) { await lsLoadFor([zh]); const g = lsLookNow(zh); if (
 const lsPyKey = (p) => String(p || "").toLowerCase().normalize("NFC").replace(/[\s'’·-]/g, "");   // tones kept: hǎo is not hào
 const sameMeaning = (a, b) => { const x = norm(String(a || "")), y = norm(String(b || "")); return !!x && x === y; };
 /* Text → words with pinyin, English and the meanings we'd also accept */
-async function lsFind(text, mode) {
+async function lsFind(text, mode, opts) {   /* opts.whole: a word typed by hand, never split */
   text = lsFold(text);
   const lines = String(text || "").replace(/\r/g, "").split("\n");
   const how = mode === "auto" ? lsDetect(text) : mode;
@@ -4557,7 +4581,7 @@ async function lsFind(text, mode) {
   await lsLoadFor(items.map(it => it.zh));
   const words = [];
   items.forEach(it => {
-    if (it.seg && !lsKnown(it.zh)) lsSegment(it.zh).forEach(z => words.push({ zh: z, py: "", en: "" }));
+    if (it.seg && !(opts && opts.whole) && !lsKnown(it.zh)) lsSegment(it.zh).forEach(z => words.push({ zh: z, py: "", en: "" }));
     else words.push({ zh: it.zh, py: it.py, en: it.en });
   });
   const firsts = words.map(w => lsLookNow(w.zh).simp);
@@ -4699,14 +4723,26 @@ function lsOpenEditor(id) {
   $("le-msg").textContent = ""; $("le-save-msg").textContent = "";
   $("le-done").hidden = true; $("le-delete").hidden = !l; $("le-go-share").hidden = !l || !!l.shared; $("le-shared").hidden = !(l && l.shared);
   lsDraft = l ? l.words.map(w => ({ zh: w[0], py: w[1], en: w[2], trad: w[3] || "", also: w[4] ? String(w[4]).split(/\s*;;\s*/) : [], src: "", mine: true })) : [];
-  $("le-review").hidden = !lsDraft.length;
-  if (lsDraft.length) lsRenderRows();
+  lsIsDirty = false;
+  lsRenderRows();
 }
 function lsRenderRows() {
   const body = $("le-rows"); body.textContent = "";
   lsDraft.forEach((w, i) => {
     const tr = el("tr"); if (!w.py || !w.en) tr.className = "need";
-    const td0 = el("td", "hz" + ([...w.zh].length >= 4 ? " long" : ""), w.zh); td0.lang = "zh-CN";
+    const td0 = el("td", "hz" + ([...w.zh].length >= 4 ? " long" : ""));
+    const zhIn = el("input"); zhIn.value = w.zh; zhIn.lang = "zh-CN"; zhIn.setAttribute("aria-label", "Characters"); zhIn.spellcheck = false;
+    zhIn.addEventListener("change", async () => {   /* corrected characters: keep your pinyin and English, or look them up if you hadn't changed ours */
+      const z = lsFold(zhIn.value.trim()); if (!z || !reHan.test(z)) { zhIn.value = w.zh; return; }
+      if (z === w.zh) return;
+      if (lsDraft.some(o => o !== w && o.zh === z)) { zhIn.value = w.zh; lsSaveNote("That word's already in your list"); return; }
+      const ownPy = w.src === "you" || w.mine, keep = { py: w.py, en: w.en };
+      const r = await lsFind(z, "list", { whole: true }), g = r.words[0];
+      Object.assign(w, g ? g : { zh: z }, { zh: g ? g.zh : z });
+      if (ownPy && keep.en && w.src !== "you") { w.en = keep.en; w.src = "you"; }
+      lsDirty(); lsRenderRows();
+    });
+    td0.append(zhIn);
     const td1 = el("td"), td2 = el("td"), td3 = el("td");
     let pyIn;
     const enIn = el("input"); enIn.value = w.en; enIn.placeholder = "English"; enIn.setAttribute("aria-label", "English for " + w.zh);
@@ -4714,13 +4750,13 @@ function lsRenderRows() {
       pyIn = el("select"); pyIn.setAttribute("aria-label", "Pinyin for " + w.zh);
       w.options.forEach(([p, e]) => { const o = el("option", "", p + " · " + e); o.value = p; pyIn.appendChild(o); });
       pyIn.value = w.py;
-      pyIn.addEventListener("change", () => { const r = w.options.find(x => x[0] === pyIn.value); w.py = pyIn.value; if (r && (w.src === "dict" || w.src === "ours")) { w.en = r[1]; w.src = "dict"; enIn.value = r[1]; } });
+      pyIn.addEventListener("change", () => { const r = w.options.find(x => x[0] === pyIn.value); w.py = pyIn.value; if (r && (w.src === "dict" || w.src === "ours")) { w.en = r[1]; w.src = "dict"; enIn.value = r[1]; } lsDirty(); });
     } else {
       pyIn = el("input"); pyIn.value = w.py; pyIn.placeholder = "pinyin"; pyIn.setAttribute("aria-label", "Pinyin for " + w.zh);
-      pyIn.addEventListener("input", () => { w.py = pyIn.value.trim(); tr.className = !w.py || !w.en ? "need" : ""; });
+      pyIn.addEventListener("input", () => { w.py = pyIn.value.trim(); tr.className = !w.py || !w.en ? "need" : ""; lsDirty(); });
       pyIn.addEventListener("change", () => { w.py = tidyPinyin(pyIn.value); pyIn.value = w.py; });
     }
-    enIn.addEventListener("input", () => { w.en = enIn.value.trim(); if (w.src !== "you") { w.src = "you"; } tr.className = !w.py || !w.en ? "need" : ""; });
+    enIn.addEventListener("input", () => { w.en = enIn.value.trim(); if (w.src !== "you") { w.src = "you"; } tr.className = !w.py || !w.en ? "need" : ""; lsDirty(); });
     td1.append(pyIn); td2.append(enIn);
     if (w.src === "dict") td1.append(el("span", "src", w.options ? "More than one reading: pick one" : "From the dictionary"));
     if (w.src === "ours") td1.append(el("span", "src", "As we teach it"));
@@ -4728,7 +4764,7 @@ function lsRenderRows() {
     if (!w.py && !w.en) td2.append(el("span", "src warn", "Not in the dictionary: add the pinyin and English"));
     if (w.src === "you" && w.also && w.also.length) { const a = el("span", "also"); a.append(el("b", "", "Also accepted: "), w.also.join("; ")); td2.append(a); }   // our meanings, where yours differs
     const x = el("button", "ls-x", "×"); x.type = "button"; x.setAttribute("aria-label", "Remove " + w.zh);
-    x.addEventListener("click", () => { lsDraft.splice(i, 1); lsRenderRows(); });
+    x.addEventListener("click", () => { lsDraft.splice(i, 1); lsDirty(); lsRenderRows(); });
     td3.append(x);
     tr.append(td0, td1, td2, td3); body.appendChild(tr);
   });
@@ -4738,8 +4774,13 @@ function lsRenderRows() {
   const h1 = modById("hsk-1"), h1set = h1 ? new Set(h1.words.map(w => w[0])) : new Set();
   const easy = lsDraft.filter(w => h1set.has(w.zh)).length, b = $("le-drop-hsk1");
   b.hidden = !easy || lsDraft.length - easy < 1; b.textContent = "Leave out the " + plural(easy, "HSK 1 word");
-  $("le-review").hidden = !lsDraft.length;
+  $("le-review").hidden = false;
+  $("le-empty-words").hidden = lsDraft.length > 0; $("le-review-note").hidden = !lsDraft.length;
+  document.querySelector("#le-review .table-wrap").hidden = !lsDraft.length;
 }
+let lsIsDirty = false;
+function lsDirty() { lsIsDirty = true; const m = $("le-save-msg"); m.className = "hint ls-msg ls-dirty"; m.textContent = "Unsaved changes: press Save list"; $("le-done").hidden = true; }
+function lsSaveNote(t) { const m = $("le-save-msg"); m.className = "hint ls-msg"; m.textContent = t; }
 function lsMergeWords(words) {   /* add new words to the list being made; a word already there keeps its place */
   const have = new Map(lsDraft.map(w => [w.zh, w])); let added = 0, already = 0;
   words.forEach(w => {
@@ -4776,7 +4817,7 @@ async function lsCheck(fromFile) {
   if (mode === "auto") notes.push(r.how === "text" ? "Was it a word list? Choose A word list and press Find the words again" : "Was it running text? Choose Running text and press Find the words again");
   msg.textContent = notes.join(" · ");
   if (!$("le-title").value.trim() && fromFile) $("le-title").value = fromFile.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").slice(0, 60);
-  $("le-done").hidden = true;
+  lsDirty();
   lsRenderRows();
   $("le-review").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -4814,7 +4855,7 @@ function lsSave() {
   const list = made[0];
   lsEditId = list.id; lsLastBatch = null;
   msg.textContent = "";
-  $("le-review").hidden = true; $("le-done").hidden = false; $("le-delete").hidden = false;
+  lsIsDirty = false; $("le-done").hidden = false; $("le-delete").hidden = false;
   $("le-h").textContent = list.title; $("le-lede").hidden = true; $("le-add-h").textContent = "Add more words";
   lsDraft = list.words.map(w => ({ zh: w[0], py: w[1], en: w[2], trad: w[3] || "", also: w[4] ? String(w[4]).split(/\s*;;\s*/) : [], src: "", mine: true }));
   $("le-done-note").textContent = (made.length > 1 ? "Saved as " + made.length + " lists of up to " + LS_MAX_WORDS + " words. " : plural(list.words.length, "word") + ". ") + "It's in My own lists, ready to practise and to write in the Scribe Tool. " + lsWhereText();
@@ -4822,6 +4863,7 @@ function lsSave() {
   $("le-go-scribe").href = "#scribe/" + href(list.id).slice(1);
   $("le-go-share").hidden = !!list.shared;
   $("le-text").value = ""; $("le-msg").textContent = "";
+  lsRenderRows(); lsSaveNote("Saved ✓ You can keep editing: press Save list again when you're done");
   if (location.hash !== "#lists/edit/" + encodeURIComponent(list.id)) history.replaceState(null, "", "#lists/edit/" + encodeURIComponent(list.id));
   $("le-done").scrollIntoView({ behavior: "smooth", block: "center" });
 }
@@ -4874,10 +4916,17 @@ $("le-drop-hsk1").addEventListener("click", () => {
 });
 $("le-add1").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const inp = $("le-add1-in"), t = inp.value.trim(); if (!t || !reHan.test(t)) { inp.focus(); return; }
-  const r = await lsFind(t, "list"), m = lsMergeWords(r.words);
-  $("le-save-msg").className = "hint ls-msg"; $("le-save-msg").textContent = m.added ? "" : "That word's already in your list";
-  inp.value = ""; lsRenderRows();
+  const zi = $("le-add1-zh"), z = lsFold(zi.value.trim());
+  if (!z || !reHan.test(z)) { zi.focus(); lsSaveNote("Type the characters first"); return; }
+  const py = tidyPinyin($("le-add1-py").value), en = $("le-add1-en").value.trim();
+  const r = await lsFind(z.match(reHanStart) ? z.match(reHanStart)[1] : z, "list", { whole: true });
+  const w = r.words[0] || { zh: z, py: "", en: "", trad: "", also: [], src: "" };
+  if (py) { w.py = py; w.options = null; w.guess = false; }
+  if (en) { if (w.en && !sameMeaning(w.en, en) && !w.also.some(a => sameMeaning(a, en))) w.also.unshift(w.en); w.en = en; w.src = "you"; w.mine = true; w.also = w.also.filter(a => !sameMeaning(a, en)); }
+  const m = lsMergeWords([w]);
+  if (!m.added) { lsSaveNote("That word's already in your list"); return; }
+  ["le-add1-zh", "le-add1-py", "le-add1-en"].forEach(id => { $(id).value = ""; });
+  zi.focus(); lsDirty(); lsRenderRows();
 });
 $("sh-send").addEventListener("click", lsSendShare);
 $("le-file").addEventListener("change", () => { const f = $("le-file").files && $("le-file").files[0]; $("le-file").value = ""; if (f) lsTakeFile(f); });
