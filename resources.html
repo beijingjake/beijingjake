@@ -50,7 +50,32 @@
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
 </script>
 
-<!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9b058014718340d2a3017944b8f4bf87"}'></script><!-- End Cloudflare Web Analytics -->
-<!-- Metricool: counts visits, no cookies --><script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}window.addEventListener("load",function(){loadScript(function(){beTracker.t({hash:"351eac14c35fe4a33e57230a7bf54a19"})})});</script><!-- End Metricool -->
+<!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
+<script>(function () {
+  var off = false, said = "";
+  try {
+    var q = location.search;
+    if (/[?&]notrack(=|&|$)/.test(q)) { localStorage.setItem("bj-notrack", "1"); said = "This device is no longer counted in the site's analytics"; }
+    else if (/[?&]track(=|&|$)/.test(q)) { localStorage.removeItem("bj-notrack"); said = "This device is counted in the site's analytics again"; }
+    if (said && history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+    off = !!localStorage.getItem("bj-notrack");
+  } catch (e) {}
+  if (said) window.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.textContent = said; n.setAttribute("role", "status");
+    n.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:12px;background:#1d2433;color:#e6e9f0;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center";
+    document.body.appendChild(n); setTimeout(function () { n.remove(); }, 5000);
+  });
+  if (off) return;
+  var s = document.createElement("script"); s.type = "module"; s.async = true; s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js?token=9b058014718340d2a3017944b8f4bf87";
+  s.setAttribute("data-cf-beacon", '{"token": "9b058014718340d2a3017944b8f4bf87"}');
+  document.head.appendChild(s);
+  window.addEventListener("load", function () {
+    var m = document.createElement("script"); m.src = "https://tracker.metricool.com/resources/be.js";
+    m.onload = function () { try { beTracker.t({ hash: "351eac14c35fe4a33e57230a7bf54a19" }); } catch (e) {} };
+    document.head.appendChild(m);
+  });
+})();</script>
+<!-- End analytics -->
 </body>
 </html>

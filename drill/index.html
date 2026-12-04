@@ -400,12 +400,21 @@ legend { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transfor
 .veil-no-1 { font-size: 17px; font-weight: 800; letter-spacing: .08em; }
 .veil-no-2 { font-size: 14px; font-weight: 600; }
 .veil-no-3 { font-size: 13px; color: #b9c2d6; line-height: 1.35; }
-@media (max-width: 600px) {
-  .veil { align-items: start; overflow-y: auto; }
-  .veil-head { font-size: 20px; margin-bottom: 14px; }
+.veil-arrow-ph { display: none; }
+@media (max-width: 600px) {   /* phones, portrait: one column, Donate first and biggest, everything within thumb reach */
+  .veil { place-items: stretch; overflow-y: auto; overscroll-behavior: contain; padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)); }
+  .veil-card { margin: auto 0; gap: 0; }
+  .veil-head { font-size: 21px; line-height: 1.3; }
+  .veil-head span + span { margin-top: 4px; }
   .veil-arrows { display: none; }
+  .veil-arrow-ph { display: block; width: 22px; height: 26px; margin: 12px auto 10px; color: #c9d3e6; }
   .veil-choices { grid-template-columns: 1fr; gap: 14px; }
-  .veil-yes-1 { font-size: 38px; }
+  .veil-yes { padding: 26px 18px 24px; border-radius: 18px; }
+  .veil-yes-1 { font-size: 40px; }
+  .veil-yes-2 { font-size: 19px; }
+  .veil-yes-3 { font-size: 15px; }
+  .veil-no { padding: 14px 14px 15px; min-height: 48px; }
+  .veil-no-1 { font-size: 15px; }
 }
 /* After Support the project: a small window in the Word Driller every 3 minutes, while the veil is off for the week */
 .nudge { position: fixed; right: 18px; bottom: 18px; z-index: 9000; width: min(340px, calc(100vw - 36px)); box-sizing: border-box; padding: 16px 46px 16px 18px; border-radius: 16px; border: 1px solid var(--line); border-left: 4px solid var(--seal); background: var(--surface); color: var(--ink); box-shadow: 0 18px 40px -16px rgba(9, 11, 17, .45); animation: nudgeIn .3s ease-out; }
@@ -1212,17 +1221,18 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
 
   <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="veil-h" hidden>
     <div class="veil-card" id="veil-card" tabindex="-1">
-      <p class="veil-head" id="veil-h"><span>This service is run by one person, for free.</span><span>Your donations keep it running.</span></p>
+      <p class="veil-head" id="veil-h"><span>This service is run by one&nbsp;person,&nbsp;for&nbsp;free.</span><span>Your donations keep it&nbsp;running.</span></p>
       <svg class="veil-arrows" viewBox="0 0 760 74" aria-hidden="true" focusable="false">
         <defs><marker id="veil-ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M1 1 L11 6 L1 11 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></marker></defs>
         <path d="M352 6 L226 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" marker-end="url(#veil-ah)"/>
         <path d="M408 6 L608 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" marker-end="url(#veil-ah)"/>
       </svg>
+      <svg class="veil-arrow-ph" viewBox="0 0 22 26" aria-hidden="true" focusable="false"><path d="M11 2 V20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 16 L11 23 L17 16 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
       <div class="veil-choices">
         <a class="veil-yes" id="veil-yes" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">
           <span class="veil-yes-1">DONATE</span>
           <span class="veil-yes-2">and support the project</span>
-          <span class="veil-yes-3">(You are a sublime example of a human being)</span>
+          <span class="veil-yes-3">(You are a sublime example of a human&nbsp;being)</span>
         </a>
         <button class="veil-no" id="veil-no" type="button">
           <span class="veil-no-1">DO NOT DONATE</span>
@@ -2052,7 +2062,8 @@ function closePhoneMenu() { const m = $("d-menu"); if (m) { m.hidden = true; $("
 /* ================= Support the project =================
    The Wikipedia model: ask at the door and once more after value has been delivered, never in the middle of studying.
    The veil comes once per visit when you open the Word Driller or the Scribe, and once more when you finish your first round
-   of the visit. A visit is one browser tab (sessionStorage), so a reload doesn't bring it back.
+   of the visit. A visit ends after 30 minutes away (localStorage bj-visit), so a reload doesn't bring it back but a phone
+   picked up again later does.
    Donate opens Ko-fi and plays one of Jake's thank-you clips; for the next week the after-a-round ask is skipped.
    Do not donate plays one of his "no" clips and ends that week. Clips play at 30%, picked at random, never the same twice running.
    During that week, a small window ("Did you actually donate?…") comes up once per visit in the Word Driller
@@ -2063,22 +2074,38 @@ const SUPPORT_CLIPS = {
   "support-no": ["awww", "bible-quote", "cold-baked-beans", "hayvere", "ok-scrooge", "spare-a-pound-guvnor", "we-hope-you-reconsider", "you-sure"]
 };
 const VEIL_SNOOZE_KEY = "bj-veil-thanks", VEIL_SNOOZE = 7 * 86400000;   /* after Support the project: a week of once per visit */
-const VEIL_VISIT_KEY = "bj-veil-visit", VEIL_ROUND_KEY = "bj-veil-round";   /* this tab has had its opening veil / its after-a-round veil */
-const veilSeenThisVisit = (k) => { try { return !!sessionStorage.getItem(k); } catch (e) { return false; } };
+/* A visit ends after 30 minutes away, the usual web-analytics definition. Not "one tab": phones keep tabs open for days,
+   so a tab-based visit meant a phone saw the veil once and then never again. */
+const VISIT_KEY = "bj-visit", VISIT_GAP = 30 * 60 * 1000;
+let visitMem = null, visitWrote = 0;
+function visitNow() {   /* the current visit's id; fresh: true when this call started a new visit */
+  const now = Date.now();
+  let v = visitMem;
+  try { v = JSON.parse(localStorage.getItem(VISIT_KEY) || "null") || v; } catch (e) {}
+  let fresh = false;
+  if (!v || !v.id || now - (+v.last || 0) > VISIT_GAP) { v = { id: String(now), last: now }; fresh = true; }
+  else v.last = now;
+  visitMem = v;
+  if (fresh || now - visitWrote > 10000) { visitWrote = now; try { localStorage.setItem(VISIT_KEY, JSON.stringify(v)); } catch (e) {} }
+  return { id: v.id, fresh };
+}
+const VEIL_VISIT_KEY = "bj-veil-visit", VEIL_ROUND_KEY = "bj-veil-round";   /* the visit that has had its opening veil / its after-a-round veil */
+const visitMark = (k) => { try { localStorage.setItem(k, visitNow().id); } catch (e) {} };
+const veilSeenThisVisit = (k) => { try { return localStorage.getItem(k) === visitNow().id; } catch (e) { return false; } };
 const veilVisitDone = () => veilSeenThisVisit(VEIL_VISIT_KEY);
 const veilSnoozed = () => { try { return Date.now() < (+localStorage.getItem(VEIL_SNOOZE_KEY) || 0); } catch (e) { return false; } };
 let veilLastClip = {};
 document.body.appendChild($("veil"));   /* straight under <body>, so everything else can be made inert while it's up */
 const VEIL_VOL = 0.3;
 let veilAt = 0, veilSeen = 0, veilTick = Date.now(), veilTool = null, veilWaiting = false, veilFocus = null;
-const NUDGE_EVERY = 3 * 60 * 1000, ASKED_KEY = "bj-nudge-shown";   /* once per visit: remembered for this tab until it's closed */
+const NUDGE_EVERY = 3 * 60 * 1000, ASKED_KEY = "bj-nudge-shown";   /* once per visit */
 let nudgeSeen = 0;
-const nudgeDone = () => { try { return !!sessionStorage.getItem(ASKED_KEY); } catch (e) { return false; } };
+const nudgeDone = () => veilSeenThisVisit(ASKED_KEY);
 document.body.appendChild($("nudge"));
 function showNudge() {
   nudgeSeen = 0;
   if (navigator.webdriver && !window.BJ_TEST_VEIL) return;   // automated tests run without it
-  try { sessionStorage.setItem(ASKED_KEY, "1"); } catch (e) {}
+  visitMark(ASKED_KEY);
   $("nudge").hidden = false;
 }
 function closeNudge() { $("nudge").hidden = true; nudgeSeen = 0; }
@@ -2091,7 +2118,7 @@ function showVeil(why) {   /* why: "open" (opening a tool) or "round" (a round j
   if (veilSeenThisVisit(key) || (why === "round" && veilSnoozed())) return;   /* once each per visit; donors this week skip the second */
   if (veilBusy()) { veilWaiting = why; return; }
   veilWaiting = false; veilAt = Date.now(); veilSeen = 0;
-  try { sessionStorage.setItem(key, "1"); } catch (e) {}
+  visitMark(key);
   $("nudge").hidden = true;
   veilFocus = document.activeElement;
   [...document.body.children].forEach(n => { if (n.id !== "veil" && n.tagName !== "SCRIPT") n.inert = true; });
@@ -2140,7 +2167,9 @@ $("veil").addEventListener("keydown", (e) => {   /* keep Tab inside the veil; Es
 });
 setInterval(() => {   /* three minutes of the page on screen, counted only while the veil is down */
   const now = Date.now(), dt = now - veilTick; veilTick = now;
-  if (document.hidden || !$("veil").hidden || dt > 5000) return;
+  if (document.hidden) return;
+  if (visitNow().fresh && dt <= 5000) { nudgeSeen = 0; showVeil("open"); }   /* e.g. a phone woken after a long sleep */
+  if (!$("veil").hidden || dt > 5000) return;
   veilSeen += dt;
   if (veilWaiting && !veilBusy()) showVeil(veilWaiting);
   if (veilSnoozed() && !nudgeDone() && $("scr-scribe").hidden && $("nudge").hidden && $("veil").hidden) {   /* the week off: the small window instead, once per visit */
@@ -3228,6 +3257,7 @@ function quietAway() {
 }
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) return quietAway();
+  try { if (visitNow().fresh) { nudgeSeen = 0; showVeil("open"); } } catch (e) {}   /* back after 30 minutes or more: a new visit */
   if (actx && actx.state !== "running") { armUnlock(); try { const r = actx.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
 });
 window.addEventListener("pagehide", quietAway);
@@ -5413,7 +5443,32 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   document.querySelectorAll(".signed-out-only").forEach(e => e.hidden = inn);
 } catch (e) {} })();
 </script>
-<!-- Cloudflare Web Analytics: counts visits, no cookies --><script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9b058014718340d2a3017944b8f4bf87"}'></script><!-- End Cloudflare Web Analytics -->
-<!-- Metricool: counts visits, no cookies --><script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}window.addEventListener("load",function(){loadScript(function(){beTracker.t({hash:"351eac14c35fe4a33e57230a7bf54a19"})})});</script><!-- End Metricool -->
+<!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
+<script>(function () {
+  var off = false, said = "";
+  try {
+    var q = location.search;
+    if (/[?&]notrack(=|&|$)/.test(q)) { localStorage.setItem("bj-notrack", "1"); said = "This device is no longer counted in the site's analytics"; }
+    else if (/[?&]track(=|&|$)/.test(q)) { localStorage.removeItem("bj-notrack"); said = "This device is counted in the site's analytics again"; }
+    if (said && history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+    off = !!localStorage.getItem("bj-notrack");
+  } catch (e) {}
+  if (said) window.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.textContent = said; n.setAttribute("role", "status");
+    n.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:12px;background:#1d2433;color:#e6e9f0;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center";
+    document.body.appendChild(n); setTimeout(function () { n.remove(); }, 5000);
+  });
+  if (off) return;
+  var s = document.createElement("script"); s.type = "module"; s.async = true; s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js?token=9b058014718340d2a3017944b8f4bf87";
+  s.setAttribute("data-cf-beacon", '{"token": "9b058014718340d2a3017944b8f4bf87"}');
+  document.head.appendChild(s);
+  window.addEventListener("load", function () {
+    var m = document.createElement("script"); m.src = "https://tracker.metricool.com/resources/be.js";
+    m.onload = function () { try { beTracker.t({ hash: "351eac14c35fe4a33e57230a7bf54a19" }); } catch (e) {} };
+    document.head.appendChild(m);
+  });
+})();</script>
+<!-- End analytics -->
 </body>
 </html>
