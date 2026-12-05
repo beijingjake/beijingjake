@@ -394,6 +394,29 @@ legend { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transfor
 .veil-no:hover, .veil-no:focus-visible { color: var(--ink, #e6e9f0); background: rgba(255, 255, 255, .06); }
 .veil-no:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (max-width: 600px) { .veil-card { padding: 24px 18px 16px; } .veil-head { font-size: 18px; } }
+/* The Scribe, logged out: a panel drops down from the top, once per visit */
+.gate { position: fixed; inset: 0; z-index: 9998; display: flex; justify-content: center; align-items: flex-start; background: rgba(9, 11, 17, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: veilIn .25s ease-out; }
+.gate[hidden] { display: none; }
+.gate-sheet { width: min(520px, 100%); box-sizing: border-box; display: grid; gap: 12px; justify-items: center; text-align: center; padding: 30px 28px 20px; border-radius: 0 0 20px 20px; background: #f4f0e6; color: #14120f; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7); animation: gateDown .38s cubic-bezier(.2, .8, .2, 1); }
+.gate-sheet:focus { outline: none; }
+@keyframes gateDown { from { transform: translateY(-105%); } to { transform: none; } }
+.gate-kicker { margin: 0; font: 600 11px/1 ui-monospace, "SFMono-Regular", Menlo, monospace; letter-spacing: .22em; text-transform: uppercase; color: #c0473a; }
+.gate-h { margin: 4px 0 0; font-size: 22px; font-weight: 700; line-height: 1.3; }
+.gate-sub { margin: 0; font-size: 16px; line-height: 1.45; color: #4a463e; }
+.gate-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; width: 100%; }
+.gate-go { flex: 1 1 200px; padding: 14px 18px; border-radius: 12px; background: #d26457; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; }
+.gate-go:hover, .gate-go:focus-visible { background: #bf5246; }
+.gate-in { flex: 0 1 auto; padding: 14px 18px; border-radius: 12px; border: 1px solid #c9c2b2; color: #14120f; font-size: 16px; font-weight: 600; text-decoration: none; }
+.gate-in:hover, .gate-in:focus-visible { border-color: #14120f; }
+.gate-stay { min-height: 44px; padding: 10px 16px; border: 0; background: transparent; color: #4a463e; font: 600 15px/1 inherit; font-family: inherit; border-radius: 10px; cursor: pointer; }
+.gate-stay:hover, .gate-stay:focus-visible { color: #14120f; background: rgba(0, 0, 0, .06); }
+.gate a:focus-visible, .gate-stay:focus-visible { outline: 2px solid #14120f; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .gate-sheet { padding: max(26px, calc(env(safe-area-inset-top) + 16px)) 18px 16px; border-radius: 0 0 18px 18px; }
+  .gate-h { font-size: 20px; }
+  .gate-go, .gate-in { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .gate, .gate-sheet { animation: none; } }
 /* On opening: a slim banner, never in the way of a round (the Wikipedia model) */
 .ask-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 18px; padding: 12px 46px 12px 16px; position: relative; border: 1px solid var(--line, rgba(255,255,255,.12)); border-left: 4px solid #72a4f2; border-radius: 14px; background: var(--surface, #161b26); }
 .ask-bar[hidden] { display: none; }
@@ -1218,6 +1241,18 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <a class="veil-yes" id="veil-yes" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">Donate and support Beijing Jake</a>
       <p class="veil-yes-3">(You are a sublime example of a human&nbsp;being)</p>
       <button class="veil-no" id="veil-no" type="button">Maybe later</button>
+    </div>
+  </div>
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" hidden>
+    <div class="gate-sheet" id="gate-sheet" tabindex="-1">
+      <p class="gate-kicker">Beijing Jake's Scribe Tool</p>
+      <p class="gate-h" id="gate-h">You can see one module, HSK&nbsp;1, without logging&nbsp;in.</p>
+      <p class="gate-sub">Sign up to make your own and access more modules.</p>
+      <div class="gate-acts">
+        <a class="gate-go" id="gate-go" href="../account.html?new=1">Sign up, free</a>
+        <a class="gate-in" href="../account.html">Log in</a>
+      </div>
+      <button class="gate-stay" id="gate-stay" type="button">Continue with HSK 1</button>
     </div>
   </div>
   <div class="nudge" id="nudge" role="status" hidden>
@@ -4683,6 +4718,37 @@ function scSyncAll() {
   ["sc-rest", "sc-stage"].forEach(id => { const e = $(id); e.classList.toggle("sc-off", locked); if (locked) e.setAttribute("inert", ""); else e.removeAttribute("inert"); });
   scSave(); scSoon(0);
 }
+/* The Scribe, logged out: what's free and what an account adds, once per visit (HSK 1 and the trial are free) */
+const GATE_KEY = "bj-scribe-gate";
+let gateFocus = null;
+function scGate() {
+  if (loggedIn() || (navigator.webdriver && !window.BJ_TEST_VEIL) || veilSeenThisVisit(GATE_KEY) || !$("veil").hidden) return;
+  visitMark(GATE_KEY);
+  visitMark(ASK_KEY); askUpdate();   /* one ask at a time: for a newcomer, signing up comes before donating */
+  gateFocus = document.activeElement;
+  document.body.appendChild($("gate"));
+  [...document.body.children].forEach(n => { if (n.id !== "gate" && n.tagName !== "SCRIPT") n.inert = true; });
+  $("gate").hidden = false;
+  setTimeout(() => $("gate-sheet").focus({ preventScroll: true }), 30);
+}
+function closeGate() {
+  $("gate").hidden = true;
+  [...document.body.children].forEach(n => { n.inert = false; });
+  if (gateFocus && gateFocus.focus && document.contains(gateFocus)) try { gateFocus.focus({ preventScroll: true }); } catch (e) {}
+}
+$("gate-stay").addEventListener("click", () => {
+  closeGate();
+  if (isLocked(scMod())) { SC.mod = "hsk-1"; SC.chunk = 0; SC.off = []; scPage = 0; scSyncAll(); }
+});
+$("gate").addEventListener("click", (e) => { if (e.target === $("gate")) closeGate(); });
+$("gate").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeGate(); return; }
+  if (e.key !== "Tab") return;
+  const f = [...$("gate").querySelectorAll("a, button")], a = f[0], b = f[f.length - 1];
+  if (document.activeElement === $("gate-sheet")) { e.preventDefault(); (e.shiftKey ? b : a).focus(); }
+  else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); b.focus(); }
+  else if (!e.shiftKey && document.activeElement === b) { e.preventDefault(); a.focus(); }
+});
 function showScribe(param) {
   const fresh = $("scr-scribe").hidden;
   leaveForList();
@@ -4694,6 +4760,7 @@ function showScribe(param) {
   if (!scBuilt) scBuild();
   scSyncAll();
   if (fresh) window.scrollTo(0, 0);
+  scGate();
 }
 /* ================= My own lists: upload your own vocab =================
    A list is a name, an optional line about it, and words as [simplified, pinyin, English, traditional, also accepted].
