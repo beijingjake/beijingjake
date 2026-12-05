@@ -196,7 +196,7 @@ nav.zone-nav a.home { background: var(--brand); color: var(--on-brand); }
 .social-section { text-align: center; }
 .social-wrap { display: inline-block; text-align: left; }
 
-/* Support the project (Ko-fi) */
+/* Support Beijing Jake (Ko-fi) */
 .support-wrap { text-align: center; margin: 26px 0 8px; }
 .support-btn { display: inline-flex; align-items: center; gap: 10px; background: #72a4f2; color: #0b1730; font-weight: 800; font-size: 20px; padding: 16px 34px; border-radius: 999px; text-decoration: none; box-shadow: 0 6px 18px rgba(114,164,242,.35); transition: transform .15s, box-shadow .15s; }
 .support-btn:hover, .support-btn:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(114,164,242,.45); }
@@ -228,7 +228,6 @@ nav.zone-nav a.home { background: var(--brand); color: var(--on-brand); }
 }
 @media (prefers-color-scheme: dark) { .zones a.featured { background: #2d9b6e; } .zones a.featured:hover { background: #258a60; } }
 
-/* Support the project as a home tile (Members Zone retired, 4 Dec 2026) */
-.zones a.support-tile { color: #0b1730; background: #72a4f2; border-color: #72a4f2; }
-.zones a.support-tile:hover, .zones a.support-tile:focus-visible { background: #8bb5f5; border-color: #8bb5f5; }
+/* Support Beijing Jake as a home tile (Members Zone retired, 4 Dec 2026) */
+/* Support tile: same look as the other tiles (v51; it was solid blue, which read as a hard sell) */
 .res-note { color: var(--muted); font-size: 15px; }

@@ -378,7 +378,7 @@ dialog::backdrop { background: rgba(10, 18, 35, .55); }
 fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 legend { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0; margin-bottom: 8px; }
 .danger-zone { border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-/* Support the project: a veil over the Word Driller and the Scribe */
+/* Support Beijing Jake: a veil over the Word Driller and the Scribe */
 .veil { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 20px; background: rgba(9, 11, 17, .6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: veilIn .3s ease-out; overflow-y: auto; }
 .veil[hidden] { display: none; }
 @keyframes veilIn { from { opacity: 0; } to { opacity: 1; } }
@@ -404,7 +404,7 @@ legend { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transfor
 .ask-x { position: absolute; top: 6px; right: 6px; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted, #b9c2d6); font: 400 22px/1 inherit; cursor: pointer; }
 .ask-x:hover, .ask-x:focus-visible { background: rgba(255, 255, 255, .08); color: var(--ink, #e6e9f0); }
 @media (max-width: 600px) { .ask-bar { padding: 11px 42px 11px 14px; } .ask-text { font-size: 14px; } .ask-go { flex: 1 1 100%; text-align: center; padding: 11px 14px; } }
-/* After Support the project: a small window in the Word Driller every 3 minutes, while the veil is off for the week */
+/* After Support Beijing Jake: a small window in the Word Driller every 3 minutes, while the veil is off for the week */
 .nudge { position: fixed; right: 18px; bottom: 18px; z-index: 9000; width: min(340px, calc(100vw - 36px)); box-sizing: border-box; padding: 16px 46px 16px 18px; border-radius: 16px; border: 1px solid var(--line); border-left: 4px solid var(--seal); background: var(--surface); color: var(--ink); box-shadow: 0 18px 40px -16px rgba(9, 11, 17, .45); animation: nudgeIn .3s ease-out; }
 .nudge[hidden] { display: none; }
 .nudge-q { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; }
@@ -728,9 +728,9 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     </div>
   </div>
   <div class="fret" aria-hidden="true"></div>
-  <aside class="ask-bar" id="ask-bar" aria-label="Support the project" hidden>
+  <aside class="ask-bar" id="ask-bar" aria-label="Support Beijing Jake" hidden>
     <p class="ask-text"><strong>Free, made by one person.</strong> If it helps you, a few pounds keeps it going.</p>
-    <a class="ask-go" id="ask-go" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">Support the project</a>
+    <a class="ask-go" id="ask-go" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">Support Beijing Jake</a>
     <button class="ask-x" id="ask-x" type="button" aria-label="Close">×</button>
   </aside>
 
@@ -865,7 +865,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     <a class="scribe-link" id="m-scribe" href="#scribe">Practise writing these words in Beijing Jake's Scribe Tool <span aria-hidden="true">→</span></a>
     <div class="support-nudge" id="m-support" hidden>
       <p>Enjoying Beijing Jake's Word Driller? It's free, and a coffee on Ko-fi helps keep it that way</p>
-      <a class="btn small" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support the project</a>
+      <a class="btn small" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a>
       <button class="nudge-x" id="m-support-x" type="button" aria-label="Hide this">×</button>
     </div>
   </section>
@@ -1215,7 +1215,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
   <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="veil-h" hidden>
     <div class="veil-card" id="veil-card" tabindex="-1">
       <p class="veil-head" id="veil-h"><span>This service is run by one&nbsp;person,&nbsp;for&nbsp;free.</span><span>Your donations keep it&nbsp;running.</span></p>
-      <a class="veil-yes" id="veil-yes" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">Donate and support the project</a>
+      <a class="veil-yes" id="veil-yes" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">Donate and support Beijing Jake</a>
       <p class="veil-yes-3">(You are a sublime example of a human&nbsp;being)</p>
       <button class="veil-no" id="veil-no" type="button">Maybe later</button>
     </div>
@@ -1225,7 +1225,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     <p class="nudge-a">If you did donate, you are incredible.</p>
     <button class="nudge-x" id="nudge-x" type="button" aria-label="Close">×</button>
   </div>
-  <footer><a href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:none">♥ Support the project</a><br>Made by <a href="../" style="color:inherit">Beijing Jake</a>. <span class="zh" lang="zh-CN">加油</span> jiāyóu !<br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="../privacy" style="color:inherit">Privacy</a></footer>
+  <footer><a href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:none">♥ Support Beijing Jake</a><br>Made by <a href="../" style="color:inherit">Beijing Jake</a>. <span class="zh" lang="zh-CN">加油</span> jiāyóu !<br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="../privacy" style="color:inherit">Privacy</a></footer>
 </main>
 
 <!-- Settings -->
@@ -2037,20 +2037,31 @@ function finishRound() {
 /* Phones: a slimmer test screen. Options sit behind one thin button; the test actions move to the bottom */
 const isPhone = () => window.matchMedia("(max-width: 640px)").matches;
 function closePhoneMenu() { const m = $("d-menu"); if (m) { m.hidden = true; $("d-menu-btn").setAttribute("aria-expanded", "false"); } }
-/* ================= Support the project =================
+/* ================= Support Beijing Jake =================
    The Wikipedia model, softened (v50): on opening, a slim banner at the top that never blocks anything and never shows
    during a round; × hides it for the visit. After the first finished round of a visit, a card over the page (light dim,
    Escape or a tap outside closes it) with Donate and a plain "Maybe later". A visit ends after 30 minutes away.
-   Donate (banner or card) opens Ko-fi and plays one of Jake's thank-you clips; for the next week the card is skipped.
-   Maybe later plays one of his "no" clips and ends that week. Clips at 30%, random, never the same twice running.
+   Donate (banner or card) opens Ko-fi; one of Jake's thank-you clips plays when they come back from it (v51), and for the
+   next week the card is skipped. Maybe later is silent (no "no" clips since v51) and ends that week. Clips at 30%, random.
    During that week, a small window ("Did you actually donate?…") comes up once per visit in the Word Driller
    (not the Scribe), after 3 minutes on screen. No sound, no blocking: it sits in a corner until closed.
-   Clips: drill/audio/support-yes/<name>.mp3 and drill/audio/support-no/<name>.mp3, listed here by name. */
+   Clips: drill/audio/support-yes/<name>.mp3, listed here by name. (drill/audio/support-no/ is no longer used.) */
 const SUPPORT_CLIPS = {
-  "support-yes": ["thanks-01", "thanks-02", "thanks-03", "thanks-04", "thanks-05", "thanks-06", "thanks-07", "thanks-08", "thanks-09", "thanks-10", "thanks-11"],
-  "support-no": ["awww", "bible-quote", "cold-baked-beans", "hayvere", "ok-scrooge", "spare-a-pound-guvnor", "we-hope-you-reconsider", "you-sure"]
+  "support-yes": ["thanks-01", "thanks-02", "thanks-03", "thanks-04", "thanks-05", "thanks-06", "thanks-07", "thanks-08", "thanks-09", "thanks-10", "thanks-11"]
 };
-const VEIL_SNOOZE_KEY = "bj-veil-thanks", VEIL_SNOOZE = 7 * 86400000;   /* after Support the project: a week of once per visit */
+/* The thank-you plays when they come back from Ko-fi, not as they leave: it then follows the giving, and a phone
+   wouldn't play it in a background tab anyway. If Ko-fi didn't take the tab (a side window), it plays after 2.5 s. */
+let thanksPending = 0;
+function thanksOnReturn() {
+  thanksPending = Date.now();
+  setTimeout(() => { if (thanksPending && !document.hidden) { thanksPending = 0; playSupportClip("support-yes"); } }, 2500);
+}
+function thanksIfBack() {
+  if (!thanksPending || document.hidden) return;
+  const fresh = Date.now() - thanksPending < 60 * 60 * 1000; thanksPending = 0;
+  if (fresh) setTimeout(() => playSupportClip("support-yes"), 400);
+}
+const VEIL_SNOOZE_KEY = "bj-veil-thanks", VEIL_SNOOZE = 7 * 86400000;   /* after Support Beijing Jake: a week of once per visit */
 /* A visit ends after 30 minutes away, the usual web-analytics definition. Not "one tab": phones keep tabs open for days,
    so a tab-based visit meant a phone saw the veil once and then never again. */
 const VISIT_KEY = "bj-visit", VISIT_GAP = 30 * 60 * 1000;
@@ -2112,7 +2123,7 @@ function closeVeil(kind) {
     else if (kind === "support-no") localStorage.removeItem(VEIL_SNOOZE_KEY);   /* Maybe later: the after-a-round ask is back */
   } catch (e) {}
   [...document.body.children].forEach(n => { n.inert = false; });
-  if (kind !== "quiet") playSupportClip(kind);   /* Escape or a tap outside the card: closes without a word */
+  if (kind === "support-yes") thanksOnReturn();   /* Maybe later, Escape and a tap outside close without a sound */
   if (veilFocus && veilFocus.focus && document.contains(veilFocus)) try { veilFocus.focus({ preventScroll: true }); } catch (e) {}
 }
 let supportLive = 0;   /* a support clip is loading or playing: leaving the tab (Ko-fi opens in a new one) mustn't cut it off */
@@ -2156,7 +2167,7 @@ $("ask-x").addEventListener("click", () => { visitMark(ASK_KEY); askUpdate(); })
 $("ask-go").addEventListener("click", () => {   // the link opens Ko-fi in a new tab
   visitMark(ASK_KEY); askUpdate();
   try { localStorage.setItem(VEIL_SNOOZE_KEY, String(Date.now() + VEIL_SNOOZE)); } catch (e) {}
-  playSupportClip("support-yes");
+  thanksOnReturn();
 });
 setInterval(() => {   /* three minutes of the page on screen, counted only while the veil is down */
   const now = Date.now(), dt = now - veilTick; veilTick = now;
@@ -3251,6 +3262,7 @@ function quietAway() {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) return quietAway();
   try { if (visitNow().fresh) { nudgeSeen = 0; askUpdate(); } } catch (e) {}   /* back after 30 minutes or more: a new visit, the banner again */
+  thanksIfBack();   /* back from Ko-fi: the thank-you */
   if (actx && actx.state !== "running") { armUnlock(); try { const r = actx.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
 });
 window.addEventListener("pagehide", quietAway);
