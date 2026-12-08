@@ -736,6 +736,96 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
 .bj-badge:hover .bj-seal { transform: rotate(-6deg) scale(1.06); }
 .bj-badge:focus-visible { outline: 3px solid #1d4fa3; outline-offset: 4px; border-radius: 8px; }
 .home-btn .bj-seal { width: 22px; height: 22px; border-radius: 5px; font-size: 14px; background: #fff; color: #1d4fa3; box-shadow: none; }
+
+/* ===== v54 ===== */
+/* Beta, next to every 京 jīng badge */
+.bj-badge::after, .home-btn::after, .sc-top .sc-brand::after { content: "Beta"; align-self: center; padding: 3px 6px 2px; border-radius: 3px; background: #c8372d; color: #fff; font: 800 10px/1 var(--font-ui); letter-spacing: .12em; text-transform: uppercase; }
+.home-btn::after { margin-left: 2px; }
+
+/* the dragon */
+.intro-head { display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; align-items: end; }
+.intro-head .intro-dragon { --bjd-size: 150px; --bjd-bubble: var(--surface); --bjd-bubble-dark: var(--surface); color: var(--cobalt); justify-self: end; }
+@media (min-width: 960px) { .intro-head .intro-dragon { --bjd-size: 190px; } }
+@media (max-width: 640px) {
+  .intro-head { grid-template-columns: 1fr; }
+  .intro-head .intro-dragon { --bjd-size: 100px; flex-direction: row; gap: 12px; justify-self: start; text-align: left; }
+  .intro-head .intro-dragon .bjd-ask-t::before { left: -8px; top: 50%; margin: -6px 0 0; transform: rotate(-45deg); }
+}
+.lede-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.lede-row .mods-dragon { --bjd-size: 74px; color: var(--cobalt); }
+.lede-row .mods-dragon:hover .bjd { transform: translateY(-3px) rotate(-4deg); }
+.m-head { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
+.m-dragon .bjd { width: 96px; }
+@media (max-width: 640px) { .m-dragon .bjd { width: 76px; } }
+.verdict-box { position: relative; }
+.v-dragon { position: absolute; top: -18px; right: 10px; pointer-events: none; }
+.v-dragon .bjd { width: 96px; }
+.verdict-box .verdict-title { padding-right: 100px; min-height: 40px; }
+@media (max-width: 640px) { .v-dragon { top: -12px; right: 4px; } .v-dragon .bjd { width: 74px; } .verdict-box .verdict-title { padding-right: 78px; } }
+.empty-dragon { display: flex; align-items: center; gap: 16px; padding: 18px; border: 1px dashed var(--line); border-radius: 12px; background: var(--surface); }
+.empty-dragon .bjd { width: 96px; }
+.empty-dragon p { margin: 0; }
+
+/* Restart: entire module or this take */
+.restart-wrap { position: relative; display: inline-flex; }
+.restart-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; min-width: 190px; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 14px 30px -14px rgba(10, 18, 35, .45); overflow: hidden; }
+.restart-menu[hidden] { display: none; }
+.restart-menu button { all: unset; box-sizing: border-box; display: block; padding: 12px 16px; font-weight: 700; font-size: 15px; color: var(--cobalt); cursor: pointer; border-bottom: 1px solid var(--line); }
+.restart-menu button:last-child { border-bottom: 0; }
+.restart-menu button:hover, .restart-menu button:focus-visible { background: var(--cobalt-soft); }
+.restart-menu small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+@media (max-width: 640px) { .restart-menu { top: auto; bottom: calc(100% + 6px); } }
+#cf-note { margin: -8px 0 0; }
+
+/* Upload your own vocab, front and centre */
+.upload-strip, .upload-hero { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 16px; align-items: center; padding: 18px 22px; background: var(--seal); color: #fff; text-decoration: none; box-shadow: 0 14px 26px -18px rgba(184, 50, 42, .9); transition: transform .2s, filter .2s; }
+.upload-strip { border-radius: 0; margin-top: 6px; align-self: stretch; }
+.upload-hero { border-radius: 14px; }
+.upload-strip:hover, .upload-hero:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.upload-strip:focus-visible, .upload-hero:focus-visible { outline: 3px solid var(--seal); outline-offset: 3px; }
+.upload-strip .plus, .upload-hero .plus { width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, .18); display: grid; place-items: center; font-size: 28px; line-height: 1; }
+.upload-strip b, .upload-hero b { display: block; font-size: clamp(20px, 2.4vw, 26px); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+.upload-strip small, .upload-hero small { display: block; font-size: 14px; opacity: .9; margin-top: 3px; }
+.upload-strip .uh-a, .upload-hero .uh-a { font-size: 22px; transition: transform .2s; }
+.upload-strip:hover .uh-a, .upload-hero:hover .uh-a { transform: translateX(5px); }
+.mods-top { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: stretch; }
+.saves-btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 128px; padding: 14px 20px; border-radius: 14px; border: 2px solid var(--cobalt); color: var(--cobalt); background: var(--surface); font-weight: 800; font-size: 19px; text-decoration: none; }
+.saves-btn:hover { background: var(--cobalt-soft); }
+.saves-btn:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+.sv-n { min-width: 26px; height: 26px; padding: 0 7px; box-sizing: border-box; border-radius: 999px; background: var(--cobalt); color: var(--on-cobalt); display: grid; place-items: center; font-size: 14px; }
+.sv-n:empty { display: none; }
+@media (max-width: 640px) { .mods-top { grid-template-columns: 1fr; } .saves-btn { padding: 10px 16px; font-size: 17px; border-radius: 12px; } .upload-strip, .upload-hero { padding: 16px 16px; gap: 4px 12px; } .upload-strip .plus, .upload-hero .plus { width: 40px; height: 40px; font-size: 24px; } }
+@media (prefers-color-scheme: dark) { .upload-strip, .upload-hero { background: #d9483c; } }
+
+/* Saves */
+.sv-card { gap: 12px; }
+.sv-mhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.sv-mhead h2 { margin: 0; font-size: 20px; }
+.sv-mhead a { font-weight: 700; color: var(--cobalt); text-decoration: none; font-size: 15px; }
+.sv-now { margin: 0; font-size: 14px; color: var(--muted); }
+.sv-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sv-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.sv-row.newest { border-color: var(--cobalt); }
+.sv-info { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.sv-info b { font-size: 16px; }
+.sv-info span { font-size: 13px; color: var(--muted); }
+.sv-row .btn { flex: none; }
+.saves-link { font-weight: 700; color: var(--cobalt); text-decoration: none; align-self: flex-start; }
+
+/* Upload: sentences, and example sentences */
+.ls-ask { display: grid; gap: 10px; padding: 16px 18px; border: 2px solid var(--cobalt); border-radius: 12px; background: var(--cobalt-soft); }
+.ls-ask-h { margin: 0; font-weight: 800; font-size: 18px; }
+.ls-ask-eg { margin: 0; font-family: var(--font-zh); font-size: 18px; }
+.ls-ask-eg span { display: block; font-family: var(--font-ui); font-size: 14px; color: var(--muted); }
+.ls-table td.ex input { min-width: 160px; }
+.ls-table tr.need td.ex input:placeholder-shown { border-color: var(--line); background: var(--surface); }
+.ls-tag { display: block; margin-top: 3px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--cobalt); }
+@media (max-width: 600px) {
+  table.ls-table tr { grid-template-areas: "hz py x" "hz en x" "ex ex ex"; }
+  table.ls-table td:nth-child(4) { grid-area: ex; align-self: auto; }
+  table.ls-table td:nth-child(5) { grid-area: x; align-self: center; }
+}
+.ls-sync-row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
 </style>
 </head>
 <body>
@@ -776,12 +866,15 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
           </button>
         </div>
     </div>
-    <header class="intro-hero">
-      <span class="eyebrow">Beijing Jake's</span>
-      <h1 class="intro-title">Word Driller</h1>
-      <p class="intro-lede">Designed carefully to maximise results</p>
-      <a class="btn myprogress-btn signed-in-only" id="myprogress-btn" href="../progress" hidden>My progress <span aria-hidden="true">→</span></a>
-    </header>
+    <div class="intro-head">
+      <header class="intro-hero">
+        <span class="eyebrow">Beijing Jake's</span>
+        <h1 class="intro-title">Word Driller</h1>
+        <p class="intro-lede">Designed carefully to maximise results</p>
+        <a class="btn myprogress-btn signed-in-only" id="myprogress-btn" href="../progress" hidden>My progress <span aria-hidden="true">→</span></a>
+      </header>
+      <button class="bjd-ask intro-dragon" type="button" data-bj-dragon="point" data-bj-idle data-bj-ask aria-haspopup="dialog"><span class="bjd-ask-t">Ask me for a random phrase</span></button>
+    </div>
     <a class="btn continue-btn" id="continue-btn" href="#" hidden>
       <span class="cb-main">Continue from last session <span aria-hidden="true">→</span></span>
       <span class="cb-sub" id="continue-sub"></span>
@@ -791,6 +884,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         <a class="big-btn" id="modules-btn" href="#modules"><span class="bb-n" aria-hidden="true">01</span><span class="bb-t">Modules</span><span class="bb-a" aria-hidden="true">→</span></a>
         <a class="big-btn alt" id="scribe-btn" href="#scribe"><span class="bb-n" aria-hidden="true">02</span><span class="bb-t"><b>Chinese Character</b> <em>Scribe Tool</em></span><span class="bb-a" aria-hidden="true">→</span></a>
       </div>
+      <a class="upload-strip" id="upload-strip" href="#lists/new"><span class="plus" aria-hidden="true">＋</span><span><b>Upload your own vocab</b><small>Any word list, song, PDF or spreadsheet becomes your own module</small></span><span class="uh-a" aria-hidden="true">→</span></a>
       <button class="btn ghost intro-cta" id="how-btn" data-open="help" type="button">How it works</button>
     </div>
     <a class="progress-link signed-out-only" href="../progress">Your Word Driller progress <span aria-hidden="true">→</span></a>
@@ -848,8 +942,15 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
           </button>
         </div>
       </div>
-      <p class="lede">Pick a list</p>
+      <div class="lede-row">
+        <p class="lede">Pick a list</p>
+        <button class="bjd-ask mods-dragon" type="button" data-bj-dragon="point" data-bj-ask aria-haspopup="dialog" aria-label="Ask the dragon for a random phrase" title="Ask me for a random phrase"></button>
+      </div>
     </header>
+    <div class="mods-top">
+      <a class="upload-hero" id="upload-hero" href="#lists/new"><span class="plus" aria-hidden="true">＋</span><span><b>Upload your own vocab</b><small>Any word list, song, PDF or spreadsheet becomes your own module</small></span><span class="uh-a" aria-hidden="true">→</span></a>
+      <a class="saves-btn" id="saves-btn" href="#saves" aria-label="Saves"><span>Saves</span><span class="sv-n" id="saves-n"></span></a>
+    </div>
     <div class="mine-box" id="mine-box"></div>
     <div class="module-list" id="featured-list"></div>
     <div class="tiles big" id="module-list"></div>
@@ -878,13 +979,17 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
   <!-- One module: start, pause, results, completion -->
   <section id="scr-module" class="stack" style="gap:20px" hidden>
     <a class="back" id="m-back" href="#modules">← Modules</a>
-    <header>
-      <span class="eyebrow" id="m-eyebrow"></span>
-      <h1 id="m-title"></h1>
-      <p class="lede" id="m-desc"></p>
+    <header class="m-head">
+      <div>
+        <span class="eyebrow" id="m-eyebrow"></span>
+        <h1 id="m-title"></h1>
+        <p class="lede" id="m-desc"></p>
+      </div>
+      <span class="m-dragon" id="m-dragon" data-bj-dragon="point"></span>
     </header>
     <div class="card" id="m-body"></div>
     <a class="mine-edit" id="m-edit" href="#lists" hidden>Edit this list <span aria-hidden="true">→</span></a>
+    <a class="saves-link" id="m-saves" href="#saves" hidden></a>
     <a class="scribe-link" id="m-scribe" href="#scribe">Practise writing these words in Beijing Jake's Scribe Tool <span aria-hidden="true">→</span></a>
     <div class="support-nudge" id="m-support" hidden>
       <p>Enjoying Beijing Jake's Word Driller? It's free, and a coffee on Ko-fi helps keep it that way</p>
@@ -1010,6 +1115,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <h1>Log in to upload your own vocab</h1>
       <p class="sub">It's free. Your lists save to your account and follow you to any device</p>
       <a class="btn" href="../account.html">Log in / Sign up</a>
+      <p class="sub small">Made lists on another device? Log in here with the same account and they'll appear</p>
     </div>
     <div id="ls-home" class="stack" style="gap:18px">
       <header>
@@ -1018,9 +1124,9 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         <p class="lede">Your own words: a song, a film, a chapter of a textbook, slang from a city. Each list works just like HSK 1, and you can write it in the Scribe Tool too</p>
       </header>
       <a class="upload-btn" id="ls-new" href="#lists/new"><span class="plus" aria-hidden="true">＋</span>Upload my own vocab</a>
-      <p class="hint" id="ls-empty" hidden>Nothing here yet. Upload a word list, paste a song or drop in a PDF, and it becomes a module</p>
+      <div class="empty-dragon" id="ls-empty" data-bj-dragon="point" hidden><p class="hint">Nothing here yet. Upload a word list, paste a song or drop in a PDF, and it becomes a module</p></div>
       <div class="tiles big" id="ls-tiles"></div>
-      <p class="hint" id="ls-where" role="status"></p>
+      <div class="ls-sync-row"><p class="hint" id="ls-where" role="status"></p><button class="linkish" id="ls-refresh" type="button" hidden>Check for lists from my other devices</button></div>
       <div class="card share-card" id="ls-share-box" hidden>
         <h2>Share a list with the community</h2>
         <p class="sub">Send one of your lists to Beijing Jake. Once it's checked, it goes into Community lists in Modules, for everyone to learn from.</p>
@@ -1057,12 +1163,18 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
           </div>
         </fieldset>
         <div class="row" style="gap:10px"><button class="btn" id="le-check" type="button">Find the words</button></div>
+        <div class="ls-ask" id="le-ask" role="group" aria-labelledby="le-ask-h" hidden>
+          <p class="ls-ask-h" id="le-ask-h">Do you want this word by word or keep this as a sentence?</p>
+          <p class="hint" id="le-ask-n"></p>
+          <p class="ls-ask-eg" id="le-ask-eg"></p>
+          <div class="row" style="gap:10px"><button class="btn" id="le-ask-words" type="button">Word by word</button><button class="btn ghost" id="le-ask-keep" type="button">Keep as a sentence</button></div>
+        </div>
         <p class="hint ls-msg" id="le-msg" role="status" aria-live="polite"></p>
       </div>
       <div class="card stack" id="le-review" style="gap:12px" hidden>
         <div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="ls-h2" id="le-count"></h2><span class="hint" id="le-flags"></span></div>
         <p class="hint" id="le-empty-words" hidden>No words yet. Find them above, or add them one by one below</p>
-        <p class="hint" id="le-review-note">Check the pinyin and English: you know your list best. Where we already teach a word, our meaning is accepted too</p>
+        <p class="hint" id="le-review-note">Check the pinyin and English: you know your list best. Where we already teach a word, our meaning is accepted too. Example sentences are optional: type your own in the last column</p>
         <div class="row" style="gap:8px"><button class="btn ghost small" id="le-drop-hsk1" type="button" hidden></button></div>
         <form class="ls-add1" id="le-add1" autocomplete="off">
           <span class="ls-add1-h">Add a word by hand</span>
@@ -1075,7 +1187,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
           <span class="hint">Leave pinyin or English empty and we'll fill them in from the dictionary. Tone numbers work: ni3 hao3</span>
           <span class="hint ls-msg" id="le-add1-msg" role="status" aria-live="polite"></span>
         </form>
-        <div class="table-wrap"><table class="ls-table"><thead><tr><th>Chinese</th><th>Pinyin</th><th>English</th><th><span class="sr">Remove</span></th></tr></thead><tbody id="le-rows"></tbody></table></div>
+        <div class="table-wrap"><table class="ls-table"><thead><tr><th>Chinese</th><th>Pinyin</th><th>English</th><th>Example sentence <span class="sr">(optional)</span></th><th><span class="sr">Remove</span></th></tr></thead><tbody id="le-rows"></tbody></table></div>
         <div class="row" style="gap:10px">
           <button class="btn" id="le-save" type="button">Save list</button>
           <button class="btn ghost" id="le-cancel" type="button">Cancel</button>
@@ -1099,6 +1211,21 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     </div>
   </section>
 
+  <!-- Saves: takes you've kept, to come back to -->
+  <section id="scr-saves" class="stack" style="gap:20px" hidden>
+    <div class="row" style="justify-content:space-between">
+      <a class="back" id="sv-back" href="#modules">← Modules</a>
+      <a href="../" class="home-btn" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
+    </div>
+    <header>
+      <span class="eyebrow">Beijing Jake's Word Driller</span>
+      <h1 id="sv-h">Saves</h1>
+      <p class="lede">Takes you've saved. Open one to carry on from exactly where you were</p>
+    </header>
+    <div class="stack" id="sv-body" style="gap:16px"></div>
+    <p class="hint" id="sv-where"></p>
+  </section>
+
   <!-- A round in progress -->
   <section id="scr-drill" class="card" hidden aria-live="polite">
     <div class="topbar">
@@ -1111,9 +1238,16 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         <button type="button" class="pm-item" id="pm-settings">Settings</button>
       </div>
       <div class="row d-actions" style="gap:8px">
+        <div class="restart-wrap">
+          <button class="btn ghost small" id="restart-btn" type="button" aria-expanded="false" aria-controls="restart-menu">Restart</button>
+          <div class="restart-menu" id="restart-menu" hidden>
+            <button type="button" id="restart-all">Entire module<small>Start the whole module again</small></button>
+            <button type="button" id="restart-take">This take<small>Start this take again</small></button>
+          </div>
+        </div>
         <button class="btn ghost small" id="review-btn" type="button">Review answers</button>
         <button class="btn ghost small" id="code-btn" type="button">Get code</button>
-        <button class="btn ghost small signed-in-only" id="save-btn" type="button" hidden>Save</button>
+        <button class="btn ghost small" id="save-btn" type="button">Save</button>
         <button class="btn ghost small" id="pause-btn" type="button">Pause</button>
       </div>
     </div>
@@ -1180,6 +1314,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     <p class="audio-status warn" id="audio-warn" hidden></p>
 
     <div class="verdict-box" id="verdict" hidden>
+      <span class="v-dragon" id="v-dragon" data-bj-dragon="point"></span>
       <span class="verdict-title" id="v-title"></span>
       <div class="answer-line" id="v-answer" hidden>
         <span class="zh" id="v-zh"></span>
@@ -1349,6 +1484,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
   <form method="dialog" class="dlg">
     <div class="dlg-head"><h2 id="cf-h">Reset this module?</h2></div>
     <p id="cf-msg">Are you sure? Progress will be lost</p>
+    <p class="hint" id="cf-note" hidden>Where you are now goes into Saves, so you can come back to it</p>
     <div class="row">
       <button class="btn ghost" value="cancel">Cancel</button>
       <button class="btn danger solid" value="reset" id="cf-yes">Reset module</button>
@@ -1465,6 +1601,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
   </form>
 </dialog>
 
+<script src="../dragon.js"></script>
 <script src="../account.js"></script>
 <script src="modules.js"></script>
 <script>
@@ -1494,6 +1631,7 @@ const MODULES = RAW.filter(m => Array.isArray(m.words) && m.words.length);
 const $ = (id) => document.getElementById(id);
 const groupById = (id) => GROUPS.find(g => g.id === id) || null;
 const fullTitle = (m) => (m.prefix ? m.prefix + " · " : "") + m.title;
+const dragonIn = (id) => { const b = document.getElementById(id); return b ? b.querySelector(".bjd") : null; };
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
 const plural = (n, one, many) => n + " " + (n === 1 ? one : (many || one + "s"));
@@ -1940,6 +2078,7 @@ function useCode(text, msgEl) {
     const had = progress[r.m.id];
     if (had && had.log) S.state.log = had.log;
     if (had && had.misses) S.state.misses = had.misses;
+    if (had && had.saves) S.state.saves = had.saves;
     S.state.at = Date.now();
     progress[r.m.id] = S.state; saveProgress();
     resumeFromCode = r.m.id;
@@ -2034,7 +2173,8 @@ function startRetry() {
 /* Back to the choices screen, keeping the best result. */
 function newTest() {
   stopAudio();
-  progress[M.id] = ST = { v: 1, stage: "fresh", takes: 0, round: 0, best: ST && ST.best, log: ST && ST.log, misses: ST && ST.misses, at: ST && ST.at };
+  if (ST && ST.stage !== "fresh") makeSave(M, ST, "new");   /* the old test goes into Saves */
+  progress[M.id] = ST = { v: 1, stage: "fresh", takes: 0, round: 0, best: ST && ST.best, log: ST && ST.log, misses: ST && ST.misses, saves: ST && ST.saves, at: Date.now() };
   saveProgress(); showModuleScreen();
 }
 function askNewTest() {
@@ -2044,10 +2184,11 @@ function askNewTest() {
 }
 function resetModule() {
   stopAudio();
+  if (ST && ST.stage !== "fresh") makeSave(M, ST, "reset");   /* where you were goes into Saves */
   try { if (window.BJSync) window.BJSync.reset(M.id); } catch (e) {}
-  const keep = progress[M.id] && { log: progress[M.id].log, misses: progress[M.id].misses };
+  const keep = progress[M.id] && { log: progress[M.id].log, misses: progress[M.id].misses, saves: progress[M.id].saves };
   delete progress[M.id];
-  if (keep && (keep.log || keep.misses)) progress[M.id] = Object.assign({ v: 1, stage: "fresh", takes: 0, round: 0 }, keep);
+  if (keep && (keep.log || keep.misses || (keep.saves && keep.saves.length))) progress[M.id] = Object.assign({ v: 1, stage: "fresh", takes: 0, round: 0 }, keep);
   saveProgress();
   delete cleared[M.id]; saveCleared();
   ST = stateFor(M);
@@ -2060,6 +2201,143 @@ function pauseRound() {
     if (ST.kind === "full" && (ST.pos > 0 || Object.keys(ST.results).length)) ST.broken = true;
     saveProgress();
   }
+}
+/* ================= Restart and Saves =================
+   Restart: the entire module (back to take 1) or this take (the same take again, from its first word).
+   Either way, where you were goes into Saves first, so nothing is lost.
+   Saves live in each module's progress (progress[id].saves), so they sync with it when you're signed in.
+   Each save is a progress code, the same compact code as Get code, so even a long take stays small. */
+const SAVES_MAX = 10;
+const savesOf = (m) => { const s = m && progress[m.id]; return s && Array.isArray(s.saves) ? s.saves : []; };
+const savesTotal = () => MODULES.reduce((n, m) => n + savesOf(m).length, 0);
+function saveLabel(s) {
+  if (s.stage === "round") {
+    const done = Object.keys(s.results || {}).filter(k => s.results[k] && s.results[k].by).length;
+    return (s.kind === "retry" ? "Round " + s.round + " · retrying" : roundName(s)) + " · " + done + " of " + s.pool.length + " done";
+  }
+  if (s.stage === "summary" && s.last) return lastName(s.last) + " done · " + plural(s.last.missed.length, "word") + " to retry";
+  if (s.stage === "cleared") return isSet(s) ? (s.label || "Set") + " cleared" : "All cleared · ready for the entire module";
+  if (s.stage === "done" && s.last) return "Completed in " + takesText(s.last.take);
+  return "Where you were";
+}
+function makeSave(m, s, why) {   /* m and s must be the module on screen (M, ST): codes read the test's direction from ST */
+  if (!m || !s || s.stage === "fresh") return null;
+  let code = "";
+  try { code = encodeSession(m, s); } catch (e) { code = ""; }
+  if (!code) return null;
+  const list = Array.isArray(s.saves) ? s.saves : (s.saves = []);
+  const same = list.findIndex(x => x && x.code === code);
+  if (same >= 0) {   /* already saved at exactly this point: bring it to the top */
+    const x = list.splice(same, 1)[0]; x.at = Date.now(); if (!why) x.why = ""; list.unshift(x); return x;
+  }
+  const item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at: Date.now(), why: why || "", label: saveLabel(s), dir: tDir(s), code };
+  list.unshift(item);
+  while (list.length > SAVES_MAX) {   /* too many: the oldest automatic one goes first */
+    let i = -1; for (let k = list.length - 1; k >= 0; k--) if (list[k].why) { i = k; break; }
+    list.splice(i < 0 ? list.length - 1 : i, 1);
+  }
+  return item;
+}
+function restartAll() {
+  stopAudio();
+  makeSave(M, ST, "restart");
+  const keep = { log: ST.log, misses: ST.misses, saves: ST.saves, best: ST.best };
+  try { if (window.BJSync) window.BJSync.reset(M.id); } catch (e) {}
+  delete cleared[M.id]; saveCleared();
+  progress[M.id] = ST = Object.assign({ v: 1, stage: "fresh", takes: 0, round: 0 }, keep);
+  flashNote("Started the entire module again. Where you were is in Saves");
+  startFull();
+}
+function restartTake() {
+  stopAudio();
+  makeSave(M, ST, "restart");
+  const s = ST;
+  if (s.scope === "all") {   /* a take of the entire module: the same take, every word, from the start */
+    openAttempt(s, "full", "", M.words.length);
+    Object.assign(s, { kind: "full", takes: s.takes || 1, round: (s.round || 0) + 1, pool: shuffle(M.words.map(w => w[0])), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
+  } else {   /* a chunk or a set: the same words again */
+    const keys = (s.set && s.set.length ? s.set : s.whole || s.pool || []).slice();
+    openAttempt(s, "set", s.label, (s.whole || keys).length);
+    Object.assign(s, { kind: "set", round: (s.round || 0) + 1, pool: shuffle(keys), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
+  }
+  delete s.last; delete s.first;
+  saveProgress();
+  flashNote("Started this take again. Where you were is in Saves");
+  enterDrill();
+}
+function openSave(m, item) {
+  let dec;
+  try { dec = decodeSession(m, String(item.code).toUpperCase().replace(/[^0-9A-Z]/g, "")); }
+  catch (e) { flashNote("This save no longer matches the list, so it can't be opened. The list may have changed since"); return; }
+  if (!$("scr-drill").hidden) pauseRound();
+  M = m; ST = stateFor(m);
+  const nowCode = (() => { try { return encodeSession(m, ST); } catch (e) { return ""; } })();
+  if (ST.stage !== "fresh" && nowCode !== item.code) makeSave(m, ST, "switch");   /* where you are now goes into Saves too */
+  const keep = { log: ST.log, misses: ST.misses, saves: ST.saves, best: ST.best };
+  const st = dec.state;
+  if (st.stage !== "fresh") { st.dir = dec.settings.dir; st.py = dec.settings.pinyin; }
+  markCleared(m, dec.done);
+  Object.assign(st, { log: keep.log, misses: keep.misses, saves: keep.saves, at: Date.now() });
+  if (keep.best && (!st.best || keep.best.takes <= st.best.takes)) st.best = keep.best;
+  const i = (st.saves || []).findIndex(x => x.id === item.id);
+  if (i > 0) { const x = st.saves.splice(i, 1)[0]; st.saves.unshift(x); }   /* the one you opened is now your latest */
+  progress[m.id] = ST = st; saveProgress();
+  resumeFromCode = st.stage === "round" ? m.id : null;
+  flashNote("Opened your save: " + item.label);
+  if (location.hash === href(m.id)) route(); else location.hash = href(m.id);
+}
+const SAVE_WHY = { restart: "Kept when you restarted", reset: "Kept when you reset the module", "new": "Kept when you started a new test", "switch": "Kept when you opened another save" };
+function whenText(t) {
+  try {
+    const d = new Date(t), now = new Date(), time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    const day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const diff = Math.round((day(now) - day(d)) / 86400000);
+    return diff === 0 ? "Today " + time : diff === 1 ? "Yesterday " + time : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + " " + time;
+  } catch (e) { return ""; }
+}
+function renderSavesCount() { const n = savesTotal(), b = $("saves-n"); if (b) b.textContent = n ? String(n) : ""; }
+function showSaves(sub) {
+  leaveForList();
+  const only = sub ? modById(sub) : null;
+  $("sv-back").href = only ? href(only.id) : "#modules";
+  $("sv-back").textContent = "← " + (only ? only.title : "Modules");
+  $("sv-h").textContent = only ? "Saves · " + only.title : "Saves";
+  const body = $("sv-body"); body.textContent = "";
+  const newest = (m) => Math.max(0, ...savesOf(m).map(x => x.at || 0));
+  const mods = MODULES.filter(m => savesOf(m).length && (!only || m === only)).sort((a, b) => newest(b) - newest(a));
+  if (!mods.length) {
+    const e = el("div", "empty-dragon"); e.dataset.bjDragon = "talk";
+    e.appendChild(el("p", "hint", "No saves yet. Press Save during a test to keep your place, then come back to it here. Restarting keeps your place here too"));
+    body.appendChild(e);
+    try { window.BJDragon && BJDragon.mount(body); } catch (err) {}
+  }
+  mods.forEach(m => {
+    const card = el("div", "card sv-card");
+    const head = el("div", "sv-mhead"); head.appendChild(el("h2", "", fullTitle(m)));
+    const go = el("a", "", "Open module →"); go.href = href(m.id); head.appendChild(go);
+    card.appendChild(head);
+    const now = statusText(m); if (now) card.appendChild(el("p", "sv-now", "Where you are now: " + now));
+    const ul = el("ul", "sv-rows");
+    savesOf(m).forEach((x, k) => {
+      const li = el("li", "sv-row" + (k === 0 ? " newest" : ""));
+      const info = el("div", "sv-info");
+      info.append(el("b", "", x.label || "Saved take"), el("span", "", [k === 0 ? "Latest" : "", SAVE_WHY[x.why] || "", DIR_NAME[x.dir] || "", whenText(x.at)].filter(Boolean).join(" · ")));
+      const open = el("button", "btn small", "Open"); open.type = "button"; open.addEventListener("click", () => openSave(m, x));
+      const del = el("button", "ls-x", "×"); del.type = "button"; del.setAttribute("aria-label", "Delete this save");
+      del.addEventListener("click", () => {
+        if (!window.confirm("Delete this save? " + (x.label || ""))) return;
+        const st = progress[m.id]; if (st && Array.isArray(st.saves)) st.saves = st.saves.filter(y => y.id !== x.id);
+        saveProgress(); showSaves(sub);
+      });
+      li.append(info, open, del); ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    body.appendChild(card);
+  });
+  $("sv-where").textContent = mods.length ? (signedIn() ? "Saves sync to your account, so they're on every device you log in on" : "Saves are kept on this device. Log in to have them on all your devices") : "";
+  document.title = "Saves · Beijing Jake's Word Driller";
+  show("scr-saves");
+  window.scrollTo(0, 0);
 }
 function finishRound() {
   stopAudio();
@@ -2223,11 +2501,12 @@ function veilOnShow(id) {   /* every screen change: the banner shows except duri
 }
 function show(id) {
   veilOnShow(id);
-  ["scr-intro", "scr-modules", "scr-locked", "scr-group", "scr-module", "scr-drill", "scr-scribe", "scr-lists"].forEach(s => { $(s).hidden = s !== id; });
-  $("appbar").hidden = id === "scr-modules" || id === "scr-intro" || id === "scr-locked" || id === "scr-scribe" || id === "scr-lists";
+  ["scr-intro", "scr-modules", "scr-locked", "scr-group", "scr-module", "scr-drill", "scr-scribe", "scr-lists", "scr-saves"].forEach(s => { $(s).hidden = s !== id; });
+  $("appbar").hidden = id === "scr-modules" || id === "scr-intro" || id === "scr-locked" || id === "scr-scribe" || id === "scr-lists" || id === "scr-saves";
+  closeRestartMenu();
   document.body.classList.toggle("scribing", id === "scr-scribe");
   document.body.classList.toggle("intro-wide", id === "scr-intro");
-  setMusicZone(id === "scr-drill" ? "drill" : ["scr-modules", "scr-group", "scr-module", "scr-locked"].includes(id) ? "lobby" : "off");
+  setMusicZone(id === "scr-drill" ? "drill" : ["scr-modules", "scr-group", "scr-module", "scr-locked", "scr-saves"].includes(id) ? "lobby" : "off");
   document.body.classList.toggle("drilling", id === "scr-drill");
   closePhoneMenu();
   $("review").hidden = true;
@@ -2326,6 +2605,7 @@ function renderModulesGrid() {
   childGroups("").forEach(g => list.appendChild(groupCard(g)));
   MODULES.filter(m => !m.mine && (!m.group || !groupById(m.group))).forEach(m => list.appendChild(moduleCard(m, false)));
   $("no-modules").hidden = MODULES.length > 0;
+  renderSavesCount();
 }
 /* The module you were in most recently, if a test or its retries are still waiting */
 const signedIn = () => { try { return !!localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token"); } catch (e) { return false; } };
@@ -2456,6 +2736,16 @@ function showModuleScreen() {
   $("m-edit").hidden = !m.mine;
   if (m.mine) { $("m-edit").href = "#lists/edit/" + encodeURIComponent(m.id); $("m-back").href = "#lists"; $("m-back").textContent = "← My own lists"; }
   $("m-desc").textContent = m.blurb || ""; $("m-desc").hidden = !m.blurb;
+  const nSaves = savesOf(m).length, ms = $("m-saves");
+  ms.hidden = !nSaves; ms.href = "#saves/" + href(m.id).slice(1); ms.textContent = "Your saves for this module (" + nSaves + ") →";
+  try {
+    const md = dragonIn("m-dragon");
+    if (md && window.BJDragon) {
+      const pose = s.stage === "done" || s.stage === "cleared" ? "cheer" : s.stage === "summary" ? "talk" : "point";
+      BJDragon.hush(md); BJDragon.set(md, pose, true);
+      if (pose === "cheer") BJDragon.react(md, "correct");
+    }
+  } catch (e) {}
   const box = $("m-body"); box.textContent = "";
   const row = el("div", "row");
   const addBtn = (text, cls, fn, id) => { const b = el("button", "btn" + (cls ? " " + cls : ""), text); b.type = "button"; if (id) b.id = id; b.addEventListener("click", fn); row.appendChild(b); return b; };
@@ -2466,7 +2756,7 @@ function showModuleScreen() {
 
   let codeFor = pendingCode && pendingCode.id === m.id ? pendingCode : null;
   if (codeFor && !codeFor.keys) { box.append(el("p", "mc-status done", "✓ " + codeFor.note)); pendingCode = null; codeFor = null; }
-  if (codeFor && (s.stage === "done" || (s.stage === "cleared" && isSet(s)))) { progress[m.id] = ST = { v: 1, stage: "fresh", takes: 0, round: 0, best: s.best, log: s.log, misses: s.misses, at: s.at }; saveProgress(); return showModuleScreen(); }
+  if (codeFor && (s.stage === "done" || (s.stage === "cleared" && isSet(s)))) { progress[m.id] = ST = { v: 1, stage: "fresh", takes: 0, round: 0, best: s.best, log: s.log, misses: s.misses, saves: s.saves, at: s.at }; saveProgress(); return showModuleScreen(); }
   if (codeFor && s.stage !== "fresh") {
     const note = el("div", "code-box");
     note.append(el("p", "hint", "Your code has " + plural(codeFor.keys.length, "word") + " to test. You're part way through a test here: start a new test to use the code"));
@@ -2754,8 +3044,11 @@ function route() {
   const m = id ? modById(id) : null;
   const g = !m && id ? groupById(id) : null;
   if (/^code=/i.test(id)) { if (!useCode(id.slice(5), null)) { showIntro(); const msg = document.querySelector("#code-form-intro .code-msg"); if (msg) msg.textContent = decodeCode(id.slice(5)).error; } return; }
-  if (id === "scribe" || id.startsWith("scribe/")) { showScribe(id.slice(7)); return; }
+  if (id === "scribe" || id.startsWith("scribe/")) { lsSyncSoon(); showScribe(id.slice(7)); return; }
   if (id === "lists" || id.startsWith("lists/")) { if (LISTS_READY) showLists(id.slice(6)); else showModules(); return; }
+  if (id === "saves" || id.startsWith("saves/")) { showSaves(id.slice(6)); return; }
+  if (id === "modules" || /^my-/.test(id)) lsSyncSoon();   /* your own lists, fresh from your account */
+  if (!m && /^my-/.test(id) && LISTS_READY && loggedIn()) { lsPendingRoute = id; showModules(); lsSyncSoon(true); return; }   /* a list from another device that hasn't arrived yet */
   if (!id) showIntro();
   else if (id === "modules") showModules();
   else if (m) openModule(m);
@@ -3264,6 +3557,7 @@ function playFx(kind) {
   src.onended = () => { if (fxSrc === src) { fxSrc = null; } };
   src.start(); fxSrc = src; lastFxUrl = url;
   fxEnds = performance.now() + buf.duration * 1000;
+  try { const vd = dragonIn("v-dragon"); if (vd && window.BJDragon && !$("scr-drill").hidden) BJDragon.talk(vd, buf.duration * 1000); } catch (e) {}
 }
 /* Say the word once the cheer has finished, unless the learner has moved on. */
 function afterFx(fn) {
@@ -3322,6 +3616,7 @@ function showCard() {
   stopFx();
   cur = wmap(M).get(ST.pool[ST.pos]);
   cardDir = tDir(); cardPy = tPy(); ctl++;
+  try { const vd = dragonIn("v-dragon"); if (vd && window.BJDragon) { BJDragon.hush(vd); BJDragon.set(vd, "point", true); } } catch (e) {}
   $("t-dir").textContent = ({ ce: "Chinese → English", ec: "English → Chinese", listen: "Listening" })[cardDir] || ""; answerSpoken = false;
   const total = ST.pool.length;
   $("d-count").textContent = (ST.kind === "retry" ? "Round " + ST.round + " · retry" : roundName(ST)) + " · word " + (ST.pos + 1) + " of " + total;
@@ -3441,12 +3736,17 @@ function showVerdict(note, waiting) {
   const n = $("v-note"); n.textContent = note || ""; n.hidden = !note;
   const lit = litOf(cur); $("v-lit").hidden = !lit; $("lit-text").textContent = lit;
   const ex = settings.extras;
-  $("v-example").hidden = !(ex && cur[3]); $("v-tip").hidden = !(ex && cur[6]);
+  $("v-example").hidden = !(ex && (cur[3] || cur[5])); $("v-tip").hidden = !(ex && cur[6]);
   if (ex) {
     setZh($("ex-zh"), exOf(cur)); $("ex-py").textContent = cur[4]; $("ex-en").textContent = cur[5];
+    $("ex-speak").hidden = !cur[3]; $("ex-zh").hidden = !cur[3]; $("ex-py").hidden = !cur[4]; $("ex-en").hidden = !cur[5];
     $("tip-text").textContent = cur[6];
     $("tip-note").hidden = !(settings.script === "trad" && cur[9]);
   }
+  try {
+    const vd = dragonIn("v-dragon");
+    if (vd && window.BJDragon) { if (waiting) { BJDragon.hush(vd); BJDragon.set(vd, "talk"); } else BJDragon.react(vd, r.mean ? "correct" : "incorrect"); }
+  } catch (e) {}
   if (waiting) {
     box.className = "verdict-box wait";
     $("v-title").textContent = "Did you know it?";
@@ -3791,23 +4091,43 @@ $("dlg-settings").addEventListener("close", () => {
   } else if (!$("scr-module").hidden) showModuleScreen();
 });
 let confirmMode = "reset";
+const CONFIRM = {
+  "new": ["Start a new test?", "Are you sure?", "Start a new test"],
+  reset: ["Reset this module?", "Are you sure? Words you've cleared will be reset too", "Reset module"],
+  "restart-all": ["Restart the entire module?", "Are you sure, this will start the entire module again", "Restart entire module"],
+  "restart-take": ["Restart this take?", "Are you sure?", "Restart this take"]
+};
 function openConfirm(mode) {
-  confirmMode = mode;
-  const fresh = mode === "new";
-  $("cf-h").textContent = fresh ? "Start a new test?" : "Reset this module?";
-  $("cf-msg").textContent = fresh ? "Are you sure? Progress on this test will be lost" : "Are you sure? Progress will be lost";
-  $("cf-yes").textContent = fresh ? "Start a new test" : "Reset module";
+  confirmMode = CONFIRM[mode] ? mode : "reset";
+  const [h, msg, yes] = CONFIRM[confirmMode];
+  $("cf-h").textContent = h; $("cf-msg").textContent = msg; $("cf-yes").textContent = yes;
+  $("cf-note").hidden = !(ST && ST.stage !== "fresh");
   openDlg($("dlg-confirm"));
 }
 $("reset-btn").addEventListener("click", () => openConfirm("reset"));
 $("dlg-confirm").addEventListener("close", () => {
-  if ($("dlg-confirm").returnValue === "reset" && M) { if (confirmMode === "new") newTest(); else resetModule(); }
+  if ($("dlg-confirm").returnValue === "reset" && M) {
+    if (confirmMode === "new") newTest();
+    else if (confirmMode === "restart-all") restartAll();
+    else if (confirmMode === "restart-take") restartTake();
+    else resetModule();
+  }
   $("dlg-confirm").returnValue = "";
 });
 $("help-open").addEventListener("click", () => openDlg($("dlg-help")));
 
 /* ================= wiring ================= */
 $("pause-btn").addEventListener("click", () => { pauseRound(); showModuleScreen(); });
+function closeRestartMenu() { const m = $("restart-menu"); if (m && !m.hidden) { m.hidden = true; $("restart-btn").setAttribute("aria-expanded", "false"); } }
+$("restart-btn").addEventListener("click", () => {
+  const m = $("restart-menu"); m.hidden = !m.hidden;
+  $("restart-btn").setAttribute("aria-expanded", String(!m.hidden));
+  if (!m.hidden) $("restart-all").focus({ preventScroll: true });
+});
+$("restart-all").addEventListener("click", () => { closeRestartMenu(); if (M && ST) openConfirm("restart-all"); });
+$("restart-take").addEventListener("click", () => { closeRestartMenu(); if (M && ST) openConfirm("restart-take"); });
+document.addEventListener("click", (e) => { if (!e.target.closest(".restart-wrap")) closeRestartMenu(); });
+$("restart-menu").addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); closeRestartMenu(); $("restart-btn").focus(); } });
 $("code-btn").addEventListener("click", () => {
   pauseRound(); showModuleScreen();
   const pc = $("progress-code"); if (pc) { pc.scrollIntoView({ block: "center" }); pc.classList.add("flash"); }
@@ -3909,16 +4229,23 @@ $("install-btn").addEventListener("click", async () => {
 
 /* ================= signing in and syncing (optional) =================
    ../account.js reads progress through this, and puts synced progress back. */
-/* Save now: progress already saves itself every few seconds, this is for peace of mind */
+/* Save: keeps this exact point in Saves (on the Modules page), so you can restart and still come back to it.
+   Progress also saves itself as you go; signed in, both go to your account */
 (function () {
   const btn = $("save-btn"); if (!btn) return;
-  let waiting = false, timer = null;
-  const done = (text) => { waiting = false; clearTimeout(timer); btn.textContent = text; btn.disabled = false; setTimeout(() => { if (!waiting) btn.textContent = "Save"; }, 2500); };
+  let waiting = false, timer = null, back = null;
+  const done = (text) => { waiting = false; clearTimeout(timer); btn.textContent = text; btn.disabled = false; clearTimeout(back); back = setTimeout(() => { if (!waiting) btn.textContent = "Save"; }, 2600); };
   btn.addEventListener("click", () => {
-    const S = window.BJSync; if (!S || waiting) return;
+    if (waiting || !M || !ST) return;
+    const item = makeSave(M, ST, "");
+    saveProgress(); renderSavesCount();
+    if (!item) return done("Nothing to save yet");
+    flashNote("Saved ✓ " + item.label + ". Find it in Saves on the Modules page");
+    const S = window.BJSync;
+    if (!S || !signedIn()) return done("Saved ✓");
     waiting = true; btn.disabled = true; btn.textContent = "Saving…";
     timer = setTimeout(() => done("Saved on this device"), 8000);
-    try { saveProgress(); S.touch(); Promise.resolve(S.push()).then(ok => { if (ok) done("Saved ✓"); }); } catch (e) { done("Saved on this device"); }
+    try { S.touch(); Promise.resolve(S.push()).then(ok => { if (ok) done("Saved ✓"); }).catch(() => done("Saved on this device")); } catch (e) { done("Saved on this device"); }
   });
   try { window.BJSync && window.BJSync.on(s => { if (!waiting) return; if (s.state === "saved") done("Saved ✓"); else if (s.state === "offline" || s.state === "error") done("Saved on this device"); }); } catch (e) {}
 })();
@@ -4790,7 +5117,10 @@ function lsModules() {
   const only = new Set();
   lsAlive().forEach(l => {
     const ok = (l.words || []).filter(w => Array.isArray(w) && w[0] && w[1] && w[2]);
-    const words = ok.map(w => normWord([String(w[0]), String(w[1]), String(w[2]), String(w[3] || "")]));
+    const words = ok.map(w => {   /* your own example sentence: Chinese goes where our example sentences go, English-only under it */
+      const ex = String(w[5] || "").trim(), zhEx = reHan.test(ex);
+      return [String(w[0]), String(w[1]), String(w[2]), zhEx ? ex : "", "", zhEx ? "" : ex, "", String(w[3] || ""), "", 0];
+    });
     if (!words.length) return;
     const extra = {};
     ok.forEach(w => { if (w[4]) extra[String(w[0])] = String(w[4]); });
@@ -5004,6 +5334,10 @@ function tidyPinyin(p) {
 /* PDFs (and text copied out of them) often use look-alike radicals: ⼼ for 心, ⼀ for 一. Fold them, and full-width letters, to the usual characters */
 const lsFold = (t) => String(t || "").replace(/[\u2e80-\u2fdf\uf900-\ufaff\uff01-\uff5e]/g, (c) => { const n = c.normalize("NFKC"); return n.length === 1 ? n : c; });
 const isPyTok = (t) => looksPinyin(tidyPinyin(String(t).replace(/[…⋯.·]+/g, "")));
+/* pinyin typed without tone marks ("kaolv", "ni hao"): every piece is a pinyin syllable */
+const PY_SYL = "(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iong|uang|iang|ueng|ang|eng|ing|ong|uai|iao|ian|uan|üan|van|ai|ei|ao|ou|an|en|in|un|ün|vn|ia|ie|iu|ua|uo|ui|üe|ve|ue|er|a|o|e|i|u|ü|v)";
+const reBareSyl = new RegExp("^(?:" + PY_SYL + ")+$");
+const isBarePy = (c) => { const t = String(c).normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC").toLowerCase().trim(); if (!t || /[^a-zü\s'’-]/.test(t)) return false; return t.split(/[\s'’-]+/).filter(Boolean).every(x => reBareSyl.test(x)); };
 const cleanEn = (s) => String(s || "").replace(/^[\s:=|–—\-\t,，;；.。]+|[\s:=|–—\-\t,，;；]+$/g, "").replace(/\s+/g, " ").trim();
 /* "text" for song lyrics and articles, "list" for a word per line (with or without pinyin and English) */
 function lsDetect(text) {
@@ -5033,23 +5367,35 @@ function lsParseLine(raw) {
     const zhCell = f.find(c => reHanStart.test(c)) || f.find(c => reHan.test(c));
     if (zhCell) {
       const zh = (zhCell.match(reHanStart) || zhCell.match(reHanRun))[0];
-      const pyCell = f.find(c => c !== zhCell && isPyTok(c));
+      let pyCell = f.find(c => c !== zhCell && isPyTok(c));
+      if (!pyCell) {   /* pinyin typed without tone marks: the one cell made only of pinyin syllables */
+        const bare = f.filter(c => c !== zhCell && !reHan.test(c) && isBarePy(c));
+        if (bare.length === 1 && f.filter(c => c !== zhCell && !reHan.test(c)).length > 1) pyCell = bare[0];
+      }
       const en = f.filter(c => c !== zhCell && c !== pyCell && !reHan.test(c)).map(cleanEn).filter(Boolean).join("; ");
       return [{ zh, py: pyCell ? tidyPinyin(pyCell) : "", en, seg: !en && [...zh].length > 4 }];
     }
   }
   const m = line.match(reHanStart);
-  if (!m) {   /* English first, then the Chinese: "hello 你好 nǐ hǎo" */
-    const at = line.search(reHan), before = line.slice(0, at), zh = line.slice(at).match(reHanStart)[1];
+  if (!m) {   /* English or pinyin first, then the Chinese: "hello 你好 nǐ hǎo", "nǐ hǎo 你好 hello", "hello nǐ hǎo 你好" */
+    const at = line.search(reHan), zh = line.slice(at).match(reHanStart)[1];
+    const bt = line.slice(0, at).trim().split(/\s+/).filter(Boolean);
     const toks = line.slice(at + zh.length).trim().split(/\s+/).filter(Boolean), py = [];
     while (toks.length && isPyTok(toks[0])) py.push(toks.shift());
-    return [{ zh, py: tidyPinyin(py.join(" ")), en: cleanEn(before + " " + toks.join(" ").split(reHan)[0]), seg: false }];
+    if (!py.length) while (bt.length && isPyTok(bt[bt.length - 1])) py.unshift(bt.pop());
+    if (!py.length) while (bt.length && isPyTok(bt[0])) py.push(bt.shift());
+    return [{ zh, py: tidyPinyin(py.join(" ")), en: cleanEn(bt.join(" ") + " " + toks.join(" ").split(reHan)[0]), seg: false }];
   }
   const zh = m[1];
   const toks = line.slice(zh.length).replace(/^[\s:=|–—-]+/, "").split(/\s+/).filter(Boolean), py = [];
   while (toks.length && isPyTok(toks[0])) py.push(toks.shift());
   let en = toks.join(" ");
   const hanAt = en.search(reHan); if (hanAt >= 0) en = en.slice(0, hanAt);   // an example sentence after the meaning
+  if (!py.length) {   /* "考虑 to consider kǎolǜ": the pinyin at the end */
+    const et = en.trim().split(/\s+/).filter(Boolean);
+    while (et.length > 1 && isPyTok(et[et.length - 1])) py.unshift(et.pop());
+    if (py.length) en = et.join(" ");
+  }
   en = cleanEn(en.replace(/^[(（\[]|[)）\]]$/g, ""));
   return [{ zh, py: tidyPinyin(py.join(" ")), en, seg: !en && !py.length && [...zh].length > 4 }];
 }
@@ -5108,22 +5454,46 @@ async function lsFind(text, mode, opts) {   /* opts.whole: a word typed by hand,
   text = lsFold(text);
   const lines = String(text || "").replace(/\r/g, "").split("\n");
   const how = mode === "auto" ? lsDetect(text) : mode;
-  let items = [];
-  if (how === "text") lines.forEach(l => (l.match(reHanRun) || []).forEach(z => items.push({ zh: z, py: "", en: "", seg: true })));
-  else lines.forEach(l => { items.push(...lsParseLine(l)); });
+  let items = [], sentences = 0;
+  const keep = opts && opts.sentences === "keep", whole = opts && opts.whole;
+  lines.forEach(l => {
+    if (!whole && opts && opts.sentences && lsSentenceLine(l)) {   /* you said what to do with sentences */
+      sentences++;
+      if (keep) { const x = lsParseSentence(l); if (x.zh && reHan.test(x.zh)) items.push({ zh: x.zh, py: x.py, en: x.en, seg: false, sentence: true }); }
+      else (lsFold(l).match(reHanRun) || []).forEach(z => items.push({ zh: z, py: "", en: "", seg: true }));
+      return;
+    }
+    if (how === "text") (l.match(reHanRun) || []).forEach(z => items.push({ zh: z, py: "", en: "", seg: true }));
+    else items.push(...lsParseLine(l));
+  });
   const skipped = how === "list" ? lines.filter(l => l.trim() && !reHan.test(l)).length : 0;
-  if (!items.length) return { how, words: [], skipped, dupes: 0 };
+  if (!items.length) return { how, words: [], skipped, dupes: 0, sentences };
   await lsLoadFor(items.map(it => it.zh));
   const words = [];
   items.forEach(it => {
     if (it.seg && !(opts && opts.whole) && !lsKnown(it.zh)) lsSegment(it.zh).forEach(z => words.push({ zh: z, py: "", en: "" }));
-    else words.push({ zh: it.zh, py: it.py, en: it.en });
+    else words.push({ zh: it.zh, py: it.py, en: it.en, sentence: !!it.sentence });
   });
   const firsts = words.map(w => lsLookNow(w.zh).simp);
   await lsLoadFor(firsts);
   const bi = builtinMap(), seen = new Map(); let dupes = 0;
   const out = [];
   for (const w of words) {
+    if (w.sentence) {   /* a sentence kept whole: your pinyin and English, or pinyin pieced together word by word */
+      if (seen.has(w.zh)) { dupes++; continue; }
+      const x = { zh: w.zh, py: w.py, en: w.en, trad: "", mine: !!w.en, src: w.en ? "you" : "", options: null, also: [], sentence: true };
+      if (!x.py) {
+        const runs = w.zh.split(new RegExp("([^" + HAN + "]+)"));
+        await lsLoadFor(runs.filter(r => reHan.test(r)).flatMap(r => lsSegment(r)));
+        const parts = []; let ok = true;
+        runs.forEach(r => {
+          if (!reHan.test(r)) { const pu = r.replace(/[，、；：]/g, ",").replace(/[。]/g, ".").replace(/[！]/g, "!").replace(/[？]/g, "?").trim(); if (pu && parts.length) parts[parts.length - 1] += pu; return; }
+          lsSegment(r).forEach(z => { const o = bi.get(z), g = lsLookNow(z); const p = o ? o[0][0] : g.readings.length ? g.readings[0][0] : ""; if (!p) ok = false; parts.push(p || "?"); });
+        });
+        if (ok && parts.length) { x.py = parts.join(" "); x.guess = true; }
+      }
+      seen.set(x.zh, x); out.push(x); continue;
+    }
     const got = lsLookNow(w.zh), simp = bi.has(w.zh) && !got.trad ? w.zh : got.simp;
     let ours = bi.get(simp) || bi.get(w.zh) || null;
     if (ours && w.py) {   /* you gave the reading: our entry for that reading first */
@@ -5143,6 +5513,11 @@ async function lsFind(text, mode, opts) {   /* opts.whole: a word typed by hand,
       else if (dict.length) x.py = dict[0][0];
       const same = dict.find(r => lsPyKey(r[0]) === lsPyKey(x.py));
       if (dict.length > 1 && same) { x.py = same[0]; x.options = dict; }
+    }
+    if (x.py && !PY_MARKS.test(x.py)) {   /* your pinyin without tone marks: add the tones if the letters match a reading we know */
+      const bare = (p) => pyKey(String(p).replace(/v/gi, "ü"));
+      const toned = (ours || []).map(o => o[0]).concat(dict.map(r => r[0])).find(p => bare(p) === bare(x.py));
+      if (toned) x.py = toned;
     }
     const dictFor = dict.find(r => lsPyKey(r[0]) === lsPyKey(x.py)) || (x.py ? null : dict[0]) || null;
     if (!x.en) {
@@ -5169,7 +5544,7 @@ async function lsFind(text, mode, opts) {   /* opts.whole: a word typed by hand,
     }
     seen.set(zh, x); out.push(x);
   }
-  return { how, words: out, skipped, dupes };
+  return { how, words: out, skipped, dupes, sentences };
 }
 
 /* ---------- account sync ---------- */
@@ -5179,7 +5554,15 @@ function lsMerge(remote, uid) {
   (remote || []).forEach(r => { if (!r || !r.id) return; const l = byId.get(r.id); if (!l || (r.updated || 0) > (l.updated || 0)) byId.set(r.id, r); });
   LS.lists = [...byId.values()].filter(l => !l.deleted || now - (l.updated || 0) < 90 * 86400000).map(l => Object.assign(l, { acct: uid }));
 }
-let lsSyncing = null;
+let lsSyncing = null, lsLastPull = 0, lsPendingRoute = null;
+/* Your lists come from your account: when the Word Driller opens, when you come back to it, and on the way to Modules,
+   My own lists or the Scribe. So a list made on your laptop is on your phone too (and the other way round) */
+function lsSyncSoon(force) {
+  if (!LISTS_READY || !loggedIn()) return;
+  if (!force && Date.now() - lsLastPull < 15000) return;
+  lsLastPull = Date.now();
+  lsSync();
+}
 async function lsSync() {
   if (!LISTS_READY) return;
   if (!window.BJSync || !BJSync.pullLists || !BJSync.hasSession()) { lsWhere = "device"; lsRefresh(); return; }
@@ -5195,13 +5578,17 @@ async function lsSync() {
       lsWhere = "account";
       if (before !== JSON.stringify(LS.lists)) lsModules();
     } catch (e) { lsWhere = "offline"; }
-    finally { lsSyncing = null; lsRefresh(); }
+    finally {
+      lsSyncing = null; lsRefresh();
+      if (lsPendingRoute) { const id = lsPendingRoute; lsPendingRoute = null; if (modById(id) && location.hash.replace(/^#/, "") === id) route(); }
+    }
   })();
   return lsSyncing;
 }
 function lsRefresh() {
   if (!$("scr-lists").hidden && !$("ls-home").hidden) lsRenderHome();
   if (!$("scr-modules").hidden) renderModulesGrid();
+  if (!$("scr-scribe").hidden) { try { scFillModules(); } catch (e) {} }
 }
 function lsStore(list) {
   const i = LS.lists.findIndex(l => l.id === list.id);
@@ -5239,6 +5626,7 @@ function lsRenderHome() {
   const full = lsAlive().length >= LS_MAX_LISTS, nb = $("ls-new");
   nb.setAttribute("aria-disabled", full ? "true" : "false");
   $("ls-where").textContent = full ? "You've reached " + LS_MAX_LISTS + " lists. Delete one to make room" : mods.length ? lsWhereText() : "";
+  $("ls-refresh").hidden = !loggedIn();
 }
 function renderMineBox() { const box = $("mine-box"); box.textContent = ""; box.hidden = true; }   /* My own lists is a tile among the modules now */
 function showLists(sub) {
@@ -5265,8 +5653,8 @@ function lsOpenEditor(id) {
   $("le-text").value = ""; $("le-mode-auto").checked = true;
   $("le-msg").textContent = ""; $("le-save-msg").textContent = "";
   $("le-done").hidden = true; $("le-delete").hidden = !l; $("le-go-share").hidden = !l || !!l.shared; $("le-shared").hidden = !(l && l.shared);
-  lsDraft = l ? l.words.map(w => ({ zh: w[0], py: w[1], en: w[2], trad: w[3] || "", also: w[4] ? String(w[4]).split(/\s*;;\s*/) : [], src: "", mine: true })) : [];
-  lsIsDirty = false;
+  lsDraft = l ? l.words.map(w => ({ zh: w[0], py: w[1], en: w[2], trad: w[3] || "", also: w[4] ? String(w[4]).split(/\s*;;\s*/) : [], ex: w[5] || "", src: "", mine: true })) : [];
+  lsIsDirty = false; lsAsk = null; $("le-ask").hidden = true;
   lsRenderRows();
 }
 function lsRenderRows() {
@@ -5286,7 +5674,10 @@ function lsRenderRows() {
       lsDirty(); lsRenderRows();
     });
     td0.append(zhIn);
-    const td1 = el("td"), td2 = el("td"), td3 = el("td");
+    const td1 = el("td"), td2 = el("td"), td3 = el("td"), tdEx = el("td", "ex");
+    const exIn = el("input"); exIn.value = w.ex || ""; exIn.placeholder = "Optional"; exIn.maxLength = 300; exIn.setAttribute("aria-label", "Example sentence for " + w.zh);
+    exIn.addEventListener("input", () => { w.ex = exIn.value; lsDirty(); });
+    tdEx.append(exIn);
     let pyIn;
     const enIn = el("input"); enIn.value = w.en; enIn.placeholder = "English"; enIn.setAttribute("aria-label", "English for " + w.zh);
     if (w.options) {
@@ -5303,13 +5694,15 @@ function lsRenderRows() {
     td1.append(pyIn); td2.append(enIn);
     if (w.src === "dict") td1.append(el("span", "src", w.options ? "More than one reading: pick one" : "From the dictionary"));
     if (w.src === "ours") td1.append(el("span", "src", "As we teach it"));
-    if (w.guess) td1.append(el("span", "src warn", "Pieced together from each character: check it"));
-    if (!w.py && !w.en) td2.append(el("span", "src warn", "Not in the dictionary: add the pinyin and English"));
+    if (w.guess) td1.append(el("span", "src warn", w.sentence ? "Pieced together from the dictionary: check it" : "Pieced together from each character: check it"));
+    if (w.sentence) td0.append(el("span", "ls-tag", "Sentence"));
+    if (w.sentence && !w.en) td2.append(el("span", "src warn", "Add the English for this sentence"));
+    if (!w.py && !w.en && !w.sentence) td2.append(el("span", "src warn", "Not in the dictionary: add the pinyin and English"));
     if (w.src === "you" && w.also && w.also.length) { const a = el("span", "also"); a.append(el("b", "", "Also accepted: "), w.also.join("; ")); td2.append(a); }   // our meanings, where yours differs
     const x = el("button", "ls-x", "×"); x.type = "button"; x.setAttribute("aria-label", "Remove " + w.zh);
     x.addEventListener("click", () => { lsDraft.splice(i, 1); lsDirty(); lsRenderRows(); });
     td3.append(x);
-    tr.append(td0, td1, td2, td3); body.appendChild(tr);
+    tr.append(td0, td1, td2, tdEx, td3); body.appendChild(tr);
   });
   const need = lsDraft.filter(w => !w.py || !w.en).length;
   $("le-count").textContent = plural(lsDraft.length, "word");
@@ -5333,12 +5726,22 @@ function lsMergeWords(words) {   /* add new words to the list being made; a word
   });
   return { added, already };
 }
+let lsAsk = null;   /* { text, choice, file }: the answer to "word by word or keep it as a sentence?" for this text */
 async function lsCheck(fromFile) {
   const msg = $("le-msg"); msg.className = "hint ls-msg";
   let text = $("le-text").value;
   if (text.length > LS_MAX_TEXT) { text = text.slice(0, LS_MAX_TEXT); }
   if (!reHan.test(text)) { msg.textContent = "No Chinese characters found. Paste some words, a song or an article, or drop in a file"; msg.classList.add("bad"); return; }
   const mode = (document.querySelector('input[name="le-mode"]:checked') || { value: "auto" }).value;
+  let choice = "split";
+  if (mode !== "text") {   /* sentences in it: ask before splitting them up */
+    if (!lsAsk || lsAsk.text !== text) {
+      const found = lsSentenceLines(text);
+      if (found.length) { lsShowAsk(text, found, fromFile); return; }
+      lsAsk = null;
+    } else choice = lsAsk.choice || "split";
+  }
+  $("le-ask").hidden = true;
   if (lsLastBatch && lsLastBatch.text === text) {   /* the same text again, read another way: replace what it added last time */
     const drop = new Set(lsLastBatch.added);
     lsDraft = lsDraft.filter(w => !drop.has(w.zh));
@@ -5346,7 +5749,7 @@ async function lsCheck(fromFile) {
   msg.textContent = "Finding the words…";
   $("le-check").disabled = true;
   let r;
-  try { r = await lsFind(text, mode); }
+  try { r = await lsFind(text, mode, { sentences: choice }); }
   catch (e) { msg.textContent = "Something went wrong reading that. Try again, or paste a shorter piece"; msg.classList.add("bad"); return; }
   finally { $("le-check").disabled = false; }
   if (!r.words.length) { msg.textContent = "No words found. Check it's in Chinese characters"; msg.classList.add("bad"); return; }
@@ -5354,6 +5757,7 @@ async function lsCheck(fromFile) {
   const m = lsMergeWords(r.words);
   lsLastBatch = { text, added: r.words.filter(w => !before.has(w.zh)).map(w => w.zh) };
   const notes = [(r.how === "text" ? "Read as running text, split into words: " : "Read as a word list: ") + plural(m.added, "new word")];
+  if (r.sentences) notes.push(choice === "keep" ? plural(r.sentences, "sentence") + " kept whole" : plural(r.sentences, "sentence") + " split word by word");
   if (m.already) notes.push(plural(m.already, "word") + " already in your list");
   if (r.dupes) notes.push(plural(r.dupes, "repeat") + " left out");
   if (r.skipped) notes.push(plural(r.skipped, "line") + " without characters skipped");
@@ -5364,6 +5768,67 @@ async function lsCheck(fromFile) {
   lsRenderRows();
   $("le-review").scrollIntoView({ behavior: "smooth", block: "start" });
 }
+/* Lines that read as sentences rather than single words: sentence punctuation, or a long run of characters */
+const reSentPunct = /[。！？!?]|[，；,;]\s*\S/;
+function lsSentenceLine(raw) {   /* (lsFold has already turned full-width ，？！ into , ? !) */
+  const line = lsFold(String(raw || "")).trim();
+  if (!reHan.test(line)) return false;
+  const m = line.match(reZhSpan); if (!m) return false;
+  const span = m[0], tail = line.slice(m.index + span.length);
+  const runs = span.match(reHanRun) || [], han = runs.join("").length;
+  const ends = /[。.]\s*$/.test(span) || /^\s*[。.](\s|$)/.test(tail), asks = /[！？!?]/.test(span) || /^\s*[!?]/.test(tail);
+  if (asks && han >= 3) return true;
+  if (ends && han >= 4 && !(runs.length === 1 && han === 4)) return true;   /* not a chengyu that ends with a full stop */
+  if (/[，；、,;]/.test(span) && han >= 6 && runs.length >= 2) return true;
+  return runs.some(r => r.length >= 9);
+}
+function lsSentenceLines(text) { return lsFold(String(text || "")).replace(/\r/g, "").split("\n").filter(lsSentenceLine); }
+function lsShowAsk(text, found, fromFile) {
+  lsAsk = { text, choice: null, file: fromFile || "" };
+  const one = found.length === 1, eg = lsParseSentence(found[0]);
+  $("le-ask-n").textContent = one ? "We found a sentence in your list:" : "We found " + found.length + " sentences in your list, like this one:";
+  const p = $("le-ask-eg"); p.textContent = eg.zh; p.lang = "zh-CN";
+  if (eg.py || eg.en) p.appendChild(el("span", "", [eg.py, eg.en].filter(Boolean).join(" · ")));
+  $("le-ask-keep").textContent = one ? "Keep as a sentence" : "Keep as sentences";
+  $("le-ask").hidden = false;
+  $("le-msg").textContent = "";
+  $("le-ask").scrollIntoView({ behavior: "smooth", block: "center" });
+  $("le-ask-words").focus({ preventScroll: true });
+}
+function lsAnswerAsk(choice) {
+  if (!lsAsk) return;
+  lsAsk.choice = choice;
+  $("le-ask").hidden = true;
+  lsCheck(lsAsk.file || undefined);
+}
+/* A sentence kept whole: the Chinese with its punctuation, and your pinyin and English from the same line */
+const CJK_PUNCT = "，。！？；：、“”‘’（）《》〈〉【】…—～·「」『』,!?;:";
+const reZhSpan = new RegExp("[" + HAN + "](?:[" + HAN + CJK_PUNCT + "0-9０-９\\s]*[" + HAN + CJK_PUNCT + "])?");
+const NEUTRAL = /^(ma|ba|ne|le|de|a|ya|la|wa|na|zi|men|ge|me|zhe|guo|li|shang)[.,!?;:。，！？]*$/i;
+const PY_WORD = /^[a-zA-Züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ'’:,.!?;"“”()-]+$/;
+const hasTone = (t) => PY_MARKS.test(t) || /[a-z][1-5]\b/i.test(t);
+function lsParseSentence(raw) {
+  let line = lsFold(String(raw)).replace(/^﻿/, "").trim()
+    .replace(/^[•·*●○◦▪■□✓✔→\->]+\s*/, "").replace(/^[(（]?\d{1,4}[.)）、:：]?\s+/, "").replace(/^\d{1,4}[.)、:：]\s*/, "").trim();
+  const m = line.match(reZhSpan);
+  if (!m) return { zh: line, py: "", en: "" };
+  const zh = m[0].trim().replace(/[。.,，;；:：、\s]+$/, "").replace(/,/g, "，").replace(/\?/g, "？").replace(/!/g, "！").replace(/;/g, "；").replace(/:/g, "："), before = line.slice(0, m.index), after = line.slice(m.index + m[0].length);
+  const pick = (str) => {   /* the pinyin: from the first toned word to the last, plus any light syllables after it */
+    const toks = str.trim().split(/\s+/).filter(Boolean);
+    const F = toks.findIndex(hasTone);
+    if (F < 0) return { py: "", rest: toks };
+    let L = F;
+    for (let k = F; k < toks.length; k++) { if (!PY_WORD.test(toks[k])) break; if (hasTone(toks[k])) L = k; }
+    while (L + 1 < toks.length && NEUTRAL.test(toks[L + 1])) L++;
+    return { py: toks.slice(F, L + 1).join(" "), rest: toks.slice(0, F).concat(toks.slice(L + 1)) };
+  };
+  let a = pick(after), py = a.py, rest = a.rest.join(" ");
+  let b = { py: "", rest: before.trim().split(/\s+/).filter(Boolean) };
+  if (!py) { b = pick(before); py = b.py; }
+  py = py.replace(/[a-zü:v]+[1-5]/gi, numToMark).replace(/^[(（\[]|[)）\]]$/g, "").trim();
+  const en = cleanEn([b.rest.join(" "), rest].filter(Boolean).join(" ").replace(/^["“(（\[]+|["”)）\]]+$/g, ""));
+  return { zh, py, en };
+}
 async function lsTakeFile(f) {
   const msg = $("le-msg"); msg.className = "hint ls-msg";
   msg.textContent = "Reading " + f.name + "…";
@@ -5371,7 +5836,7 @@ async function lsTakeFile(f) {
     const text = await lsReadFile(f, (t) => { msg.textContent = t; });
     if (!reHan.test(text)) { msg.textContent = "We couldn't find any Chinese characters in " + f.name + ". If it's a scan, copy and paste the words instead"; msg.classList.add("bad"); return; }
     $("le-text").value = text.slice(0, LS_MAX_TEXT);
-    $("le-mode-auto").checked = true; lsLastBatch = null;
+    $("le-mode-auto").checked = true; lsLastBatch = null; lsAsk = null;
     await lsCheck(f.name);
   } catch (e) { msg.textContent = (e && e.message && !/^[a-z]+$/.test(e.message)) ? e.message : "We couldn't read that file. Copy and paste the words instead"; msg.classList.add("bad"); }
 }
@@ -5395,7 +5860,7 @@ function lsSave() {
   const made = parts.map((ws, k) => {
     const keep = k === 0 && old;
     const list = { id: keep ? old.id : "my-" + (now + k).toString(36) + Math.random().toString(36).slice(2, 6), title: parts.length > 1 ? title + " (" + (k + 1) + " of " + parts.length + ")" : title, blurb: $("le-blurb").value.trim(),
-      words: ws.map(w => [w.zh, String(w.py).trim(), String(w.en).trim(), w.trad || "", (w.also || []).filter(a => a && !sameMeaning(a, w.en)).join(";; ")]),
+      words: ws.map(w => { const t = [w.zh, String(w.py).trim(), String(w.en).trim(), w.trad || "", (w.also || []).filter(a => a && !sameMeaning(a, w.en)).join(";; ")]; const ex = String(w.ex || "").trim().slice(0, 300); if (ex) t.push(ex); return t; }),
       created: keep ? old.created : now, updated: now, shared: keep ? old.shared || null : null };
     if (keep && old.acct) list.acct = old.acct;
     lsStore(list);
@@ -5406,7 +5871,7 @@ function lsSave() {
   msg.textContent = "";
   lsIsDirty = false; $("le-done").hidden = false; $("le-delete").hidden = false;
   $("le-h").textContent = list.title; $("le-lede").hidden = true; $("le-add-h").textContent = "Add more words";
-  lsDraft = list.words.map(w => ({ zh: w[0], py: w[1], en: w[2], trad: w[3] || "", also: w[4] ? String(w[4]).split(/\s*;;\s*/) : [], src: "", mine: true }));
+  lsDraft = list.words.map(w => ({ zh: w[0], py: w[1], en: w[2], trad: w[3] || "", also: w[4] ? String(w[4]).split(/\s*;;\s*/) : [], ex: w[5] || "", src: "", mine: true }));
   $("le-done-note").textContent = (made.length > 1 ? "Saved as " + made.length + " lists of up to " + LS_MAX_WORDS + " words. " : plural(list.words.length, "word") + ". ") + "It's in My own lists, ready to practise and to write in the Scribe Tool. " + lsWhereText();
   $("le-go-drill").href = href(list.id);
   $("le-go-scribe").href = "#scribe/" + href(list.id).slice(1);
@@ -5500,9 +5965,23 @@ $("le-file").addEventListener("change", () => { const f = $("le-file").files && 
   document.addEventListener("drop", (e) => { if ($("ls-edit").hidden || $("scr-lists").hidden || z.contains(e.target)) return; e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) lsTakeFile(f); });
 })();
 lsModules();
-if (LISTS_READY) setTimeout(lsSync, 1200);
+if (LISTS_READY) setTimeout(() => lsSyncSoon(true), 300);
 else { const u = document.querySelector(".sc-upload"); if (u) { const sp = el("span", "sc-upload soon"); sp.setAttribute("aria-disabled", "true"); sp.innerHTML = '<span aria-hidden="true">＋</span> Upload my own vocab <em>Coming soon</em>'; u.replaceWith(sp); } }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") lsSyncSoon(); });
+window.addEventListener("pageshow", (e) => { if (e.persisted) lsSyncSoon(true); });
+$("ls-refresh").addEventListener("click", async () => {
+  const b = $("ls-refresh"); b.disabled = true; b.textContent = "Checking…";
+  lsLastPull = Date.now();
+  try { await lsSync(); } catch (e) {}
+  b.disabled = false; b.textContent = "Check for lists from my other devices";
+  $("ls-where").textContent = lsWhere === "account" ? "Up to date with your account ✓ " + lsWhereText() : lsWhereText();
+});
+try { window.BJSync && BJSync.on && BJSync.on((st) => { if (st && st.state !== "out") lsSyncSoon(); }); } catch (e) {}
+$("le-ask-words").addEventListener("click", () => lsAnswerAsk("split"));
+$("le-ask-keep").addEventListener("click", () => lsAnswerAsk("keep"));
+$("le-text").addEventListener("input", () => { if (!$("le-ask").hidden) $("le-ask").hidden = true; lsAsk = null; });
 try { if (window.BJSync) window.BJSync.start(); } catch (e) {}
+try { if (window.BJDragon) BJDragon.mount(); } catch (e) {}
 route();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("../sw.js").catch(() => {});
 </script>

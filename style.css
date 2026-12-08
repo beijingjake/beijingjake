@@ -231,3 +231,17 @@ nav.zone-nav a.home { background: var(--brand); color: var(--on-brand); }
 /* Support Beijing Jake as a home tile (Members Zone retired, 4 Dec 2026) */
 /* Support tile: same look as the other tiles (v51; it was solid blue, which read as a hard sell) */
 .res-note { color: var(--muted); font-size: 15px; }
+
+/* Beta: on the home page title and next to the 京 jīng badge on every page */
+.beta-tag { display: inline-block; vertical-align: middle; position: relative; top: -.35em; margin-left: 6px; padding: 4px 8px 3px; border-radius: 4px; background: #c8372d; color: #fff; font: 800 12px/1 var(--font-ui); letter-spacing: .14em; text-transform: uppercase; }
+.bj-badge::after { content: "Beta"; align-self: center; padding: 3px 6px 2px; border-radius: 3px; background: #c8372d; color: #fff; font: 800 10px/1 var(--font-ui); letter-spacing: .12em; text-transform: uppercase; }
+
+/* Home: the dragon, who tells you a random chengyu */
+.home-head { display: grid; grid-template-columns: 1fr auto; gap: 18px 24px; align-items: end; }
+.home-head .home-dragon { --bjd-size: 150px; --bjd-bubble: var(--surface); --bjd-bubble-dark: var(--surface); color: var(--brand); justify-self: end; }
+.home-dragon .bjd-ask-t { font-size: 15px; }
+@media (max-width: 600px) {
+  .home-head { grid-template-columns: 1fr; }
+  .home-head .home-dragon { --bjd-size: 104px; flex-direction: row; gap: 12px; justify-self: start; text-align: left; }
+  .home-head .home-dragon .bjd-ask-t::before { left: -8px; top: 50%; margin: -6px 0 0; transform: rotate(-45deg); }
+}

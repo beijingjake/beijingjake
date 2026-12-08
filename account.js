@@ -40,7 +40,8 @@
   /* A fresh test with no best result is the same as nothing at all, so opening a module isn't a change.
      What you typed stays on this device, as with progress codes: right or wrong is enough to sync. */
   function session(p) {
-    if (!isObj(p) || (p.stage === "fresh" && !p.best)) return null;
+    const saved = isObj(p) && Array.isArray(p.saves) && p.saves.length > 0;   /* Saves: takes kept to come back to (progress codes, so small) */
+    if (!isObj(p) || (p.stage === "fresh" && !p.best && !saved)) return null;
     if (!isObj(p.results)) return p;
     const results = {};
     Object.keys(p.results).forEach(k => {
@@ -54,7 +55,8 @@
   function sketch(p, c) {
     const s = isObj(p) ? p : null;
     return (s ? [s.stage, s.kind, s.round, s.takes, s.pos, s.broken ? 1 : 0, count(s.results), count(s.pool), count(s.set),
-      s.best && s.best.takes, s.best && s.best.date, s.last && s.last.date, s.first && s.first.date, count(s.rounds), s.scope].join("|") : "") + "#" + count(c);
+      s.best && s.best.takes, s.best && s.best.date, s.last && s.last.date, s.first && s.first.date, count(s.rounds), s.scope,
+      count(s.saves), Array.isArray(s.saves) && s.saves[0] && s.saves[0].at].join("|") : "") + "#" + count(c);
   }
 
   /* The synced entry for one module: { t, r, p, c }

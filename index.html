@@ -26,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="dragon.js" defer></script>
 <script>
 /* Show the 成 chéng intro whenever someone arrives from outside (typed address, bookmark, link from TikTok etc.).
    Skip it when they come from another page of this site (e.g. tapping Home) or press Back, and for reduced motion */
@@ -47,11 +48,14 @@ try { var bjInside = false; try { bjInside = !!document.referrer && new URL(docu
 
   <div class="topbar"><a class="login-pill" href="account">Log in / Sign up</a></div>
 
-  <header>
-    <div class="mark" lang="zh-CN">京<small>jīng</small></div>
-    <h1>Beijing Jake</h1>
-    <p class="lede">Chinese four-character idioms, explained simply, with the stories behind them</p>
-  </header>
+  <div class="home-head">
+    <header>
+      <div class="mark" lang="zh-CN">京<small>jīng</small></div>
+      <h1>Beijing Jake <span class="beta-tag">Beta</span></h1>
+      <p class="lede">Chinese four-character idioms, explained simply, with the stories behind them</p>
+    </header>
+    <button class="bjd-ask home-dragon" type="button" data-bj-dragon="point" data-bj-idle data-bj-ask aria-haspopup="dialog"><span class="bjd-ask-t">Ask me for a random phrase</span></button>
+  </div>
 
   <nav class="zones" aria-label="Site">
     <a class="featured" href="drill/"><span class="kick">Beijing Jake's</span><span class="label">Word Driller</span><span class="arrow" aria-hidden="true">→</span></a>
