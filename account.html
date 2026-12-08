@@ -253,7 +253,8 @@ window.BJ_LINK = null;
     saving: ["Saving…", ""],
     saved: ["Your progress is saved ✓", "ok"],
     offline: ["You're offline. Progress on this device will sync when you reconnect", "bad"],
-    error: ["Couldn't reach your account just now. We'll keep trying", "bad"]
+    error: ["Couldn't reach your account just now. We'll keep trying", "bad"],
+    denied: ["Your account didn't accept the save, so your other devices won't see it yet. Your progress is safe on this device", "bad"]
   };
   S.on((s) => {
     const m = STATUS[s.state];

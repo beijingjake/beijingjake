@@ -870,10 +870,10 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <header class="intro-hero">
         <span class="eyebrow">Beijing Jake's</span>
         <h1 class="intro-title">Word Driller</h1>
-        <p class="intro-lede">Designed carefully to maximise results</p>
+        <p class="intro-lede">Drill those words bb</p>
         <a class="btn myprogress-btn signed-in-only" id="myprogress-btn" href="../progress" hidden>My progress <span aria-hidden="true">→</span></a>
       </header>
-      <button class="bjd-ask intro-dragon" type="button" data-bj-dragon="point" data-bj-idle data-bj-ask aria-haspopup="dialog"><span class="bjd-ask-t">Ask me for a random phrase</span></button>
+      <button class="bjd-ask intro-dragon" type="button" data-bj-dragon="point" data-bj-idle data-open="help" aria-haspopup="dialog"><span class="bjd-ask-t">Need help on how to use this?</span></button>
     </div>
     <a class="btn continue-btn" id="continue-btn" href="#" hidden>
       <span class="cb-main">Continue from last session <span aria-hidden="true">→</span></span>
@@ -4247,7 +4247,7 @@ $("install-btn").addEventListener("click", async () => {
     timer = setTimeout(() => done("Saved on this device"), 8000);
     try { S.touch(); Promise.resolve(S.push()).then(ok => { if (ok) done("Saved ✓"); }).catch(() => done("Saved on this device")); } catch (e) { done("Saved on this device"); }
   });
-  try { window.BJSync && window.BJSync.on(s => { if (!waiting) return; if (s.state === "saved") done("Saved ✓"); else if (s.state === "offline" || s.state === "error") done("Saved on this device"); }); } catch (e) {}
+  try { window.BJSync && window.BJSync.on(s => { if (!waiting) return; if (s.state === "saved") done("Saved ✓"); else if (s.state === "offline" || s.state === "error" || s.state === "denied") done("Saved on this device"); }); } catch (e) {}
 })();
 window.BJ_DRILL = {
   read: () => ({ progress, cleared }),
@@ -5577,7 +5577,11 @@ async function lsSync() {
       if (JSON.stringify(r.lists) !== JSON.stringify(LS.lists)) await BJSync.pushLists(LS.lists);
       lsWhere = "account";
       if (before !== JSON.stringify(LS.lists)) lsModules();
-    } catch (e) { lsWhere = "offline"; }
+    } catch (e) {   /* a permission refusal is the account's set-up, not the connection: say which */
+      const why = String((e && e.code) || "") + " " + String((e && e.message) || "");
+      lsWhere = /42501|PGRST301|permission denied|row-level security/i.test(why) ? "denied" : "offline";
+      try { console.warn("Beijing Jake lists sync:", why.trim()); } catch (x) {}
+    }
     finally {
       lsSyncing = null; lsRefresh();
       if (lsPendingRoute) { const id = lsPendingRoute; lsPendingRoute = null; if (modById(id) && location.hash.replace(/^#/, "") === id) route(); }
@@ -5600,6 +5604,7 @@ function lsStore(list) {
 function lsWhereText() {
   return lsWhere === "account" ? "Saved to your account, on every device you sign in on"
     : lsWhere === "offline" ? "Saved on this device. We'll save them to your account when you're back online"
+    : lsWhere === "denied" ? "Saved on this device for now. Your account couldn't take them, so they aren't on your other devices yet"
     : window.BJSync && BJSync.hasSession && BJSync.hasSession() ? "Saved on this device"
     : "Saved on this device. Log in to keep your lists on all your devices";
 }

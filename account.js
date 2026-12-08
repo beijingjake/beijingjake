@@ -193,7 +193,7 @@
 
   /* ---------- status, for the little notes in the driller and on the account page ---------- */
   const listeners = new Set();
-  let user = null, status = { state: "out", email: "" };
+  let user = null, status = { state: "out", email: "" }, lastError = "";
   function storedUser() {
     const s = readJSON(AUTH_KEY, null);
     const u = s && (s.user || (s.currentSession && s.currentSession.user));
@@ -370,7 +370,9 @@
     setStatus("saved");
   }
   function fail(e) {
-    setStatus(isOffline(e) ? "offline" : "error");
+    try { console.warn("Beijing Jake sync:", (e && e.code) || "", (e && e.message) || e); } catch (x) {}
+    lastError = String((e && e.code) || "") + " " + String((e && e.message) || "");
+    setStatus(isOffline(e) ? "offline" : /42501|PGRST301|permission denied|row-level security/i.test(lastError) ? "denied" : "error");
     if (retryTimer || !user) return;
     retryDelay = Math.min(retryDelay ? retryDelay * 2 : 30000, 300000);   // 30s, 1m, 2m, then every 5m
     retryTimer = setTimeout(() => { retryTimer = null; sync(); }, retryDelay);
@@ -631,7 +633,8 @@
       saving: ["Saving to your account…", ""],
       saved: ["Progress saved to your account ✓", "ok"],
       offline: ["Offline. Your progress is safe on this device and will sync when you're back online", "warn"],
-      error: ["Couldn't reach your account just now. Your progress is safe on this device", "warn"]
+      error: ["Couldn't reach your account just now. Your progress is safe on this device", "warn"],
+      denied: ["Your account didn't accept the save, so your other devices won't see it yet. Your progress is safe on this device", "warn"]
     };
     on((s) => {
       const signedIn = s.state !== "out";
