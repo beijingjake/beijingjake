@@ -744,6 +744,8 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
 
 /* the dragon */
 .intro-head { display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; align-items: end; }
+.intro-dragon .v-tap { display: none; }
+@media (pointer: coarse) { .intro-dragon .v-tap { display: inline; } .intro-dragon .v-click { display: none; } }
 .intro-head .intro-dragon { --bjd-size: 150px; --bjd-bubble: var(--surface); --bjd-bubble-dark: var(--surface); color: var(--cobalt); justify-self: end; }
 @media (min-width: 960px) { .intro-head .intro-dragon { --bjd-size: 190px; } }
 @media (max-width: 640px) {
@@ -873,7 +875,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         <p class="intro-lede">Drill those words bb</p>
         <a class="btn myprogress-btn signed-in-only" id="myprogress-btn" href="../progress" hidden>My progress <span aria-hidden="true">→</span></a>
       </header>
-      <button class="bjd-ask intro-dragon" type="button" data-bj-dragon="point" data-bj-idle data-open="help" aria-haspopup="dialog"><span class="bjd-ask-t">Need help on how to use this?</span></button>
+      <button class="bjd-ask intro-dragon" type="button" data-bj-dragon="point" data-bj-idle data-open="help" aria-haspopup="dialog"><span class="bjd-ask-t">Need help on how to use this? <span class="v-tap">Tap</span><span class="v-click">Click</span> and I will tell.</span></button>
     </div>
     <a class="btn continue-btn" id="continue-btn" href="#" hidden>
       <span class="cb-main">Continue from last session <span aria-hidden="true">→</span></span>
