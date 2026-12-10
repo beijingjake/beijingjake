@@ -779,7 +779,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
 @media (max-width: 640px) { .restart-menu { top: auto; bottom: calc(100% + 6px); } }
 #cf-note { margin: -8px 0 0; }
 
-/* Upload your own vocab, front and centre */
+/* Upload your own words, front and centre */
 .upload-strip, .upload-hero { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 16px; align-items: center; padding: 18px 22px; background: var(--seal); color: #fff; text-decoration: none; box-shadow: 0 14px 26px -18px rgba(184, 50, 42, .9); transition: transform .2s, filter .2s; }
 .upload-strip { border-radius: 0; margin-top: 6px; align-self: stretch; }
 .upload-hero { border-radius: 14px; }
@@ -886,7 +886,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         <a class="big-btn" id="modules-btn" href="#modules"><span class="bb-n" aria-hidden="true">01</span><span class="bb-t">Modules</span><span class="bb-a" aria-hidden="true">→</span></a>
         <a class="big-btn alt" id="scribe-btn" href="#scribe"><span class="bb-n" aria-hidden="true">02</span><span class="bb-t"><b>Chinese Character</b> <em>Scribe Tool</em></span><span class="bb-a" aria-hidden="true">→</span></a>
       </div>
-      <a class="upload-strip" id="upload-strip" href="#lists/new"><span class="plus" aria-hidden="true">＋</span><span><b>Upload your own vocab</b><small>Any word list, song, PDF or spreadsheet becomes your own module</small></span><span class="uh-a" aria-hidden="true">→</span></a>
+      <a class="upload-strip" id="upload-strip" href="#lists/new"><span class="plus" aria-hidden="true">＋</span><span><b>Upload your own words</b><small>Any word list, song, PDF or spreadsheet becomes your own module</small></span><span class="uh-a" aria-hidden="true">→</span></a>
       <button class="btn ghost intro-cta" id="how-btn" data-open="help" type="button">How it works</button>
     </div>
     <a class="progress-link signed-out-only" href="../progress">Your Word Driller progress <span aria-hidden="true">→</span></a>
@@ -950,7 +950,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       </div>
     </header>
     <div class="mods-top">
-      <a class="upload-hero" id="upload-hero" href="#lists/new"><span class="plus" aria-hidden="true">＋</span><span><b>Upload your own vocab</b><small>Any word list, song, PDF or spreadsheet becomes your own module</small></span><span class="uh-a" aria-hidden="true">→</span></a>
+      <a class="upload-hero" id="upload-hero" href="#lists/new"><span class="plus" aria-hidden="true">＋</span><span><b>Upload your own words</b><small>Any word list, song, PDF or spreadsheet becomes your own module</small></span><span class="uh-a" aria-hidden="true">→</span></a>
       <a class="saves-btn" id="saves-btn" href="#saves" aria-label="Saves"><span>Saves</span><span class="sv-n" id="saves-n"></span></a>
     </div>
     <div class="mine-box" id="mine-box"></div>
@@ -1023,7 +1023,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         <section class="sc-step" aria-labelledby="sc-l1">
           <h2 class="sc-lab" id="sc-l1"><span class="sc-n">01</span>Module</h2>
           <div class="sc-select"><select id="sc-mod" aria-labelledby="sc-l1"></select></div>
-          <a class="sc-upload" href="#lists/new"><span aria-hidden="true">＋</span> Upload my own vocab</a>
+          <a class="sc-upload" href="#lists/new"><span aria-hidden="true">＋</span> Upload my own words</a>
           <div class="sc-lock" id="sc-lock" hidden>
             <p>Log in or create a free account to use this module. Your progress follows you to any device</p>
             <p><a class="sc-btn" href="../account.html">Log in / Sign up</a></p>
@@ -1114,21 +1114,21 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     </div>
     <div class="card locked-card" id="ls-lock" hidden>
       <p class="locked-icon" aria-hidden="true">🔒</p>
-      <h1>Log in to upload your own vocab</h1>
-      <p class="sub">It's free. Your lists save to your account and follow you to any device</p>
+      <h1>Log in to upload your own words</h1>
+      <p class="sub">It's free. Your words save to your account and follow you to any device</p>
       <a class="btn" href="../account.html">Log in / Sign up</a>
-      <p class="sub small">Made lists on another device? Log in here with the same account and they'll appear</p>
+      <p class="sub small">Added words on another device? Log in here with the same account and they'll appear</p>
     </div>
     <div id="ls-home" class="stack" style="gap:18px">
       <header>
         <span class="eyebrow">Beijing Jake's Word Driller</span>
-        <h1>My own lists</h1>
+        <h1>My own words</h1>
         <p class="lede">Your own words: a song, a film, a chapter of a textbook, slang from a city. Each list works just like HSK 1, and you can write it in the Scribe Tool too</p>
       </header>
-      <a class="upload-btn" id="ls-new" href="#lists/new"><span class="plus" aria-hidden="true">＋</span>Upload my own vocab</a>
+      <a class="upload-btn" id="ls-new" href="#lists/new"><span class="plus" aria-hidden="true">＋</span>Upload my own words</a>
       <div class="empty-dragon" id="ls-empty" data-bj-dragon="point" hidden><p class="hint">Nothing here yet. Upload a word list, paste a song or drop in a PDF, and it becomes a module</p></div>
       <div class="tiles big" id="ls-tiles"></div>
-      <div class="ls-sync-row"><p class="hint" id="ls-where" role="status"></p><button class="linkish" id="ls-refresh" type="button" hidden>Check for lists from my other devices</button></div>
+      <div class="ls-sync-row"><p class="hint" id="ls-where" role="status"></p><button class="linkish" id="ls-refresh" type="button" hidden>Check for words from my other devices</button></div>
       <div class="card share-card" id="ls-share-box" hidden>
         <h2>Share a list with the community</h2>
         <p class="sub">Send one of your lists to Beijing Jake. Once it's checked, it goes into Community lists in Modules, for everyone to learn from.</p>
@@ -1137,8 +1137,8 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     </div>
     <div id="ls-edit" class="stack" style="gap:18px" hidden>
       <header>
-        <span class="eyebrow" id="le-eyebrow">My own lists</span>
-        <h1 id="le-h">Upload my own vocab</h1>
+        <span class="eyebrow" id="le-eyebrow">My own words</span>
+        <h1 id="le-h">Upload my own words</h1>
         <p class="lede" id="le-lede">A word list, a song, an article or a page of a textbook. We find the words and fill in the pinyin and English for you to check</p>
       </header>
       <div class="card stack" style="gap:14px">
@@ -1202,7 +1202,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         <div class="row" style="gap:10px">
           <a class="btn" id="le-go-drill" href="#">Practise it</a>
           <a class="btn ghost" id="le-go-scribe" href="#scribe">Write it in the Scribe Tool</a>
-          <a class="btn ghost" id="le-go-lists" href="#lists">My own lists</a>
+          <a class="btn ghost" id="le-go-lists" href="#lists">My own words</a>
         </div>
       </div>
       <div class="row" style="gap:18px">
@@ -1523,8 +1523,8 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <p>Pick the direction, the answer type and which words. All takes you through the whole module. In order splits the list alphabetically by pinyin into chunks you can work through and tick off. Random gives you a quick random set. Once a test starts, its direction and pinyin setting stay the same until it's finished, on every device</p>
     </div>
     <div class="faq">
-      <h3>Upload your own vocab</h3>
-      <p>Make your own modules under My own lists. Drop in a PDF, Word, Excel or text file, or paste a word list, a song or an article. We split running text into words, fill in the pinyin and English from our lists and the CC-CEDICT dictionary, and you check them or add your own translations. Where we already teach a word, our meaning counts as right too. Each list works just like HSK 1, and in the Scribe Tool. Your file is read on your device and never uploaded: only the words you keep are saved. Up to 500 words a list and 60 lists. You'll need to log in, and it's free</p>
+      <h3>Upload your own words</h3>
+      <p>Make your own modules under My own words. Drop in a PDF, Word, Excel or text file, or paste a word list, a song or an article. We split running text into words, fill in the pinyin and English from our lists and the CC-CEDICT dictionary, and you check them or add your own translations. Where we already teach a word, our meaning counts as right too. Each list works just like HSK 1, and in the Scribe Tool. Your file is read on your device and never uploaded: only the words you keep are saved. Up to 500 words a list and 60 lists. You'll need to log in, and it's free</p>
     </div>
     <div class="faq">
       <h3>The Scribe, our Scribing Aid</h3>
@@ -2564,10 +2564,10 @@ function moduleCard(m, compact) {
   return a;
 }
 function groupCard(g) {
-  if (g.id === "lists") {   /* My own lists: how many you've made, or an invitation to make one */
+  if (g.id === "lists") {   /* My own words: how many you've made, or an invitation to make one */
     const mods = MODULES.filter(m => m.mine), t = el("a", "tile mine-tile"); t.href = "#lists";
     t.appendChild(el("span", "tile-name", g.title));
-    t.appendChild(el("span", "tile-sub" + (mods.length ? "" : " cta"), mods.length ? plural(mods.length, "list") : "＋ Upload your own vocab"));
+    t.appendChild(el("span", "tile-sub" + (mods.length ? "" : " cta"), mods.length ? plural(mods.length, "list") : "＋ Upload your own words"));
     if (mods.some(isStarted)) t.appendChild(el("span", "tile-go", "Keep going !"));
     return t;
   }
@@ -2737,7 +2737,7 @@ function showModuleScreen() {
   $("m-title").textContent = m.title;
   $("m-scribe").href = "#scribe/" + href(m.id).slice(1);
   $("m-edit").hidden = !m.mine;
-  if (m.mine) { $("m-edit").href = "#lists/edit/" + encodeURIComponent(m.id); $("m-back").href = "#lists"; $("m-back").textContent = "← My own lists"; }
+  if (m.mine) { $("m-edit").href = "#lists/edit/" + encodeURIComponent(m.id); $("m-back").href = "#lists"; $("m-back").textContent = "← My own words"; }
   $("m-desc").textContent = m.blurb || ""; $("m-desc").hidden = !m.blurb;
   const nSaves = savesOf(m).length, ms = $("m-saves");
   ms.hidden = !nSaves; ms.href = "#saves/" + href(m.id).slice(1); ms.textContent = "Your saves for this module (" + nSaves + ") →";
@@ -4942,9 +4942,9 @@ function scFmtNote() {
 }
 function scFillModules() {
   const sel = $("sc-mod"), groups = new Map(); sel.textContent = "";
-  if (MODULES.some(m => m.mine)) groups.set("My own lists", []);
+  if (MODULES.some(m => m.mine)) groups.set("My own words", []);
   MODULES.forEach(m => {
-    const root = m.group ? groupById(m.group.split("/")[0]) : null, key = m.mine ? "My own lists" : root ? root.title : "More lists";
+    const root = m.group ? groupById(m.group.split("/")[0]) : null, key = m.mine ? "My own words" : root ? root.title : "More lists";
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(m);
   });
@@ -5092,11 +5092,11 @@ function showScribe(param) {
   if (fresh) window.scrollTo(0, 0);
   scGate();
 }
-/* ================= My own lists: upload your own vocab =================
+/* ================= My own words: upload your own vocab =================
    A list is a name, an optional line about it, and words as [simplified, pinyin, English, traditional, also accepted].
    "Also accepted" holds our own meanings for that word (from the modules, then CC-CEDICT), so they count as right too.
    Lists live on this device (bj-my-lists) and, when you're signed in, in your account (word_lists).
-   Each one becomes a module in the group "lists" (My own lists), so the Word Driller and the Scribe treat it like HSK 1.
+   Each one becomes a module in the group "lists" (My own words), so the Word Driller and the Scribe treat it like HSK 1.
    Files are read in the browser and never uploaded: only the words you keep are saved.
    Deleted lists leave a small marker for 90 days, so another device doesn't bring them back. */
 const LS_KEY = "bj-my-lists", LS_MAX_WORDS = 500, LS_MAX_LISTS = 60, LS_MAX_TEXT = 400000, LS_MAX_FILE = 30e6;
@@ -5110,9 +5110,9 @@ let MINE_ONLY = new Set();   /* words only your lists have: no recordings, so th
 const lsAlive = () => LS.lists.filter(l => l && !l.deleted);
 const lsById = (id) => lsAlive().find(l => l.id === id) || null;
 function lsSaveLocal() { writeJSON(LS_KEY, LS); }
-if (LISTS_READY && !groupById("lists")) GROUPS.push({ id: "lists", order: 3.5, title: "My own lists", mine: true });
+if (LISTS_READY && !groupById("lists")) GROUPS.push({ id: "lists", order: 3.5, title: "My own words", mine: true });
 
-/* Each list as a module, in the group My own lists */
+/* Each list as a module, in the group My own words */
 function lsModules() {
   for (let i = MODULES.length - 1; i >= 0; i--) if (MODULES[i].mine) { alphaCache.delete(MODULES[i].id); MODULES.splice(i, 1); }
   ALL_W = null;
@@ -5128,7 +5128,7 @@ function lsModules() {
     const extra = {};
     ok.forEach(w => { if (w[4]) extra[String(w[0])] = String(w[4]); });
     words.forEach(w => { if (!BUILTIN_WORDS.has(w[0])) only.add(w[0]); });
-    MODULES.push({ id: l.id, group: "lists", title: l.title, blurb: l.blurb || "", tag: "My own list", mine: true, words, cite: {}, extra });
+    MODULES.push({ id: l.id, group: "lists", title: l.title, blurb: l.blurb || "", tag: "My own words", mine: true, words, cite: {}, extra });
   });
   MINE_ONLY = only;
 }
@@ -5559,7 +5559,7 @@ function lsMerge(remote, uid) {
 }
 let lsSyncing = null, lsLastPull = 0, lsPendingRoute = null;
 /* Your lists come from your account: when the Word Driller opens, when you come back to it, and on the way to Modules,
-   My own lists or the Scribe. So a list made on your laptop is on your phone too (and the other way round) */
+   My own words or the Scribe. So a list made on your laptop is on your phone too (and the other way round) */
 function lsSyncSoon(force) {
   if (!LISTS_READY || !loggedIn()) return;
   if (!force && Date.now() - lsLastPull < 15000) return;
@@ -5609,7 +5609,7 @@ function lsWhereText() {
     : lsWhere === "offline" ? "Saved on this device. We'll save them to your account when you're back online"
     : lsWhere === "denied" ? "Saved on this device for now. Your account couldn't take them, so they aren't on your other devices yet"
     : window.BJSync && BJSync.hasSession && BJSync.hasSession() ? "Saved on this device"
-    : "Saved on this device. Log in to keep your lists on all your devices";
+    : "Saved on this device. Log in to keep your words on all your devices";
 }
 function lsTile(m) {   /* like the HSK tiles: the name, the words and how it's going */
   const t = el("a", "tile"); t.href = href(m.id);
@@ -5636,25 +5636,25 @@ function lsRenderHome() {
   $("ls-where").textContent = full ? "You've reached " + LS_MAX_LISTS + " lists. Delete one to make room" : mods.length ? lsWhereText() : "";
   $("ls-refresh").hidden = !loggedIn();
 }
-function renderMineBox() { const box = $("mine-box"); box.textContent = ""; box.hidden = true; }   /* My own lists is a tile among the modules now */
+function renderMineBox() { const box = $("mine-box"); box.textContent = ""; box.hidden = true; }   /* My own words is a tile among the modules now */
 function showLists(sub) {
   leaveForList();
   show("scr-lists");
   const locked = !loggedIn();   /* a login wall, not a paywall */
   $("ls-lock").hidden = !locked;
-  if (locked) { $("ls-home").hidden = true; $("ls-edit").hidden = true; $("ls-back").href = "#modules"; $("ls-back").textContent = "← Modules"; document.title = "Log in to upload your own vocab · Beijing Jake's Word Driller"; window.scrollTo(0, 0); return; }
+  if (locked) { $("ls-home").hidden = true; $("ls-edit").hidden = true; $("ls-back").href = "#modules"; $("ls-back").textContent = "← Modules"; document.title = "Log in to upload your own words · Beijing Jake's Word Driller"; window.scrollTo(0, 0); return; }
   const parts = (sub || "").split("/");
   $("ls-home").hidden = !!parts[0]; $("ls-edit").hidden = !parts[0];
-  if (!parts[0]) { document.title = "My own lists · Beijing Jake's Word Driller"; $("ls-back").href = "#modules"; $("ls-back").textContent = "← Modules"; lsRenderHome(); lsSync(); }
-  else { $("ls-back").href = "#lists"; $("ls-back").textContent = "← My own lists"; lsOpenEditor(parts[0] === "edit" ? decodeURIComponent(parts.slice(1).join("/")) : null); }
+  if (!parts[0]) { document.title = "My own words · Beijing Jake's Word Driller"; $("ls-back").href = "#modules"; $("ls-back").textContent = "← Modules"; lsRenderHome(); lsSync(); }
+  else { $("ls-back").href = "#lists"; $("ls-back").textContent = "← My own words"; lsOpenEditor(parts[0] === "edit" ? decodeURIComponent(parts.slice(1).join("/")) : null); }
   window.scrollTo(0, 0);
 }
 function lsOpenEditor(id) {
   const l = id ? lsById(id) : null;
   lsEditId = l ? l.id : null; lsLastBatch = null;
-  document.title = (l ? "Edit " + l.title : "Upload my own vocab") + " · Beijing Jake's Word Driller";
-  $("le-eyebrow").textContent = "My own lists";
-  $("le-h").textContent = l ? l.title : "Upload my own vocab";
+  document.title = (l ? "Edit " + l.title : "Upload my own words") + " · Beijing Jake's Word Driller";
+  $("le-eyebrow").textContent = "My own words";
+  $("le-h").textContent = l ? l.title : "Upload my own words";
   $("le-lede").hidden = !!l;
   $("le-add-h").textContent = l ? "Add more words" : "Add your words";
   $("le-title").value = l ? l.title : ""; $("le-blurb").value = l ? (l.blurb || "") : "";
@@ -5880,7 +5880,7 @@ function lsSave() {
   lsIsDirty = false; $("le-done").hidden = false; $("le-delete").hidden = false;
   $("le-h").textContent = list.title; $("le-lede").hidden = true; $("le-add-h").textContent = "Add more words";
   lsDraft = list.words.map(w => ({ zh: w[0], py: w[1], en: w[2], trad: w[3] || "", also: w[4] ? String(w[4]).split(/\s*;;\s*/) : [], ex: w[5] || "", src: "", mine: true }));
-  $("le-done-note").textContent = (made.length > 1 ? "Saved as " + made.length + " lists of up to " + LS_MAX_WORDS + " words. " : plural(list.words.length, "word") + ". ") + "It's in My own lists, ready to practise and to write in the Scribe Tool. " + lsWhereText();
+  $("le-done-note").textContent = (made.length > 1 ? "Saved as " + made.length + " lists of up to " + LS_MAX_WORDS + " words. " : plural(list.words.length, "word") + ". ") + "It's in My own words, ready to practise and to write in the Scribe Tool. " + lsWhereText();
   $("le-go-drill").href = href(list.id);
   $("le-go-scribe").href = "#scribe/" + href(list.id).slice(1);
   $("le-go-share").hidden = !!list.shared;
@@ -5974,14 +5974,14 @@ $("le-file").addEventListener("change", () => { const f = $("le-file").files && 
 })();
 lsModules();
 if (LISTS_READY) setTimeout(() => lsSyncSoon(true), 300);
-else { const u = document.querySelector(".sc-upload"); if (u) { const sp = el("span", "sc-upload soon"); sp.setAttribute("aria-disabled", "true"); sp.innerHTML = '<span aria-hidden="true">＋</span> Upload my own vocab <em>Coming soon</em>'; u.replaceWith(sp); } }
+else { const u = document.querySelector(".sc-upload"); if (u) { const sp = el("span", "sc-upload soon"); sp.setAttribute("aria-disabled", "true"); sp.innerHTML = '<span aria-hidden="true">＋</span> Upload my own words <em>Coming soon</em>'; u.replaceWith(sp); } }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") lsSyncSoon(); });
 window.addEventListener("pageshow", (e) => { if (e.persisted) lsSyncSoon(true); });
 $("ls-refresh").addEventListener("click", async () => {
   const b = $("ls-refresh"); b.disabled = true; b.textContent = "Checking…";
   lsLastPull = Date.now();
   try { await lsSync(); } catch (e) {}
-  b.disabled = false; b.textContent = "Check for lists from my other devices";
+  b.disabled = false; b.textContent = "Check for words from my other devices";
   $("ls-where").textContent = lsWhere === "account" ? "Up to date with your account ✓ " + lsWhereText() : lsWhereText();
 });
 try { window.BJSync && BJSync.on && BJSync.on((st) => { if (st && st.state !== "out") lsSyncSoon(); }); } catch (e) {}

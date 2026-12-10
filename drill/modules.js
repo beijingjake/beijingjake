@@ -21,7 +21,7 @@ window.BJ_GROUPS = [
     "id": "community",
     "order": 90,
     "title": "Community lists",
-    "blurb": "Lists made by learners and reviewed by Beijing Jake: songs, regional slang, vocab from films, words for a feeling. Make your own under My own lists and share it"
+    "blurb": "Lists made by learners and reviewed by Beijing Jake: songs, regional slang, vocab from films, words for a feeling. Make your own under My own words and share it"
   },
   {
     "id": "gcse",

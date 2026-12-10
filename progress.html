@@ -231,11 +231,11 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
   });
   const BUILTIN = RAW.filter(m => Array.isArray(m.words) && m.words.length);
   let MODS = BUILTIN.slice();
-  /* My own lists are modules too: the ones on this device, plus (signed in) the ones in the account */
+  /* My own words are modules too: the ones on this device, plus (signed in) the ones in the account */
   function listMods(lists) {
     return (lists || []).filter(l => l && !l.deleted && l.id && Array.isArray(l.words)).map(l => {
       const words = l.words.filter(w => Array.isArray(w) && w[0] && w[1] && w[2]).map(w => [String(w[0]), String(w[1]), String(w[2]), "", "", "", "", String(w[3] || ""), "", 0]);
-      return words.length ? { id: l.id, group: "lists", title: l.title || "My list", prefix: "My own list", mine: true, words } : null;
+      return words.length ? { id: l.id, group: "lists", title: l.title || "My words", prefix: "My own words", mine: true, words } : null;
     }).filter(Boolean);
   }
   function setLists(remote) {
@@ -260,7 +260,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
     document.title = "Your progress · Beijing Jake's Word Driller";
 
     const used = MODS.filter(x => { const s = progress[x.id]; return (s && (s.stage && s.stage !== "fresh" || s.best || (s.log && s.log.length))) || (cleared[x.id] || []).length; });
-    const done = used.filter(x => { const s = progress[x.id] || {}; return s.stage === "done" || s.best; });
+    const done = used.filter(x => bestRounds(progress[x.id] || {}) > 0);
     let rounds = 0, wordsCleared = 0, attempts = 0;
     used.forEach(x => {
       const s = progress[x.id] || {};
@@ -293,9 +293,9 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
       const s = progress[x.id] || {}, n = (s.log || []).length;
       const a = el("a", "mod"); a.href = "#m=" + encodeURIComponent(x.id);
       const left = el("div"); const h = el("h3", "", title(x));
-      const isDone = s.stage === "done" || s.best;
+      const br = bestRounds(s), isDone = br > 0;
       const allCl = !isDone && x.words.length && x.words.every(w => (cleared[x.id] || []).includes(w[0]));
-      h.appendChild(el("span", "pill " + (isDone || allCl ? "done" : "on"), isDone ? "Completed" + (s.best ? " in " + triesText(s.best.takes) : "") : allCl ? "All words cleared" : "In progress"));
+      h.appendChild(el("span", "pill " + (isDone || allCl ? "done" : "on"), isDone ? (br === 1 ? "Completed first try" : "Completed in " + triesText(br)) : allCl ? "All words cleared" : "In progress"));
       if (waysOf(wholeAttempts(s)).all) h.appendChild(el("span", "pill ways", "Every which way ✓"));
       const nChunks = chunkGroups(s).filter(([, l]) => l.some(at => at.done)).length;
       if (nChunks) h.appendChild(el("span", "pill chunk", nChunks + (nChunks === 1 ? " chunk done" : " chunks done")));
@@ -342,18 +342,32 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
   /* Tries for each way, counted per run. A run starts again after each 100% run of that way, and whenever the module
      is restarted from take 1 (Restart → Entire module, Reset module, or a new go after completing it). So a badge you
      missed is never gone for good: restart the module and the count starts again. */
+  /* (10 Dec, Jake's rule) A try is one round. Each whole-module take scores the number of rounds it took to get
+     every word right: right first time = 1, cleared after 4 rounds = 4. The best take counts, so a badge is never gone:
+     start a new take and beat it. now = rounds so far in a take that isn't finished yet. */
   function runsOf(attempts) {
     const st = { ec: { best: 0, now: 0, tried: 0 }, ce: { best: 0, now: 0, tried: 0 }, py: { best: 0, now: 0, tried: 0 } };
-    const hit = (k, ok) => { const w = st[k]; w.now++; w.tried++; if (ok) { if (!w.best || w.now < w.best) w.best = w.now; w.now = 0; } };
+    const score = (k, n, done) => { const w = st[k]; w.tried++; if (done) { if (!w.best || n < w.best) w.best = n; w.now = 0; } else w.now = n; };
     attempts.forEach(a => {
-      if (a.take === 1) Object.keys(st).forEach(k => { st[k].now = 0; });
-      const r = (a.rounds || [])[0];
+      const rs = a.rounds || [], r = rs[0];
       if (!r) return;
-      if (r.dir === "ec" || r.dir === "ce") hit(r.dir, r.right === r.total && !r.broken);
-      if (r.dir === "ce" && r.py === "quiz" && r.pyAsked) hit("py", r.pyWrong === 0 && r.pyAsked >= r.total && !r.broken);
+      const n = rs.length, done = !!a.done;
+      if (r.dir === "ec" || r.dir === "ce") score(r.dir, n, done);
+      if (r.dir === "ce" && r.py === "quiz" && r.pyAsked) {   /* the pinyin way: every round quizzed the pinyin and the last had none wrong */
+        const pyAll = rs.every(x => x.py === "quiz"), last = rs[n - 1];
+        score("py", n, done && pyAll && last.pyWrong === 0 && !(n === 1 && r.pyAsked < r.total));
+      }
     });
     return st;
   }
+  /* the fewest rounds any whole-module take needed to get every word right (any way), or 0 */
+  function bestRounds(s) {
+    let best = 0;
+    (s.log || []).forEach(a => { if (a.kind === "full" && a.done && a.rounds && a.rounds.length && (!best || a.rounds.length < best)) best = a.rounds.length; });
+    if (!best && (s.stage === "done" || s.best)) best = 1;
+    return best;
+  }
+  const completedText = (n) => n === 1 ? "Completed, every word right first time" : "Completed in " + triesText(n);
   const BADGES_PER_MODULE = 15;
   /* every badge for one module, worked out from its attempts */
   function badgesOf(s) {
@@ -366,17 +380,17 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
         if (got) sub = w.best === 1 ? "first try" : "in " + triesText(w.best);
         else if (!w.tried) sub = "Not tried yet";
         else if (lim === Infinity) sub = w.now ? triesText(w.now) + " so far. Keep going" : "Keep going";
-        else if (w.now >= lim) sub = "Restart the module to try again";
-        else if (!w.now) sub = lim === 1 ? "Get it 100% on your next try" : "Get it 100% within " + lim + " tries";
+        else if (w.now >= lim) sub = "This take is past " + lim + ". Restart to try again";
+        else if (!w.now) sub = lim === 1 ? "Every word right in the first round" : "Every word right within " + lim + " tries";
         else { const left = lim - w.now; sub = triesText(w.now) + " so far · " + (left === 1 ? "one try left" : left + " tries left"); }
         row.push({ cls: "b-" + t, glyph: GLYPH[k], num, title: label, got, sub });
       });
       out.ways.push([name, row]);
     });
-    const done = s.stage === "done" || !!s.best;
+    const br = bestRounds(s), done = br > 0;
     const nWays = WAYS.filter(([k]) => runs[k].best).length;
     const allOne = WAYS.every(([k]) => runs[k].best === 1);
-    out.extra.push({ cls: "b-mod", glyph: GLYPH.mod, num: "", title: "Module complete", got: done, sub: done ? (s.best ? "in " + triesText(s.best.takes) : "done") : "Get every word right in one run" });
+    out.extra.push({ cls: "b-mod", glyph: GLYPH.mod, num: "", title: "Module complete", got: done, sub: done ? (br === 1 ? "first try" : "in " + triesText(br)) : "Get every word right in a whole-module take" });
     out.extra.push({ cls: "b-all", glyph: GLYPH.all, num: "", title: "Every which way", got: nWays === 3, sub: nWays === 3 ? "all 3 ways done" : nWays + " of 3 ways" });
     out.extra.push({ cls: "b-one", glyph: GLYPH.one, num: "1", title: "Every way, one go", got: allOne, sub: allOne ? "all 3, first try each" : "All 3 ways, first try each" });
     return out;
@@ -458,7 +472,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
     c.style.gap = "14px";
     c.appendChild(el("h2", "", "Badges · " + got + " of " + BADGES_PER_MODULE));
     c.appendChild(dragonBox(got, BADGES_PER_MODULE, "m:" + m.id));
-    c.appendChild(el("p", "note", "Each way of doing the whole module earns four badges: Completed, 5 tries or under, 3 tries or under, and One go. Do all three ways for Every which way. Missed one? Restart the module and the count starts again"));
+    c.appendChild(el("p", "note", "Each way of doing the whole module earns four badges: Completed, 5 tries or under, 3 tries or under, and One go. A try is one round: get every word right in the first round and that's one go. Do all three ways for Every which way. Missed one? Start a new take and beat it"));
     const ex = el("div", "badge-way"); const exg = el("div", "badges");
     b.extra.forEach(x => exg.appendChild(badgeEl(x.cls, x.glyph, x.num, x.title, x.sub, x.got)));
     ex.append(el("h3", "", "The big ones"), exg); c.appendChild(ex);
@@ -537,8 +551,9 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
     document.title = title(m) + " · Your progress · Beijing Jake's Word Driller";
     const map = wordMap(m), have = new Set(m.words.map(w => w[0]));
     const nCleared = cl.filter(k => have.has(k)).length;
-    const allCl = !(s.stage === "done" || s.best) && m.words.length && m.words.every(w => cl.includes(w[0]));
-    const status = s.stage === "done" || s.best ? "Completed" + (s.best ? " in " + triesText(s.best.takes) : "") : allCl ? "All words cleared (run the whole module once with no mistakes to complete it)" : "In progress";
+    const br = bestRounds(s);
+    const allCl = !br && m.words.length && m.words.every(w => cl.includes(w[0]));
+    const status = br ? completedText(br) : allCl ? "All words cleared in chunks (do a whole-module take to complete it)" : "In progress";
     $("p-lede").textContent = status + " · " + nCleared + " of " + plural(m.words.length, "word") + " cleared";
 
     const top = el("div", ""); top.style.display = "flex"; top.style.justifyContent = "space-between"; top.style.flexWrap = "wrap"; top.style.gap = "10px";
