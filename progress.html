@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Your progress · Beijing Jake's Word Driller</title>
-<link rel="canonical" href="https://beijingjake.uk/progress">
+<link rel="canonical" href="https://beijingjake.co.uk/progress">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1B3A5C">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -85,6 +85,79 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
   body.printing .cert-panel > *:not(#cert) { display: none !important; }
   @page { size: A4 landscape; margin: 12mm; }
 }
+
+/* badges */
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.badge { --bc: #b5733c; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 12px 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.badge.b-t5 { --bc: #8f9ba8; } .badge.b-t3 { --bc: #d4a017; } .badge.b-t1 { --bc: #c8372d; } .badge.b-all { --bc: #1f7a54; } .badge.b-one { --bc: #1b3a5c; } .badge.b-mod { --bc: #b5733c; }
+.badge svg { width: 68px; height: 78px; display: block; }
+.badge b { font-size: 14px; line-height: 1.25; color: var(--ink); }
+.badge small { font-size: 12.5px; line-height: 1.3; color: var(--muted); }
+.badge.got { border-color: var(--bc); box-shadow: 0 2px 10px rgba(0, 0, 0, .06); }
+.badge.got small { color: var(--ink); font-weight: 600; }
+.badge.lock svg { filter: grayscale(1); opacity: .32; }
+.badge.lock b { color: var(--muted); }
+.badge.gone { opacity: .6; }
+.badge-way { display: flex; flex-direction: column; gap: 8px; }
+.badge-way h3 { margin: 0; font-size: 16px; }
+.tally { display: flex; flex-wrap: wrap; gap: 10px; }
+.tally .t { --bc: #b5733c; display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; color: var(--muted); }
+.tally .t.b-t5 { --bc: #8f9ba8; } .tally .t.b-t3 { --bc: #d4a017; } .tally .t.b-t1 { --bc: #c8372d; } .tally .t.b-all { --bc: #1f7a54; } .tally .t.b-one { --bc: #1b3a5c; }
+.tally .t svg { width: 26px; height: 30px; flex: none; }
+.tally .t b { font-size: 18px; color: var(--ink); }
+.tally .t.zero svg { filter: grayscale(1); opacity: .35; }
+.pill.chunk { color: var(--jade); background: transparent; border: 1px solid var(--jade-bright); }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* the dragon and his speech bubble: happier the more badges you have */
+.dragon-say { position: relative; display: flex; align-items: flex-end; gap: 8px; min-height: 104px; }
+.ds-body { position: relative; flex: none; display: inline-block; transform-origin: 50% 100%; }
+.ds-body .bjd { width: 136px; }
+.dragon-say .say { position: relative; max-width: 36ch; margin-bottom: 26px; padding: 10px 15px; border: 1.5px solid var(--ink); border-radius: 16px; background: var(--surface); font-weight: 700; font-size: 16px; line-height: 1.35; color: var(--ink); transform-origin: 0 100%; animation: ds-bubble .38s cubic-bezier(.2, 1.5, .4, 1) .25s both; }
+.dragon-say .say::before { content: ""; position: absolute; left: -8px; bottom: 14px; width: 12px; height: 12px; background: inherit; border-left: inherit; border-bottom: inherit; transform: rotate(45deg); }
+.dragon-say.typing .say > span:first-child::after { content: "▍"; margin-left: 1px; opacity: .5; animation: ds-caret .7s steps(1) infinite; }
+.dragon-say.still .say { animation: none; }
+@keyframes ds-bubble { from { opacity: 0; transform: scale(.2); } }
+@keyframes ds-caret { 50% { opacity: 0; } }
+/* 0: a bit glum */
+.dragon-say.lvl0 .say { border-style: dashed; color: var(--muted); border-color: var(--muted); font-weight: 600; }
+.dragon-say.lvl0.go .ds-body { animation: ds-sigh 4.5s ease-in-out infinite; }
+@keyframes ds-sigh { 0%, 100% { transform: rotate(0) scaleY(1); } 40% { transform: rotate(-3deg) scaleY(.96); } 60% { transform: rotate(-3deg) scaleY(.96); } }
+/* 1–2: perks up */
+.dragon-say.lvl1.go .ds-body { animation: ds-hop .8s cubic-bezier(.3, 1.4, .5, 1); }
+/* 3–7: chatty, a happy bounce */
+.dragon-say.lvl2 .say { border-color: var(--jade-bright); }
+.dragon-say.lvl2.go .ds-body { animation: ds-hop .75s cubic-bezier(.3, 1.4, .5, 1) 2; }
+/* 8–11: delighted */
+.dragon-say.lvl3 .say { border-color: var(--jade-bright); background: var(--jade-soft); font-size: 17px; }
+.dragon-say.lvl3.go .ds-body { animation: ds-hop .65s cubic-bezier(.3, 1.4, .5, 1) 3; }
+/* 12–14: can't keep still */
+.dragon-say.lvl4 .say { border: 2px solid #d4a017; background: #fff6d6; color: #5a4000; font-size: 18px; }
+.dragon-say.lvl4.go .ds-body { animation: ds-bounce 1.6s ease-in-out infinite; }
+.dragon-say.lvl4.go .ds-body::before, .dragon-say.lvl4.go .ds-body::after { content: "✦"; position: absolute; color: #d4a017; font-size: 20px; animation: ds-twinkle 1.6s ease-in-out infinite; }
+.dragon-say.lvl4.go .ds-body::before { left: -6px; top: 4px; }
+.dragon-say.lvl4.go .ds-body::after { right: -4px; top: 24px; animation-delay: .8s; }
+@keyframes ds-twinkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(90deg); } }
+/* 15: the full celebration, with a hat doffed */
+.dragon-say.lvl5 .say { border: 2px solid #c8372d; background: linear-gradient(180deg, #fff6d6, #ffe9b0); color: #6a1a14; font-size: 19px; box-shadow: 0 6px 18px rgba(200, 55, 45, .18); }
+.dragon-say.lvl5.go .ds-body { animation: ds-jump 1.1s cubic-bezier(.3, 1.3, .5, 1) 2, ds-bounce 1.6s ease-in-out 2.2s infinite; }
+.ds-hat { position: absolute; left: 39%; top: -14px; width: 40px; transform-origin: 10% 100%; }
+.ds-hat svg { display: block; width: 100%; }
+.dragon-say.lvl5.go .ds-hat { animation: ds-doff 2.4s ease-in-out .3s 2; }
+@keyframes ds-doff { 0%, 100% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(-4px, -26px) rotate(-28deg); } 55% { transform: translate(-6px, -30px) rotate(-34deg); } 80% { transform: translate(0, -4px) rotate(-6deg); } }
+@keyframes ds-hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 18% { transform: translateY(0) scale(1.07, .91); } 45% { transform: translateY(-20%) scale(.96, 1.05); } 70% { transform: translateY(0) scale(1.03, .97); } }
+@keyframes ds-bounce { 0%, 40%, 100% { transform: translateY(0) scale(1, 1); } 8% { transform: scale(1.06, .92); } 20% { transform: translateY(-16%) scale(.97, 1.04); } 32% { transform: translateY(0) scale(1.03, .97); } }
+@keyframes ds-jump { 0%, 100% { transform: translateY(0) rotate(0) scale(1, 1); } 15% { transform: scale(1.1, .86); } 45% { transform: translateY(-34%) rotate(-8deg) scale(.95, 1.07); } 60% { transform: translateY(-34%) rotate(8deg); } 85% { transform: translateY(0) scale(1.06, .94); } }
+.ds-confetti { position: absolute; left: 0; right: 0; top: -30px; height: 0; pointer-events: none; z-index: 2; }
+.ds-confetti i { position: absolute; top: 0; width: 8px; height: 12px; border-radius: 2px; opacity: 0; animation: ds-fall 2s ease-in forwards; }
+@keyframes ds-fall { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0; transform: translate(var(--dx), 190px) rotate(var(--rot)); } }
+@media (prefers-color-scheme: dark) {
+  .dragon-say.lvl4 .say { background: #3a3010; color: #ffe08a; }
+  .dragon-say.lvl5 .say { background: linear-gradient(180deg, #3a3010, #4a2a14); color: #ffe08a; border-color: #ee7468; }
+  .badge.b-one, .tally .t.b-one { --bc: #7fa6d9; }
+  .ds-hat svg { filter: drop-shadow(0 0 1.2px #e8eef2) drop-shadow(0 0 1.2px #e8eef2); }
+}
+@media (max-width: 480px) { .tally { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .tally .t { padding: 5px 10px 5px 6px; font-size: 13px; gap: 6px; } .ds-body .bjd { width: 100px; } .dragon-say .say { font-size: 15px; } .dragon-say.lvl4 .say, .dragon-say.lvl5 .say { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .dragon-say *, .dragon-say .ds-body { animation: none !important; } .ds-confetti { display: none; } }
 </style>
 </head>
 <body>
@@ -138,6 +211,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
 </div>
 
 <script src="drill/modules.js"></script>
+<script src="dragon.js"></script>
 <script src="account.js"></script>
 <script>
 (function () {
@@ -149,13 +223,29 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
   const read = (k) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } };
 
   /* the modules, with all-in-one modules gathering their group's words, as in the driller */
-  const RAW = (window.BJ_MODULES || []).filter(m => m && m.id && Array.isArray(m.words));
+  const RAW = (window.BJ_MODULES || []).filter(m => m && m.id && (Array.isArray(m.words) || m.all));   /* an all-in-one module has no words of its own: it gathers its group's */
   RAW.filter(m => m.all).forEach(m => {
     const seen = new Map();
-    RAW.filter(x => x !== m && !x.all && x.group === m.group).forEach(x => x.words.forEach(w => { if (!seen.has(w[0])) seen.set(w[0], w); }));
+    RAW.filter(x => x !== m && !x.all && x.group === m.group && Array.isArray(x.words)).forEach(x => x.words.forEach(w => { if (!seen.has(w[0])) seen.set(w[0], w); }));
     m.words = [...seen.values()];
   });
-  const MODS = RAW.filter(m => m.words.length);
+  const BUILTIN = RAW.filter(m => Array.isArray(m.words) && m.words.length);
+  let MODS = BUILTIN.slice();
+  /* My own lists are modules too: the ones on this device, plus (signed in) the ones in the account */
+  function listMods(lists) {
+    return (lists || []).filter(l => l && !l.deleted && l.id && Array.isArray(l.words)).map(l => {
+      const words = l.words.filter(w => Array.isArray(w) && w[0] && w[1] && w[2]).map(w => [String(w[0]), String(w[1]), String(w[2]), "", "", "", "", String(w[3] || ""), "", 0]);
+      return words.length ? { id: l.id, group: "lists", title: l.title || "My list", prefix: "My own list", mine: true, words } : null;
+    }).filter(Boolean);
+  }
+  function setLists(remote) {
+    let local = []; try { local = (JSON.parse(localStorage.getItem("bj-my-lists") || "null") || {}).lists || []; } catch (e) {}
+    const byId = new Map();
+    listMods(remote).forEach(m => byId.set(m.id, m));
+    listMods(local).forEach(m => byId.set(m.id, m));   /* the copy on this device wins */
+    MODS = BUILTIN.concat([...byId.values()]);
+  }
+  setLists(null);
   const title = (m) => (m.prefix && !m.title.startsWith(m.prefix) ? m.prefix + " · " : "") + m.title;
   const wordMap = (m) => m._map || (m._map = new Map(m.words.map(w => [w[0], w])));
 
@@ -183,6 +273,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
      [wordsCleared, wordsCleared === 1 ? "word cleared" : "words cleared"], [rounds, rounds === 1 ? "round taken" : "rounds taken"]]
       .forEach(([n, label]) => { const c = el("div", "stat"); c.append(el("b", "", String(n)), el("span", "", label)); stats.appendChild(c); });
     body.appendChild(stats);
+    body.appendChild(badgesOverview(used, progress));
 
     if (!used.length) {
       const c = el("section", "card");
@@ -203,8 +294,12 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
       const a = el("a", "mod"); a.href = "#m=" + encodeURIComponent(x.id);
       const left = el("div"); const h = el("h3", "", title(x));
       const isDone = s.stage === "done" || s.best;
-      h.appendChild(el("span", "pill " + (isDone ? "done" : "on"), isDone ? "Completed" + (s.best ? " in " + triesText(s.best.takes) : "") : "In progress"));
+      const allCl = !isDone && x.words.length && x.words.every(w => (cleared[x.id] || []).includes(w[0]));
+      h.appendChild(el("span", "pill " + (isDone || allCl ? "done" : "on"), isDone ? "Completed" + (s.best ? " in " + triesText(s.best.takes) : "") : allCl ? "All words cleared" : "In progress"));
       if (waysOf(wholeAttempts(s)).all) h.appendChild(el("span", "pill ways", "Every which way ✓"));
+      const nChunks = chunkGroups(s).filter(([, l]) => l.some(at => at.done)).length;
+      if (nChunks) h.appendChild(el("span", "pill chunk", nChunks + (nChunks === 1 ? " chunk done" : " chunks done")));
+      const nb = gotCount(badgesOf(s)); if (nb) h.appendChild(el("span", "pill ways", nb + (nb === 1 ? " badge" : " badges")));
       const have = new Set(x.words.map(w => w[0])), c = (cleared[x.id] || []).filter(k => have.has(k)).length;
       left.append(h, el("p", "", (n ? plural(n, "attempt") + " · " : "") + c + " of " + plural(x.words.length, "word") + " cleared"));
       a.append(left, el("span", "go", "View →"));
@@ -228,6 +323,172 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
     return st;
   }
   const triesText = (n) => n === 1 ? "one try" : n + " tries";
+
+  /* ---------- badges ---------- */
+  const TIERS = [["done", "Completed", Infinity, ""], ["t5", "5 tries or under", 5, "5"], ["t3", "3 tries or under", 3, "3"], ["t1", "One go", 1, "1"]];
+  const GLYPH = { ec: "英中", ce: "中英", py: "拼", mod: "成", all: "全", one: "一" };
+  function medalSVG(glyph, num) {
+    return '<svg viewBox="0 0 68 78" aria-hidden="true"><path d="M20 44l-7 30 11-6 6 8 6-30z" fill="var(--bc)" opacity=".75"/><path d="M48 44l7 30-11-6-6 8-6-30z" fill="var(--bc)" opacity=".55"/>' +
+      '<circle cx="34" cy="34" r="30" fill="var(--bc)"/><circle cx="34" cy="34" r="25" fill="#fffdf7"/><circle cx="34" cy="34" r="25" fill="none" stroke="var(--bc)" stroke-width="2" stroke-dasharray="2 3"/>' +
+      '<text x="34" y="' + (glyph.length > 1 ? 40 : 42) + '" text-anchor="middle" font-size="' + (glyph.length > 1 ? 19 : 26) + '" font-weight="700" fill="var(--bc)" style="font-family:var(--font-zh),serif">' + glyph + '</text>' +
+      (num ? '<circle cx="53" cy="55" r="10" fill="var(--bc)" stroke="#fffdf7" stroke-width="2"/><text x="53" y="59.5" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" style="font-family:Inter,Arial,sans-serif">' + num + '</text>' : "") + '</svg>';
+  }
+  function badgeEl(cls, glyph, num, title, sub, got, gone) {
+    const b = el("div", "badge " + cls + (got ? " got" : " lock") + (gone ? " gone" : ""));
+    const m = el("span"); m.innerHTML = medalSVG(glyph, num); b.appendChild(m.firstChild);
+    b.append(el("b", "", title), el("small", "", sub));
+    return b;
+  }
+  /* Tries for each way, counted per run. A run starts again after each 100% run of that way, and whenever the module
+     is restarted from take 1 (Restart → Entire module, Reset module, or a new go after completing it). So a badge you
+     missed is never gone for good: restart the module and the count starts again. */
+  function runsOf(attempts) {
+    const st = { ec: { best: 0, now: 0, tried: 0 }, ce: { best: 0, now: 0, tried: 0 }, py: { best: 0, now: 0, tried: 0 } };
+    const hit = (k, ok) => { const w = st[k]; w.now++; w.tried++; if (ok) { if (!w.best || w.now < w.best) w.best = w.now; w.now = 0; } };
+    attempts.forEach(a => {
+      if (a.take === 1) Object.keys(st).forEach(k => { st[k].now = 0; });
+      const r = (a.rounds || [])[0];
+      if (!r) return;
+      if (r.dir === "ec" || r.dir === "ce") hit(r.dir, r.right === r.total && !r.broken);
+      if (r.dir === "ce" && r.py === "quiz" && r.pyAsked) hit("py", r.pyWrong === 0 && r.pyAsked >= r.total && !r.broken);
+    });
+    return st;
+  }
+  const BADGES_PER_MODULE = 15;
+  /* every badge for one module, worked out from its attempts */
+  function badgesOf(s) {
+    const runs = runsOf(wholeAttempts(s)), out = { ways: [], extra: [] };
+    WAYS.forEach(([k, name]) => {
+      const w = runs[k], row = [];
+      TIERS.forEach(([t, label, lim, num]) => {
+        const got = !!w.best && w.best <= lim;
+        let sub;
+        if (got) sub = w.best === 1 ? "first try" : "in " + triesText(w.best);
+        else if (!w.tried) sub = "Not tried yet";
+        else if (lim === Infinity) sub = w.now ? triesText(w.now) + " so far. Keep going" : "Keep going";
+        else if (w.now >= lim) sub = "Restart the module to try again";
+        else if (!w.now) sub = lim === 1 ? "Get it 100% on your next try" : "Get it 100% within " + lim + " tries";
+        else { const left = lim - w.now; sub = triesText(w.now) + " so far · " + (left === 1 ? "one try left" : left + " tries left"); }
+        row.push({ cls: "b-" + t, glyph: GLYPH[k], num, title: label, got, sub });
+      });
+      out.ways.push([name, row]);
+    });
+    const done = s.stage === "done" || !!s.best;
+    const nWays = WAYS.filter(([k]) => runs[k].best).length;
+    const allOne = WAYS.every(([k]) => runs[k].best === 1);
+    out.extra.push({ cls: "b-mod", glyph: GLYPH.mod, num: "", title: "Module complete", got: done, sub: done ? (s.best ? "in " + triesText(s.best.takes) : "done") : "Get every word right in one run" });
+    out.extra.push({ cls: "b-all", glyph: GLYPH.all, num: "", title: "Every which way", got: nWays === 3, sub: nWays === 3 ? "all 3 ways done" : nWays + " of 3 ways" });
+    out.extra.push({ cls: "b-one", glyph: GLYPH.one, num: "1", title: "Every way, one go", got: allOne, sub: allOne ? "all 3, first try each" : "All 3 ways, first try each" });
+    return out;
+  }
+  const gotCount = (b) => b.ways.reduce((n, [, r]) => n + r.filter(x => x.got).length, 0) + b.extra.filter(x => x.got).length;
+
+  /* ---------- the dragon watches over the badges ----------
+     What he says goes by the 15 badges of one module. Across several modules it scales with the total you could have. */
+  const DRAGON = [
+    /* level, pose, words */
+    [0, "shy", "Looking a bit empty in here"],
+    [1, "point", "Wow, your first badge! Keep going"],
+    [1, "point", "You're getting there"],
+    [2, "talk", "A trio of badges, beautiful"],
+    [2, "talk", "Keep going"], [2, "talk", "Keep going"], [2, "talk", "Keep going"],
+    [3, "cheer", "Excellent"],
+    [3, "cheer", "Over halfway! Mastery incoming!!"], [3, "cheer", "Over halfway! Mastery incoming!!"], [3, "cheer", "Over halfway! Mastery incoming!!"], [3, "cheer", "Over halfway! Mastery incoming!!"],
+    [4, "cheer", "Almost there!!!!"], [4, "cheer", "Almost there!!!!"], [4, "cheer", "Almost there!!!!"],
+    [5, "cheer", "You've completed this. You truly know this. I take my hat off to you"]
+  ];
+  function dragonStep(n, total) {
+    if (n <= 0) return 0;
+    if (total && n >= total) return 15;
+    if (n <= 3) return n;   /* your first, second and third badge, whatever the total */
+    return Math.max(4, Math.min(14, Math.floor(n * 15 / (total || 15))));
+  }
+  const reducedMotion = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+  const dragonSeen = new Set();   /* each message types itself out once per page view; a re-render after syncing shows it straight away */
+  function dragonBox(n, total, key) {
+    const [lvl, pose, line] = DRAGON[dragonStep(n, total)];
+    const box = el("div", "dragon-say lvl" + lvl);
+    const body = el("span", "ds-body");
+    let d = null;
+    try { if (window.BJDragon) { d = window.BJDragon.make(pose, lvl === 0 ? "" : "idle"); body.appendChild(d); } } catch (e) {}
+    if (lvl === 5) { const hat = el("span", "ds-hat"); hat.setAttribute("aria-hidden", "true"); hat.innerHTML = '<svg viewBox="0 0 60 44"><ellipse cx="30" cy="38" rx="28" ry="5" fill="#1b2433"/><path d="M13 38V8q0-5 5-5h24q5 0 5 5v30z" fill="#1b2433"/><rect x="13" y="27" width="34" height="6" fill="#c8372d"/></svg>'; body.appendChild(hat); }
+    box.appendChild(body);
+    const say = el("div", "say"), shown = el("span", "", ""), full = el("span", "vh", line);
+    shown.setAttribute("aria-hidden", "true");
+    say.append(shown, full); box.appendChild(say);
+    const finish = () => {
+      shown.textContent = line;
+      if (d) { d.classList.remove("talking"); }
+      box.classList.add("go");
+      if (lvl === 5 && !reducedMotion()) confetti(box);
+    };
+    const k = (key || "") + ":" + n + "/" + total;
+    if (dragonSeen.has(k) || reducedMotion()) { box.classList.add("still"); finish(); return box; }
+    dragonSeen.add(k);
+    box.classList.add("typing");
+    if (d) d.classList.add("talking");
+    let i = 0; const chars = [...line];
+    setTimeout(function tick() {
+      if (!box.isConnected && i > 0) return;
+      shown.textContent = chars.slice(0, ++i).join("");
+      if (i < chars.length) setTimeout(tick, /[,.!]/.test(chars[i - 1]) ? 170 : 34);
+      else { box.classList.remove("typing"); finish(); }
+    }, 420);
+    return box;
+  }
+  function confetti(box) {
+    const layer = el("span", "ds-confetti"); layer.setAttribute("aria-hidden", "true");
+    const cols = ["#c8372d", "#d4a017", "#1f7a54", "#1e4fa3", "#e98a3a", "#8f9ba8"];
+    for (let i = 0; i < 36; i++) {
+      const p = el("i");
+      p.style.left = (Math.random() * 100) + "%";
+      p.style.background = cols[i % cols.length];
+      p.style.animationDelay = (Math.random() * .6) + "s";
+      p.style.animationDuration = (1.6 + Math.random() * 1.2) + "s";
+      p.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
+      p.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+      layer.appendChild(p);
+    }
+    box.appendChild(layer);
+    setTimeout(() => layer.remove(), 3600);
+  }
+
+  function badgesCard(s, m) {
+    const b = badgesOf(s), c = el("section", "card"), got = gotCount(b);
+    c.style.gap = "14px";
+    c.appendChild(el("h2", "", "Badges · " + got + " of " + BADGES_PER_MODULE));
+    c.appendChild(dragonBox(got, BADGES_PER_MODULE, "m:" + m.id));
+    c.appendChild(el("p", "note", "Each way of doing the whole module earns four badges: Completed, 5 tries or under, 3 tries or under, and One go. Do all three ways for Every which way. Missed one? Restart the module and the count starts again"));
+    const ex = el("div", "badge-way"); const exg = el("div", "badges");
+    b.extra.forEach(x => exg.appendChild(badgeEl(x.cls, x.glyph, x.num, x.title, x.sub, x.got)));
+    ex.append(el("h3", "", "The big ones"), exg); c.appendChild(ex);
+    b.ways.forEach(([name, row]) => {
+      const w = el("div", "badge-way"), g = el("div", "badges");
+      row.forEach(x => g.appendChild(badgeEl(x.cls, x.glyph, x.num, x.title, x.sub, x.got)));
+      w.append(el("h3", "", name), g); c.appendChild(w);
+    });
+    return c;
+  }
+  function badgesOverview(mods, progress) {
+    const tally = { done: 0, t5: 0, t3: 0, t1: 0, all: 0, one: 0 }; let got = 0;
+    const possible = mods.length * BADGES_PER_MODULE;
+    mods.forEach(x => {
+      const b = badgesOf(progress[x.id] || {}); got += gotCount(b);
+      b.ways.forEach(([, r]) => r.forEach(t => { if (t.got) tally[t.cls.slice(2)]++; }));
+      b.extra.forEach(t => { if (t.got && (t.cls === "b-all" || t.cls === "b-one")) tally[t.cls.slice(2)]++; });
+    });
+    const sec = el("section", "card"); sec.style.gap = "14px";
+    sec.appendChild(el("h2", "", "Your badges · " + got + " of " + possible));
+    sec.appendChild(dragonBox(got, possible, "all"));
+    const t = el("div", "tally");
+    [["done", "Completed", "成", ""], ["t5", "5 tries or under", "", "5"], ["t3", "3 tries or under", "", "3"], ["t1", "One go", "", "1"], ["all", "Every which way", "全", ""], ["one", "Every way, one go", "一", ""]].forEach(([k, label, g, num]) => {
+      const i = el("div", "t b-" + k + (tally[k] ? "" : " zero")); const mm = el("span"); mm.innerHTML = medalSVG(g || num, ""); i.appendChild(mm.firstChild);
+      i.append(el("b", "", String(tally[k])), el("span", "", label)); t.appendChild(i);
+    });
+    sec.appendChild(t);
+    sec.appendChild(el("p", "note", "15 badges to earn on every module you start. Open a module below to see them all"));
+    return sec;
+  }
   const wholeAttempts = (s) => (s.log || []).filter(a => a.kind === "full");
   const chunkGroups = (s) => {
     const g = new Map();
@@ -276,7 +537,8 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
     document.title = title(m) + " · Your progress · Beijing Jake's Word Driller";
     const map = wordMap(m), have = new Set(m.words.map(w => w[0]));
     const nCleared = cl.filter(k => have.has(k)).length;
-    const status = s.stage === "done" || s.best ? "Completed" + (s.best ? " in " + triesText(s.best.takes) : "") : "In progress";
+    const allCl = !(s.stage === "done" || s.best) && m.words.length && m.words.every(w => cl.includes(w[0]));
+    const status = s.stage === "done" || s.best ? "Completed" + (s.best ? " in " + triesText(s.best.takes) : "") : allCl ? "All words cleared (run the whole module once with no mistakes to complete it)" : "In progress";
     $("p-lede").textContent = status + " · " + nCleared + " of " + plural(m.words.length, "word") + " cleared";
 
     const top = el("div", ""); top.style.display = "flex"; top.style.justifyContent = "space-between"; top.style.flexWrap = "wrap"; top.style.gap = "10px";
@@ -292,6 +554,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
       wc.appendChild(b);
     }
     body.appendChild(wc);
+    body.appendChild(badgesCard(s, m));
     const chunks = chunkGroups(s);
     if (chunks.length) {
       const cc = el("section", "card");
@@ -364,7 +627,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
     let saved = ""; try { saved = localStorage.getItem("bj-cert-name") || ""; } catch (e) {}
     $("cert-name").value = saved; $("cert-name-out").textContent = saved || "\u00a0";
     $("cert-what").textContent = "completed " + what + " every which way: 100% in one try, three ways";
-    $("cert-date").textContent = "Awarded " + fmtDate(when || Date.now()) + " · beijingjake.uk";
+    $("cert-date").textContent = "Awarded " + fmtDate(when || Date.now()) + " · beijingjake.co.uk";
     $("cert-wrap").hidden = false; $("cert-name").focus();
   }
   $("cert-name").addEventListener("input", (e) => { const v = e.target.value.trim(); $("cert-name-out").textContent = v || "\u00a0"; try { localStorage.setItem("bj-cert-name", v); } catch (x) {} });
@@ -378,7 +641,8 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
   const S = window.BJSync;
   if (S && S.hasSession && S.hasSession()) {
     $("p-sync").textContent = "Checking your account for the latest progress…";
-    Promise.resolve(S.init()).then(() => { $("p-sync").textContent = ""; render(); }, () => { $("p-sync").textContent = "Couldn't reach your account just now. Showing the progress on this device"; });
+    Promise.resolve(S.init()).then(() => { $("p-sync").textContent = ""; setLists(null); render(); }, () => { $("p-sync").textContent = "Couldn't reach your account just now. Showing the progress on this device"; })
+      .then(() => (S.pullLists ? S.pullLists() : null)).then((r) => { if (r && r.lists) { setLists(r.lists); render(); } }, () => {});
   }
 })();
 </script>

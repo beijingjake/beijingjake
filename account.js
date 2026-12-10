@@ -436,7 +436,7 @@
      Most people never see it. If Cloudflare isn't sure, a small box asks for a tick.
      If the check can't load at all, we carry on without it and the account server decides. */
   const TURNSTILE_KEY = "0x4AAAAAAGZ2XQH3DX7V71JW";
-  let tsLoad = null, tsBox = null, tsId = null;
+  let tsLoad = null, tsBox = null, tsId = null, tsFail = null;   // tsFail: why the last human check gave no token
   function loadTurnstile() {
     if (window.turnstile) return Promise.resolve();
     if (!tsLoad) tsLoad = new Promise((resolve, reject) => {
@@ -450,7 +450,8 @@
   }
   let tsDone = null;   // the widget's callbacks are fixed when it's drawn, so they report to whichever request is waiting now
   async function humanToken() {
-    try { await loadTurnstile(); } catch (e) { return null; }
+    tsFail = null;
+    try { await loadTurnstile(); } catch (e) { tsFail = { blocked: true }; return null; }
     return new Promise((resolve) => {
       let settled = false;
       const done = (t) => { if (settled) return; settled = true; if (tsDone === done) tsDone = null; if (tsBox) tsBox.classList.remove("on"); resolve(t || null); };
@@ -465,16 +466,25 @@
         if (tsId === null) tsId = window.turnstile.render(tsBox.querySelector(".bj-captcha-w"), {
           sitekey: TURNSTILE_KEY, execution: "execute", appearance: "interaction-only",
           callback: (t) => { if (tsDone) tsDone(t); },
-          "error-callback": () => { if (tsDone) tsDone(null); return true; },
-          "timeout-callback": () => { if (tsDone) tsDone(null); },
+          "error-callback": (code) => { tsFail = { code: String(code || "") }; if (tsDone) tsDone(null); return true; },
+          "timeout-callback": () => { tsFail = { timeout: true }; if (tsDone) tsDone(null); },
           "before-interactive-callback": () => tsBox.classList.add("on"),
           "after-interactive-callback": () => tsBox.classList.remove("on")
         });
         else window.turnstile.reset(tsId);
         window.turnstile.execute(tsId);
       } catch (e) { done(null); }
-      setTimeout(() => done(null), 90000);
+      setTimeout(() => { if (!settled) tsFail = { timeout: true }; done(null); }, 90000);
     });
+  }
+  /* Why the human check failed, in plain words (shown when the account server then refuses the sign-in) */
+  function humanFailText() {
+    const f = tsFail, host = location.hostname;
+    if (f && f.blocked) return "The quick human check couldn't load. An ad blocker, a VPN or a weak connection may be stopping it. Try another network, or switch the blocker off for this site";
+    if (f && /^110(100|110|200|420)/.test(f.code || "")) return "The human check isn't switched on for this web address (" + host + ") yet. Please tell Beijing Jake (error " + f.code + ")";
+    if (f && f.code) return "The quick human check failed (error " + f.code + "). Reload the page and try again, or try another browser";
+    if (f && f.timeout) return "The quick human check timed out. Check your connection, then try again";
+    return "The quick human check didn't go through. Reload the page and try again. If it keeps happening on your phone's home-screen app, open the site in Safari or Chrome";
   }
   const withHuman = async (opts) => { const t = await humanToken(); return t ? Object.assign({}, opts, { captchaToken: t }) : opts; };
   /* New account: Supabase sends the welcome email, which has the button to confirm the address */
@@ -609,7 +619,7 @@
     const code = String((e && e.code) || ""), msg = String((e && e.message) || ""), st = e && e.status;
     const wait = msg.match(/after (\d+) seconds?/i);
     if (wait) return "Please wait " + wait[1] + " seconds, then ask for another email";
-    if (code === "captcha_failed" || /captcha/i.test(msg)) return "The quick human check didn't go through. Please try again";
+    if (code === "captcha_failed" || /captcha/i.test(msg)) return humanFailText();
     if (code === "invalid_credentials" || /invalid login credentials/i.test(msg)) return "That email and password don't match. Check them, or reset your password";
     if (code === "email_not_confirmed" || /email not confirmed/i.test(msg)) return "Please confirm your email first. Use the button in the welcome email, or send it again";
     if (code === "same_password" || /different from the old/i.test(msg)) return "That's the password you already have. Choose a new one";

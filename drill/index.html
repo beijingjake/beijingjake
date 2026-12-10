@@ -2149,6 +2149,7 @@ const testOn = () => !!(ST && (ST.stage === "round" || ST.stage === "summary"));
 function startFull() {
   ST.takes = (ST.takes || 0) + 1; ST.round = (ST.round || 0) + 1;
   openAttempt(ST, "full", "", M.words.length);
+  ST.log[ST.log.length - 1].take = ST.takes;   /* take 1 = a fresh run of the module: My progress starts its badge counts again there */
   Object.assign(ST, { dir: settings.dir, py: settings.pinyin, kind: "full", scope: "all", label: "", origin: null, whole: null, pool: shuffle(M.words.map(w => w[0])), pos: 0, results: {}, broken: false, stage: "round", rounds: [] });
   saveProgress(); enterDrill();
 }
@@ -3964,7 +3965,7 @@ async function tablePdf(o) {
       yy += b.h;
     });
     c.fillStyle = muted; c.font = "400 24px " + UI;
-    c.fillText("© 2026 Beijing Jake · beijingjake.uk", MX, H - 80);
+    c.fillText("© 2026 Beijing Jake · beijingjake.co.uk", MX, H - 80);
     const pn = "Page " + (p + 1) + " of " + pages.length;
     c.fillText(pn, W - MX - c.measureText(pn).width, H - 80);
     const blob = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error("toBlob")), "image/jpeg", 0.9));
@@ -4209,7 +4210,7 @@ const runningAsApp = () => ["standalone", "window-controls-overlay", "minimal-ui
 function installSteps() {
   if (isIOS) return "Tap the Share button, then Add to Home Screen";
   if (isSafari) return "In Safari, choose File in the menu bar, then Add to Dock";
-  if (isFirefox) return "Firefox can't install apps. Open beijingjake.uk/drill in Chrome, Edge or Safari and install it from there";
+  if (isFirefox) return "Firefox can't install apps. Open beijingjake.co.uk/drill in Chrome, Edge or Safari and install it from there";
   return "Click the install icon at the right of the address bar. If there isn't one, the app may already be installed: look in your Applications folder or Launchpad";
 }
 function showSteps(text) { const st = $("install-steps"); st.textContent = text; st.hidden = false; }
@@ -4741,7 +4742,7 @@ function scDraw(c, P, px) {
   const yb = F.top + F.rows.length * F.rowH;
   scLine(c, G.x0, yb, G.x1, yb, ty.outer * k);
   /* every sheet carries its maker: the address, beneath the title block */
-  const sig = ty.up ? "BEIJINGJAKE.UK  ·  BEIJING JAKE'S SCRIBE TOOL" : "beijingjake.uk  ·  Beijing Jake's Scribe Tool", sf = ty.lab(F.labS * 0.95), str = ty.tr * k;
+  const sig = ty.up ? "BEIJINGJAKE.CO.UK  ·  BEIJING JAKE'S SCRIBE TOOL" : "beijingjake.co.uk  ·  Beijing Jake's Scribe Tool", sf = ty.lab(F.labS * 0.95), str = ty.tr * k;
   c.fillStyle = ty.labC; c.font = sf; scSpaced(c, sig, G.W / 2 - scW(sig, sf, str) / 2, yb + 13 * k, str);
 }
 
@@ -4768,7 +4769,7 @@ function scDrawGrid(c, px, kind) {
   c.setLineDash([]); c.strokeStyle = ty.line;
   for (let q = 0; q <= cols; q++) scLine(c, x0 + q * cell, y0, x0 + q * cell, y0 + h, (q === 0 || q === cols ? ty.outer : ty.inner * 1.4) * k);
   for (let r = 0; r <= rows; r++) scLine(c, x0, y0 + r * cell, x0 + w, y0 + r * cell, (r === 0 || r === rows ? ty.outer : ty.inner * 1.4) * k);
-  const sig = ty.up ? "BEIJINGJAKE.UK  ·  BEIJING JAKE'S SCRIBE TOOL" : "beijingjake.uk  ·  Beijing Jake's Scribe Tool", sf = ty.lab(ty.labS * 0.95), str = ty.tr * k;
+  const sig = ty.up ? "BEIJINGJAKE.CO.UK  ·  BEIJING JAKE'S SCRIBE TOOL" : "beijingjake.co.uk  ·  Beijing Jake's Scribe Tool", sf = ty.lab(ty.labS * 0.95), str = ty.tr * k;
   c.textAlign = "left"; c.textBaseline = "alphabetic"; c.fillStyle = ty.labC; c.font = sf;
   scSpaced(c, sig, G.W / 2 - scW(sig, sf, str) / 2, Math.min(G.H - G.crop - 4 * k, y0 + h + 22 * k), str);
 }
