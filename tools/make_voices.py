@@ -28,6 +28,7 @@ VOICES = [
     ("li",       "cmn-CN-Chirp3-HD-Algenib"),  # shown as 浩然 Hàorán, older male
 ]
 EXTRA = ["你好"]          # used by "Test the voice"
+SKIP = {"歹勢"}           # Taiwanese Hokkien: no Mandarin voice can say it, so the Word Driller plays nothing for it
 # Each voice introduces itself when chosen in Settings (only that voice says its own line)
 INTROS = {
     "xiaomei":  "你好，我叫小雨。我来帮你学中文！",
@@ -67,7 +68,7 @@ def load_texts():
                 t = row[i] if len(row) > i else ""
                 if isinstance(t, str) and t.strip() and t not in seen:
                     seen.add(t); bucket.append(t)
-    return EXTRA + [w for w in words if w not in EXTRA] + examples
+    return [t for t in EXTRA + [w for w in words if w not in EXTRA] + examples if t not in SKIP]
 
 def make(key, voice, text, path):
     body = json.dumps({"input": {"text": spoken(text)},

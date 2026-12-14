@@ -21,7 +21,7 @@ window.BJ_GROUPS = [
     "id": "community",
     "order": 90,
     "title": "Community lists",
-    "blurb": "Lists made by learners and reviewed by Beijing Jake: songs, regional slang, vocab from films, words for a feeling. Make your own under My own words and share it"
+    "blurb": "Lists made by learners and reviewed by Beijing Jake: songs, regional slang, vocab from films, words for a feeling. Make your own under Your own words and share it"
   },
   {
     "id": "gcse",
@@ -6832,13 +6832,14 @@ window.BJ_MODULES = [
     alt: {},
     cite: {},
     extra: {},
+    nopy: ["KTV"],
     words: [
       ["手机", "shǒujī", "mobile phone", "", "", "", "", "", "", 0],
       ["音乐", "yīnyuè", "music", "", "", "", "", "", "", 0],
       ["足球", "zúqiú", "football", "", "", "", "", "", "", 0],
       ["坐", "zuò", "sit", "", "", "", "", "", "", 0],
       ["跑步", "pǎobù", "to run; jogging", "", "", "", "", "", "", 0],
-      ["KTV", "KTV", "karaoke", "", "", "", "Said as the English letters", "", "", 0]
+      ["KTV", "KTV", "karaoke", "", "", "", "Said as the English letters. Type KTV", "", "", 0]
     ]
   },
   {
@@ -6881,10 +6882,12 @@ window.BJ_MODULES = [
     alt: {},
     cite: {},
     extra: {},
+    nopy: ["歹勢"],
+    novoice: ["歹勢", "垃圾"],
     words: [
       ["中不中", "zhōng bu zhōng", "is that alright?", "", "", "", "Henan", "", "", 0],
-      ["歹勢", "pháiⁿ-sè", "sorry; excuse me", "", "", "", "Taiwan. Taiwanese Hokkien", "", "", 0],
-      ["垃圾", "lèsè", "rubbish", "", "", "", "Taiwan reading. The mainland says lājī", "", "", 0]
+      ["歹勢", "pháiⁿ-sè", "sorry; excuse me", "", "", "", "Taiwan. Taiwanese Hokkien, so no Mandarin pinyin and no recording", "", "", 0],
+      ["垃圾", "lèsè", "rubbish", "", "", "", "Taiwan reading. The mainland says lājī, which is what our voices say, so there is no recording here", "", "", 0]
     ]
   }
 ];

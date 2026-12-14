@@ -231,11 +231,11 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
   });
   const BUILTIN = RAW.filter(m => Array.isArray(m.words) && m.words.length);
   let MODS = BUILTIN.slice();
-  /* My own words are modules too: the ones on this device, plus (signed in) the ones in the account */
+  /* Your own words are modules too: the ones on this device, plus (signed in) the ones in the account */
   function listMods(lists) {
     return (lists || []).filter(l => l && !l.deleted && l.id && Array.isArray(l.words)).map(l => {
       const words = l.words.filter(w => Array.isArray(w) && w[0] && w[1] && w[2]).map(w => [String(w[0]), String(w[1]), String(w[2]), "", "", "", "", String(w[3] || ""), "", 0]);
-      return words.length ? { id: l.id, group: "lists", title: l.title || "My words", prefix: "My own words", mine: true, words } : null;
+      return words.length ? { id: l.id, group: "lists", title: l.title || "My words", prefix: "Your own words", mine: true, words } : null;
     }).filter(Boolean);
   }
   function setLists(remote) {
@@ -355,7 +355,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
       if (r.dir === "ec" || r.dir === "ce") score(r.dir, n, done);
       if (r.dir === "ce" && r.py === "quiz" && r.pyAsked) {   /* the pinyin way: every round quizzed the pinyin and the last had none wrong */
         const pyAll = rs.every(x => x.py === "quiz"), last = rs[n - 1];
-        score("py", n, done && pyAll && last.pyWrong === 0 && !(n === 1 && r.pyAsked < r.total));
+        score("py", n, done && pyAll && last.pyWrong === 0 && !(n === 1 && r.pyAsked < r.total - (r.pySkip || 0)));
       }
     });
     return st;

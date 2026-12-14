@@ -828,6 +828,11 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
   table.ls-table td:nth-child(5) { grid-area: x; align-self: center; }
 }
 .ls-sync-row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+/* Your own words: wider tiles, so a title wraps between words and never splits one */
+#ls-tiles { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+#ls-tiles .tile { min-height: 124px; padding: 18px 16px; }
+#ls-tiles .tile-name { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.25; overflow-wrap: break-word; word-break: normal; hyphens: manual; max-width: 100%; }
+@media (max-width: 640px) { #ls-tiles { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; } #ls-tiles .tile { min-height: 110px; padding: 14px 10px; } #ls-tiles .tile-name { font-size: 17px; } }
 </style>
 </head>
 <body>
@@ -1023,7 +1028,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         <section class="sc-step" aria-labelledby="sc-l1">
           <h2 class="sc-lab" id="sc-l1"><span class="sc-n">01</span>Module</h2>
           <div class="sc-select"><select id="sc-mod" aria-labelledby="sc-l1"></select></div>
-          <a class="sc-upload" href="#lists/new"><span aria-hidden="true">＋</span> Upload my own words</a>
+          <a class="sc-upload" href="#lists/new"><span aria-hidden="true">＋</span> Upload your own words</a>
           <div class="sc-lock" id="sc-lock" hidden>
             <p>Log in or create a free account to use this module. Your progress follows you to any device</p>
             <p><a class="sc-btn" href="../account.html">Log in / Sign up</a></p>
@@ -1122,10 +1127,10 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     <div id="ls-home" class="stack" style="gap:18px">
       <header>
         <span class="eyebrow">Beijing Jake's Word Driller</span>
-        <h1>My own words</h1>
-        <p class="lede">Your own words: a song, a film, a chapter of a textbook, slang from a city. Each list works just like HSK 1, and you can write it in the Scribe Tool too</p>
+        <h1>Your own words</h1>
+        <p class="lede">What do you want to learn? It could be a song, a film, a chapter of a textbook, slang from a city. Also compatible with the Scribe Tool</p>
       </header>
-      <a class="upload-btn" id="ls-new" href="#lists/new"><span class="plus" aria-hidden="true">＋</span>Upload my own words</a>
+      <a class="upload-btn" id="ls-new" href="#lists/new"><span class="plus" aria-hidden="true">＋</span>Upload your own words</a>
       <div class="empty-dragon" id="ls-empty" data-bj-dragon="point" hidden><p class="hint">Nothing here yet. Upload a word list, paste a song or drop in a PDF, and it becomes a module</p></div>
       <div class="tiles big" id="ls-tiles"></div>
       <div class="ls-sync-row"><p class="hint" id="ls-where" role="status"></p><button class="linkish" id="ls-refresh" type="button" hidden>Check for words from my other devices</button></div>
@@ -1137,8 +1142,8 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     </div>
     <div id="ls-edit" class="stack" style="gap:18px" hidden>
       <header>
-        <span class="eyebrow" id="le-eyebrow">My own words</span>
-        <h1 id="le-h">Upload my own words</h1>
+        <span class="eyebrow" id="le-eyebrow">Your own words</span>
+        <h1 id="le-h">Upload your own words</h1>
         <p class="lede" id="le-lede">A word list, a song, an article or a page of a textbook. We find the words and fill in the pinyin and English for you to check</p>
       </header>
       <div class="card stack" style="gap:14px">
@@ -1202,7 +1207,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         <div class="row" style="gap:10px">
           <a class="btn" id="le-go-drill" href="#">Practise it</a>
           <a class="btn ghost" id="le-go-scribe" href="#scribe">Write it in the Scribe Tool</a>
-          <a class="btn ghost" id="le-go-lists" href="#lists">My own words</a>
+          <a class="btn ghost" id="le-go-lists" href="#lists">Your own words</a>
         </div>
       </div>
       <div class="row" style="gap:18px">
@@ -1524,7 +1529,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     </div>
     <div class="faq">
       <h3>Upload your own words</h3>
-      <p>Make your own modules under My own words. Drop in a PDF, Word, Excel or text file, or paste a word list, a song or an article. We split running text into words, fill in the pinyin and English from our lists and the CC-CEDICT dictionary, and you check them or add your own translations. Where we already teach a word, our meaning counts as right too. Each list works just like HSK 1, and in the Scribe Tool. Your file is read on your device and never uploaded: only the words you keep are saved. Up to 500 words a list and 60 lists. You'll need to log in, and it's free</p>
+      <p>Make your own modules under Your own words. Drop in a PDF, Word, Excel or text file, or paste a word list, a song or an article. We split running text into words, fill in the pinyin and English from our lists and the CC-CEDICT dictionary, and you check them or add your own translations. Where we already teach a word, our meaning counts as right too. Each list works just like HSK 1, and in the Scribe Tool. Your file is read on your device and never uploaded: only the words you keep are saved. Up to 500 words a list and 60 lists. You'll need to log in, and it's free</p>
     </div>
     <div class="faq">
       <h3>The Scribe, our Scribing Aid</h3>
@@ -1616,9 +1621,10 @@ const RAW = (window.BJ_MODULES || []).filter(m => m && m.id);
 RAW.forEach(m => { if (Array.isArray(m.words)) m.words = m.words.map(normWord); });
 /* An all: true module gathers every word from the other modules in its group, merging repeated words. */
 RAW.filter(m => m.all).forEach(m => {
-  const seen = new Map(), cite = {}, extra = {};
+  const seen = new Map(), cite = {}, extra = {}, alt = {}, nopy = new Set(), novoice = new Set();
   RAW.filter(x => x !== m && !x.all && x.group === m.group && Array.isArray(x.words)).forEach(x => {
-    Object.assign(cite, x.cite || {}); Object.assign(extra, x.extra || {});
+    Object.assign(cite, x.cite || {}); Object.assign(extra, x.extra || {}); Object.assign(alt, x.alt || {});
+    (x.nopy || []).forEach(z => nopy.add(z)); (x.novoice || []).forEach(z => novoice.add(z));
     x.words.forEach(w => {
       if (!seen.has(w[0])) { seen.set(w[0], w.slice()); return; }
       const e = seen.get(w[0]);
@@ -1627,8 +1633,15 @@ RAW.filter(m => m.all).forEach(m => {
       if (add.length) e[2] += "; " + add.join("; ");
     });
   });
-  m.words = [...seen.values()]; m.cite = Object.assign(cite, m.cite || {}); m.extra = Object.assign(extra, m.extra || {});
+  m.words = [...seen.values()]; m.cite = Object.assign(cite, m.cite || {}); m.extra = Object.assign(extra, m.extra || {}); m.alt = Object.assign(alt, m.alt || {});
+  if (nopy.size) m.nopy = [...nopy]; if (novoice.size) m.novoice = [...novoice];
 });
+/* Exceptions a module can list (Everyday Chinese has them):
+   nopy:    words with no pinyin to test, e.g. KTV (said as the letters) and 歹勢 (Taiwanese Hokkien). No pinyin question,
+            the pinyin is just shown, and they're never offered as wrong pinyin choices
+   novoice: words that mustn't be read aloud, e.g. 歹勢 (no Hokkien voice) and 垃圾 lèsè (the voices say the mainland lājī) */
+const noPy = (m, zh) => !!(m && m.nopy && m.nopy.includes(zh));
+const noVoice = (m, zh) => !!(m && m.novoice && m.novoice.includes(zh));
 const MODULES = RAW.filter(m => Array.isArray(m.words) && m.words.length);
 const $ = (id) => document.getElementById(id);
 const groupById = (id) => GROUPS.find(g => g.id === id) || null;
@@ -2113,7 +2126,7 @@ function logRound(s, total, missed, broken, pyInfo) {
   s.log = Array.isArray(s.log) ? s.log : [];
   let a = s.log[s.log.length - 1];
   if (!a || a.end) { openAttempt(s, s.scope === "all" ? "full" : "set", s.label, (s.whole || s.set || []).length || total); a = s.log[s.log.length - 1]; }
-  a.rounds.push({ right: total - missed.length, total, missed: missed.slice(0, MISS_KEEP), more: Math.max(0, missed.length - MISS_KEEP), date: Date.now(), dir: tDir(s), broken: !!broken, py: (pyInfo && pyInfo.mode) || "", pyAsked: (pyInfo && pyInfo.asked) || 0, pyWrong: (pyInfo && pyInfo.wrong) || 0 });
+  a.rounds.push({ right: total - missed.length, total, missed: missed.slice(0, MISS_KEEP), more: Math.max(0, missed.length - MISS_KEEP), date: Date.now(), dir: tDir(s), broken: !!broken, py: (pyInfo && pyInfo.mode) || "", pyAsked: (pyInfo && pyInfo.asked) || 0, pyWrong: (pyInfo && pyInfo.wrong) || 0, pySkip: (pyInfo && pyInfo.skip) || 0 });
   s.misses = s.misses || {};
   missed.forEach(k => { s.misses[k] = (s.misses[k] || 0) + 1; });
   return a;
@@ -2131,7 +2144,7 @@ function closeRound(s) {
   };
   s.rounds = (s.rounds || []).concat([{ kind: s.kind, round: s.round, total: keys.length, right: keys.length - missed.length }]);
   const pyAsked = keys.filter(k => r(k) && (r(k).py === true || r(k).py === false)).length;
-  const attempt = logRound(s, keys.length, missed, s.broken, { mode: tDir(s) === "ce" ? tPy(s) : "", asked: pyAsked, wrong: s.last.pyMissed.length });
+  const attempt = logRound(s, keys.length, missed, s.broken, { mode: tDir(s) === "ce" ? tPy(s) : "", asked: pyAsked, wrong: s.last.pyMissed.length, skip: keys.filter(k => noPy(M, k)).length });
   if (s.kind !== "retry") s.first = Object.assign({}, s.last);   // the test itself, before any retries
   if (s.kind === "full" && !missed.length && !s.broken) {
     s.stage = "done";
@@ -2564,7 +2577,7 @@ function moduleCard(m, compact) {
   return a;
 }
 function groupCard(g) {
-  if (g.id === "lists") {   /* My own words: how many you've made, or an invitation to make one */
+  if (g.id === "lists") {   /* Your own words: how many you've made, or an invitation to make one */
     const mods = MODULES.filter(m => m.mine), t = el("a", "tile mine-tile"); t.href = "#lists";
     t.appendChild(el("span", "tile-name", g.title));
     t.appendChild(el("span", "tile-sub" + (mods.length ? "" : " cta"), mods.length ? plural(mods.length, "list") : "＋ Upload your own words"));
@@ -2737,7 +2750,7 @@ function showModuleScreen() {
   $("m-title").textContent = m.title;
   $("m-scribe").href = "#scribe/" + href(m.id).slice(1);
   $("m-edit").hidden = !m.mine;
-  if (m.mine) { $("m-edit").href = "#lists/edit/" + encodeURIComponent(m.id); $("m-back").href = "#lists"; $("m-back").textContent = "← My own words"; }
+  if (m.mine) { $("m-edit").href = "#lists/edit/" + encodeURIComponent(m.id); $("m-back").href = "#lists"; $("m-back").textContent = "← Your own words"; }
   $("m-desc").textContent = m.blurb || ""; $("m-desc").hidden = !m.blurb;
   const nSaves = savesOf(m).length, ms = $("m-saves");
   ms.hidden = !nSaves; ms.href = "#saves/" + href(m.id).slice(1); ms.textContent = "Your saves for this module (" + nSaves + ") →";
@@ -3102,9 +3115,10 @@ function pinyinOptions(w, m) {
   const add = (x) => { if (picks.length < 5 && !bad.has(x) && !picks.includes(x)) picks.push(x); };
   const tv = shuffle(toneVariants(py));
   tv.slice(0, 3).forEach(add);
-  shuffle(m.words.filter(x => x !== w && [...x[0]].length === len).map(x => x[1])).forEach(add);
+  const others = m.words.filter(x => x !== w && !noPy(m, x[0]));
+  shuffle(others.filter(x => [...x[0]].length === len).map(x => x[1])).forEach(add);
   tv.forEach(add);
-  shuffle(m.words.filter(x => x !== w).map(x => x[1])).forEach(add);
+  shuffle(others.map(x => x[1])).forEach(add);
   return shuffle([py, ...picks]);
 }
 
@@ -3394,6 +3408,7 @@ function recordedVoice() {
 function speak(text, onStart, slow) {
   const token = ++speakToken;
   try { if (canSpeak) window.speechSynthesis.cancel(); } catch (e) {}
+  if (noVoice(M, text)) { try { if (player) player.pause(); } catch (e) {} audioMsg("No recording for this one: the note with the answer says why"); return; }
   const v = typeof Audio === "function" && !mineOnly(text) ? recordedVoice() : null;
   if (!v) return deviceSpeak(text, onStart, slow, token);
   if (!player) { player = new Audio(); player.preload = "auto"; }
@@ -3628,6 +3643,7 @@ function showCard() {
   ["d-char", "d-py-shown", "d-en", "d-listen", "phase-pinyin", "pyline", "phase-answer", "verdict", "hint-box", "audio-warn", "listen-fallback", "py-override"].forEach(id => { $(id).hidden = true; });
   if (cardDir === "ce") {
     const ch = $("d-char"); setZh(ch, zhOf(cur)); ch.classList.toggle("long", [...cur[0]].length > 3); ch.hidden = false;
+    if (cardPy === "quiz" && noPy(M, cur[0])) { cardPy = "show"; }   /* nothing to quiz: show the pinyin instead */
     if (cardPy === "quiz") {
       phase = "pinyin"; correctPy = cur[1];
       const box = $("opts"); box.textContent = "";
@@ -4942,9 +4958,9 @@ function scFmtNote() {
 }
 function scFillModules() {
   const sel = $("sc-mod"), groups = new Map(); sel.textContent = "";
-  if (MODULES.some(m => m.mine)) groups.set("My own words", []);
+  if (MODULES.some(m => m.mine)) groups.set("Your own words", []);
   MODULES.forEach(m => {
-    const root = m.group ? groupById(m.group.split("/")[0]) : null, key = m.mine ? "My own words" : root ? root.title : "More lists";
+    const root = m.group ? groupById(m.group.split("/")[0]) : null, key = m.mine ? "Your own words" : root ? root.title : "More lists";
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(m);
   });
@@ -5092,11 +5108,11 @@ function showScribe(param) {
   if (fresh) window.scrollTo(0, 0);
   scGate();
 }
-/* ================= My own words: upload your own vocab =================
+/* ================= Your own words: upload your own vocab =================
    A list is a name, an optional line about it, and words as [simplified, pinyin, English, traditional, also accepted].
    "Also accepted" holds our own meanings for that word (from the modules, then CC-CEDICT), so they count as right too.
    Lists live on this device (bj-my-lists) and, when you're signed in, in your account (word_lists).
-   Each one becomes a module in the group "lists" (My own words), so the Word Driller and the Scribe treat it like HSK 1.
+   Each one becomes a module in the group "lists" (Your own words), so the Word Driller and the Scribe treat it like HSK 1.
    Files are read in the browser and never uploaded: only the words you keep are saved.
    Deleted lists leave a small marker for 90 days, so another device doesn't bring them back. */
 const LS_KEY = "bj-my-lists", LS_MAX_WORDS = 500, LS_MAX_LISTS = 60, LS_MAX_TEXT = 400000, LS_MAX_FILE = 30e6;
@@ -5110,9 +5126,9 @@ let MINE_ONLY = new Set();   /* words only your lists have: no recordings, so th
 const lsAlive = () => LS.lists.filter(l => l && !l.deleted);
 const lsById = (id) => lsAlive().find(l => l.id === id) || null;
 function lsSaveLocal() { writeJSON(LS_KEY, LS); }
-if (LISTS_READY && !groupById("lists")) GROUPS.push({ id: "lists", order: 3.5, title: "My own words", mine: true });
+if (LISTS_READY && !groupById("lists")) GROUPS.push({ id: "lists", order: 3.5, title: "Your own words", mine: true });
 
-/* Each list as a module, in the group My own words */
+/* Each list as a module, in the group Your own words */
 function lsModules() {
   for (let i = MODULES.length - 1; i >= 0; i--) if (MODULES[i].mine) { alphaCache.delete(MODULES[i].id); MODULES.splice(i, 1); }
   ALL_W = null;
@@ -5128,7 +5144,7 @@ function lsModules() {
     const extra = {};
     ok.forEach(w => { if (w[4]) extra[String(w[0])] = String(w[4]); });
     words.forEach(w => { if (!BUILTIN_WORDS.has(w[0])) only.add(w[0]); });
-    MODULES.push({ id: l.id, group: "lists", title: l.title, blurb: l.blurb || "", tag: "My own words", mine: true, words, cite: {}, extra });
+    MODULES.push({ id: l.id, group: "lists", title: l.title, blurb: l.blurb || "", tag: "Your own words", mine: true, words, cite: {}, extra });
   });
   MINE_ONLY = only;
 }
@@ -5559,7 +5575,7 @@ function lsMerge(remote, uid) {
 }
 let lsSyncing = null, lsLastPull = 0, lsPendingRoute = null;
 /* Your lists come from your account: when the Word Driller opens, when you come back to it, and on the way to Modules,
-   My own words or the Scribe. So a list made on your laptop is on your phone too (and the other way round) */
+   Your own words or the Scribe. So a list made on your laptop is on your phone too (and the other way round) */
 function lsSyncSoon(force) {
   if (!LISTS_READY || !loggedIn()) return;
   if (!force && Date.now() - lsLastPull < 15000) return;
@@ -5636,7 +5652,7 @@ function lsRenderHome() {
   $("ls-where").textContent = full ? "You've reached " + LS_MAX_LISTS + " lists. Delete one to make room" : mods.length ? lsWhereText() : "";
   $("ls-refresh").hidden = !loggedIn();
 }
-function renderMineBox() { const box = $("mine-box"); box.textContent = ""; box.hidden = true; }   /* My own words is a tile among the modules now */
+function renderMineBox() { const box = $("mine-box"); box.textContent = ""; box.hidden = true; }   /* Your own words is a tile among the modules now */
 function showLists(sub) {
   leaveForList();
   show("scr-lists");
@@ -5645,16 +5661,16 @@ function showLists(sub) {
   if (locked) { $("ls-home").hidden = true; $("ls-edit").hidden = true; $("ls-back").href = "#modules"; $("ls-back").textContent = "← Modules"; document.title = "Log in to upload your own words · Beijing Jake's Word Driller"; window.scrollTo(0, 0); return; }
   const parts = (sub || "").split("/");
   $("ls-home").hidden = !!parts[0]; $("ls-edit").hidden = !parts[0];
-  if (!parts[0]) { document.title = "My own words · Beijing Jake's Word Driller"; $("ls-back").href = "#modules"; $("ls-back").textContent = "← Modules"; lsRenderHome(); lsSync(); }
-  else { $("ls-back").href = "#lists"; $("ls-back").textContent = "← My own words"; lsOpenEditor(parts[0] === "edit" ? decodeURIComponent(parts.slice(1).join("/")) : null); }
+  if (!parts[0]) { document.title = "Your own words · Beijing Jake's Word Driller"; $("ls-back").href = "#modules"; $("ls-back").textContent = "← Modules"; lsRenderHome(); lsSync(); }
+  else { $("ls-back").href = "#lists"; $("ls-back").textContent = "← Your own words"; lsOpenEditor(parts[0] === "edit" ? decodeURIComponent(parts.slice(1).join("/")) : null); }
   window.scrollTo(0, 0);
 }
 function lsOpenEditor(id) {
   const l = id ? lsById(id) : null;
   lsEditId = l ? l.id : null; lsLastBatch = null;
-  document.title = (l ? "Edit " + l.title : "Upload my own words") + " · Beijing Jake's Word Driller";
-  $("le-eyebrow").textContent = "My own words";
-  $("le-h").textContent = l ? l.title : "Upload my own words";
+  document.title = (l ? "Edit " + l.title : "Upload your own words") + " · Beijing Jake's Word Driller";
+  $("le-eyebrow").textContent = "Your own words";
+  $("le-h").textContent = l ? l.title : "Upload your own words";
   $("le-lede").hidden = !!l;
   $("le-add-h").textContent = l ? "Add more words" : "Add your words";
   $("le-title").value = l ? l.title : ""; $("le-blurb").value = l ? (l.blurb || "") : "";
@@ -5880,7 +5896,7 @@ function lsSave() {
   lsIsDirty = false; $("le-done").hidden = false; $("le-delete").hidden = false;
   $("le-h").textContent = list.title; $("le-lede").hidden = true; $("le-add-h").textContent = "Add more words";
   lsDraft = list.words.map(w => ({ zh: w[0], py: w[1], en: w[2], trad: w[3] || "", also: w[4] ? String(w[4]).split(/\s*;;\s*/) : [], ex: w[5] || "", src: "", mine: true }));
-  $("le-done-note").textContent = (made.length > 1 ? "Saved as " + made.length + " lists of up to " + LS_MAX_WORDS + " words. " : plural(list.words.length, "word") + ". ") + "It's in My own words, ready to practise and to write in the Scribe Tool. " + lsWhereText();
+  $("le-done-note").textContent = (made.length > 1 ? "Saved as " + made.length + " lists of up to " + LS_MAX_WORDS + " words. " : plural(list.words.length, "word") + ". ") + "It's in Your own words, ready to practise and to write in the Scribe Tool. " + lsWhereText();
   $("le-go-drill").href = href(list.id);
   $("le-go-scribe").href = "#scribe/" + href(list.id).slice(1);
   $("le-go-share").hidden = !!list.shared;
@@ -5974,7 +5990,7 @@ $("le-file").addEventListener("change", () => { const f = $("le-file").files && 
 })();
 lsModules();
 if (LISTS_READY) setTimeout(() => lsSyncSoon(true), 300);
-else { const u = document.querySelector(".sc-upload"); if (u) { const sp = el("span", "sc-upload soon"); sp.setAttribute("aria-disabled", "true"); sp.innerHTML = '<span aria-hidden="true">＋</span> Upload my own words <em>Coming soon</em>'; u.replaceWith(sp); } }
+else { const u = document.querySelector(".sc-upload"); if (u) { const sp = el("span", "sc-upload soon"); sp.setAttribute("aria-disabled", "true"); sp.innerHTML = '<span aria-hidden="true">＋</span> Upload your own words <em>Coming soon</em>'; u.replaceWith(sp); } }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") lsSyncSoon(); });
 window.addEventListener("pageshow", (e) => { if (e.persisted) lsSyncSoon(true); });
 $("ls-refresh").addEventListener("click", async () => {
