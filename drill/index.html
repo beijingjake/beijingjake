@@ -4561,12 +4561,12 @@ function scLayout(pi, pages) {
 
 /* ---------- Arranged: follow the path. Six boxes, each showing some of each word and asking for the rest ---------- */
 const SC_PATH = [
-  { l: "A", show: ["zh"], ask: "Write the pinyin and English: your first go" },
-  { l: "B", show: ["zh", "py", "en"], ask: "Read them aloud" },
+  { l: "A", show: ["zh", "py", "en"], ask: "Read them aloud" },
+  { l: "B", show: ["zh", "py"], ask: "Write the English" },
   { l: "C", show: ["zh", "en"], ask: "Write the pinyin" },
-  { l: "D", show: ["zh", "py"], ask: "Write the English" },
-  { l: "E", show: ["py", "en"], ask: "Write the Hanzi" },
-  { l: "F", show: ["zh"], ask: "Write the pinyin and English again" }
+  { l: "D", show: ["en"], ask: "Write the Hanzi and pinyin" },
+  { l: "E", show: ["zh"], ask: "Write the English and pinyin" },
+  { l: "F", show: ["py"], ask: "Write the Hanzi and English" }
 ];
 const SC_FIELD = { zh: "Hanzi", py: "Pinyin", en: "English" };
 function scPath(G, ty, words, bot) {

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beijing Jake</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://beijingjake.co.uk/">
+<link rel="icon" href="../icons/icon-192.png">
+<style>html,body{margin:0;height:100%;background:#f3f6fb;color:#1b2433;font:600 17px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif}body{display:grid;place-items:center;text-align:center}a{color:#1d4fa3}</style>
+<!-- Arrivals from TikTok: the link in the TikTok bio points here, so visits from TikTok show up as /tiktok/ in Cloudflare and Metricool, then go on to the site.
+     ?to=drill (or any page, e.g. ?to=progress) goes there instead of the home page -->
+<script>(function () {
+  var to = "../";
+  try {
+    var t = (new URLSearchParams(location.search).get("to") || "").replace(/[^a-z0-9-]/gi, "");
+    if (t) to = "../" + t + "/";
+    if (!localStorage.getItem("bj-from")) localStorage.setItem("bj-from", JSON.stringify({ src: "tiktok", at: Date.now() }));   /* the first place this device came from */
+  } catch (e) {}
+  var gone = false;
+  window.bjGo = function () { if (gone) return; gone = true; location.replace(to + location.hash); };
+  setTimeout(window.bjGo, 1800);   /* never wait longer than this */
+  try { if (localStorage.getItem("bj-notrack")) setTimeout(window.bjGo, 0); } catch (e) {}
+})();</script>
+</head>
+<body>
+<p>Taking you to Beijing Jake…<br><a href="../">Go now</a></p>
+<!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
+<script>(function () {
+  var off = false, said = "";
+  try {
+    var q = location.search;
+    if (/[?&]notrack(=|&|$)/.test(q)) { localStorage.setItem("bj-notrack", "1"); said = "This device is no longer counted in the site's analytics"; }
+    else if (/[?&]track(=|&|$)/.test(q)) { localStorage.removeItem("bj-notrack"); said = "This device is counted in the site's analytics again"; }
+    if (said && history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+    off = !!localStorage.getItem("bj-notrack");
+  } catch (e) {}
+  if (said) window.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.textContent = said; n.setAttribute("role", "status");
+    n.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:12px;background:#1d2433;color:#e6e9f0;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center";
+    document.body.appendChild(n); setTimeout(function () { n.remove(); }, 5000);
+  });
+  if (off) return;
+  var s = document.createElement("script"); s.type = "module"; s.async = true; s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js?token=9b058014718340d2a3017944b8f4bf87";
+  s.setAttribute("data-cf-beacon", '{"token": "9b058014718340d2a3017944b8f4bf87"}');
+  document.head.appendChild(s);
+  window.addEventListener("load", function () {
+    var m = document.createElement("script"); m.src = "https://tracker.metricool.com/resources/be.js";
+    m.onload = function () { try { beTracker.t({ hash: "351eac14c35fe4a33e57230a7bf54a19" }); } catch (e) {} setTimeout(window.bjGo, 400); };
+    m.onerror = function () { window.bjGo(); };
+    document.head.appendChild(m);
+  });
+})();</script>
+<!-- End analytics -->
+</body>
+</html>
