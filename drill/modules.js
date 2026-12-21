@@ -21,7 +21,7 @@ window.BJ_GROUPS = [
     "id": "holy-night",
     "order": 4,
     "title": "O Holy Night",
-    "blurb": "The Christmas carol in Chinese, 圣善夜 Shèng shàn yè. Learn each verse line by line, then word by word"
+    "blurb": "The Christmas carol in Chinese, 圣善夜 Shèng shàn yè. Learn the first verse and chorus line by line, then word by word"
   },
   {
     "id": "community",
@@ -6899,7 +6899,7 @@ window.BJ_MODULES = [
   {
     id: "holy-night-1-lines",
     group: "holy-night",
-    title: "Verse 1: line by line",
+    title: "Line by line",
     prefix: "O Holy Night",
     tag: "O Holy Night",
     tagZh: "圣善夜",
@@ -6924,7 +6924,7 @@ window.BJ_MODULES = [
   {
     id: "holy-night-1-words",
     group: "holy-night",
-    title: "Verse 1: word by word",
+    title: "Word by word",
     prefix: "O Holy Night",
     tag: "O Holy Night",
     tagZh: "圣善夜",
