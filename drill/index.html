@@ -282,6 +282,7 @@ label.vol.off { opacity: .5; }
 .bar > span { display: block; height: 100%; width: 0; background: var(--cobalt); transition: width .25s ease; }
 .char { font-family: var(--font-zh); font-weight: 500; text-align: center; line-height: 1.15; padding-block: 8px 4px; font-size: clamp(64px, 18vw, 104px); overflow-wrap: anywhere; }
 .char.long { font-size: clamp(40px, 11vw, 64px); }
+.char.long.line, #scr-drill .char.long.line { font-size: clamp(28px, 7.5vw, 46px); line-height: 1.3; text-wrap: balance; }   /* whole sentences, like song lyrics */
 .en-prompt { text-align: center; font-size: clamp(24px, 6vw, 32px); font-weight: 700; line-height: 1.25; padding-block: 18px 6px; text-wrap: balance; }
 .listen-prompt { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-block: 14px 4px; }
 .step-label { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -931,7 +932,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <h1 id="lk-title">This module</h1>
       <p class="sub">Log in or create a free account to open this module. Your progress will follow you to any device</p>
       <a class="btn" href="../account.html" id="lk-login">Log in / Sign up</a>
-      <p class="sub small">Free without an account: <a href="#hsk-1-3">HSK 1–3 trial</a> and <a href="#hsk-1">HSK 1</a></p>
+      <p class="sub small">Free without an account: <a href="#hsk-1-3">HSK 1–3 trial</a>, <a href="#hsk-1">HSK 1</a> and <a href="#holy-night">O Holy Night</a></p>
     </div>
   </section>
   <section id="scr-modules" class="stack" style="gap:20px" hidden>
@@ -1032,7 +1033,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
           <div class="sc-lock" id="sc-lock" hidden>
             <p>Log in or create a free account to use this module. Your progress follows you to any device</p>
             <p><a class="sc-btn" href="../account.html">Log in / Sign up</a></p>
-            <p class="sc-small">Free without an account: the HSK 1–3 trial and HSK 1</p>
+            <p class="sc-small">Free without an account: the HSK 1–3 trial, HSK 1 and O Holy Night</p>
           </div>
         </section>
         <div id="sc-rest">
@@ -1388,7 +1389,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" hidden>
     <div class="gate-sheet" id="gate-sheet" tabindex="-1">
       <p class="gate-kicker">Beijing Jake's Scribe Tool</p>
-      <p class="gate-h" id="gate-h">You can see one module, HSK&nbsp;1, without logging&nbsp;in.</p>
+      <p class="gate-h" id="gate-h">You can use HSK&nbsp;1 and O&nbsp;Holy&nbsp;Night without logging&nbsp;in.</p>
       <p class="gate-sub">Sign up to make your own and access more modules.</p>
       <div class="gate-acts">
         <a class="gate-go" id="gate-go" href="../account.html?new=1">Sign up, free</a>
@@ -1596,7 +1597,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     <div class="faq">
       <h3>Your progress on every device</h3>
       <p>Create an account or sign in from the Word Driller's first screen, with your email and a password, and your progress follows you to any phone, tablet or computer. It's optional, and progress codes still work without it</p>
-      <p>Without an account you can use the HSK 1–3 trial and HSK 1. A free account opens every other module</p>
+      <p>Without an account you can use the HSK 1–3 trial, HSK 1 and O Holy Night. A free account opens every other module</p>
       <p>Signed in, your progress saves to your account automatically every few seconds. Press Save next to Pause if you'd like to save right now, say before you switch devices</p>
       <p>Using two devices? Continue from last session picks up wherever you last answered, on either one. Words you've cleared on any device are always kept</p>
     </div>
@@ -2260,9 +2261,11 @@ function restartAll() {
   const keep = { log: ST.log, misses: ST.misses, saves: ST.saves, best: ST.best };
   try { if (window.BJSync) window.BJSync.reset(M.id); } catch (e) {}
   delete cleared[M.id]; saveCleared();
-  progress[M.id] = ST = Object.assign({ v: 1, stage: "fresh", takes: 0, round: 0 }, keep);
-  flashNote("Started the entire module again. Where you were is in Saves");
-  startFull();
+  progress[M.id] = ST = Object.assign({ v: 1, stage: "fresh", takes: 0, round: 0, at: Date.now() }, keep);
+  saveProgress();
+  showModuleScreen();   /* back to the start screen: choose the direction, answer type and words again, then Start */
+  window.scrollTo(0, 0);
+  flashNote("Choose your options, then press Start");
 }
 function restartTake() {
   stopAudio();
@@ -2552,9 +2555,10 @@ function testsUnder(id) {   /* every test inside a group and its subgroups, leav
 const href = (id) => "#" + id.split("/").map(encodeURIComponent).join("/");
 /* Free for everyone; everything else opens once you're logged in */
 const FREE_MODULES = new Set(["hsk-1-3", "hsk-1"]);
+const FREE_GROUPS = new Set(["holy-night"]);   /* every module in these groups is free, so new verses are too */
 const AUTH_KEY = "sb-cimcloobozftzyxacfjh-auth-token";
 const loggedIn = () => { try { return !!localStorage.getItem(AUTH_KEY); } catch (e) { return false; } };
-const isLocked = (m) => !!m && !m.mine && !FREE_MODULES.has(m.id) && !loggedIn();
+const isLocked = (m) => !!m && !m.mine && !FREE_MODULES.has(m.id) && !FREE_GROUPS.has(m.group) && !loggedIn();
 const LOCK_TEXT = "🔒 Log in to unlock";
 function moduleCard(m, compact) {
   const a = el("a", "module-card" + (compact ? " compact" : "") + (m.all ? " all" : "") + (isLocked(m) ? " locked" : "")); a.href = href(m.id);
@@ -3642,7 +3646,7 @@ function showCard() {
   updateStats();
   ["d-char", "d-py-shown", "d-en", "d-listen", "phase-pinyin", "pyline", "phase-answer", "verdict", "hint-box", "audio-warn", "listen-fallback", "py-override"].forEach(id => { $(id).hidden = true; });
   if (cardDir === "ce") {
-    const ch = $("d-char"); setZh(ch, zhOf(cur)); ch.classList.toggle("long", [...cur[0]].length > 3); ch.hidden = false;
+    const ch = $("d-char"); setZh(ch, zhOf(cur)); ch.classList.toggle("long", [...cur[0]].length > 3); ch.classList.toggle("line", [...cur[0]].length > 8); ch.hidden = false;
     if (cardPy === "quiz" && noPy(M, cur[0])) { cardPy = "show"; }   /* nothing to quiz: show the pinyin instead */
     if (cardPy === "quiz") {
       phase = "pinyin"; correctPy = cur[1];
@@ -4179,7 +4183,7 @@ $("mc-dunno").addEventListener("click", () => pickChoice(-1));
 $("listen-fallback").addEventListener("click", () => {
   if (phase !== "answer") return;
   res().hint = true; saveProgress();
-  const ch = $("d-char"); setZh(ch, zhOf(cur)); ch.classList.toggle("long", [...cur[0]].length > 3); ch.hidden = false;
+  const ch = $("d-char"); setZh(ch, zhOf(cur)); ch.classList.toggle("long", [...cur[0]].length > 3); ch.classList.toggle("line", [...cur[0]].length > 8); ch.hidden = false;
   $("listen-fallback").hidden = true;
 });
 $("answer-form").addEventListener("submit", (e) => { e.preventDefault(); submitAnswer(false); });
@@ -5126,7 +5130,7 @@ let MINE_ONLY = new Set();   /* words only your lists have: no recordings, so th
 const lsAlive = () => LS.lists.filter(l => l && !l.deleted);
 const lsById = (id) => lsAlive().find(l => l.id === id) || null;
 function lsSaveLocal() { writeJSON(LS_KEY, LS); }
-if (LISTS_READY && !groupById("lists")) GROUPS.push({ id: "lists", order: 3.5, title: "Your own words", mine: true });
+if (LISTS_READY && !groupById("lists")) GROUPS.push({ id: "lists", order: 1, title: "Your own words", mine: true });
 
 /* Each list as a module, in the group Your own words */
 function lsModules() {

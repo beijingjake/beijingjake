@@ -18,14 +18,20 @@
 */
 window.BJ_GROUPS = [
   {
+    "id": "holy-night",
+    "order": 4,
+    "title": "O Holy Night",
+    "blurb": "The Christmas carol in Chinese, 圣善夜 Shèng shàn yè. Learn each verse line by line, then word by word"
+  },
+  {
     "id": "community",
-    "order": 90,
+    "order": 6,
     "title": "Community lists",
     "blurb": "Lists made by learners and reviewed by Beijing Jake: songs, regional slang, vocab from films, words for a feeling. Make your own under Your own words and share it"
   },
   {
     "id": "gcse",
-    "order": 1,
+    "order": 8,
     "title": "GCSE",
     "blurb": "Vocabulary lists for GCSE Chinese. Pick your exam board"
   },
@@ -45,7 +51,7 @@ window.BJ_GROUPS = [
   },
   {
     "id": "hsk",
-    "order": 2,
+    "order": 5,
     "title": "HSK",
     "blurb": "Words from the HSK, the official Chinese proficiency test"
   },
@@ -106,13 +112,13 @@ window.BJ_GROUPS = [
   },
   {
     "id": "alevel",
-    "order": 4,
+    "order": 7,
     "title": "A-level",
     "soon": true
   },
   {
     "id": "everyday",
-    "order": 2.5,
+    "order": 2,
     "title": "Everyday Chinese",
     "blurb": "The words and phrases you will hear on your first day in China, many you won't find in a textbook. Do the whole list, or take it chapter by chapter"
   }
@@ -6888,6 +6894,85 @@ window.BJ_MODULES = [
       ["中不中", "zhōng bu zhōng", "is that alright?", "", "", "", "Henan", "", "", 0],
       ["歹勢", "pháiⁿ-sè", "sorry; excuse me", "", "", "", "Taiwan. Taiwanese Hokkien, so no Mandarin pinyin and no recording", "", "", 0],
       ["垃圾", "lèsè", "rubbish", "", "", "", "Taiwan reading. The mainland says lājī, which is what our voices say, so there is no recording here", "", "", 0]
+    ]
+  },
+  {
+    id: "holy-night-1-lines",
+    group: "holy-night",
+    title: "Verse 1: line by line",
+    prefix: "O Holy Night",
+    tag: "O Holy Night",
+    tagZh: "圣善夜",
+    tagPy: "Shèng shàn yè",
+    blurb: "The 9 lines of verse 1 and the chorus, each with the English line it's sung to. The literal meaning shows with the answer",
+    alt: {"远方黎明，射出一片光芒": ["yuǎn fāng lí míng, shè chū yī piàn guāng máng"], "哦，圣善夜！众星照耀极光明": ["ó, shèng shàn yè! zhòng xīng zhào yào jí guāng míng", "o, shèng shàn yè! zhòng xīng zhào yào jí guāng míng"]},
+    cite: {"远方黎明，射出一片光芒": "yuǎn fāng lí míng, shè chū yī piàn guāng máng"},
+    extra: {"哦，圣善夜！众星照耀极光明": ["Oh, holy night! All the stars shine with brilliant light"], "今夜良辰，亲爱救主降生！": ["Tonight is a blessed hour: our dear Saviour is born!"], "世界众生，罪恶之中期盼": ["All the people of the world, in sin, wait and long"], "救主降临，给人带来希望": ["The Saviour comes down and brings people hope"], "困倦之人获得了喜乐欢畅": ["The weary have found joy and delight"], "远方黎明，射出一片光芒": ["Far away, the dawn sends out a sweep of light"], "齐来跪拜！请听天使在歌唱！": ["Come and kneel together! Listen, the angels are singing!"], "神圣之夜！我主今日降生！": ["Holy night! Our Lord is born today!"], "神圣之夜！平安之夜！": ["Holy night! Night of peace!"]},
+    lit: {"哦，圣善夜！众星照耀极光明": "Oh, holy night! All the stars shine with brilliant light", "今夜良辰，亲爱救主降生！": "Tonight is a blessed hour: our dear Saviour is born!", "世界众生，罪恶之中期盼": "All the people of the world, in sin, wait and long", "救主降临，给人带来希望": "The Saviour comes down and brings people hope", "困倦之人获得了喜乐欢畅": "The weary have found joy and delight", "远方黎明，射出一片光芒": "Far away, the dawn sends out a sweep of light", "齐来跪拜！请听天使在歌唱！": "Come and kneel together! Listen, the angels are singing!", "神圣之夜！我主今日降生！": "Holy night! Our Lord is born today!", "神圣之夜！平安之夜！": "Holy night! Night of peace!"},
+    words: [
+      ["哦，圣善夜！众星照耀极光明", "ò, shèng shàn yè! zhòng xīng zhào yào jí guāng míng", "O holy night, the stars are brightly shining", "", "", "", "极光明 jí guāng míng is 极 jí (extremely) + 光明 guāng míng (bright). Not 极光 jí guāng, which is the aurora", "哦，聖善夜！眾星照耀極光明", "", 0],
+      ["今夜良辰，亲爱救主降生！", "jīn yè liáng chén, qīn ài jiù zhǔ jiàng shēng!", "It is the night of our dear Saviour's birth", "", "", "", "", "今夜良辰，親愛救主降生！", "", 0],
+      ["世界众生，罪恶之中期盼", "shì jiè zhòng shēng, zuì è zhī zhōng qī pàn", "Long lay the world in sin and error pining", "", "", "", "", "世界眾生，罪惡之中期盼", "", 0],
+      ["救主降临，给人带来希望", "jiù zhǔ jiàng lín, gěi rén dài lái xī wàng", "Till He appeared and the soul felt its worth", "", "", "", "", "救主降臨，給人帶來希望", "", 0],
+      ["困倦之人获得了喜乐欢畅", "kùn juàn zhī rén huò dé le xǐ lè huān chàng", "A thrill of hope, the weary world rejoices", "", "", "", "", "困倦之人獲得了喜樂歡暢", "", 0],
+      ["远方黎明，射出一片光芒", "yuǎn fāng lí míng, shè chū yí piàn guāng máng", "For yonder breaks a new and glorious morn", "", "", "", "一 yī becomes yí before a fourth tone, so 一片 is said yí piàn", "遠方黎明，射出一片光芒", "", 0],
+      ["齐来跪拜！请听天使在歌唱！", "qí lái guì bài! qǐng tīng tiān shǐ zài gē chàng!", "Fall on your knees, O hear the angel voices", "", "", "", "", "齊來跪拜！請聽天使在歌唱！", "", 0],
+      ["神圣之夜！我主今日降生！", "shén shèng zhī yè! wǒ zhǔ jīn rì jiàng shēng!", "O night divine, O night when Christ was born", "", "", "", "", "神聖之夜！我主今日降生！", "", 0],
+      ["神圣之夜！平安之夜！", "shén shèng zhī yè! píng ān zhī yè!", "O night divine, O night divine", "", "", "", "", "神聖之夜！平安之夜！", "", 0]
+    ]
+  },
+  {
+    id: "holy-night-1-words",
+    group: "holy-night",
+    title: "Verse 1: word by word",
+    prefix: "O Holy Night",
+    tag: "O Holy Night",
+    tagZh: "圣善夜",
+    tagPy: "Shèng shàn yè",
+    blurb: "39 words from verse 1 and the chorus, each with its line from the song",
+    alt: {"一片": ["yī piàn"]},
+    cite: {"一片": "yī piàn"},
+    extra: {},
+    words: [
+      ["哦", "ò", "oh (interjection)", "哦，圣善夜！众星照耀极光明", "ò, shèng shàn yè! zhòng xīng zhào yào jí guāng míng", "O holy night, the stars are brightly shining", "", "", "哦，聖善夜！眾星照耀極光明", 0],
+      ["圣善", "shèng shàn", "holy", "哦，圣善夜！众星照耀极光明", "ò, shèng shàn yè! zhòng xīng zhào yào jí guāng míng", "O holy night, the stars are brightly shining", "", "聖善", "哦，聖善夜！眾星照耀極光明", 0],
+      ["夜", "yè", "night", "哦，圣善夜！众星照耀极光明", "ò, shèng shàn yè! zhòng xīng zhào yào jí guāng míng", "O holy night, the stars are brightly shining", "", "", "哦，聖善夜！眾星照耀極光明", 0],
+      ["众", "zhòng", "many; a multitude", "哦，圣善夜！众星照耀极光明", "ò, shèng shàn yè! zhòng xīng zhào yào jí guāng míng", "O holy night, the stars are brightly shining", "", "眾", "哦，聖善夜！眾星照耀極光明", 0],
+      ["星", "xīng", "star", "哦，圣善夜！众星照耀极光明", "ò, shèng shàn yè! zhòng xīng zhào yào jí guāng míng", "O holy night, the stars are brightly shining", "", "", "哦，聖善夜！眾星照耀極光明", 0],
+      ["照耀", "zhào yào", "to shine; to illuminate", "哦，圣善夜！众星照耀极光明", "ò, shèng shàn yè! zhòng xīng zhào yào jí guāng míng", "O holy night, the stars are brightly shining", "", "", "哦，聖善夜！眾星照耀極光明", 0],
+      ["极", "jí", "extremely", "哦，圣善夜！众星照耀极光明", "ò, shèng shàn yè! zhòng xīng zhào yào jí guāng míng", "O holy night, the stars are brightly shining", "", "極", "哦，聖善夜！眾星照耀極光明", 0],
+      ["光明", "guāng míng", "bright; light", "哦，圣善夜！众星照耀极光明", "ò, shèng shàn yè! zhòng xīng zhào yào jí guāng míng", "O holy night, the stars are brightly shining", "", "", "哦，聖善夜！眾星照耀極光明", 0],
+      ["今夜", "jīn yè", "tonight", "今夜良辰，亲爱救主降生！", "jīn yè liáng chén, qīn ài jiù zhǔ jiàng shēng!", "It is the night of our dear Saviour's birth", "", "", "今夜良辰，親愛救主降生！", 0],
+      ["良辰", "liáng chén", "an auspicious hour", "今夜良辰，亲爱救主降生！", "jīn yè liáng chén, qīn ài jiù zhǔ jiàng shēng!", "It is the night of our dear Saviour's birth", "", "", "今夜良辰，親愛救主降生！", 0],
+      ["亲爱", "qīn ài", "dear; beloved", "今夜良辰，亲爱救主降生！", "jīn yè liáng chén, qīn ài jiù zhǔ jiàng shēng!", "It is the night of our dear Saviour's birth", "", "親愛", "今夜良辰，親愛救主降生！", 0],
+      ["救主", "jiù zhǔ", "Saviour", "今夜良辰，亲爱救主降生！", "jīn yè liáng chén, qīn ài jiù zhǔ jiàng shēng!", "It is the night of our dear Saviour's birth", "", "", "今夜良辰，親愛救主降生！", 0],
+      ["降生", "jiàng shēng", "to be born (of a divine being)", "今夜良辰，亲爱救主降生！", "jīn yè liáng chén, qīn ài jiù zhǔ jiàng shēng!", "It is the night of our dear Saviour's birth", "", "", "今夜良辰，親愛救主降生！", 0],
+      ["世界", "shì jiè", "world", "世界众生，罪恶之中期盼", "shì jiè zhòng shēng, zuì è zhī zhōng qī pàn", "Long lay the world in sin and error pining", "", "", "世界眾生，罪惡之中期盼", 0],
+      ["众生", "zhòng shēng", "all living beings", "世界众生，罪恶之中期盼", "shì jiè zhòng shēng, zuì è zhī zhōng qī pàn", "Long lay the world in sin and error pining", "", "眾生", "世界眾生，罪惡之中期盼", 0],
+      ["罪恶", "zuì è", "sin; evil", "世界众生，罪恶之中期盼", "shì jiè zhòng shēng, zuì è zhī zhōng qī pàn", "Long lay the world in sin and error pining", "", "罪惡", "世界眾生，罪惡之中期盼", 0],
+      ["之中", "zhī zhōng", "amid; within", "世界众生，罪恶之中期盼", "shì jiè zhòng shēng, zuì è zhī zhōng qī pàn", "Long lay the world in sin and error pining", "", "", "世界眾生，罪惡之中期盼", 0],
+      ["期盼", "qī pàn", "to long for; to yearn", "世界众生，罪恶之中期盼", "shì jiè zhòng shēng, zuì è zhī zhōng qī pàn", "Long lay the world in sin and error pining", "", "", "世界眾生，罪惡之中期盼", 0],
+      ["降临", "jiàng lín", "to descend (of something divine)", "救主降临，给人带来希望", "jiù zhǔ jiàng lín, gěi rén dài lái xī wàng", "Till He appeared and the soul felt its worth", "", "降臨", "救主降臨，給人帶來希望", 0],
+      ["带来", "dài lái", "to bring", "救主降临，给人带来希望", "jiù zhǔ jiàng lín, gěi rén dài lái xī wàng", "Till He appeared and the soul felt its worth", "", "帶來", "救主降臨，給人帶來希望", 0],
+      ["希望", "xī wàng", "hope", "救主降临，给人带来希望", "jiù zhǔ jiàng lín, gěi rén dài lái xī wàng", "Till He appeared and the soul felt its worth", "", "", "救主降臨，給人帶來希望", 0],
+      ["困倦", "kùn juàn", "weary; worn out", "困倦之人获得了喜乐欢畅", "kùn juàn zhī rén huò dé le xǐ lè huān chàng", "A thrill of hope, the weary world rejoices", "", "", "困倦之人獲得了喜樂歡暢", 0],
+      ["获得", "huò dé", "to obtain; to gain", "困倦之人获得了喜乐欢畅", "kùn juàn zhī rén huò dé le xǐ lè huān chàng", "A thrill of hope, the weary world rejoices", "", "獲得", "困倦之人獲得了喜樂歡暢", 0],
+      ["喜乐", "xǐ lè", "joy (Christian usage)", "困倦之人获得了喜乐欢畅", "kùn juàn zhī rén huò dé le xǐ lè huān chàng", "A thrill of hope, the weary world rejoices", "", "喜樂", "困倦之人獲得了喜樂歡暢", 0],
+      ["欢畅", "huān chàng", "elated; in high spirits", "困倦之人获得了喜乐欢畅", "kùn juàn zhī rén huò dé le xǐ lè huān chàng", "A thrill of hope, the weary world rejoices", "", "歡暢", "困倦之人獲得了喜樂歡暢", 0],
+      ["远方", "yuǎn fāng", "a distant place; afar", "远方黎明，射出一片光芒", "yuǎn fāng lí míng, shè chū yí piàn guāng máng", "For yonder breaks a new and glorious morn", "", "遠方", "遠方黎明，射出一片光芒", 0],
+      ["黎明", "lí míng", "dawn; daybreak", "远方黎明，射出一片光芒", "yuǎn fāng lí míng, shè chū yí piàn guāng máng", "For yonder breaks a new and glorious morn", "", "", "遠方黎明，射出一片光芒", 0],
+      ["射出", "shè chū", "to shoot forth; to emit", "远方黎明，射出一片光芒", "yuǎn fāng lí míng, shè chū yí piàn guāng máng", "For yonder breaks a new and glorious morn", "", "", "遠方黎明，射出一片光芒", 0],
+      ["一片", "yí piàn", "an expanse of", "远方黎明，射出一片光芒", "yuǎn fāng lí míng, shè chū yí piàn guāng máng", "For yonder breaks a new and glorious morn", "", "", "遠方黎明，射出一片光芒", 0],
+      ["光芒", "guāng máng", "rays of light; radiance", "远方黎明，射出一片光芒", "yuǎn fāng lí míng, shè chū yí piàn guāng máng", "For yonder breaks a new and glorious morn", "", "", "遠方黎明，射出一片光芒", 0],
+      ["齐来", "qí lái", "come together", "齐来跪拜！请听天使在歌唱！", "qí lái guì bài! qǐng tīng tiān shǐ zài gē chàng!", "Fall on your knees, O hear the angel voices", "", "齊來", "齊來跪拜！請聽天使在歌唱！", 0],
+      ["跪拜", "guì bài", "to kneel and bow in worship", "齐来跪拜！请听天使在歌唱！", "qí lái guì bài! qǐng tīng tiān shǐ zài gē chàng!", "Fall on your knees, O hear the angel voices", "", "", "齊來跪拜！請聽天使在歌唱！", 0],
+      ["请听", "qǐng tīng", "please listen", "齐来跪拜！请听天使在歌唱！", "qí lái guì bài! qǐng tīng tiān shǐ zài gē chàng!", "Fall on your knees, O hear the angel voices", "", "請聽", "齊來跪拜！請聽天使在歌唱！", 0],
+      ["天使", "tiān shǐ", "angel", "齐来跪拜！请听天使在歌唱！", "qí lái guì bài! qǐng tīng tiān shǐ zài gē chàng!", "Fall on your knees, O hear the angel voices", "", "", "齊來跪拜！請聽天使在歌唱！", 0],
+      ["歌唱", "gē chàng", "to sing", "齐来跪拜！请听天使在歌唱！", "qí lái guì bài! qǐng tīng tiān shǐ zài gē chàng!", "Fall on your knees, O hear the angel voices", "", "", "齊來跪拜！請聽天使在歌唱！", 0],
+      ["神圣", "shén shèng", "holy; sacred", "神圣之夜！我主今日降生！", "shén shèng zhī yè! wǒ zhǔ jīn rì jiàng shēng!", "O night divine, O night when Christ was born", "", "神聖", "神聖之夜！我主今日降生！", 0],
+      ["我主", "wǒ zhǔ", "my Lord", "神圣之夜！我主今日降生！", "shén shèng zhī yè! wǒ zhǔ jīn rì jiàng shēng!", "O night divine, O night when Christ was born", "", "", "神聖之夜！我主今日降生！", 0],
+      ["今日", "jīn rì", "today", "神圣之夜！我主今日降生！", "shén shèng zhī yè! wǒ zhǔ jīn rì jiàng shēng!", "O night divine, O night when Christ was born", "", "", "神聖之夜！我主今日降生！", 0],
+      ["平安", "píng ān", "peace; safety", "神圣之夜！平安之夜！", "shén shèng zhī yè! píng ān zhī yè!", "O night divine, O night divine", "", "", "神聖之夜！平安之夜！", 0]
     ]
   }
 ];
