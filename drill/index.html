@@ -2892,11 +2892,21 @@ function setupPanel(n, codeFor) {
   pyTick.append(pyIn, " With pinyin under the Chinese choices");
   ansFs.appendChild(pyTick);
   wrap.appendChild(ansFs);
+  /* pinyin under the characters (Chinese → English): the same setting as Options → Pinyin, out where beginners can see it */
+  const pyFs = seg("setup-py", "Pinyin", [["show", "Show it"], ["quiz", "Pick it first"], ["hide", "Hide it until I answer"]], S_PY.includes(settings.pinyin) ? settings.pinyin : "quiz");
+  pyFs.id = "setup-py-fs";
+  const showLab = pyFs.querySelector('label[for="setup-py-show"]'); if (showLab) showLab.append(" ", el("small", "rec", "for beginners"));
+  wrap.appendChild(pyFs);
   const syncAns = (e) => {
     const a = (wrap.querySelector('input[name="setup-ans"]:checked') || {}).value || "type";
     const d = (wrap.querySelector('input[name="setup-dir"]:checked') || {}).value || settings.dir;
     pyTick.hidden = !(a === "choice" && d === "ec");
+    pyFs.hidden = d !== "ce";
     if (e && (e.target.name === "setup-ans" || e.target === pyIn)) { settings.answer = a; settings.mcPy = pyIn.checked; saveSettings(); }
+    if (e && e.target.name === "setup-py") {
+      settings.pinyin = e.target.value; saveSettings();
+      document.querySelectorAll('input[name="pinyin"]').forEach(i => { i.checked = i.value === settings.pinyin; });
+    }
   };
   wrap.addEventListener("change", syncAns); syncAns();
   const study = el("div", "study");
