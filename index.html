@@ -57,6 +57,8 @@ try { var bjInside = false; try { bjInside = !!document.referrer && new URL(docu
     <button class="bjd-ask home-dragon" type="button" data-bj-dragon="point" data-bj-idle data-bj-ask aria-haspopup="dialog"><span class="bjd-ask-t">Ask me for a random phrase</span></button>
   </div>
 
+  <a class="home-dash" id="home-dash" href="dashboard" hidden><span><b>Your dashboard</b><small id="home-dash-t">Your scores, your words and your homework</small></span><span class="arrow" aria-hidden="true">→</span></a>
+
   <nav class="zones" aria-label="Site">
     <a class="featured" href="drill/"><span class="kick">Beijing Jake's</span><span class="label">Word Driller</span><span class="arrow" aria-hidden="true">→</span></a>
     <a href="contact">Contact</a>
@@ -65,6 +67,8 @@ try { var bjInside = false; try { bjInside = !!document.referrer && new URL(docu
     <a href="services">Work with me</a>
     <a class="support-tile" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener"><span aria-hidden="true">♥&nbsp;</span>Support Beijing Jake</a>
   </nav>
+
+  <p class="teach-line">Teach Chinese? <a href="teach">Set homework and see how your students are doing</a></p>
 
 
   <section class="social-section" aria-labelledby="social-h">
@@ -233,8 +237,20 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
 })();</script>
 <!-- End analytics -->
 <script>
-/* top-right sign-in: "My account" if this device is already signed in */
-(function () { try { if (localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account"); } catch (e) {} })();
+/* signed in on this device: the top-right button says My account, and your dashboard is one press away, with a line on how you're doing */
+(function () { try {
+  if (!localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) return;
+  document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account");
+  document.getElementById("home-dash").hidden = false;
+  const s = document.createElement("script"); s.src = "stats.js";
+  s.onload = () => { try {
+    const St = window.BJStats, p = St.read("bj-tester-progress"), c = JSON.parse(localStorage.getItem("bj-class") || "{}"), todo = (c.homework || []).filter(h => { const x = p["hw-" + h.id]; return !(x && (x.log || []).some(a => a.done)); }).length;
+    const days = St.week(St.days(p)).filter(d => d.on).length, known = St.known(St.read("bj-tester-cleared")).size;
+    const line = [todo ? (todo === 1 ? "1 piece of homework to do" : todo + " pieces of homework to do") : "", known ? known.toLocaleString("en-GB") + (known === 1 ? " word known" : " words known") : "", days ? (days === 1 ? "1 day this week" : days + " days this week") : ""].filter(Boolean).join(" · ");
+    if (line) document.getElementById("home-dash-t").textContent = line;
+  } catch (e) {} };
+  document.head.appendChild(s);
+} catch (e) {} })();
 </script>
 </body>
 </html>

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teaching · Beijing Jake</title>
+<link rel="canonical" href="https://beijingjake.co.uk/teach">
+<meta name="description" content="Teach Chinese with Beijing Jake: set word lists as homework, see each student's scores and the words they get wrong.">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#1B3A5C">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dash.css">
+<style id="framed">body { display: none !important; }</style>
+<script>
+/* Only show this page in its own window, so no other site can trick you into pressing its buttons */
+if (window.top === window.self) document.getElementById("framed").remove(); else window.top.location = window.self.location.href;
+</script>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="fret" aria-hidden="true"></div>
+
+  <a class="bj-badge" href="./" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
+  <nav class="zone-nav" aria-label="Site">
+    <a class="home" href="./">Home</a>
+    <a href="teach" aria-current="page">Teaching</a>
+    <a href="dashboard">Dashboard</a>
+    <a href="drill/">Word Driller</a>
+    <a href="drill/#scribe">Scribe</a>
+    <a href="account">My account</a>
+  </nav>
+
+  <p class="demo-note" id="t-demo" hidden>This is an example. The students are made up and nothing is saved. <a href="teach">Start teaching for real</a></p>
+
+  <header class="dash-head">
+    <div><h1 id="t-hello">Teaching</h1><p class="lede" id="t-lede"></p></div>
+    <span class="dash-dragon" data-bj-dragon="talk" data-bj-idle aria-hidden="true"></span>
+  </header>
+
+  <div id="t-body" class="stack"><p class="lede">One moment…</p></div>
+
+  <footer><a href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" class="foot-support">♥ Support Beijing Jake</a><br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="privacy">Privacy</a></footer>
+</main>
+
+<script src="drill/modules.js"></script>
+<script src="dragon.js"></script>
+<script src="account.js"></script>
+<script src="class.js"></script>
+<script src="stats.js"></script>
+<script src="dash.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id), D = window.BJDash, St = window.BJStats, C = window.BJClass, S = window.BJSync;
+  const { el, plural, when, clock, link, btn, zh, tile, section, table } = D;
+  const DEMO = new URLSearchParams(location.search).has("demo"), DAY = 864e5;
+  const inn = () => DEMO || !!(S && S.hasSession && S.hasSession());
+  const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, del = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
+  const site = location.origin + location.pathname.replace(/[^/]*$/, "");
+  const ms = (t) => new Date(t).getTime();
+  const mid = (t) => { const w = when(t); return /^(Today|Yesterday)$/.test(w) ? w.toLowerCase() : "on " + w; };   /* for the middle of a sentence: today, yesterday, on Friday, on 12 Dec */
+
+  /* ================= the word lists ================= */
+  const GROUPS = window.BJ_GROUPS || [], BUILTIN = (window.BJ_MODULES || []).filter(m => m && m.id && !m.all && Array.isArray(m.words) && m.words.length);
+  const title = (m) => (m.prefix && !m.title.startsWith(m.prefix) ? m.prefix + " · " : "") + m.title;
+  let MINE = [];   /* the tutor's own lists: the ones on this device, then the ones in their account */
+  function setMine(remote) {
+    const by = new Map(); [remote || [], (get("bj-my-lists", {}) || {}).lists || []].forEach(set => set.forEach(l => { if (l && l.id && !l.deleted && Array.isArray(l.words)) by.set(l.id, l); else if (l && l.id && l.deleted) by.delete(l.id); }));
+    MINE = [...by.values()].map(l => ({ id: l.id, mine: true, title: l.title || "My words", words: l.words.filter(w => Array.isArray(w) && w[0] && w[1] && w[2]) })).filter(m => m.words.length);
+  }
+  setMine(null);
+  const modOf = (id) => BUILTIN.find(m => m.id === id) || MINE.find(m => m.id === id) || null;
+  /* every word as homework keeps it: [characters, pinyin, English, traditional, also accepted, example] */
+  const snap = (m, w) => m.mine ? [w[0], w[1], w[2], w[3] || "", w[4] || "", w[5] || ""].map(String) : [w[0], w[1], w[2], (w.length >= 10 ? w[7] : w[3]) || "", (m.extra && m.extra[w[0]]) || "", w.length >= 10 ? w[3] || "" : ""];
+  /* the same alphabetical order as the Word Driller, so "Words 1–10" means the same ten there */
+  const pyKey = (p) => String(p).normalize("NFD").toLowerCase().replace(/[^a-z]/g, ""), toneKey = (p) => { const t = { "\u0304": 1, "\u0301": 2, "\u030c": 3, "\u0300": 4 }; return [...String(p).normalize("NFD")].map(c => t[c] || "").join("") + "5"; };
+  const alpha = (m) => m.words.slice().sort((a, b) => pyKey(a[1]).localeCompare(pyKey(b[1])) || toneKey(a[1]).localeCompare(toneKey(b[1])) || a[0].localeCompare(b[0], "zh"));
+  const inOrder = (m) => m.mine || m.group === "holy-night" || m.words.length <= 25 ? m.words : alpha(m);
+
+  /* ================= where the data comes from ================= */
+  const ok = async (p) => { const r = await p; if (r.error) throw r.error; return r.data; };
+  const live = {
+    async load() {
+      const uid = await S.uid(), db = await S.db(); if (!uid) throw { message: "Your session has ended. Log in again" };
+      const tutor = await ok(db.from("tutors").select("name, kind, under18_ok, active, emails").eq("user_id", uid).maybeSingle()); if (!tutor) return { tutor: null };
+      const classes = await ok(db.from("classes").select("id, name, code, open, created_at").order("created_at")), ids = classes.map(c => c.id);
+      if (!ids.length) return { tutor, classes, students: [], homework: [], results: [] };
+      const [students, homework] = await Promise.all([ok(db.from("class_students").select("class_id, student_id, name, under18, joined_at").in("class_id", ids)),
+        ok(db.from("homework").select("id, class_id, title, note, kind, module, options, due_on, for_students, created_at").in("class_id", ids).order("created_at", { ascending: false }).limit(1000))]);
+      const theirs = new Set(students.map(s => s.student_id)), since = new Date(Date.now() - 120 * DAY).toISOString(); let results = [];
+      if (theirs.size) for (let i = 0; i < 10; i++) {   /* the database hands over 1,000 rows at a time */
+        const part = await ok(db.from("results").select("user_id, ref, homework_id, kind, module, title, dir, total, first_right, rounds, done, own_marked, secs, started_at, finished_at").gte("finished_at", since).order("finished_at", { ascending: false }).range(i * 1000, i * 1000 + 999));
+        results = results.concat(part); if (part.length < 1000) break;
+      }
+      return { tutor, classes, students, homework, results: results.filter(r => theirs.has(r.user_id)) };
+    },
+    /* wrong answers are only fetched when you open a page that shows them */
+    async wrong(ids, days, cap) { const db = await S.db(); return ids.length ? ok(db.from("results").select("user_id, ref, homework_id, title, dir, wrong, finished_at").in("user_id", ids).gte("finished_at", new Date(Date.now() - days * DAY).toISOString()).order("finished_at", { ascending: false }).limit(cap || 400)) : []; },
+    async become(name) { const db = await S.db(); await ok(db.rpc("become_tutor", { p_name: name })); C.refresh(true).catch(() => {}); },
+    async makeClass(name) { const db = await S.db(), r = await ok(db.rpc("make_class", { p_name: name })); return Array.isArray(r) ? r[0] : r; },
+    async change(t, id, v) { const db = await S.db(); if (t === "tutors") await ok(db.from(t).update(v).eq("user_id", await S.uid())); else await ok(db.from(t).update(v).eq("id", id)); },
+    async rename(c, s, name) { const db = await S.db(); await ok(db.from("class_students").update({ name }).eq("class_id", c).eq("student_id", s)); },
+    async remove(c, s) { const db = await S.db(); await ok(db.from("class_students").delete().eq("class_id", c).eq("student_id", s)); },
+    async drop(t, id) { const db = await S.db(); await ok(db.from(t).delete().eq("id", id)); },
+    async set(h) { const db = await S.db(), r = await ok(db.from("homework").insert(h).select("id, class_id, title, note, kind, module, options, due_on, for_students, created_at")); return r[0]; },
+    async mailReady() { try { const db = await S.db(), r = await db.functions.invoke("tutor-email", { body: { ping: true } }); return !r.error; } catch (e) { return false; } }
+  };
+  const api = DEMO ? demo() : live;
+  let DATA = null, WRONG = new Map();
+
+  /* ================= working things out ================= */
+  const classOf = (id) => DATA.classes.find(c => c.id === id), inClass = (id) => DATA.students.filter(s => s.class_id === id).sort((a, b) => a.name.localeCompare(b.name));
+  const resultsOf = (sid) => DATA.results.filter(r => r.user_id === sid).sort((a, b) => ms(b.finished_at) - ms(a.finished_at)), homeworkOf = (cid) => DATA.homework.filter(h => h.class_id === cid);
+  const forWho = (h) => inClass(h.class_id).filter(s => !h.for_students || h.for_students.includes(s.student_id));
+  const answersIn = (list) => list.reduce((n, r) => n + r.total, 0), secsIn = (list) => list.reduce((n, r) => n + (r.secs || 0), 0), first = (list) => { const p = list.reduce((a, r) => [a[0] + r.first_right, a[1] + r.total], [0, 0]); return p[1] ? Math.round(100 * p[0] / p[1]) + "%" : "–"; };
+  const since = (list, days) => { const t = D.midnight(Date.now()) - (days - 1) * DAY; return list.filter(r => ms(r.finished_at) >= t); };
+  function howOf(h, sid) {   /* one student and one piece of homework */
+    const l = DATA.results.filter(r => r.user_id === sid && r.homework_id === h.id), done = l.filter(r => r.done), best = l.slice().sort((a, b) => b.first_right / (b.total || 1) - a.first_right / (a.total || 1))[0];
+    return { s: done.length ? "done" : l.length ? "doing" : "todo", best, tries: l.length, at: done.length ? Math.min(...done.map(r => ms(r.finished_at))) : 0 };
+  }
+  const NAME = { learn: "Learn", practise: "Practise", test: "Test", listen: "Listen", sheet: "Scribe sheet" }, DIR = { ce: "Chinese to English", ec: "English to Chinese", listen: "Listening", sheet: "Scribe sheet" };
+  const WAYS = [["learn", "See the Chinese and pinyin, pick the meaning", { dir: "ce", answer: "choice", pinyin: "show" }], ["practise", "Pick the pinyin, then type the English", { dir: "ce", answer: "type", pinyin: "quiz" }], ["test", "See the English, type the Chinese", { dir: "ec", answer: "type" }], ["listen", "Hear it, then type the meaning", { dir: "listen", answer: "type" }], ["sheet", "Type every gap on a Scribe sheet", { per: 5 }]];
+  const wayOf = (h) => h.kind === "sheet" ? "sheet" : ((WAYS.find(([, , o]) => Object.keys(o).every(k => o[k] === (h.options || {})[k])) || ["test"])[0]);
+  /* wrong answers added up by word → [{ w: [zh, py, en], times, who: Set, typed: Map(answer → how often) }] */
+  function gather(rows) {
+    const by = new Map();
+    rows.forEach(r => (r.wrong || []).forEach(x => { if (!(x[4] > 0)) return; const o = by.get(x[0]) || { w: x, times: 0, who: new Set(), typed: new Map() }; o.times += x[4]; o.who.add(r.user_id); if (x[3]) o.typed.set(x[3], (o.typed.get(x[3]) || 0) + 1); by.set(x[0], o); }));
+    return [...by.values()].sort((a, b) => b.who.size - a.who.size || b.times - a.times);
+  }
+  async function wrong(key, ids, days, cap) { if (!WRONG.has(key)) WRONG.set(key, await api.wrong(ids, days, cap)); return WRONG.get(key); }
+  const wordCell = (w) => { const z = el("span"); z.append(zh(w[0], "zh" + ([...w[0]].length > 6 ? " long" : "")), el("span", "py narrow-only", w[1])); return z; };
+  const say = (m, text, kind) => { m.className = "msg" + (kind ? " " + kind : ""); m.textContent = text || ""; };
+  const status = () => { const m = el("p", "msg"); m.setAttribute("role", "status"); return m; };
+  const field = (label, input, hint) => { const f = el("label", "field"); f.append(el("span", "", label), input); if (hint) f.append(el("small", "sub", hint)); return f; };
+  const input = (v, max, ph) => { const i = el("input", "in"); i.value = v || ""; i.maxLength = max; if (ph) i.placeholder = ph; return i; };
+  const back = (text, href) => { const p = el("p"); p.appendChild(link("← " + text, href, "linkish")); p.firstChild.style.textDecoration = "none"; return p; };
+
+  /* ================= pages ================= */
+  let last = null;
+  const cur = () => { const h = decodeURIComponent(location.hash.slice(1)); return h; };
+  function head(big, small, lede) { const h = $("t-hello"); h.textContent = ""; if (big) h.append(zh(big), el("small", "", small)); else h.textContent = small; $("t-lede").textContent = lede || ""; }
+  function route(top) {
+    const b = $("t-body"), h = cur(); b.textContent = "";
+    if (!inn()) return welcome(b);
+    if (!DATA) { b.appendChild(el("p", "lede", "One moment…")); return; }
+    if (!DATA.tutor) return become(b);
+    if (!DATA.tutor.active) { head("", "Teaching", ""); b.appendChild(section("Your tutor account is paused", "Email nihao@beijingjake.uk and we'll sort it out")); return; }
+    if (!DATA.classes.length) return firstClass(b);
+    let m;
+    if ((m = /^s=([^/]+)\/(.+)$/.exec(h)) && classOf(m[1]) && DATA.students.some(s => s.class_id === m[1] && s.student_id === m[2])) studentPage(b, classOf(m[1]), DATA.students.find(s => s.class_id === m[1] && s.student_id === m[2]));
+    else if ((m = /^h=(.+)$/.exec(h)) && DATA.homework.some(x => x.id === m[1])) homeworkPage(b, DATA.homework.find(x => x.id === m[1]));
+    else if (/^(new|set\/)/.test(h)) setPage(b, h);
+    else { const c = classOf((/^c=(.+)$/.exec(h) || [])[1]) || classOf(last) || DATA.classes[0]; last = c.id; classPage(b, c); }
+    if (top !== false) window.scrollTo(0, 0);
+  }
+
+  /* ---------- before you start ---------- */
+  function welcome(b) {
+    head("老师好", "lǎoshī hǎo · Hello, teacher", "Set homework, see how it went and know what to go over next time");
+    const s = section("What you can do"), u = el("ul", "see");
+    ["Upload your own word lists, or use ours: HSK, GCSE, everyday Chinese and chengyu", "Set them as a quick test or a Scribe sheet your students type in", "See each student's scores, the words they got wrong and what they put instead", "Choose to get an email when someone finishes"].forEach(t => u.appendChild(el("li", "", t)));
+    const r = el("div", "btns"); r.append(link("Sign up as a tutor", "account?new=1&as=tutor", "btn"), link("Log in", "account?as=tutor", "btn ghost"), link("See an example", "teach?demo", "btn quiet")); s.append(u, r); b.append(s, schools());
+  }
+  function schools() { const s = section("Under-18s and schools"), p = el("p", "sub"); p.append("Tutor accounts are for students aged 18 or over for now. Teaching children, or in a school? "); const a = link("Email nihao@beijingjake.uk", "mailto:nihao@beijingjake.uk?subject=Teaching%20under-18s"); p.append(a, " and we'll tell you when it opens"); s.appendChild(p); return s; }
+  function become(b) {
+    head("老师好", "lǎoshī hǎo · Hello, teacher", "Two quick things and you're ready to teach");
+    const s = section("Start teaching"), f = el("form", "stack"), n = input("", 60, "Ms Li"), t = el("label", "tick"), i = el("input"), m = status(), go = btn("Start teaching"); f.style.gap = "14px"; n.style.maxWidth = "360px"; n.autocomplete = "name"; i.type = "checkbox"; go.type = "submit";
+    const words = el("span"); words.append("My students here are 18 or over, and I'll only use their results to help them learn. ", link("How we look after data", "privacy#tutors")); t.append(i, words);
+    f.append(field("What should your students see as your name?", n), t, go, m); s.appendChild(f);
+    f.addEventListener("submit", async (e) => { e.preventDefault(); if (!n.value.trim()) return say(m, "Type the name your students know you by", "bad"); if (!i.checked) return say(m, "Tick the box to agree first", "bad"); go.disabled = true; say(m, "One moment…"); try { await api.become(n.value.trim()); await load(); } catch (x) { go.disabled = false; say(m, C.describe(x), "bad"); } });
+    const r = el("div", "btns"); r.appendChild(link("See an example first", "teach?demo", "btn quiet")); s.appendChild(r); b.append(s, schools());
+  }
+  function classForm(done) {
+    const f = el("form", "stack"), n = input("", 60, "Tuesday beginners"), m = status(), go = btn("Make the class"); f.style.gap = "12px"; n.style.maxWidth = "360px"; go.type = "submit"; f.append(field("Class name", n, "One student or many. Your students see this name"), go, m);
+    f.addEventListener("submit", async (e) => { e.preventDefault(); if (!n.value.trim()) return say(m, "Give the class a name", "bad"); go.disabled = true; try { const c = await api.makeClass(n.value.trim()); last = c.id; await load(true); done(c); } catch (x) { go.disabled = false; say(m, C.describe(x), "bad"); } });
+    return f;
+  }
+  function firstClass(b) { head("老师好", "lǎoshī hǎo · Hello, " + DATA.tutor.name, "Make a class, then invite your students"); const s = section("Your first class"); s.appendChild(classForm(c => { location.hash = "c=" + c.id; route(); })); b.appendChild(s); }
+
+  /* ---------- a class ---------- */
+  function classPage(b, c) {
+    const st = inClass(c.id), hw = homeworkOf(c.id), all = st.map(s => ({ s, r: resultsOf(s.student_id) })), busy = all.filter(x => since(x.r, 7).length).length;
+    head("老师好", "lǎoshī hǎo · Hello, " + DATA.tutor.name, st.length ? busy + " of " + plural(st.length, "student") + " practised in the last 7 days" : "Invite your students and their practice shows up here");
+    if (DATA.classes.length > 1) { const t = el("nav", "seg"); t.setAttribute("aria-label", "Classes"); DATA.classes.forEach(k => { const a = link(k.name, "#c=" + k.id, "btn small tab" + (k.id === c.id ? "" : " ghost")); if (k.id === c.id) a.setAttribute("aria-current", "page"); t.appendChild(a); }); b.appendChild(t); }
+    if (!st.length) b.appendChild(invite(c, true));
+
+    if (st.length) {
+      const s = section(c.name), rows = all.map(({ s, r }) => { const mine = hw.filter(h => !h.for_students || h.for_students.includes(s.student_id)), done = mine.filter(h => howOf(h, s.student_id).s === "done").length, at = r[0] ? ms(r[0].finished_at) : 0; return { s, r, mine: mine.length, done, at, quiet: Math.floor((D.midnight(Date.now()) - D.midnight(at || ms(s.joined_at))) / DAY) }; });
+      const T = table(["Student", "Last practised", "Last 7 days", "Right first time", "Homework"], rows.map(x => {
+        const n = el("span"), wk = since(x.r, 7), l = el("span"); n.append(link(x.s.name, "#s=" + c.id + "/" + x.s.student_id)); if (x.s.under18) n.append(el("span", "flag", "Under 18"));
+        l.append(x.at ? when(x.at) : "Not yet"); if (x.quiet >= 7) l.append(el("span", "flag warn", "Quiet for " + plural(x.quiet, "day")));
+        return [n, l, wk.length ? plural(answersIn(wk), "answer") + (secsIn(wk) ? ", " + St.minutes(secsIn(wk)) : "") : "–", first(since(x.r, 30)), x.mine ? x.done + " of " + x.mine + " done" : "–"];
+      }), ["", "", "wide-only", "wide-only", ""]);
+      s.appendChild(T); s.appendChild(el("p", "sub", "Press a name for scores and wrong answers")); b.appendChild(s);
+    }
+    const H = section("Homework"); H.head.appendChild(link("Set homework", "#new", "btn small"));
+    if (!hw.length) H.appendChild(el("p", "sub", "Nothing set yet. Use one of our lists, or " + (MINE.length ? "your own" : "upload your own")));
+    else { const u = el("ul", "rows"); hw.slice(0, 30).forEach(h => { const li = el("li"), a = el("a", "go-row"), l = el("span"), who = forWho(h), d = who.filter(s => howOf(h, s.student_id).s === "done").length; a.href = "#h=" + h.id; l.append(el("b", "", h.title), el("small", "", [NAME[wayOf(h)], (h.options || {}).n ? plural(h.options.n, "word") : "", C.dueText(h) || "Set " + mid(ms(h.created_at)), h.for_students ? "For " + who.map(s => s.name).join(", ") : ""].filter(Boolean).join(" · "))); a.append(l, el("span", "side" + (who.length && d === who.length ? " good" : C.late(h) ? " bad" : ""), who.length ? d + " of " + who.length + " done" : "No students")); li.appendChild(a); u.appendChild(li); }); H.appendChild(u); }
+    b.appendChild(H);
+    if (st.length) { const W = section("What they get wrong most", "Last 30 days"), slot = el("div"); slot.appendChild(el("p", "sub", "Looking…")); W.appendChild(slot); b.appendChild(W);
+      wrong("c:" + c.id, st.map(s => s.student_id), 30).then(rows => { const l = gather(rows).slice(0, 12); slot.textContent = ""; if (!l.length) { slot.appendChild(el("p", "sub", "Nothing yet. Wrong answers show up here after their first round")); return; }
+        slot.appendChild(table(["Word", "Pinyin", "English", "Who", "Times"], l.map(o => [wordCell(o.w), el("span", "py", o.w[1]), o.w[2], st.filter(s => o.who.has(s.student_id)).map(s => s.name).join(", "), o.times]), ["", "wide-only", "", "", "num"]));
+        const r = el("div", "btns"); r.style.marginTop = "14px"; r.appendChild(btn("Set these as homework", "ghost", () => { put("bj-hw-draft", { at: Date.now(), kind: "drill", module: "", title: "Words to go over", words: l.map(o => wordOf(o.w)) }); location.hash = "new"; })); slot.appendChild(r);
+      }, () => { slot.textContent = ""; slot.appendChild(el("p", "sub", "Couldn't fetch these just now")); }); }
+    if (st.length) b.appendChild(invite(c, false));
+    b.appendChild(emails()); b.appendChild(classSettings(c));
+  }
+  const wordOf = (x) => { for (const m of BUILTIN) { const w = m.words.find(y => y[0] === x[0] && y[1] === x[1]); if (w) return snap(m, w); } return [x[0], x[1], x[2], "", "", ""]; };
+  function invite(c, big) {
+    const s = section(big ? "Invite your students to " + c.name : "Invite another student", big ? "Send them the link, or read out the code. They sign up free, choose Join and appear here" : ""), url = site + "join#" + c.code, r = el("div", "btns"), m = status(), k = el("p"); k.append("Code: ", el("b", "", c.code)); k.lastChild.style.cssText = "font:700 24px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;margin-left:6px";
+    r.append(btn("Copy the link", big ? "" : "ghost", () => D.copy(url, m, "Link copied. Paste it into a message to your student"))); if (navigator.share) r.append(btn("Share", "ghost", () => navigator.share({ title: "Join my Chinese class", text: "Join " + c.name + " on Beijing Jake", url }).catch(() => {})));
+    s.append(k, r, m); if (!c.open) s.appendChild(el("p", "sub", "This class is closed to new students. You can open it below")); return s;
+  }
+  function emails() {
+    const s = section("Emails", "Get an email when a student finishes, with their name, their score and when they did it"), g = el("div", "seg"), m = status();
+    [["off", "None"], ["homework", "Homework"], ["all", "Every test they finish"]].forEach(([v, t]) => { const i = el("input"), l = el("label", "", t); i.type = "radio"; i.name = "mail"; i.id = "mail-" + v; i.value = v; i.checked = DATA.tutor.emails === v; l.htmlFor = i.id; g.append(i, l);
+      i.addEventListener("change", async () => { say(m, "Saving…"); try { if (v !== "off" && !(await api.mailReady())) { say(m, "Emails aren't switched on for the site yet. We've saved your choice for when they are"); await api.change("tutors", null, { emails: v }); DATA.tutor.emails = v; return; } await api.change("tutors", null, { emails: v }); DATA.tutor.emails = v; say(m, "Saved", "ok"); } catch (e) { say(m, C.describe(e), "bad"); } }); });
+    s.append(g, m); return s;
+  }
+  function classSettings(c) {
+    const s = section("Class settings"), m = status(), f = el("form", "btns"), n = input(c.name, 60); n.style.maxWidth = "300px"; n.setAttribute("aria-label", "Class name"); const sv = btn("Rename", "ghost small"); sv.type = "submit"; f.append(n, sv);
+    f.addEventListener("submit", async (e) => { e.preventDefault(); if (!n.value.trim() || n.value.trim() === c.name) return; try { await api.change("classes", c.id, { name: n.value.trim() }); c.name = n.value.trim(); route(false); } catch (x) { say(m, C.describe(x), "bad"); } });
+    const t = el("label", "tick"), i = el("input"); i.type = "checkbox"; i.checked = c.open; t.append(i, el("span", "", "New students can join with the code")); i.addEventListener("change", async () => { try { await api.change("classes", c.id, { open: i.checked }); c.open = i.checked; say(m, i.checked ? "Open to new students" : "Closed to new students", "ok"); } catch (x) { i.checked = !i.checked; say(m, C.describe(x), "bad"); } });
+    const d = el("details", "nums"), box = el("div", "stack"); box.style.marginTop = "12px"; box.appendChild(classForm(k => { location.hash = "c=" + k.id; route(); })); d.append(el("summary", "", "Make another class"), box);
+    const r = el("div", "btns"), x = btn("Delete this class", "danger small", () => { if (r.nextSibling && r.nextSibling.className === "ask") return; r.after(D.confirmBox("Delete " + c.name + "? Its homework goes too, and you'll stop seeing these students. They keep their own progress. This can't be undone", "Delete the class", "Keep it", async () => { await api.drop("classes", c.id); last = null; await load(true); location.hash = ""; route(); })); }); r.appendChild(x);
+    s.append(f, t, m, d, r); return s;
+  }
+
+  /* ---------- a student ---------- */
+  function studentPage(b, c, s) {
+    const r = resultsOf(s.student_id), m30 = since(r, 30), hw = homeworkOf(c.id).filter(h => !h.for_students || h.for_students.includes(s.student_id));
+    head("", s.name, c.name + " · joined " + mid(ms(s.joined_at))); b.appendChild(back(c.name, "#c=" + c.id));
+    const t = el("div", "tiles4"); t.append(tile("Last practised", r[0] ? when(ms(r[0].finished_at)) : "Not yet", r[0] ? "At " + clock(ms(r[0].finished_at)) : ""), tile("Right first time", first(m30), "Last 30 days"), tile("Tests finished", String(m30.filter(x => x.done).length), "Last 30 days"), tile("Time", secsIn(m30) ? St.minutes(secsIn(m30)) : "–", "Last 30 days")); b.appendChild(t);
+    const H = section("Homework"); H.head.appendChild(link("Set homework for " + s.name.split(" ")[0], "#new=" + c.id + "/" + s.student_id, "btn small"));
+    if (!hw.length) H.appendChild(el("p", "sub", "Nothing set yet")); else { const u = el("ul", "rows"); hw.slice(0, 30).forEach(h => { const o = howOf(h, s.student_id), li = el("li"), a = el("a", "go-row"), l = el("span"); a.href = "#h=" + h.id; l.append(el("b", "", h.title), el("small", "", o.s === "done" ? "Done " + mid(o.at) + " at " + clock(o.at) + (o.tries > 1 ? " · " + plural(o.tries, "go", "goes") : "") : [NAME[wayOf(h)], C.dueText(h)].filter(Boolean).join(" · "))); a.append(l, el("span", "side" + (o.s === "done" ? " good" : C.late(h) ? " bad" : ""), o.s === "done" ? o.best.first_right + " of " + o.best.total : o.s === "doing" ? "Started" : "Not started")); li.appendChild(a); u.appendChild(li); }); H.appendChild(u); } b.appendChild(H);
+    const W = section("What " + s.name.split(" ")[0] + " gets wrong", "Last 60 days, the most missed first"), slot = el("div"), E = section("Every test"), es = el("div"); [slot, es].forEach(x => x.appendChild(el("p", "sub", "Looking…"))); W.appendChild(slot); E.appendChild(es); b.append(W, E);
+    wrong("s:" + s.student_id, [s.student_id], 60, 200).then(rows => {
+      const l = gather(rows).slice(0, 20); slot.textContent = ""; es.textContent = "";
+      if (!l.length) slot.appendChild(el("p", "sub", r.length ? "Nothing wrong lately" : "Nothing yet")); else { slot.appendChild(table(["Word", "Pinyin", "English", "They put", "Missed"], l.map(o => [wordCell(o.w), el("span", "py", o.w[1]), o.w[2], el("span", "was", [...o.typed].sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]).join(", ") || "–"), el("span", "", o.times + "×")]), ["", "wide-only", "", "", "num"]));
+        const q = el("div", "btns"); q.style.marginTop = "14px"; q.appendChild(btn("Set these as homework", "ghost", () => { put("bj-hw-draft", { at: Date.now(), kind: "drill", module: "", title: "Words to go over", for: s.student_id, words: l.map(o => wordOf(o.w)) }); location.hash = "new=" + c.id + "/" + s.student_id; })); slot.appendChild(q); }
+      const by = new Map(rows.map(x => [x.ref, x.wrong || []])); if (!r.length) { es.appendChild(el("p", "sub", "Finished rounds show up here")); return; }
+      r.slice(0, 60).forEach(x => es.appendChild(testRow(x, by.get(x.ref))));
+    }, () => { slot.textContent = es.textContent = ""; slot.appendChild(el("p", "sub", "Couldn't fetch these just now")); r.slice(0, 60).forEach(x => es.appendChild(testRow(x, null))); });
+    const Z = section("Student settings"), m = status(), f = el("form", "btns"), n = input(s.name, 60), sv = btn("Change name", "ghost small"), q = el("div", "btns"); n.style.maxWidth = "300px"; n.setAttribute("aria-label", "Student's name"); sv.type = "submit"; f.append(n, sv);
+    f.addEventListener("submit", async (e) => { e.preventDefault(); if (!n.value.trim() || n.value.trim() === s.name) return; try { await api.rename(c.id, s.student_id, n.value.trim()); s.name = n.value.trim(); route(false); } catch (x) { say(m, C.describe(x), "bad"); } });
+    q.appendChild(btn("Remove from this class", "danger small", () => { if (q.nextSibling && q.nextSibling.className === "ask") return; q.after(D.confirmBox("Remove " + s.name + "? You'll stop seeing their results. They keep their own progress and can join again with the code", "Remove", "Keep", async () => { await api.remove(c.id, s.student_id); await load(true); location.hash = "c=" + c.id; route(); })); })); Z.append(f, m, q); b.appendChild(Z);
+  }
+  function testRow(x, w) {
+    const d = el("details", "nums"), s = el("summary"), box = el("div"), at = ms(x.finished_at); d.style.cssText = "border-top:1px solid var(--line);padding:11px 0;font-size:16px"; s.style.width = "auto"; s.style.color = "var(--ink)";
+    s.append(x.title || "A test", el("span", "dim", " · " + when(at) + " " + clock(at) + " · " + x.first_right + " of " + x.total + " right first time")); s.lastChild.style.cssText = "color:var(--muted);font-weight:500"; box.style.padding = "10px 0 4px 18px";
+    box.appendChild(el("p", "sub", [DIR[x.dir] || "", plural(x.rounds, "round"), x.done ? "finished" : "not finished", x.secs ? St.minutes(x.secs) : "", x.own_marked ? (x.own_marked >= x.total ? "marked by the student" : plural(x.own_marked, "answer") + " the student counted as right") : ""].filter(Boolean).join(" · ")));
+    if (w == null) box.appendChild(el("p", "sub", "Older than 60 days, so the words aren't shown")); else if (!w.length) box.appendChild(el("p", "sub", /^(Their own word list|A sheet they were sent)$/.test(x.title) ? "Their own words stay private" : "Every word right first time"));
+    else box.appendChild(table(["Word", "Pinyin", "English", "They put", "Missed"], w.map(o => [wordCell(o), el("span", "py", o[1]), o[2], el("span", "was", o[3] || "–"), o[4] ? o[4] + "×" : "Counted as right"]), ["", "wide-only", "", "", "num"]));
+    d.append(s, box); return d;
+  }
+
+  /* ---------- one piece of homework ---------- */
+  function homeworkPage(b, h) {
+    const c = classOf(h.class_id), who = forWho(h); head("", h.title, [NAME[wayOf(h)], (h.options || {}).n ? plural(h.options.n, "word") : "", "Set " + mid(ms(h.created_at)), C.dueText(h)].filter(Boolean).join(" · ")); b.appendChild(back(c.name, "#c=" + c.id));
+    const s = section("How it's going", who.length ? "" : "Nobody to do it yet. Invite your students and it'll be waiting for them");
+    if (who.length) s.appendChild(table(["Student", "Status", "First go", "When"], who.map(x => { const o = howOf(h, x.student_id); return [link(x.name, "#s=" + c.id + "/" + x.student_id), el("span", "", o.s === "done" ? "✓ Done" : o.s === "doing" ? "Started" : "Not started"), o.best ? o.best.first_right + " of " + o.best.total : "–", o.at ? when(o.at) + " " + clock(o.at) : "–"]; }), ["", "", "", ""])); b.appendChild(s);
+    if (h.note) s.appendChild(el("p", "sub", "Your note: " + h.note));
+    const W = section("Missed most in this one"), slot = el("div"); slot.appendChild(el("p", "sub", "Looking…")); W.appendChild(slot); b.appendChild(W);
+    wrong("c:" + c.id, inClass(c.id).map(x => x.student_id), 30).then(rows => { const l = gather(rows.filter(r => r.homework_id === h.id)).slice(0, 15); slot.textContent = ""; if (!l.length) slot.appendChild(el("p", "sub", "Nothing yet")); else slot.appendChild(table(["Word", "Pinyin", "English", "They put", "Who"], l.map(o => [wordCell(o.w), el("span", "py", o.w[1]), o.w[2], el("span", "was", [...o.typed.keys()].slice(0, 3).join(", ") || "–"), who.filter(x => o.who.has(x.student_id)).map(x => x.name).join(", ")]), ["", "wide-only", "", "", ""])); }, () => { slot.textContent = ""; slot.appendChild(el("p", "sub", "Couldn't fetch these just now")); });
+    const E = section("Change it"), m = status(), d = el("input", "in"), r = el("div", "btns"); d.type = "date"; d.value = h.due_on || ""; d.addEventListener("change", async () => { try { await api.change("homework", h.id, { due_on: d.value || null }); h.due_on = d.value || null; say(m, "Saved", "ok"); } catch (x) { say(m, C.describe(x), "bad"); } });
+    r.append(btn("Copy the link", "ghost small", () => D.copy(site + "drill/#hw-" + h.id, m, "Link copied. It opens for students in this class")), btn("Delete this homework", "danger small", () => { if (r.nextSibling && r.nextSibling.className === "ask") return; r.after(D.confirmBox("Delete " + h.title + "? It disappears from your students' lists. Results they've already sent you stay", "Delete it", "Keep it", async () => { await api.drop("homework", h.id); await load(true); location.hash = "c=" + c.id; route(); })); }));
+    E.append(field("Due date", d), m, r); b.appendChild(E);
+  }
+
+  /* ---------- set homework ---------- */
+  function setPage(b, h) {
+    const to = /^new=([^/]+)\/(.+)$/.exec(h), dr = get("bj-hw-draft", null), draft = dr && Date.now() - dr.at < 3600e3 && !/^set\//.test(h) && Array.isArray(dr.words) && dr.words.length ? dr : null; del("bj-hw-draft");
+    let c = (to && classOf(to[1])) || classOf(last) || DATA.classes[0];
+    const kids = () => DATA.tutor.kind === "school" || inClass(c.id).some(s => s.under18);
+    head("", "Set homework", "Pick the words, pick how, and it appears on your students' dashboards"); b.appendChild(back(c.name, "#c=" + c.id));
+    const f = el("form", "stack"), m = status(); let picked = new Map(), src = null, own = !!draft, titled = false;
+
+    /* 1. the words */
+    const A = section("1. The words"), sel = el("select", "in"), chunkRow = el("div", "stack"), list = el("div"), count = el("p", "sub"); chunkRow.style.gap = "10px"; sel.setAttribute("aria-label", "Word list");
+    function options() {
+      sel.textContent = ""; const add = (label, mods) => { if (!mods.length) return; const g = el("optgroup"); g.label = label; mods.forEach(x => { const o = el("option", "", (x.mine ? x.title : title(x)) + " · " + plural(x.words.length, "word")); o.value = x.id; g.appendChild(o); }); sel.appendChild(g); };
+      if (draft) { const o = el("option", "", draft.title + " · " + plural(draft.words.length, "word")); o.value = "*draft"; sel.appendChild(o); }
+      const o0 = el("option", "", "Choose a list…"); o0.value = ""; if (!draft) sel.appendChild(o0);
+      add("Your own lists", MINE); const safe = BUILTIN.filter(x => !(kids() && x.adult === true));
+      [["everyday", "Everyday Chinese"], ["chengyu", "Chengyu from videos"], ["holy-night", "O Holy Night"], ["hsk", "HSK"], ["gcse/aqa", "GCSE AQA"], ["community", "Community lists"]].forEach(([g, t]) => add(t, safe.filter(x => x.group === g || String(x.group).startsWith(g + "/"))));
+    }
+    const wordsOf = (x) => inOrder(x).filter(w => !(kids() && Array.isArray(x.adult) && x.adult.includes(w[0])));
+    function choose(words) { picked = new Map(words.map(w => [w[0], w])); }
+    function drawList() {
+      list.textContent = ""; const full = own ? draft.words : src ? src.shown : []; if (!full.length) { count.textContent = ""; return; }
+      const d = el("details", "nums"), box = el("div", "scroll"); d.append(el("summary", "", "See the words and leave some out"), box); d.open = d0; d.addEventListener("toggle", () => { d0 = d.open; });
+      full.forEach(w => { const t = el("label", "tick"), i = el("input"), x = el("span"); t.style.padding = "5px 0"; i.type = "checkbox"; i.checked = picked.has(w[0]); x.append(zh(w[0]), " ", el("span", "py", w[1]), " " + w[2]); x.firstChild.style.cssText = "font-family:var(--font-zh);font-size:19px"; x.children[1].style.color = "var(--jade)"; i.addEventListener("change", () => { if (i.checked) picked.set(w[0], w); else picked.delete(w[0]); tell(); }); t.append(i, x); box.appendChild(t); });
+      list.appendChild(d); tell();
+    }
+    let d0 = false;
+    const tell = () => { count.textContent = plural(picked.size, "word") + " chosen"; count.hidden = !picked.size && !src && !own; };
+    function pickList() {
+      chunkRow.textContent = ""; own = sel.value === "*draft"; const x = own ? null : modOf(sel.value); src = null;
+      if (own) { choose(draft.words); name(draft.title); drawList(); return; } if (!x) { picked = new Map(); drawList(); return; }
+      const all = wordsOf(x).map(w => snap(x, w)); src = { m: x, all, shown: all };
+      const use = (from, size) => { src.shown = size ? all.slice(from, from + size) : all; choose(src.shown); name((x.mine ? x.title : title(x)) + (size && all.length > size ? " · words " + (from + 1) + "–" + (from + src.shown.length) : "")); drawList(); };
+      if (all.length > 25) {
+        const seg = el("div", "seg"), part = el("select", "in"); part.style.maxWidth = "420px"; part.setAttribute("aria-label", "Which words"); let size = 10;
+        const fill = () => { part.textContent = ""; part.hidden = !size; if (!size) return use(0, 0); for (let i = 0; i < all.length; i += size) { const p = all.slice(i, i + size), o = el("option", "", "Words " + (i + 1) + "–" + (i + p.length) + " · " + p[0][1] + " → " + p[p.length - 1][1]); o.value = i; part.appendChild(o); } use(0, size); };
+        [10, 25, 50, 0].filter(n => !n || n < all.length).forEach(n => { const i = el("input"), l = el("label", "", n ? n + " words" : "All " + all.length); i.type = "radio"; i.name = "size"; i.id = "size-" + n; i.checked = n === size; l.htmlFor = i.id; i.addEventListener("change", () => { size = n; fill(); }); if (n || all.length <= 500) seg.append(i, l); });
+        part.addEventListener("change", () => use(+part.value, size)); chunkRow.append(seg, part); fill();
+      } else use(0, 0);
+    }
+    sel.addEventListener("change", pickList); const up = el("p", "sub"); up.append("Your own words? ", link("Upload a list", "drill/#lists"), ". Paste it, type it, or bring in a PDF or a spreadsheet. Then it's here under Your own lists"); A.append(sel, up, chunkRow, count, list);
+
+    /* 2. how */
+    const B = section("2. How"), w5 = el("div", "ways5"), per = el("p", "sub"); let way = draft && draft.kind === "sheet" ? "sheet" : "practise";
+    WAYS.forEach(([id, what]) => { const o = el("div"), i = el("input"), l = el("label"); i.type = "radio"; i.name = "way"; i.id = "way-" + id; i.checked = id === way; l.htmlFor = i.id; l.append(el("b", "", NAME[id]), el("small", "", what)); i.addEventListener("change", () => { way = id; hint(); }); o.append(i, l); w5.appendChild(o); });
+    const hint = () => { per.textContent = way === "sheet" ? "Up to 50 words. Every word is typed eight times: the English, the pinyin and the characters" : "They keep going until every word is right. You see how many they got first time"; }; hint(); B.append(w5, per);
+
+    /* 3. who and when */
+    const G = section("3. Who and when"), cs = el("select", "in"), whoBox = el("div", "stack"), due = el("input", "in"); whoBox.style.gap = "8px"; due.type = "date"; { const d = new Date(); due.min = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+    DATA.classes.forEach(k => { const o = el("option", "", k.name); o.value = k.id; cs.appendChild(o); }); cs.value = c.id; cs.style.maxWidth = "360px"; let only = new Set(to ? [to[2]] : draft && draft.for ? [draft.for] : []);
+    function drawWho() {
+      whoBox.textContent = ""; const st = inClass(c.id); only = new Set([...only].filter(x => st.some(s => s.student_id === x))); if (!st.length) { whoBox.appendChild(el("p", "sub", "Nobody has joined yet. It'll be waiting for them when they do")); return; } if (st.length === 1) { only.clear(); whoBox.appendChild(el("p", "sub", "For " + st[0].name + ", and anyone who joins later")); return; }
+      const seg = el("div", "seg"), names = el("div", "stack"); names.style.gap = "6px"; [["all", "Everyone"], ["some", "Choose students"]].forEach(([v, t]) => { const i = el("input"), l = el("label", "", t); i.type = "radio"; i.name = "who"; i.id = "who-" + v; i.checked = (v === "some") === only.size > 0; l.htmlFor = i.id; i.addEventListener("change", () => { if (v === "all") only.clear(); names.hidden = v === "all"; names.querySelectorAll("input").forEach(x => { x.checked = only.has(x.value); }); }); seg.append(i, l); });
+      st.forEach(s => { const t = el("label", "tick"), i = el("input"); i.type = "checkbox"; i.value = s.student_id; i.checked = only.has(s.student_id); i.addEventListener("change", () => { if (i.checked) only.add(i.value); else only.delete(i.value); }); t.append(i, el("span", "", s.name)); names.appendChild(t); }); names.hidden = !only.size; whoBox.append(seg, names);
+    }
+    cs.addEventListener("change", () => { c = classOf(cs.value); last = c.id; only = new Set(); drawWho(); const v = sel.value; options(); sel.value = v; if (sel.value !== v) { sel.value = draft ? "*draft" : ""; pickList(); } });
+    if (DATA.classes.length > 1) G.appendChild(field("Class", cs)); G.append(whoBox, field("Due date, if there is one", due)); drawWho();
+
+    /* 4. the title */
+    const N = section("4. What they'll see"), ti = input("", 90), no = el("textarea", "in"); no.maxLength = 400; no.rows = 2; ti.addEventListener("input", () => { titled = !!ti.value.trim(); }); const name = (t) => { if (!titled) ti.value = String(t).slice(0, 90); }; N.append(field("Title", ti), field("A note, if you like", no));
+    const go = btn("Set homework"), r = el("div", "btns"); go.type = "submit"; r.append(go, link("Cancel", "#c=" + c.id, "btn ghost")); N.append(m, r); f.append(A, B, G, N); b.appendChild(f);
+    options(); const want = /^set\/(.+)$/.exec(h); if (want && modOf(want[1])) sel.value = want[1]; pickList();
+
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault(); const words = [...(own ? draft.words : src ? src.shown : [])].filter(w => picked.has(w[0])), max = way === "sheet" ? 50 : 500, some = f.querySelector("#who-some");
+      if (!words.length) return say(m, "Pick some words first", "bad"); if (words.length > max) return say(m, "That's " + words.length + " words. " + (way === "sheet" ? "A Scribe sheet takes up to 50" : "Homework takes up to 500"), "bad"); if (!ti.value.trim()) return say(m, "Give it a title", "bad"); if (some && some.checked && !only.size) return say(m, "Choose at least one student", "bad");
+      const o = Object.assign({ n: words.length }, WAYS.find(x => x[0] === way)[2]); if (way === "sheet" && draft && draft.per) o.per = draft.per;
+      go.disabled = true; say(m, "Setting…");
+      try { const made = await api.set({ class_id: c.id, title: ti.value.trim(), note: no.value.trim(), kind: way === "sheet" ? "sheet" : "drill", module: own ? draft.module || "" : src.m.mine ? "" : src.m.id, words, options: o, due_on: due.value || null, for_students: only.size ? [...only] : null }); DATA.homework.unshift(made); done(b, c, made); }
+      catch (x) { go.disabled = false; say(m, /too_much_homework/.test(x && x.message) ? "This class has reached 500 pieces of homework. Delete some old ones first" : C.describe(x), "bad"); }
+    });
+  }
+  function done(b, c, h) {
+    b.textContent = ""; const who = forWho(h), s = section("Homework set ✓", who.length ? "It's on " + (who.length === 1 ? who[0].name + "'s" : "their") + " dashboard now. Send the link too if you like: it opens straight at the homework" : "It'll be waiting when your students join"), m = status(), url = site + "drill/#hw-" + h.id, r = el("div", "btns");
+    r.append(btn("Copy the link", "", () => D.copy(url, m, "Link copied"))); if (navigator.share) r.append(btn("Share", "ghost", () => navigator.share({ title: h.title, text: "Homework: " + h.title, url }).catch(() => {}))); r.append(link("Set another", "#new", "btn ghost"), link("Back to " + c.name, "#c=" + c.id, "btn ghost")); s.append(r, m); b.appendChild(s); window.scrollTo(0, 0);
+    r.querySelector('a[href="#new"]').addEventListener("click", (e) => { if (cur() === "new") { e.preventDefault(); route(); } });
+  }
+
+  /* ================= the example class ================= */
+  function demo() {
+    let a = 7; const rnd = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }, now = Date.now(), iso = (t) => new Date(t).toISOString(), day = (n) => { const d = new Date(now + n * DAY); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+    const SLIPS = [["买", "mǎi", "to buy", "to sell", "mài"], ["卖", "mài", "to sell", "to buy", "mǎi"], ["哪", "nǎ", "which", "that", "nà"], ["认识", "rènshi", "to know, to recognise", "to understand", "zhīdào"], ["便宜", "piányi", "cheap", "convenient", "fāngbiàn"], ["右边", "yòubian", "right side", "left side", "zuǒbian"], ["昨天", "zuótiān", "yesterday", "tomorrow", "míngtiān"], ["贵", "guì", "expensive", "cheap", "piányi"], ["睡觉", "shuìjiào", "to sleep", "dumplings", "shuǐjiǎo"], ["忙", "máng", "busy", "blind", "màn"], ["已经", "yǐjīng", "already", "often", "chángcháng"], ["慢", "màn", "slow", "full", "máng"]].filter(x => BUILTIN.some(m => m.words.some(w => w[0] === x[0])));
+    const NAMES = [["Amy", .9, 0], ["Ben", .62, 1], ["Chloe", .78, 0], ["Dev", .55, 9], ["Ella", .84, 3]], C1 = "demo-1", students = NAMES.map(([name], i) => ({ class_id: C1, student_id: "demo-s" + i, name, under18: false, joined_at: iso(now - 40 * DAY) }));
+    const HW = [["demo-h3", "HSK 1 · words 21–30", "sheet", { per: 5, n: 10 }, 3, 2], ["demo-h2", "Shopping words", "drill", { dir: "ec", answer: "type", n: 12 }, -1, 6], ["demo-h1", "HSK 1 · words 1–20", "drill", { dir: "ce", answer: "type", pinyin: "quiz", n: 20 }, -8, 13]];
+    const homework = HW.map(([id, t, kind, options, due, ago]) => ({ id, class_id: C1, title: t, note: id === "demo-h2" ? "We'll use these on Tuesday, so say them out loud too" : "", kind, module: "", options, due_on: day(due), for_students: null, created_at: iso(now - ago * DAY) }));
+    const results = []; students.forEach((s, i) => { const [, skill, quiet] = NAMES[i]; for (let d = 34; d >= quiet; d--) { if (rnd() > .5 && d !== quiet) continue; const total = [10, 12, 15, 20][Math.floor(rnd() * 4)], t = now - d * DAY - (d ? rnd() * 6 : 1 + rnd()) * 3600e3, mine = SLIPS.filter((_, k) => (k * 3 + i * 5) % 7 < 3), bad = mine.map(x => [rnd(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]).slice(0, Math.round((1 - skill) * total * (.2 + rnd() * .5))), dir = ["ce", "ce", "ec", "listen"][Math.floor(rnd() * 4)];
+      results.push({ user_id: s.student_id, ref: "r" + i + "-" + d, homework_id: null, kind: "drill", module: "", title: ["HSK 1 · Random set of " + total, "HSK 2 · Random set of " + total, "Everyday Chinese · The first eight"][Math.floor(rnd() * 3)], dir, total, first_right: Math.max(0, total - bad.length), rounds: bad.length ? 1 + Math.ceil(bad.length / 3) : 1, done: rnd() > .08, own_marked: 0, secs: Math.round(total * (9 + rnd() * 8)), started_at: iso(t - 3e5), finished_at: iso(t), wrong: bad.map(x => [x[0], x[1], x[2], dir === "ec" ? x[4] : x[3], 1 + Math.floor(rnd() * 2)]) }); } });
+    [["demo-h1", [0, 1, 2, 3, 4], 10], ["demo-h2", [0, 2, 4], 4], ["demo-h3", [0], 1]].forEach(([id, who, ago]) => who.forEach(i => { const h = homework.find(x => x.id === id), n = h.options.n * (h.kind === "sheet" ? 8 : 1), t = now - Math.max(ago - i * .4, .1) * DAY, bad = SLIPS.slice(i, i + Math.round((1 - NAMES[i][1]) * 10) + 1);
+      results.push({ user_id: "demo-s" + i, ref: id + i, homework_id: id, kind: h.kind, module: "", title: h.title, dir: h.kind === "sheet" ? "sheet" : h.options.dir, total: n, first_right: n - bad.length, rounds: h.kind === "sheet" ? 1 : 2, done: true, own_marked: i === 2 ? 1 : 0, secs: n * 11, started_at: iso(t - 6e5), finished_at: iso(t), wrong: bad.map(x => [x[0], x[1], x[2], h.options.dir === "ec" ? x[4] : x[3], 1]) }); }));
+    const db = { tutor: { name: "Jake", kind: "tutor", under18_ok: false, active: true, emails: "homework" }, classes: [{ id: C1, name: "Tuesday beginners", code: "EXAMPL", open: true, created_at: iso(now - 41 * DAY) }], students, homework, results }; let n = 1;
+    const find = (t, id) => (t === "tutors" ? db.tutor : db[t].find(x => x.id === id));
+    return { load: async () => ({ tutor: db.tutor, classes: db.classes.slice(), students: db.students.slice(), homework: db.homework.slice(), results: db.results.slice() }), wrong: async (ids, days) => db.results.filter(r => ids.includes(r.user_id) && ms(r.finished_at) > now - days * DAY), become: async () => {}, makeClass: async (name) => { const c = { id: "demo-" + (++n), name, code: "EXAMP" + n, open: true, created_at: iso(Date.now()) }; db.classes.push(c); return c; }, change: async (t, id, v) => { Object.assign(find(t, id), v); }, rename: async (c, s, name) => { db.students.find(x => x.student_id === s).name = name; }, remove: async (c, s) => { db.students = db.students.filter(x => x.student_id !== s); }, drop: async (t, id) => { db[t] = db[t].filter(x => x.id !== id); if (t === "classes") { db.homework = db.homework.filter(x => x.class_id !== id); db.students = db.students.filter(x => x.class_id !== id); } }, set: async (h) => { const x = Object.assign({ id: "demo-n" + (++n), created_at: iso(Date.now()) }, h); db.homework.unshift(x); return x; }, mailReady: async () => true };
+  }
+
+  /* ================= start ================= */
+  async function load(quiet) {
+    try { DATA = await api.load(); WRONG = new Map(); if (!quiet) route(); }
+    catch (e) { if (!inn()) return route();   /* the sign-in had ended: back to Log in */
+      const b = $("t-body"); b.textContent = ""; const s = section(C.gone(e) ? "Tutor accounts are nearly ready" : "Couldn't reach your account", C.gone(e) ? "They aren't switched on yet. Please come back soon" : C.describe(e)), r = el("div", "btns"); r.append(btn("Try again", "ghost", () => { b.textContent = ""; b.appendChild(el("p", "lede", "One moment…")); load(); }), link("See an example", "teach?demo", "btn quiet")); s.appendChild(r); b.appendChild(s); if (quiet) throw e; }
+  }
+  $("t-demo").hidden = !DEMO; if (DEMO) document.querySelector('nav [aria-current]').href = "teach?demo";
+  window.addEventListener("hashchange", () => route());
+  if (!inn()) route();
+  else { load(); if (!DEMO) { Promise.resolve(S.init()).then(() => S.pullLists ? S.pullLists() : null).then(r => { if (r && r.lists) setMine(r.lists); }, () => {}); document.addEventListener("visibilitychange", () => { if (!document.hidden && DATA && DATA.tutor && !/^(new|set)/.test(cur()) && !document.querySelector(".ask, details[open]") && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName)) load(true).then(() => route(false), () => {}); }); } }
+  window.BJTeach = { load, get data() { return DATA; }, route };
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
+</script>
+<!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
+<script>(function () {
+  var off = false, said = "";
+  try {
+    var q = location.search;
+    if (/[?&]notrack(=|&|$)/.test(q)) { localStorage.setItem("bj-notrack", "1"); said = "This device is no longer counted in the site's analytics"; }
+    else if (/[?&]track(=|&|$)/.test(q)) { localStorage.removeItem("bj-notrack"); said = "This device is counted in the site's analytics again"; }
+    if (said && history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+    off = !!localStorage.getItem("bj-notrack");
+  } catch (e) {}
+  if (said) window.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.textContent = said; n.setAttribute("role", "status");
+    n.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:12px;background:#1d2433;color:#e6e9f0;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center";
+    document.body.appendChild(n); setTimeout(function () { n.remove(); }, 5000);
+  });
+  if (off) return;
+  var s = document.createElement("script"); s.type = "module"; s.async = true; s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js?token=9b058014718340d2a3017944b8f4bf87";
+  s.setAttribute("data-cf-beacon", '{"token": "9b058014718340d2a3017944b8f4bf87"}');
+  document.head.appendChild(s);
+  window.addEventListener("load", function () {
+    var m = document.createElement("script"); m.src = "https://tracker.metricool.com/resources/be.js";
+    m.onload = function () { try { beTracker.t({ hash: "351eac14c35fe4a33e57230a7bf54a19" }); } catch (e) {} };
+    document.head.appendChild(m);
+  });
+})();</script>
+<!-- End analytics -->
+</body>
+</html>

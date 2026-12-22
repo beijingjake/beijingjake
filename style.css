@@ -245,3 +245,9 @@ nav.zone-nav a.home { background: var(--brand); color: var(--on-brand); }
   .home-head .home-dragon { --bjd-size: 104px; flex-direction: row; gap: 12px; justify-self: start; text-align: left; }
   .home-head .home-dragon .bjd-ask-t::before { left: -8px; top: 50%; margin: -6px 0 0; transform: rotate(-45deg); }
 }
+
+/* Home, signed in: the way to your dashboard. Not one of the six tiles, because the six strokes of 成 chéng land on those */
+.home-dash { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 18px; padding: 16px 22px; border: 2px solid var(--jade); border-radius: 12px; background: var(--jade-soft); color: var(--ink); text-decoration: none; }
+.home-dash b { display: block; font-size: 20px; line-height: 1.2; } .home-dash small { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; } .home-dash .arrow { font-size: 24px; color: var(--jade); transition: transform .2s; }
+.home-dash:hover .arrow { transform: translateX(5px); } .home-dash:focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; }
+.teach-line { margin: -8px 0 0; text-align: center; color: var(--muted); } .teach-line a { color: var(--jade); font-weight: 700; }

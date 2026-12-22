@@ -13,6 +13,7 @@
    cite:  dictionary tones for 一 and 不 words, accepted when typing and used in Pleco files
    extra: more English answers to accept when typing
    lit:   literal translations, shown with the answer and as the hint (used for chengyu)
+   adult: true leaves the module out in child-friendly mode, or a list of words leaves just those out: ["我去"]
 
    direct: true on a group means it holds one module, so its button opens that module straight away.
 */
@@ -6412,6 +6413,7 @@ window.BJ_MODULES = [
   },
   {
     id: "everyday-reactions-and-exclamations",
+    adult: ["我去"],   // left out in child-friendly mode
     group: "everyday",
     title: "Reactions and exclamations",
     prefix: "Everyday Chinese",
@@ -6433,6 +6435,7 @@ window.BJ_MODULES = [
   },
   {
     id: "everyday-slang-with-care",
+    adult: true,   // left out in child-friendly mode
     group: "everyday",
     title: "Slang, with care",
     prefix: "Everyday Chinese",
@@ -6538,6 +6541,7 @@ window.BJ_MODULES = [
   },
   {
     id: "everyday-body-and-bathroom",
+    adult: ["拉屎"],   // left out in child-friendly mode
     group: "everyday",
     title: "Body and bathroom",
     prefix: "Everyday Chinese",
@@ -6584,6 +6588,7 @@ window.BJ_MODULES = [
   },
   {
     id: "everyday-drinking",
+    adult: true,   // left out in child-friendly mode
     group: "everyday",
     title: "Drinking",
     prefix: "Everyday Chinese",

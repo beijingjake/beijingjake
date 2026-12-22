@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your dashboard · Beijing Jake</title>
+<link rel="canonical" href="https://beijingjake.co.uk/dashboard">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#1B3A5C">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dash.css">
+<style id="framed">body { display: none !important; }</style>
+<script>
+/* Only show this page in its own window, so no other site can trick you into pressing its buttons */
+if (window.top === window.self) document.getElementById("framed").remove(); else window.top.location = window.self.location.href;
+</script>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="fret" aria-hidden="true"></div>
+
+  <a class="bj-badge" href="./" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
+  <nav class="zone-nav" aria-label="Site">
+    <a class="home" href="./">Home</a>
+    <a href="dashboard" aria-current="page">Dashboard</a>
+    <a href="drill/">Word Driller</a>
+    <a href="drill/#scribe">Scribe</a>
+    <a href="teach" id="nav-teach" hidden>Teaching</a>
+    <a href="account">My account</a>
+  </nav>
+
+  <header class="dash-head">
+    <div><h1 id="d-hello">Your dashboard</h1><p class="lede" id="d-lede"></p></div>
+    <span class="dash-dragon" data-bj-dragon="point" data-bj-idle aria-hidden="true"></span>
+  </header>
+
+  <div id="d-body" class="stack"></div>
+  <p class="fine" id="d-sync" role="status" aria-live="polite"></p>
+
+  <footer><a href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" class="foot-support">♥ Support Beijing Jake</a><br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="privacy">Privacy</a></footer>
+</main>
+
+<script src="drill/modules.js"></script>
+<script src="dragon.js"></script>
+<script src="account.js"></script>
+<script src="class.js"></script>
+<script src="stats.js"></script>
+<script src="dash.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id), D = window.BJDash, St = window.BJStats, C = window.BJClass, S = window.BJSync;
+  const { el, plural, when, link, btn, zh, tile, section } = D;
+  const inn = () => !!(S && S.hasSession && S.hasSession());
+  const clean = () => C.clean();
+  const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+  /* ---------- the word lists: ours, plus your own ---------- */
+  const kid = clean();
+  document.documentElement.classList.toggle("clean", kid);
+  const GROUPS = window.BJ_GROUPS || [], groupOf = (id) => GROUPS.find(g => g.id === id);
+  const BUILTIN = (window.BJ_MODULES || []).filter(m => m && m.id && !(kid && m.adult === true));
+  BUILTIN.filter(m => m.all).forEach(m => { const seen = new Map(); BUILTIN.filter(x => x !== m && !x.all && x.group === m.group && Array.isArray(x.words)).forEach(x => x.words.forEach(w => { if (!seen.has(w[0])) seen.set(w[0], w); })); m.words = [...seen.values()]; });
+  let MODS = BUILTIN, byId = new Map(), WORDS = new Map();
+  function setLists(remote) {
+    const local = (get("bj-my-lists", {}) || {}).lists || [], lists = new Map();
+    [remote || [], local].forEach(set => set.forEach(l => { if (l && !l.deleted && l.id && Array.isArray(l.words)) lists.set(l.id, { id: l.id, group: "lists", title: l.title || "My words", mine: true, words: l.words.filter(w => Array.isArray(w) && w[0] && w[1] && w[2]) }); }));
+    MODS = BUILTIN.concat([...lists.values()]); byId = new Map(MODS.map(m => [m.id, m])); WORDS = new Map();
+    MODS.forEach(m => (m.words || []).forEach(w => { if (!WORDS.has(w[0])) WORDS.set(w[0], w); }));
+  }
+  setLists(null);
+  const title = (m) => (m.prefix && !m.title.startsWith(m.prefix) ? m.prefix + " · " : "") + m.title;
+  const drill = (id) => "drill/#" + id.split("/").map(encodeURIComponent).join("/");
+  function nameOf(id, a) {
+    if (a && a.title) return a.title;
+    if (/^hw-/.test(id)) { const h = C.state().homework.find(x => "hw-" + x.id === id); return h ? h.title : "Homework"; }
+    if (id === "tricky") return "Words that trip you up";
+    const m = byId.get(id); return m ? title(m) : "";
+  }
+
+  /* ================= the page ================= */
+  function render() {
+    const progress = St.read("bj-tester-progress"), cleared = St.read("bj-tester-cleared"), days = St.days(progress), body = $("d-body"), now = Date.now();
+    const c = C.state(), todo = c.homework.filter(h => C.progressOf(h, progress).s !== "done"), any = days.size > 0 || St.known(cleared).size > 0;
+    const keep = body.querySelector("#join") ? { code: (body.querySelector("#join-code") || {}).value } : null;
+    $("nav-teach").hidden = !c.tutor;
+    hello(days, todo, any);
+    body.textContent = "";
+    const live = carryOn(progress); if (live) body.appendChild(live);
+    if (c.homework.length) body.appendChild(homeworkCard(c.homework, progress));
+    if (C.pending()) body.appendChild(tutorCard(c, keep));
+    if (!any) { body.appendChild(firstSteps()); if (!C.pending()) body.appendChild(tutorCard(c, keep)); if (!inn()) body.appendChild(saveIt()); return; }
+    body.appendChild(numbers(days, progress, cleared));
+    if (!inn()) body.appendChild(saveIt());
+    const pair = el("div", "pair"); pair.append(answersCard(days), waysCard(progress)); body.appendChild(pair);
+    const tr = trickyCard(progress); if (tr) body.appendChild(tr);
+    const p2 = el("div", "pair even"); p2.append(coverCard(cleared), recentCard(progress)); body.appendChild(p2);
+    if (!C.pending()) body.appendChild(tutorCard(c, keep));
+  }
+
+  function hello(days, todo, any) {
+    const h = new Date().getHours(), g = h >= 5 && h < 12 ? ["早上好", "zǎoshang hǎo", "Good morning"] : h >= 12 && h < 18 ? ["下午好", "xiàwǔ hǎo", "Good afternoon"] : ["晚上好", "wǎnshang hǎo", "Good evening"];
+    const t = $("d-hello"); t.textContent = ""; t.append(zh(g[0]), el("small", "", g[1] + " · " + g[2]));
+    const week = St.week(days), n = week.filter(d => d.on).length, today = week.find(d => d.today);
+    const next = todo.slice().sort((a, b) => (C.dueTime(a) || 9e15) - (C.dueTime(b) || 9e15))[0];
+    $("d-lede").textContent = next ? (todo.length === 1 ? "You have one piece of homework to do. " : "You have " + todo.length + " pieces of homework to do. ") + (C.dueText(next) || "No rush: there's no date on it")
+      : !any ? "Your scores, your words and your homework will live here" : today.n ? plural(today.n, "answer") + " so far today. Good work" : n ? "You've practised on " + plural(n, "day") + " this week" : "A new week. Ten words is a good place to start";
+  }
+
+  /* ---------- carry on where you left off ---------- */
+  function carryOn(progress) {
+    let best = null;
+    Object.keys(progress).forEach(id => { const s = progress[id]; if (s && (s.stage === "round" || s.stage === "summary") && (byId.has(id) || /^hw-/.test(id) && C.state().homework.some(h => "hw-" + h.id === id)) && (!best || (s.at || 0) > best.t)) best = { id, s, t: s.at || 0 }; });
+    if (!best) return null;
+    const s = best.s, a = el("a", "carry"), l = el("span"); a.href = drill(best.id);
+    l.append(el("b", "", "Carry on: " + nameOf(best.id)), el("small", "", s.stage === "round" ? "Word " + ((s.pos || 0) + 1) + " of " + (s.pool || []).length : plural(((s.last || {}).missed || []).length, "word") + " to retry"));
+    const arrow = el("span", "", "→"); arrow.setAttribute("aria-hidden", "true"); a.append(l, arrow); return a;
+  }
+  function firstSteps() {
+    const s = section("Start with ten words", "Pick a list, see the Chinese with its pinyin and choose the meaning. Every answer counts towards your stats"), r = el("div", "btns");
+    r.append(link("Start HSK 1", "drill/#hsk-1", "btn"), link("Choose a list", "drill/#modules", "btn ghost")); s.appendChild(r); return s;
+  }
+  function saveIt() {
+    const s = section("Keep it on all your devices", "Your progress is on this device only. A free account keeps it safe and unlocks every list"), r = el("div", "btns");
+    r.append(link("Sign up free", "account?new=1", "btn"), link("Log in", "account", "btn ghost")); s.appendChild(r); return s;
+  }
+
+  /* ---------- homework ---------- */
+  function homeworkCard(list, progress) {
+    const s = section("Homework"), ul = el("ul", "rows"), rows = list.map(h => ({ h, p: C.progressOf(h, progress) })), todo = rows.filter(r => r.p.s !== "done").sort((a, b) => (C.dueTime(a.h) || 9e15) - (C.dueTime(b.h) || 9e15)), done = rows.filter(r => r.p.s === "done");
+    const row = ({ h, p }) => {
+      const li = el("li"), a = el("a", "go-row"), l = el("span"), due = C.dueText(h), side = el("span", "side"); a.href = drill("hw-" + h.id);
+      l.append(el("b", "", h.title), el("small", "", [h.tutor ? "From " + h.tutor : "", plural((h.words || []).length, "word"), h.kind === "sheet" ? "Scribe sheet" : "", p.s === "doing" ? "In progress" : ""].filter(Boolean).join(" · ")));
+      if (p.s === "done") { side.className = "side good"; side.textContent = "✓ " + (p.best ? p.best.right + " of " + p.best.total : "Done"); } else { side.textContent = due || "No date"; if (C.late(h)) side.className = "side bad"; }
+      a.append(l, side); li.appendChild(a); return li;
+    };
+    if (!todo.length) s.appendChild(el("p", "sub", "All done ✓"));
+    todo.forEach(r => ul.appendChild(row(r))); if (todo.length) s.appendChild(ul);
+    if (done.length) { const d = el("details", "nums"), u = el("ul", "rows"); d.append(el("summary", "", "Done (" + done.length + ")"), u); done.slice(0, 20).forEach(r => u.appendChild(row(r))); s.appendChild(d); }
+    return s;
+  }
+
+  /* ---------- the headline numbers ---------- */
+  function numbers(days, progress, cleared) {
+    const box = el("div", "stack"), wk = St.week(days), on = wk.filter(d => d.on).length, s = el("section", "sec across"), words = el("div"), ul = el("ul", "week"), NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    wk.forEach((d, i) => { const li = el("li", (d.on ? "on " : "") + (d.today ? "today " : "") + (d.future ? "future" : "")), dot = el("i", "", d.on ? "✓" : ""); dot.setAttribute("aria-hidden", "true"); li.setAttribute("aria-label", NAMES[i] + ": " + (d.on ? plural(d.n, "answer") : d.future ? "still to come" : "no practice")); const t = el("span", "", d.label); t.setAttribute("aria-hidden", "true"); li.append(dot, t); ul.appendChild(li); });
+    words.append(el("h2", "", "This week"), el("p", "sub", on ? plural(on, "day") + " practised so far" : "Nothing yet. Ten words is enough to fill in today")); words.firstChild.style.cssText = "margin:0;font-size:21px"; s.append(words, ul);
+    let answers = 0, secs = 0; wk.forEach(d => { const o = days.get(d.key); if (o) { answers += o.n; secs += o.secs; } });
+    const recent = sum(St.ways(progress, Date.now() - 30 * 864e5)), all = recent[1] ? recent : sum(St.ways(progress)), run = St.runs(days), last30 = St.lastDays(days, 30).filter(d => d.n).length;
+    const t = el("div", "tiles4");
+    t.append(tile("Words you know", St.known(cleared).size.toLocaleString("en-GB"), "Got right in a test"),
+      tile("Right first time", all[1] ? St.pct(all) + "%" : "–", recent[1] ? "Last 30 days" : all[1] ? "All time" : "Finish a round to see this"),
+      kid ? tile("Days practised", String(last30), "Last 30 days") : tile("Days in a row", String(run.now), run.now >= run.best && run.now > 1 ? "Your best yet" : run.best > 1 ? "Your best is " + run.best : "Come back tomorrow"),
+      secs ? tile("Time this week", St.minutes(secs), plural(answers, "answer")) : tile("Answers this week", answers.toLocaleString("en-GB"), on ? "On " + plural(on, "day") : "None yet"));
+    box.append(t, s); return box;
+  }
+  const sum = (w) => Object.values(w).reduce((a, x) => [a[0] + x[0], a[1] + x[1]], [0, 0]);
+
+  function answersCard(days) {
+    const small = matchMedia("(max-width: 640px)").matches, n = small ? 14 : 30, rows = St.lastDays(days, n), fmt = (t, o) => new Date(t).toLocaleDateString("en-GB", o), total = rows.reduce((a, r) => a + r.n, 0);
+    const s = section("Answers a day", total ? plural(total, "answer") + " in the last " + n + " days" : "Nothing in the last " + n + " days");
+    const x = []; for (let i = 0; i < n - 3; i += small ? 5 : 7) x.push([i, fmt(rows[i].t, { day: "numeric", month: "short" })]); x.push([n - 1, "Today"]);
+    s.appendChild(D.bars(rows.map(r => ({ value: r.n, tip: [fmt(r.t, { weekday: "short", day: "numeric", month: "short" }), r.n ? plural(r.n, "answer") + ", " + r.right + " right" : "No practice"].concat(r.secs ? [St.minutes(r.secs)] : []), row: [fmt(r.t, { weekday: "short", day: "numeric", month: "short" }), r.n, r.right, r.secs ? St.minutes(r.secs) : ""] })), { label: "Answers a day, last " + n + " days", x, head: ["Day", "Answers", "Right", "Time"] }));
+    return s;
+  }
+  const WAY = { ce: ["Chinese to English", "Choose Practise"], ec: ["English to Chinese", "Choose Test"], listen: ["Listening", "Choose Listen"], py: ["Pinyin", "Choose Practise"], zh: ["Writing characters", "Type a Scribe sheet"] };
+  function waysCard(progress) {
+    const w = St.ways(progress), keys = Object.keys(WAY).filter(k => w[k][1]), s = section("Right first time, each way", keys.length ? "" : "Finish a round and this fills in");
+    if (!keys.length) return s;
+    s.appendChild(D.meters(keys.map(k => ({ name: WAY[k][0], part: w[k][0], of: w[k][1], big: St.pct(w[k]) + "%", text: "of " + w[k][1].toLocaleString("en-GB") }))));
+    const tested = keys.filter(k => w[k][1] >= 10).sort((a, b) => St.pct(w[a]) - St.pct(w[b])), miss = Object.keys(WAY).find(k => !w[k][1] && k !== "zh");
+    const low = tested.length > 1 && St.pct(w[tested[0]]) < Math.min(85, St.pct(w[tested[1]])) ? tested[0] : null;
+    if (low) s.appendChild(el("p", "sub", WAY[low][0] + " is where you miss the most. " + WAY[low][1] + " next time"));
+    else if (miss) s.appendChild(el("p", "sub", "You haven't tried " + WAY[miss][0].replace(/^[LP]/, c => c.toLowerCase()) + " yet. " + WAY[miss][1] + " when you start a list"));
+    return s;
+  }
+
+  /* ---------- the words that trip you up ---------- */
+  function trickyCard(progress) {
+    const list = St.tricky(progress, 40).filter(o => WORDS.has(o.zh)).slice(0, 10); if (!list.length) return null;
+    const s = section("Words that trip you up", "The ones you've missed most, and most lately");
+    s.appendChild(D.table(["Word", "Pinyin", "English", "Missed"], list.map(o => { const w = WORDS.get(o.zh); const z = el("span"); z.append(zh(w[0], "zh" + ([...w[0]].length > 6 ? " long" : "")), el("span", "py narrow-only", w[1])); return [z, el("span", "py", w[1]), w[2], el("span", "", o.times + "×")]; }), ["", "wide-only", "", "num"]));
+    const r = el("div", "btns"); r.append(btn(list.length === 1 ? "Drill this one" : "Drill these " + list.length, "", () => { put("bj-tricky", { at: Date.now(), keys: list.map(o => o.zh) }); location.href = "drill/#tricky"; })); s.appendChild(r);
+    return s;
+  }
+
+  /* ---------- how far through each list ---------- */
+  function coverCard(cleared) {
+    const known = St.known(cleared), sets = new Map(), order = (id) => { const g = groupOf(id), p = g && g.parent ? groupOf(g.parent) : null; return p ? (p.order || 99) * 100 + (g.order || 0) : ((g && g.order) || 99) * 100; };
+    BUILTIN.forEach(m => { if (m.all || m.group === "hsk" || !m.words) return; if (!sets.has(m.group)) sets.set(m.group, new Set()); m.words.forEach(w => sets.get(m.group).add(w[0])); });
+    let rows = [...sets].map(([id, ws]) => ({ id, of: ws.size, part: [...ws].filter(k => known.has(k)).length })).filter(r => r.part).sort((a, b) => order(a.id) - order(b.id));
+    if (!rows.length) rows = [{ id: "hsk/1", of: sets.get("hsk/1").size, part: 0 }];
+    const s = section("How far through"), name = (id) => { const g = groupOf(id) || { title: id }, p = g.parent && !/^hsk/.test(id) ? groupOf(g.parent) : null; return link((p ? p.title + " " : "") + g.title, drill(id === "hsk/1" ? "hsk-1" : id)); };
+    s.appendChild(D.meters(rows.slice(0, 8).map(r => ({ name: name(r.id), part: r.part, of: r.of, big: r.part.toLocaleString("en-GB"), text: "of " + r.of.toLocaleString("en-GB") + " words" }))));
+    return s;
+  }
+
+  /* ---------- lately ---------- */
+  const DIR = { ce: "Chinese to English", ec: "English to Chinese", listen: "Listening", sheet: "Scribe sheet" };
+  function recentCard(progress) {
+    const s = section("Lately"), ul = el("ul", "rows"), rows = St.recent(progress, 40).map(r => ({ r, name: nameOf(r.id, r.a) })).filter(x => x.name).slice(0, 6);
+    if (!rows.length) { s.appendChild(el("p", "sub", "Your finished rounds show up here")); return s; }
+    rows.forEach(({ r, name }) => {
+      const li = el("li"), real = byId.has(r.id), a = el(real ? "a" : "div", "go-row"), l = el("span"), side = el("span", "side" + (r.first.right === r.first.total ? " good" : ""), r.first.right + " of " + r.first.total); if (real) a.href = "progress#m=" + encodeURIComponent(r.id); else a.style.cursor = "default";
+      l.append(el("b", "", name), el("small", "", [when(r.at), DIR[r.first.dir] || "", r.rounds > 1 ? plural(r.rounds, "round") : "", r.done ? "" : "not finished"].filter(Boolean).join(" · "))); a.append(l, side); li.appendChild(a); ul.appendChild(li);
+    });
+    s.append(ul, link("Every attempt, and your badges →", "progress")); return s;
+  }
+
+  /* ================= your tutor ================= */
+  const SEES = ["The tests you do from now on: what, when, how long and your score", "The words you get wrong and what you typed for them", "Not your own word lists. They only see that you practised one"];
+  function tutorCard(c, keep) {
+    const code = C.pending(), s = section("Your tutor"); s.id = "join";
+    if (c.missing && !code) { s.hidden = true; return s; }
+    if (!inn()) {
+      s.appendChild(el("p", "sub", code ? "Your tutor has invited you to their class. Log in or sign up first, and you'll come straight back here" : "Learning with a tutor? Log in to join their class. They can set you homework and see how you're doing"));
+      const r = el("div", "btns"); r.append(link(code ? "Sign up free" : "Log in or sign up", code ? "account?new=1" : "account", "btn" + (code ? "" : " ghost"))); if (code) r.append(link("Log in", "account", "btn ghost")); s.appendChild(r); return s;
+    }
+    c.classes.forEach(k => {
+      const row = el("div", "sec-head"), l = el("p"); l.append(el("b", "", k.tutor_name), " · " + k.class_name + " · since " + when(new Date(k.joined_at).getTime()).replace(/^(Today|Yesterday)$/, x => x.toLowerCase()));
+      const b = el("button", "linkish", "Leave"); b.type = "button"; b.setAttribute("aria-label", "Leave " + k.tutor_name + "'s class");
+      b.addEventListener("click", () => { if (row.nextSibling && row.nextSibling.className === "ask") return; row.after(D.confirmBox("Leave " + k.tutor_name + "'s class? They'll stop seeing how you're doing" + (c.classes.length === 1 ? ", and the results kept for them are deleted" : "") + ". Your own progress stays", "Leave the class", "Stay", async () => { await C.leave(k.class_id); render(); })); });
+      row.append(l, b); s.appendChild(row);
+    });
+    if (c.classes.length) { const d = el("details", "nums"), u = el("ul", "see"); u.style.marginTop = "8px"; SEES.forEach(x => u.appendChild(el("li", "", x))); d.append(el("summary", "", "What your tutor can see"), u); s.appendChild(d); }
+    else s.appendChild(el("p", "sub", "Learning with a tutor? Join their class with the code they gave you. They can set you homework and see how you're doing"));
+    const f = el("form", "stack"); f.style.gap = "12px"; const lab = el("label", "field"), i = el("input", "in code-in"), m = el("p", "msg"), more = el("div"); i.id = "join-code"; i.maxLength = 9; i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocapitalize", "characters"); i.value = code || (keep && keep.code) || ""; m.setAttribute("role", "status");
+    lab.append(el("span", "", c.classes.length ? "Join another class" : "Class code"), i); const go = btn("Find the class", "ghost"); go.type = "submit"; f.append(lab, go, m, more); s.appendChild(f);
+    const look = async () => {
+      more.textContent = ""; m.className = "msg"; m.textContent = "Looking…"; if (C.tidyCode(i.value).length !== 6) { m.className = "msg bad"; m.textContent = "Codes have 6 letters and numbers"; return; }
+      try { const k = await C.peek(i.value); m.textContent = ""; if (!k) throw { message: "no_such_class" }; if (k.mine) throw { message: "own_class" }; if (k.joined) { C.pending(""); m.className = "msg ok"; m.textContent = "You're already in this class"; return; } if (!k.open) throw { message: "class_closed" }; go.hidden = true; more.appendChild(joinForm(k, i.value, m)); }
+      catch (e) { m.className = "msg bad"; m.textContent = C.describe(e); }
+    };
+    f.addEventListener("submit", (e) => { e.preventDefault(); if (!more.firstChild) look(); }); i.addEventListener("input", () => { more.textContent = ""; m.textContent = ""; go.hidden = false; });
+    if (code) setTimeout(look, 0);
+    return s;
+  }
+  function joinForm(k, code, m) {
+    const b = el("div", "stack"); b.style.gap = "14px";
+    const h = el("p"); h.append("Join ", el("b", "", k.tutor_name + "'s"), " class, ", el("b", "", k.class_name), "?"); b.appendChild(h);
+    const n = el("label", "field"), i = el("input", "in"); i.maxLength = 60; i.autocomplete = "given-name"; i.style.maxWidth = "360px"; n.append(el("span", "", "Your name, as your tutor knows you"), i); b.appendChild(n);
+    const fs = el("fieldset"), seg = el("div", "seg"); fs.append(el("legend", "legend", "Your age"), seg); seg.style.marginTop = "6px";
+    [["over", "18 or over"], ["under", "Under 18"]].forEach(([v, t]) => { const r = el("input"), l = el("label", "", t); r.type = "radio"; r.name = "age"; r.id = "age-" + v; r.value = v; l.htmlFor = r.id; seg.append(r, l); }); b.appendChild(fs);
+    const ok = el("label", "tick"), t = el("input"); t.type = "checkbox"; ok.append(t, el("span", "", "My parent, guardian or school has said I can join")); ok.hidden = true; b.appendChild(ok);
+    fs.addEventListener("change", () => { const u = fs.querySelector("#age-under").checked; ok.hidden = !(u && k.under18_ok); m.className = "msg bad"; m.textContent = u && !k.under18_ok ? C.describe({ message: "under18_not_open" }) : ""; });
+    const w = el("div"), u = el("ul", "see"); w.append(el("p", "legend", k.tutor_name + " will see"), u); SEES.forEach(x => u.appendChild(el("li", "", x))); u.appendChild(el("li", "", "You can leave whenever you like, and what's kept for them is deleted")); b.appendChild(w);
+    const go = btn("Join the class", "", async () => {
+      const age = (fs.querySelector("input:checked") || {}).value, bad = (x) => { m.className = "msg bad"; m.textContent = x; };
+      if (!i.value.trim()) { bad("Type your name first"); i.focus(); return; } if (!age) return bad("Choose your age first"); if (age === "under" && !k.under18_ok) return bad(C.describe({ message: "under18_not_open" })); if (age === "under" && !t.checked) return bad("Ask your parent, guardian or school first, then tick the box");
+      go.disabled = true; m.className = "msg"; m.textContent = "Joining…";
+      try { await C.join(code, i.value, age === "under"); if (C.clean() !== kid) { location.reload(); return; } render(); const p = $("join").querySelector("p"); if (p) p.scrollIntoView({ block: "center" }); }
+      catch (e) { go.disabled = false; bad(C.describe(e)); }
+    });
+    const no = btn("Not now", "ghost", () => { C.pending(""); render(); }), r = el("div", "btns"); r.append(go, no); b.appendChild(r); return b;
+  }
+
+  /* ================= start ================= */
+  const arrive = () => { const j = /^#join=([0-9A-Za-z-]+)/.exec(location.hash); if (j) { C.pending(j[1]); history.replaceState(null, "", location.pathname + location.search); return true; } return false; };
+  arrive(); window.addEventListener("hashchange", () => { if (arrive()) render(); });
+  render();
+  const mq = matchMedia("(max-width: 640px)"); try { mq.addEventListener("change", render); } catch (e) {}
+  C.on(() => { if (C.clean() !== kid) location.reload(); else render(); });
+  if (inn()) {
+    $("d-sync").textContent = "Checking your account for the latest…";
+    Promise.resolve(S.init()).then(() => { $("d-sync").textContent = ""; setLists(null); render(); }, () => { $("d-sync").textContent = "Couldn't reach your account just now. This is what's on this device"; })
+      .then(() => C.refresh(true)).catch(() => {}).then(() => S.pullLists ? S.pullLists() : null).then((r) => { if (r && r.lists) { setLists(r.lists); render(); } }, () => {});
+  }
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
+</script>
+<!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
+<script>(function () {
+  var off = false, said = "";
+  try {
+    var q = location.search;
+    if (/[?&]notrack(=|&|$)/.test(q)) { localStorage.setItem("bj-notrack", "1"); said = "This device is no longer counted in the site's analytics"; }
+    else if (/[?&]track(=|&|$)/.test(q)) { localStorage.removeItem("bj-notrack"); said = "This device is counted in the site's analytics again"; }
+    if (said && history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+    off = !!localStorage.getItem("bj-notrack");
+  } catch (e) {}
+  if (said) window.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.textContent = said; n.setAttribute("role", "status");
+    n.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:12px;background:#1d2433;color:#e6e9f0;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center";
+    document.body.appendChild(n); setTimeout(function () { n.remove(); }, 5000);
+  });
+  if (off) return;
+  var s = document.createElement("script"); s.type = "module"; s.async = true; s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js?token=9b058014718340d2a3017944b8f4bf87";
+  s.setAttribute("data-cf-beacon", '{"token": "9b058014718340d2a3017944b8f4bf87"}');
+  document.head.appendChild(s);
+  window.addEventListener("load", function () {
+    var m = document.createElement("script"); m.src = "https://tracker.metricool.com/resources/be.js";
+    m.onload = function () { try { beTracker.t({ hash: "351eac14c35fe4a33e57230a7bf54a19" }); } catch (e) {} };
+    document.head.appendChild(m);
+  });
+})();</script>
+<!-- End analytics -->
+</body>
+</html>

@@ -41,7 +41,8 @@
      What you typed stays on this device, as with progress codes: right or wrong is enough to sync. */
   function session(p) {
     const saved = isObj(p) && Array.isArray(p.saves) && p.saves.length > 0;   /* Saves: takes kept to come back to (progress codes, so small) */
-    if (!isObj(p) || (p.stage === "fresh" && !p.best && !saved)) return null;
+    const logged = isObj(p) && Array.isArray(p.log) && p.log.some(a => a && Array.isArray(a.rounds) && a.rounds.length);   /* past attempts, a typed Scribe sheet included: history the dashboard needs on every device */
+    if (!isObj(p) || (p.stage === "fresh" && !p.best && !saved && !logged)) return null;
     if (!isObj(p.results)) return p;
     const results = {};
     Object.keys(p.results).forEach(k => {
@@ -51,12 +52,14 @@
     return Object.assign({}, p, { results });
   }
   const modHash = (p, c) => fnv(canon({ p: session(p), c: words(c) }));
+  /* how far the history has got: attempts, rounds in all, and when the newest one began */
+  const logMark = (log) => { let rounds = 0, newest = 0; if (!Array.isArray(log) || !log.length) return ""; log.forEach(a => { rounds += count(a && a.rounds); newest = Math.max(newest, (a && a.start) || 0); }); return log.length + "." + rounds + "." + newest; };
   /* a cheap sketch of a module, to skip the full check for modules that clearly haven't changed */
   function sketch(p, c) {
     const s = isObj(p) ? p : null;
     return (s ? [s.stage, s.kind, s.round, s.takes, s.pos, s.broken ? 1 : 0, count(s.results), count(s.pool), count(s.set),
       s.best && s.best.takes, s.best && s.best.date, s.last && s.last.date, s.first && s.first.date, count(s.rounds), s.scope,
-      count(s.saves), Array.isArray(s.saves) && s.saves[0] && s.saves[0].at].join("|") : "") + "#" + count(c);
+      count(s.saves), Array.isArray(s.saves) && s.saves[0] && s.saves[0].at, logMark(s.log)].join("|") : "") + "#" + count(c);
   }
 
   /* The synced entry for one module: { t, r, p, c }
@@ -88,14 +91,16 @@
   const saveMeta = () => store.set(META_KEY, JSON.stringify(meta));
   const anyDirty = () => Object.keys(meta.dirty).length > 0;
 
+  /* "tricky" is a set picked on this device from the words you've missed. It isn't a module, so it isn't synced */
+  const noTricky = (o) => { if (!("tricky" in o)) return o; const x = Object.assign({}, o); delete x.tricky; return x; };
   function readLocal() {
     const d = window.BJ_DRILL;
     if (d && typeof d.read === "function") {
       const x = d.read() || {};
-      return { progress: isObj(x.progress) ? x.progress : {}, cleared: isObj(x.cleared) ? x.cleared : {} };
+      return { progress: isObj(x.progress) ? noTricky(x.progress) : {}, cleared: isObj(x.cleared) ? noTricky(x.cleared) : {} };
     }
     const p = readJSON(PROG_KEY, {}), c = readJSON(CLEARED_KEY, {});
-    return { progress: isObj(p) ? p : {}, cleared: isObj(c) ? c : {} };
+    return { progress: isObj(p) ? noTricky(p) : {}, cleared: isObj(c) ? noTricky(c) : {} };
   }
   const localEntry = (L, id) => { const e = entry(meta.t[id], meta.r[id], session(L.progress[id]), words(L.cleared[id])); return hasData(e) ? e : null; };
   function localEntries(L) {
@@ -107,14 +112,40 @@
   /* Merge one module from the account (A) and this device (D).
      Words cleared on either side are kept. The test in progress comes from whichever side changed
      it last (opening a test without answering doesn't count as a change), the best result is the better of the two, and anything older than a reset is dropped. */
+  /* The practice log: answers, right answers and seconds for each day, kept separately for each device.
+     Merging keeps every device's count, so practising on a phone and a laptop on the same day adds up. */
+  const isDays = (x) => !!(x && x.p && x.p.stage === "days");
+  function mergeDays(A, D) {
+    const a = isDays(A) && isObj(A.p.d) ? A.p.d : {}, b = isDays(D) && isObj(D.p.d) ? D.p.d : {}, d = {};
+    let pos = 0;
+    ids(a, b).sort().slice(-800).forEach(day => {
+      const x = isObj(a[day]) ? a[day] : {}, y = isObj(b[day]) ? b[day] : {}, o = d[day] = {};
+      ids(x, y).forEach(k => { const p = x[k] || [], q = y[k] || []; o[k] = [0, 1, 2].map(i => Math.max(+p[i] || 0, +q[i] || 0)); pos += o[k][0]; });
+    });
+    return entry(Math.max((A && A.t) || 0, (D && D.t) || 0), 0, { v: 1, stage: "days", pos, d }, []);
+  }
+  /* The history of attempts: finished tests from the side that isn't kept are history too, so they're added in.
+     A test that's still open stays last, because the driller carries on from the last one. Same limit as the driller: 25 */
+  function mergeLogs(p, q) {
+    const a = isObj(p) && Array.isArray(p.log) ? p.log.slice() : [], b = isObj(q) && Array.isArray(q.log) ? q.log : [], have = new Set(a.map(x => x && x.start));
+    const add = b.filter(x => x && x.start && !have.has(x.start) && Array.isArray(x.rounds) && x.rounds.length)
+      .map(x => { const y = clone(x); if (!y.end) y.end = (y.rounds[y.rounds.length - 1] || {}).date || y.start; return y; });
+    if (!add.length) return;
+    const open = a.length && a[a.length - 1] && !a[a.length - 1].end ? a.pop() : null;
+    p.log = a.concat(add).sort((x, y) => (x.start || 0) - (y.start || 0)).slice(open ? -24 : -25);
+    if (open) p.log.push(open);
+  }
   function mergeModule(A, D, keepDevice) {
     if (!A && !D) return null;
+    if (isDays(A) || isDays(D)) return mergeDays(A, D);
     const reset = Math.max((A && A.r) || 0, (D && D.r) || 0);
     const live = (x) => (x && (x.t || 0) >= reset) ? x : null;
     const a = live(A), d = live(D);
     const newer = !a ? d : !d ? a : ((d.t || 0) > (a.t || 0) ? d : a);   // a tie goes to the account
     const from = newer;   // even mid-test: if another device got further more recently, this one catches up
     let p = from && from.p ? clone(from.p) : null;
+    const other = newer === a ? d : a;
+    if (p && other && other.p) mergeLogs(p, other.p);
     const bests = [a, d].map(x => x && x.p && x.p.best).filter(b => b && b.takes > 0);
     if (bests.length) {
       const best = bests.reduce((x, y) => (y.takes < x.takes ? y : x));
@@ -189,6 +220,7 @@
     writeLocal({}, {});
     meta = freshMeta();
     saveMeta();
+    ["bj-dev", "bj-tricky", "bj-class", "bj-results-q", "bj-typed", "bj-sheet"].forEach(store.del);   // the class, homework and results kept for a tutor belong to the account too
   }
 
   /* ---------- status, for the little notes in the driller and on the account page ---------- */
@@ -197,7 +229,7 @@
   function storedUser() {
     const s = readJSON(AUTH_KEY, null);
     const u = s && (s.user || (s.currentSession && s.currentSession.user));
-    return u && u.id ? { id: u.id, email: u.email || "" } : null;
+    return u && u.id ? { id: u.id, email: u.email || "", kind: (u.user_metadata && u.user_metadata.kind) || "", join: (u.user_metadata && u.user_metadata.join) || "" } : null;   /* kind: "tutor" if they signed up to teach */
   }
   const hasSession = () => !!store.get(AUTH_KEY);
   function setStatus(state) {
@@ -491,24 +523,26 @@
   /* Tell Jake about each new sign-up: one email to nihao@beijingjake.uk through Web3Forms, the contact form's service.
      Fire and forget: if it fails, the sign-up still works */
   const NOTIFY_KEY = "d6d3d8b0-dfff-477b-abdd-59b58eaf6c07";
-  function notifyNewSignup(email) {
+  function notifyNewSignup(email, kind) {
     try {
       const now = new Date();
       const london = now.toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "full", timeStyle: "short" });
       fetch("https://api.web3forms.com/submit", {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, keepalive: true,
         body: JSON.stringify({ access_key: NOTIFY_KEY, subject: "New Beijing Jake sign-up", from_name: "Beijing Jake website",
-          "New user": email, "Signed up": london + " (London)", "Page": location.pathname })
+          "New user": email, "Type": kind === "tutor" ? "Tutor" : "Learner", "Signed up": london + " (London)", "Page": location.pathname })
       }).catch(() => {});
     } catch (e) {}
   }
-  async function signUp(email, password) {
+  async function signUp(email, password, kind) {
     await loadClient();
-    const { data, error } = await client.auth.signUp({ email, password, options: await withHuman({}) });
+    /* came from a tutor's invitation? Keep the class code with the account: the email's button often opens in a different browser */
+    const join = String(readJSON("bj-join", "") || "").replace(/[^0-9A-Z]/g, "").slice(0, 6), about = Object.assign({}, kind === "tutor" ? { kind: "tutor" } : {}, join && kind !== "tutor" ? { join } : {});
+    const { data, error } = await client.auth.signUp({ email, password, options: await withHuman(Object.keys(about).length ? { data: about } : {}) });
     if (error) throw error;
     store.set(PENDING_KEY, JSON.stringify({ email, at: Date.now() }));
     const u = userOf(data);
-    if (u && !(Array.isArray(u.identities) && u.identities.length === 0)) notifyNewSignup(email);   // empty identities = the address already had an account
+    if (u && !(Array.isArray(u.identities) && u.identities.length === 0)) notifyNewSignup(email, kind);   // empty identities = the address already had an account
     // Supabase answers the same way when the address already has an account, so nobody can test which emails are signed up
     return { session: !!(data && data.session), user: userOf(data) };
   }
@@ -559,6 +593,7 @@
       const saved = await push();
       if (!saved) throw Object.assign(new Error("unsaved"), { unsaved: true });
     }
+    try { if (window.BJClass) await Promise.race([window.BJClass.flush(), new Promise(r => setTimeout(r, 4000))]); } catch (e) {}
     try { await loadClient(); await client.auth.signOut({ scope: "local" }); } catch (e) {}
     store.del(AUTH_KEY);
     user = null;
@@ -606,11 +641,21 @@
     (rows || []).forEach(r => { modules[r.module] = { saved: r.updated_at, progress: r.data }; });
     let lists = [];
     try { const r = await client.from("word_lists").select("lists, updated_at").eq("user_id", user.id).maybeSingle(); if (r.data && Array.isArray(r.data.lists)) lists = r.data.lists.filter(l => l && !l.deleted); } catch (e) {}
+    let classes = [], results = [], teaching = null;   /* empty if you've never joined a tutor or taught */
+    try { const r = await client.rpc("my_classes"); if (Array.isArray(r.data)) classes = r.data; } catch (e) {}
+    try { const r = await client.from("results").select("title, dir, total, first_right, rounds, done, own_marked, wrong, secs, started_at, finished_at").eq("user_id", user.id); if (Array.isArray(r.data)) results = r.data; } catch (e) {}
+    try {
+      const r = await client.from("tutors").select("name, kind, emails, created_at").eq("user_id", user.id).maybeSingle();
+      if (r.data) { const c = await client.from("classes").select("name, code, created_at"); teaching = Object.assign({}, r.data, { classes: c.data || [] }); }
+    } catch (e) {}
     return {
       exported: new Date().toISOString(),
       account: { email: data.user.email, created: data.user.created_at, last_sign_in: data.user.last_sign_in_at },
       word_driller_progress: modules,
-      your_word_lists: lists
+      your_word_lists: lists,
+      classes_you_joined: classes,
+      results_your_tutor_can_see: results,
+      your_tutor_account: teaching
     };
   }
 
@@ -668,8 +713,8 @@
   touch();   // learn what's already saved on this device before the driller starts
   window.BJSync = {
     touch, reset, start, on, init, sync, push,
-    status: () => status, hasSession, storedUser, pendingEmail, clearPending: () => store.del(PENDING_KEY),
+    status: () => status, hasSession, storedUser, db: loadClient, uid: uidNow, pendingEmail, clearPending: () => store.del(PENDING_KEY),
     pullLists, pushLists, signUp, signIn, resendWelcome, sendReset, verifyLink, setPassword, afterSignIn, signOut, deleteAccount, exportData, describeError,
-    _test: { mergeModule, localEntries, canon, meta: () => meta, readLocal }
+    _test: { mergeModule, mergeDays, localEntries, canon, meta: () => meta, readLocal }
   };
 })();

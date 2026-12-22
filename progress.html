@@ -168,6 +168,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
   <a class="bj-badge" href="./" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
   <nav class="zone-nav" aria-label="Site">
     <a class="home" href="./">Home</a>
+    <a href="dashboard">Dashboard</a>
     <a href="drill/">Word Driller</a>
     <a href="account">My account</a>
     <a href="contact">Contact</a>
@@ -540,6 +541,7 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
     const r = a.rounds || [];
     const where = live && live.stage === "round" && live.pool ? ", on word " + ((live.pos || 0) + 1) + " of " + live.pool.length : "";
     if (!r.length) return [a.end ? "Not finished" : "Still in progress" + where, ""];
+    if (a.kind === "scribe") return [r[0].right + " of " + r[0].total + " gaps right" + (r.length > 1 ? " first time, then " + r.slice(1).map(x => x.right + " of " + x.total).join(", ") : ""), r[0].right === r[0].total ? "great" : ""];   /* a Scribe sheet, typed */
     if (a.done && r.length === 1) return ["Every word right first time. Fantastic !", "great"];
     if (a.done) return ["Every word right after " + plural(r.length, "round"), "great"];
     if (!a.end) { const lastR = r[r.length - 1]; return ["Still in progress: " + plural(lastR.total - lastR.right, "word") + " left to get right" + where, ""]; }
@@ -597,13 +599,13 @@ details.attempt[open] > summary { border-bottom: 1px solid var(--line); }
       const sum = el("summary");
       const what = a.kind === "full" ? "Whole module" : (a.label || "Set of " + a.total);
       const [text, cls] = outcome(a, i === log.length - 1 ? s : null);
-      sum.append(el("b", "", "Attempt " + (i + 1) + " · " + what), el("span", "outcome " + cls, text), el("span", "", fmtDate(a.start) + " · " + plural(a.total, "word")));
+      sum.append(el("b", "", "Attempt " + (i + 1) + " · " + what), el("span", "outcome " + cls, text), el("span", "", fmtDate(a.start) + " · " + plural(a.total, a.kind === "scribe" ? "gap" : "word")));
       d.appendChild(sum);
       const rs = el("div", "rounds");
       (a.rounds || []).forEach((r, j) => {
         const box = el("div", "round");
         const wrong = r.total - r.right;
-        box.appendChild(el("h4", "", "Round " + (j + 1) + ": " + r.right + " of " + r.total + " right" + (wrong ? " · " + plural(wrong, "word") + " wrong" : " · all right") + (r.broken ? " · had a pause" : "")));
+        box.appendChild(el("h4", "", "Round " + (j + 1) + ": " + r.right + " of " + r.total + " right" + (wrong ? " · " + plural(wrong, a.kind === "scribe" ? "gap" : "word") + " wrong" : " · all right") + (r.broken ? " · had a pause" : "")));
         const bar = el("div", "bar"), fill = el("i"); fill.style.width = (r.total ? Math.round(100 * r.right / r.total) : 0) + "%"; bar.appendChild(fill); box.appendChild(bar);
         if ((r.missed || []).length) {
           const chips = el("div", "chips");

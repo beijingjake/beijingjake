@@ -74,7 +74,7 @@ h1 { margin: 0; font-size: clamp(28px, 6vw, 38px); line-height: 1.1; text-wrap: 
 .btn[disabled] { opacity: .5; cursor: default; }
 .btn:focus-visible, .opt:focus-visible, input:focus-visible, .icon-btn:focus-visible, .linkish:focus-visible, .module-card:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
 .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ink); cursor: pointer; }
-.toggle input { width: 18px; height: 18px; accent-color: var(--cobalt); }
+.toggle input { flex: none; width: 18px; height: 18px; accent-color: var(--cobalt); }
 .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--cobalt); cursor: pointer; display: grid; place-items: center; padding: 0; font: 800 19px/1 var(--font-ui); }
 .icon-btn svg { width: 20px; height: 20px; }
 .icon-btn.sm { width: 32px; height: 32px; flex: none; }
@@ -238,6 +238,50 @@ label.vol.off { opacity: .5; }
 .setup fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .setup legend { padding: 0; margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .custom-n { font: inherit; font-size: 17px; width: 110px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+
+/* four ways to practise */
+.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 760px) { .modes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.modes input { position: absolute; opacity: 0; pointer-events: none; }
+.modes label { display: flex; flex-direction: column; gap: 5px; padding: 14px 14px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; }
+.modes label:hover { border-color: var(--cobalt); }
+.modes label b { font-size: 20px; line-height: 1.1; }
+.modes label small { font-size: 14px; line-height: 1.35; color: var(--muted); }
+.modes input:checked + label { border-color: var(--cobalt); box-shadow: inset 0 0 0 2px var(--cobalt); background: var(--cobalt-soft); }
+.modes input:focus-visible + label { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.setup-start { display: flex; flex-direction: column; gap: 12px; }
+.setup-start #m-primary { padding: 13px 38px; font-size: 19px; }
+.more-opts { border-top: 1px solid var(--line); padding-top: 14px; }
+.more-opts > summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--cobalt); width: fit-content; }
+.more-opts > summary:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+.more-body { display: flex; flex-direction: column; gap: 18px; padding-top: 16px; }
+@media (max-width: 640px) { .setup-start .row, .setup-start #m-primary { width: 100%; } }
+
+/* Settings: a short list, each row opens */
+.set-rows { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.set-row + .set-row { border-top: 1px solid var(--line); }
+.set-row > summary { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 14px 16px; cursor: pointer; font-weight: 700; list-style: none; }
+.set-row > summary::-webkit-details-marker { display: none; }
+.set-row > summary:hover { background: var(--cobalt-soft); }
+.set-row > summary:focus-visible { outline: 3px solid var(--cobalt); outline-offset: -3px; }
+.set-now { font-weight: 500; font-size: 14px; color: var(--muted); text-align: right; }
+.set-now::after { content: "›"; display: inline-block; margin-left: 8px; font-size: 18px; line-height: 1; transform: rotate(90deg); }
+.set-row[open] .set-now::after { transform: rotate(-90deg); }
+.set-body { display: flex; flex-direction: column; gap: 18px; padding: 4px 16px 18px; }
+
+/* homework from a tutor */
+.hw-strip { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 16px; align-items: center; align-self: stretch; padding: 14px 20px 14px 14px; border-radius: 14px; background: var(--cobalt-soft); border: 1px solid var(--cobalt); color: var(--ink); text-decoration: none; }
+.hw-strip[hidden] { display: none; }
+.hw-strip:hover { filter: brightness(.98); }
+.hw-strip:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+.hw-strip b { display: block; font-size: 18px; line-height: 1.2; }
+.hw-strip small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.hw-seal { display: grid; justify-items: center; padding: 8px 9px 6px; border-radius: 8px; background: var(--cobalt); color: var(--on-cobalt); font-family: var(--font-zh); font-weight: 700; font-size: 20px; line-height: 1.1; }
+.hw-strip .hw-seal small { font: 600 10px/1.2 var(--font-ui); color: inherit; opacity: .85; margin-top: 2px; }
+.hw-state { font-size: 13px; font-weight: 700; color: var(--muted); }
+.hw-state.doing { color: var(--amber); } .hw-state.done { color: var(--good); }
+.hw-card .mc-count.late { color: var(--bad); }
+html.clean .foot-support, html.clean .foot-support + br, html.clean .support-nudge { display: none; }
 
 /* module screen */
 .big-line { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; }
@@ -491,7 +535,7 @@ body.scribing footer { color: #6d685f; }
 .sc-grid { display: grid; gap: clamp(30px, 4vw, 72px); }
 @media (min-width: 960px) {
   .sc-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: start; }
-  .sc-stage { position: sticky; top: 24px; }
+  .sc-stage { position: sticky; top: var(--sc-top, 24px); }
 }
 @media (max-width: 959px) { .sc-stage { order: -1; } }
 .sc-controls { display: flex; flex-direction: column; min-width: 0; }
@@ -583,6 +627,59 @@ body.scribing footer { color: #6d685f; }
 .sc-btn:hover { background: var(--sc-red); border-color: var(--sc-red); color: #fff; }
 .sc-btn:focus-visible { outline: 2px solid var(--sc-red); outline-offset: 3px; }
 .sc-btn[disabled] { opacity: .35; cursor: default; background: var(--sc-ink); border-color: var(--sc-ink); color: var(--sc-bg); }
+.sc-type { display: grid; gap: 12px; width: 100%; margin-top: 0; padding-top: 18px; border-top: 1px solid var(--sc-hair); }
+.sc-type-h { margin: 0; font: 400 27px/1.15 var(--sc-serif); }
+.sc-type .sc-small { margin: 0; }
+.sc-actions.two .sc-btn { flex: 1 1 200px; } .sc-actions.two { flex-wrap: wrap; } .sc-actions[hidden] { display: none; }
+.sc-actions .sc-btn[hidden] { display: none; }
+/* a sheet, typed */
+.sheet { gap: 22px; }
+.sheet .st-head { display: grid; gap: 6px; }
+.sheet h1 { font: 400 clamp(38px, 7vw, 60px)/1.02 var(--sc-serif); margin: 0; }
+.st-sub { margin: 0; color: var(--sc-soft); font-size: 16px; }
+.st-trail { list-style: none; display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; }
+.st-trail li { width: 34px; height: 34px; display: grid; place-items: center; font: 700 14px/1 var(--sc-mono); border: 1px solid var(--sc-hair); color: var(--sc-soft); }
+.st-trail li.done { background: var(--sc-hair); color: var(--sc-ink); }
+.st-trail li.now { background: var(--sc-ink); color: var(--sc-bg); border-color: var(--sc-ink); }
+.st-paper { background: #fff; color: #14120f; border: 1px solid var(--sc-hair); box-shadow: 0 24px 50px -34px rgba(0, 0, 0, .55); padding: clamp(16px, 4vw, 34px); display: grid; gap: 20px; --st-line: #d9d4c8; --st-soft: #6b665d; --st-good: #1d7548; --st-bad: #b2362e; }
+.st-box { display: flex; align-items: center; gap: 12px; }
+.st-letter { flex: none; width: 38px; height: 38px; display: grid; place-items: center; background: #14120f; color: #fff; font: 700 18px/1 var(--sc-mono); }
+.st-box b { display: block; font-size: 19px; line-height: 1.2; } .st-box small { color: var(--st-soft); font-size: 14px; }
+.st-rows { list-style: none; margin: 0; padding: 0; display: grid; }
+.st-row { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 4px 12px; padding: 16px 0; border-top: 1px solid var(--st-line); }
+.st-num { font: 600 13px/1.9 var(--sc-mono); color: var(--st-soft); }
+.st-shown { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; min-width: 0; }
+.st-zh { font-family: var(--font-zh); font-size: 34px; line-height: 1.2; font-weight: 500; }
+.st-zh.long { font-size: 24px; } .st-py { font-size: 18px; color: #1d4fa3; font-weight: 600; } .st-en { font-size: 17px; }
+.st-say { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--st-line); background: none; color: inherit; display: grid; place-items: center; padding: 0; cursor: pointer; } .st-say svg { width: 18px; height: 18px; }
+.st-gaps { grid-column: 2; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); margin-top: 6px; }
+.st-gaps.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.st-gap { display: grid; gap: 4px; align-content: start; }
+.st-gap label { font: 600 10.5px/1 var(--sc-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--st-soft); }
+.st-gap input, .st-gap input:hover { font: inherit; font-size: 18px; width: 100%; box-sizing: border-box; padding: 9px 2px 7px; border: 0; border-bottom: 2px solid #14120f; border-radius: 0; background: transparent; color: inherit; }
+.st-gap input { height: 46px; } .st-gap input[data-f="zh"], .st-gap input[data-f="zh"]:hover { font-family: var(--font-zh); font-size: 24px; padding-block: 4px 5px; }
+.st-gap input::placeholder { color: #a7a194; font-size: 15px; font-family: var(--font-ui); }
+.st-gap input:focus { outline: none; border-bottom-color: #1d4fa3; box-shadow: 0 2px 0 #1d4fa3; background: #eef3fb; }
+.st-gap.ok input { border-bottom-color: var(--st-good); } .st-gap.no input { border-bottom-color: var(--st-bad); }
+.st-mark { font-size: 15px; line-height: 1.4; min-width: 0; } .st-gap.ok .st-mark { color: var(--st-good); font-weight: 700; }
+.st-mark b { font-weight: 700; } .st-gap.no .st-mark { color: #14120f; } .st-gap.no .st-mark::before { content: "✗ "; color: var(--st-bad); font-weight: 700; }
+.st-mark button { font: inherit; font-size: 14px; display: block; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--st-soft); text-decoration: underline; cursor: pointer; }
+.st-tip { margin: 0; font-size: 14px; color: var(--st-soft); } .st-tip button { font: inherit; border: 0; padding: 0; background: none; color: #1d4fa3; text-decoration: underline; cursor: pointer; }
+.st-bank { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; margin-top: 8px; background: #f4f0e6; }
+.st-bank button { font: 500 24px/1 var(--font-zh); min-width: 44px; height: 44px; border: 1px solid var(--st-line); background: #fff; color: inherit; cursor: pointer; } .st-bank button.wide { font: 600 14px/1 var(--font-ui); padding: 0 12px; }
+.st-lead { margin: 0; font: 400 25px/1.2 var(--sc-serif); } .st-note { margin: 0; font-size: 16px; line-height: 1.5; } .st-note a { color: #1d4fa3; font-weight: 700; }
+.st-how { margin: 0; padding-left: 22px; display: grid; gap: 7px; font-size: 16px; line-height: 1.45; } .st-how li::marker { font-weight: 700; }
+.st-link { font: inherit; font-size: 14px; width: min(100%, 420px); padding: 8px; border: 1px solid var(--st-line, var(--sc-hair)); background: transparent; color: inherit; }
+.st-bank.tones { background: none; padding: 0; margin-top: 6px; grid-column: 2; } .st-bank.tones button { height: 38px; min-width: 58px; font-size: 17px; font-weight: 500; } .st-bank.tones button:disabled { opacity: .4; cursor: default; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.st-acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.st-paper .btn { --cobalt: #14120f; --on-cobalt: #fff; border-radius: 0; padding: 13px 26px; text-decoration: none; }
+.st-paper .btn.ghost { color: #14120f; }
+.st-paper :is(button, a):focus-visible, .st-paper .st-link:focus-visible { outline: 3px solid #1d4fa3; outline-offset: 2px; } .st-paper:focus { outline: none; }
+.st-score { font: 400 clamp(64px, 18vw, 118px)/.95 var(--sc-serif); margin: 0; font-variant-numeric: tabular-nums; } .st-score small { font-size: .42em; color: var(--st-soft); }
+.st-meters { display: grid; gap: 12px; margin: 0; } .st-meters div { display: grid; grid-template-columns: 96px 1fr auto; gap: 12px; align-items: center; font-size: 16px; } .st-meters dt { font-weight: 700; } .st-meters dd { margin: 0; font-variant-numeric: tabular-nums; }
+.st-meters i { display: block; height: 10px; border-radius: 99px; background: #e6e0d2; overflow: hidden; } .st-meters i span { display: block; height: 100%; border-radius: 99px; background: #14120f; }
+.st-miss { width: 100%; border-collapse: collapse; font-size: 15px; background: none; border: 0; } .st-miss :is(thead, tbody, tr, th, td) { background: none; } .st-miss th { text-align: left; border: 0; border-bottom: 1px solid #14120f; font: 600 10.5px/1 var(--sc-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--st-soft); padding: 0 8px 8px 0; } .st-miss td { padding: 9px 8px 9px 0; border: 0; border-bottom: 1px solid var(--st-line); vertical-align: top; overflow-wrap: anywhere; } .st-miss .z { font-family: var(--font-zh); font-size: 21px; white-space: nowrap; } .st-miss .t { color: var(--st-bad); }
 .sc-note { margin: 0; min-height: 1.3em; text-align: center; font: italic 17px/1.3 var(--sc-serif); color: var(--sc-soft); }
 .sc-notes { border-top: 1px solid var(--sc-hair); padding: 20px 0 6px; display: grid; gap: 14px; }
 .sc-notes ol { margin: 0; padding: 0; list-style: none; counter-reset: scn; display: grid; gap: 9px; }
@@ -879,7 +976,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         <span class="eyebrow">Beijing Jake's</span>
         <h1 class="intro-title">Word Driller</h1>
         <p class="intro-lede">Drill those words bb</p>
-        <a class="btn myprogress-btn signed-in-only" id="myprogress-btn" href="../progress" hidden>My progress <span aria-hidden="true">→</span></a>
+        <a class="btn myprogress-btn signed-in-only" id="myprogress-btn" href="../dashboard" hidden>My dashboard <span aria-hidden="true">→</span></a>
       </header>
       <button class="bjd-ask intro-dragon" type="button" data-bj-dragon="point" data-bj-idle data-open="help" aria-haspopup="dialog"><span class="bjd-ask-t">Need help on how to use this? <span class="v-tap">Tap</span><span class="v-click">Click</span> and I will tell.</span></button>
     </div>
@@ -887,6 +984,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <span class="cb-main">Continue from last session <span aria-hidden="true">→</span></span>
       <span class="cb-sub" id="continue-sub"></span>
     </a>
+    <a class="hw-strip" href="#homework" hidden><span class="hw-seal" aria-hidden="true"><span lang="zh-CN">作业</span><small>zuòyè</small></span><span><b></b><small></small></span><span class="uh-a" aria-hidden="true">→</span></a>
     <div class="intro-btns">
       <div class="intro-big">
         <a class="big-btn" id="modules-btn" href="#modules"><span class="bb-n" aria-hidden="true">01</span><span class="bb-t">Modules</span><span class="bb-a" aria-hidden="true">→</span></a>
@@ -895,7 +993,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <a class="upload-strip" id="upload-strip" href="#lists/new"><span class="plus" aria-hidden="true">＋</span><span><b>Upload your own words</b><small>Any word list, song, PDF or spreadsheet becomes your own module</small></span><span class="uh-a" aria-hidden="true">→</span></a>
       <button class="btn ghost intro-cta" id="how-btn" data-open="help" type="button">How it works</button>
     </div>
-    <a class="progress-link signed-out-only" href="../progress">Your Word Driller progress <span aria-hidden="true">→</span></a>
+    <a class="progress-link signed-out-only" href="../dashboard">Your progress and stats <span aria-hidden="true">→</span></a>
     <div class="intro-duo">
     <div class="acct-box" id="acct-box" hidden>
       <span class="acct-title">Save your progress</span>
@@ -955,6 +1053,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         <button class="bjd-ask mods-dragon" type="button" data-bj-dragon="point" data-bj-ask aria-haspopup="dialog" aria-label="Ask the dragon for a random phrase" title="Ask me for a random phrase"></button>
       </div>
     </header>
+    <a class="hw-strip" href="#homework" hidden><span class="hw-seal" aria-hidden="true"><span lang="zh-CN">作业</span><small>zuòyè</small></span><span><b></b><small></small></span><span class="uh-a" aria-hidden="true">→</span></a>
     <div class="mods-top">
       <a class="upload-hero" id="upload-hero" href="#lists/new"><span class="plus" aria-hidden="true">＋</span><span><b>Upload your own words</b><small>Any word list, song, PDF or spreadsheet becomes your own module</small></span><span class="uh-a" aria-hidden="true">→</span></a>
       <a class="saves-btn" id="saves-btn" href="#saves" aria-label="Saves"><span>Saves</span><span class="sv-n" id="saves-n"></span></a>
@@ -999,6 +1098,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     <a class="mine-edit" id="m-edit" href="#lists" hidden>Edit this list <span aria-hidden="true">→</span></a>
     <a class="saves-link" id="m-saves" href="#saves" hidden></a>
     <a class="scribe-link" id="m-scribe" href="#scribe">Practise writing these words in Beijing Jake's Scribe Tool <span aria-hidden="true">→</span></a>
+    <a class="scribe-link tutor-only" id="m-sethw" href="../teach" hidden>Set this as homework for your students <span aria-hidden="true">→</span></a>
     <div class="support-nudge" id="m-support" hidden>
       <p>Enjoying Beijing Jake's Word Driller? It's free, and a coffee on Ko-fi helps keep it that way</p>
       <a class="btn small" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a>
@@ -1108,8 +1208,26 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
         <p class="sc-note" id="sc-fit" role="status"></p>
         <div class="sc-actions"><button type="button" class="sc-btn ghost" id="sc-shuffle">Shuffle ↻</button><button type="button" class="sc-btn" id="sc-download">Download</button></div>
         <p class="sc-note" id="sc-status" role="status" aria-live="polite"></p>
+        <div class="sc-type" id="sc-type-box">
+          <p class="sc-type-h">Print it to learn. Then type it to test yourself</p>
+          <p class="sc-small" id="sc-type-note"></p>
+          <div class="sc-actions two"><button type="button" class="sc-btn" id="sc-type">Type it in, get a score</button><button type="button" class="sc-btn ghost" id="sc-send">Send it to someone</button></div>
+          <div class="sc-actions two tutor-only" hidden><button type="button" class="sc-btn ghost" id="sc-sethw">Set it as homework</button></div>
+          <p class="sc-note" id="sc-send-msg" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </div>
+  </section>
+
+  <!-- A Scribe sheet, typed on screen and scored (sheet.js) -->
+  <section id="scr-sheet" class="scribe sheet" hidden>
+    <nav class="sc-top" aria-label="Scribe sheet">
+      <a id="st-back" href="#scribe">← Scribe</a>
+      <a href="../" class="sc-brand"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake</a>
+    </nav>
+    <header class="st-head"><p class="sc-kicker" id="st-kicker">Beijing Jake's Scribe Tool</p><h1 id="st-title"></h1><p class="st-sub" id="st-sub"></p></header>
+    <ol class="st-trail" id="st-trail" aria-label="The path"></ol>
+    <div class="st-paper" id="st-paper"></div>
   </section>
 
   <!-- My lists: your own modules, for the Word Driller and the Scribe -->
@@ -1403,37 +1521,16 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     <p class="nudge-a">If you did donate, you are incredible.</p>
     <button class="nudge-x" id="nudge-x" type="button" aria-label="Close">×</button>
   </div>
-  <footer><a href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:none">♥ Support Beijing Jake</a><br>Made by <a href="../" style="color:inherit">Beijing Jake</a>. <span class="zh" lang="zh-CN">加油</span> jiāyóu !<br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="../privacy" style="color:inherit">Privacy</a></footer>
+  <footer><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:none">♥ Support Beijing Jake</a><br>Made by <a href="../" style="color:inherit">Beijing Jake</a>. <span class="zh" lang="zh-CN">加油</span> jiāyóu !<br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="../privacy" style="color:inherit">Privacy</a></footer>
 </main>
 
 <!-- Settings -->
 <dialog id="dlg-settings" aria-labelledby="set-h">
   <form method="dialog" class="dlg">
     <div class="dlg-head"><h2 id="set-h">Settings</h2><button class="icon-btn" value="close" aria-label="Close settings">×</button></div>
-    <div class="danger-zone top" id="reset-zone">
-      <h3 id="reset-h">This module</h3>
-      <p class="hint" id="reset-hint">Reset takes the module back to round zero with the full word list</p>
-      <button class="btn danger" id="reset-btn" type="button">Reset module</button>
-    </div>
-
-    <fieldset id="fs-pinyin">
-      <legend>Pinyin</legend>
-      <div class="seg">
-        <input type="radio" name="pinyin" id="py-quiz" value="quiz"><label for="py-quiz">Pick the pinyin first</label>
-        <input type="radio" name="pinyin" id="py-show" value="show"><label for="py-show">Show it from the start</label>
-        <input type="radio" name="pinyin" id="py-hide" value="hide"><label for="py-hide">Hide it until I answer</label>
-      </div>
-      <p class="hint" id="py-note" hidden>Pinyin options are for Chinese → English. The other directions show pinyin with the answer. You choose the direction before each test</p>
-    </fieldset>
-
-    <fieldset>
-      <legend>Characters</legend>
-      <div class="seg">
-        <input type="radio" name="script" id="sc-simp" value="simp"><label for="sc-simp">Simplified <span class="zh" lang="zh-CN">简体</span> jiǎntǐ</label>
-        <input type="radio" name="script" id="sc-trad" value="trad"><label for="sc-trad">Traditional <span class="zh" lang="zh-Hant">繁體</span> fántǐ</label>
-      </div>
-    </fieldset>
-
+    <div class="set-rows">
+    <details class="set-row" name="set"><summary><span>How you're tested</span><span class="set-now" id="now-tests"></span></summary><div class="set-body">
+      <p class="hint">You can change these before each test too</p>
     <fieldset>
       <legend>Answer type</legend>
       <div class="seg">
@@ -1443,9 +1540,26 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       </div>
       <label class="check" id="mcpy-row"><input type="checkbox" id="set-mcpy"> With pinyin under the Chinese choices (English → Chinese)</label>
     </fieldset>
-
+    <fieldset id="fs-pinyin">
+      <legend>Pinyin</legend>
+      <div class="seg">
+        <input type="radio" name="pinyin" id="py-quiz" value="quiz"><label for="py-quiz">Pick the pinyin first</label>
+        <input type="radio" name="pinyin" id="py-show" value="show"><label for="py-show">Show it from the start</label>
+        <input type="radio" name="pinyin" id="py-hide" value="hide"><label for="py-hide">Hide it until I answer</label>
+      </div>
+      <p class="hint" id="py-note" hidden>Pinyin options are for Chinese → English. The other directions show pinyin with the answer. You choose the direction before each test</p>
+    </fieldset>
+    </div></details>
+    <details class="set-row" name="set"><summary><span>Characters</span><span class="set-now" id="now-chars"></span></summary><div class="set-body">
     <fieldset>
-      <legend>Voice</legend>
+      <div class="seg">
+        <input type="radio" name="script" id="sc-simp" value="simp"><label for="sc-simp">Simplified <span class="zh" lang="zh-CN">简体</span> jiǎntǐ</label>
+        <input type="radio" name="script" id="sc-trad" value="trad"><label for="sc-trad">Traditional <span class="zh" lang="zh-Hant">繁體</span> fántǐ</label>
+      </div>
+    </fieldset>
+    </div></details>
+    <details class="set-row" name="set"><summary><span>Voice</span><span class="set-now" id="now-voice"></span></summary><div class="set-body">
+    <fieldset>
       <div class="seg voice-seg">
         <input type="radio" name="voice" id="vo-xiaomei" value="xiaomei"><label for="vo-xiaomei">小雨 Xiǎo Yǔ<small>Young woman</small></label>
         <input type="radio" name="voice" id="vo-xiaoming" value="xiaoming"><label for="vo-xiaoming">阿杰 Ā Jié<small>Young man</small></label>
@@ -1461,27 +1575,31 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <div class="row"><button class="btn ghost small" id="test-voice" type="button">Test the voice</button></div>
       <p class="audio-status" id="voice-status"></p>
     </fieldset>
-
+    </div></details>
+    <details class="set-row" name="set"><summary><span>Music and sounds</span><span class="set-now" id="now-sound"></span></summary><div class="set-body">
     <fieldset>
-      <legend>Music and sound effects</legend>
       <label class="toggle" for="set-music-mute"><input type="checkbox" id="set-music-mute"> Mute music</label>
       <label class="vol" for="music-vol"><span>Music volume <output id="music-vol-out" for="music-vol"></output></span><input type="range" id="music-vol" min="0" max="100" step="5"></label>
       <label class="toggle" for="set-sfx-mute"><input type="checkbox" id="set-sfx-mute"> Mute sound effects</label>
       <label class="vol" for="sfx-vol"><span>Sound effects volume <output id="sfx-vol-out" for="sfx-vol"></output></span><input type="range" id="sfx-vol" min="0" max="100" step="5"></label>
       <div class="row"><button class="btn ghost small" id="test-sfx" type="button">Play a sound effect</button></div>
     </fieldset>
-
-    <fieldset>
-      <legend>After each word</legend>
-      <label class="toggle" for="set-extras"><input type="checkbox" id="set-extras"> Show an example sentence and a memory tip</label>
-    </fieldset>
-
+    </div></details>
+    </div>
+    <label class="toggle" for="set-extras"><input type="checkbox" id="set-extras"> Show an example sentence and a memory tip after each word</label>
+    <div><label class="toggle" for="set-clean"><input type="checkbox" id="set-clean"> Child-friendly</label>
+      <p class="hint" id="clean-note">Hides the rude slang, the drinking chapter and the donation asks on this device</p></div>
     <fieldset id="fs-account" hidden>
       <legend>Account</legend>
       <p class="hint" id="acct-set-note"></p>
       <p class="hint acct-status" id="acct-set-status" role="status" aria-live="polite"></p>
       <div class="row"><a class="btn ghost small" id="acct-set-btn" href="../account">Sign in</a></div>
     </fieldset>
+    <div class="danger-zone" id="reset-zone">
+      <h3 id="reset-h">This module</h3>
+      <p class="hint" id="reset-hint">Reset takes the module back to round zero with the full word list</p>
+      <button class="btn danger" id="reset-btn" type="button">Reset module</button>
+    </div>
 
     <div class="row"><button class="btn" value="close">Done</button></div>
   </form>
@@ -1526,7 +1644,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <h3>The goal: every which way</h3>
       <p>Aim for 100% in one try, on a whole module or on a chunk. Then do it three ways: English → Chinese, Chinese → English, and picking the pinyin from the Chinese characters. Get all three right in one try and you've done it every which way. You'll get a certificate, and those words will really stick. Track it all on your progress page.</p>
       <h3>Before you start</h3>
-      <p>Pick the direction, the answer type and which words. All takes you through the whole module. In order splits the list alphabetically by pinyin into chunks you can work through and tick off. Random gives you a quick random set. Once a test starts, its direction and pinyin setting stay the same until it's finished, on every device</p>
+      <p>Pick one of the four: Learn, Practise, Test or Listen. Then pick which words and press Start. More options lets you mix the direction, answer type and pinyin yourself. All takes you through the whole module. In order splits the list alphabetically by pinyin into chunks you can work through and tick off. Random gives you a quick random set. Once a test starts, its direction and pinyin setting stay the same until it's finished, on every device</p>
     </div>
     <div class="faq">
       <h3>Upload your own words</h3>
@@ -1537,8 +1655,20 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
       <p>Make your own writing practice sheets. Pick a module and a chunk, then choose how many words go on each page. Five works best. Every word appears at least once at the largest size so you can see each stroke, and each word gets the same share of the page. Choose a style: Classic, The Comrade or The Calligraphist. Put the pinyin under every character if you like: handy for a phone background. Choose a layout: Default scatters every word to trace, Arranged is a six-box path from reading the words aloud to writing them from memory, and Just once shows each word once, as big as the page allows, with any mix of characters, pinyin and English. Words come alphabetically, in their list's own order (handy for a song) or shuffled. Download A4 sheets to write on, an A3 poster for the wall, or a phone background so the words stay in front of you. We recommend printing double-sided. Paper conscious? Save the PDF and write on it on your iPad</p>
     </div>
     <div class="faq">
+      <h3>Type a Scribe sheet</h3>
+      <p>Print a sheet to learn, then press Type it in to test yourself on the same words. You go through the six boxes one at a time and fill in every gap: the English, the pinyin and the characters. For tones, type a number after each syllable or tap one. No Chinese keyboard? Tap the characters instead. You get a score out of every gap and can try the ones you missed. Send it to someone makes a link, and they can do the sheet without logging in</p>
+    </div>
+    <div class="faq">
+      <h3>Your dashboard</h3>
+      <p>Your words, your scores, the days you practised and the words that trip you up, with a button to drill just those. If you have a tutor on here, join their class with their code. Their homework shows up on your dashboard and on the first screen here. <a href="../dashboard">Open your dashboard</a></p>
+    </div>
+    <div class="faq">
+      <h3>Teaching</h3>
+      <p>Set word lists as homework, ours or your own, and see each student's scores and the words they got wrong. <a href="../teach">See how it works for tutors</a></p>
+    </div>
+    <div class="faq">
       <h3>Study first</h3>
-      <p>Print the list, read it through, then cover one side and test yourself on paper. Then start the test</p>
+      <p>Print the list from More options, read it through, then cover one side and test yourself on paper. Then start the test</p>
     </div>
     <div class="faq">
       <h3>Codes</h3>
@@ -1576,7 +1706,7 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
     </div>
     <div class="faq">
       <h3>Settings</h3>
-      <p>Reset a module at the top. Choose how pinyin shows, simplified or traditional characters, and typing, multiple choice or marking yourself. Pick a voice: 小雨 Xiǎo Yǔ, 阿杰 Ā Jié, 玉兰 Yùlán, 浩然 Hàorán, or mix them. Tap 🐢 to hear any word slowly</p>
+      <p>Press a row to open it: how you're tested, simplified or traditional characters, the voice, the music and sounds. Child-friendly hides rude slang, the drinking chapter and the donation asks. Reset a module at the bottom. Pick a voice: 小雨 Xiǎo Yǔ, 阿杰 Ā Jié, 玉兰 Yùlán, 浩然 Hàorán, or mix them. Tap 🐢 to hear any word slowly</p>
     </div>
     <div class="faq">
       <h3>Keys</h3>
@@ -1611,15 +1741,36 @@ a.sc-upload:hover, a.sc-upload:focus-visible { background: var(--sc-red); color:
 
 <script src="../dragon.js"></script>
 <script src="../account.js"></script>
+<script src="../class.js"></script>
 <script src="modules.js"></script>
+<script src="sheet.js"></script>
 <script>
 "use strict";
 /* ================= basics ================= */
 const GROUPS = (window.BJ_GROUPS || []).filter(g => g && g.id && g.title);
 /* Short words [zh, py, en, trad] become the long form the tester uses everywhere. */
 const normWord = (w) => w.length >= 10 ? w : [w[0], w[1], w[2], "", "", "", "", w[3] || "", "", 0];
-const RAW = (window.BJ_MODULES || []).filter(m => m && m.id);
-RAW.forEach(m => { if (Array.isArray(m.words)) m.words = m.words.map(normWord); });
+/* Child-friendly: switched on in Settings, by a ?clean link, or automatically for anyone in a class for under-18s.
+   It leaves out the modules and words marked adult in modules.js, and every donation ask. */
+const CLEAN = (() => {
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.has("clean")) {
+      if (q.get("clean") === "0") localStorage.removeItem("bj-clean"); else localStorage.setItem("bj-clean", "1");
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+    return localStorage.getItem("bj-clean") === "1" || !!(window.BJClass && window.BJClass.under18());
+  } catch (e) { return false; }
+})();
+document.documentElement.classList.toggle("clean", CLEAN);
+const RAW = (window.BJ_MODULES || []).filter(m => m && m.id && !(CLEAN && m.adult === true));
+RAW.forEach(m => {
+  if (!Array.isArray(m.words)) return;
+  const all = m.words.length;
+  if (CLEAN && Array.isArray(m.adult)) m.words = m.words.filter(w => !m.adult.includes(w[0]));
+  if (m.words.length < all && m.blurb) m.blurb = m.blurb.replace(/^\d+(?= words)/, String(m.words.length));
+  m.words = m.words.map(normWord);
+});
 /* An all: true module gathers every word from the other modules in its group, merging repeated words. */
 RAW.filter(m => m.all).forEach(m => {
   const seen = new Map(), cite = {}, extra = {}, alt = {}, nopy = new Set(), novoice = new Set();
@@ -1668,8 +1819,12 @@ function saveBlob(blob, name) {
 const SET_KEY = "bj-tester-settings", PROG_KEY = "bj-tester-progress";
 function readJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
 function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-const DEFAULTS = { dir: "ce", pinyin: "quiz", script: "simp", answer: "type", mcPy: false, voice: "xiaomei", speed: "normal", audio: true, extras: true, pick: "", size: "10", custom: 20, chunk: "10", music: true, musicVol: 0.6, sfx: true, sfxVol: 0.9 };
-let settings = Object.assign({}, DEFAULTS, readJSON(SET_KEY, {}));
+const DEFAULTS = { dir: "ce", pinyin: "show", script: "simp", answer: "choice", mcPy: false, voice: "xiaomei", speed: "normal", audio: true, extras: true, pick: "", size: "10", custom: 20, chunk: "10", music: true, musicVol: 0.6, sfx: true, sfxVol: 0.9 };
+/* Brand-new visitors begin on Learn: the pinyin showing and six meanings to pick from. Anyone who was here before keeps what they had,
+   typing with the pinyin to pick first. It's settled once, on the first visit, and after that your own choices are what counts */
+const HAD_SETTINGS = readJSON(SET_KEY, null), WAS_HERE = !!HAD_SETTINGS || Object.keys(readJSON(PROG_KEY, {}) || {}).length > 0;
+let settings = Object.assign({}, DEFAULTS, WAS_HERE ? { pinyin: "quiz", answer: "type" } : {}, HAD_SETTINGS || {});
+if (!HAD_SETTINGS) writeJSON(SET_KEY, settings);
 /* Recorded voices (Google Chirp 3 HD), saved in drill/voice/<folder>/. Folder names are fixed; change only zh and py to rename */
 const VOICES = {
   xiaomei:  { zh: "小雨", py: "Xiǎo Yǔ", male: false,
@@ -1763,7 +1918,12 @@ const saveCleared = () => { try { localStorage.setItem("bj-tester-cleared", JSON
 function markCleared(m, keys) {
   const have = new Set(cleared[m.id] || []);
   keys.forEach(k => have.add(k));
-  cleared[m.id] = [...have]; saveCleared();
+  cleared[m.id] = [...have];
+  if (m.hw && m.src) {   /* homework made from one of our modules ticks those words off there as well */
+    const from = modById(m.src), ok = from && wmap(from), also = new Set(cleared[m.src] || []);
+    if (ok) { keys.forEach(k => { if (ok.has(k)) also.add(k); }); cleared[m.src] = [...also]; }
+  }
+  saveCleared();
 }
 const isCleared = (m) => new Set(cleared[m.id] || []);
 /* the module's words in alphabetical order of their pinyin (tones break ties, then the characters) */
@@ -2133,6 +2293,40 @@ function logRound(s, total, missed, broken, pyInfo) {
   return a;
 }
 
+/* The practice log (progress.days, read by ../stats.js): answers, right answers and seconds for each day.
+   Each device keeps its own count, so a phone and a laptop on the same day add up when they sync. */
+const deviceId = () => { try { let d = localStorage.getItem("bj-dev"); if (!d) { d = Math.random().toString(36).slice(2, 7); localStorage.setItem("bj-dev", d); } return d; } catch (e) { return "here"; } };
+function tally(n, right, secs) {
+  if (!progress.days || progress.days.stage !== "days") progress.days = { v: 1, stage: "days", pos: 0, d: {} };
+  const P = progress.days, D = new Date(), k = D.getFullYear() + String(D.getMonth() + 1).padStart(2, "0") + String(D.getDate()).padStart(2, "0");
+  const day = P.d[k] || (P.d[k] = {}), id = deviceId(), o = day[id] || (day[id] = [0, 0, 0]);
+  o[0] += n; o[1] += right; o[2] += secs; P.pos += n;
+}
+/* Seconds actually spent practising: the page is on screen and you've touched something in the last minute */
+let secsNow = 0, lastTouch = Date.now();
+["pointerdown", "keydown", "input"].forEach(t => document.addEventListener(t, () => { lastTouch = Date.now(); }, { passive: true, capture: true }));
+setInterval(() => { if (!document.hidden && Date.now() - lastTouch < 60000 && (!$("scr-drill").hidden || !$("scr-sheet").hidden)) secsNow += 5; }, 5000);
+const takeSecs = () => { const n = secsNow; secsNow = 0; return n; };
+
+/* In a tutor's class, each finished round goes to the tutor: the score, the words missed and what was typed for them.
+   Your own lists stay private: your tutor sees that you practised one and how it went, not its name or its words. */
+function classRecord(s, a) {
+  const C = window.BJClass;
+  if (!C || !M || !a || !a.rounds.length || !C.inClass()) return;
+  const map = wmap(M), mine = !!M.mine, first = a.rounds[0], last = a.rounds[a.rounds.length - 1], times = new Map();
+  a.rounds.forEach(r => (r.missed || []).forEach(k => times.set(k, (times.get(k) || 0) + 1)));
+  const own = Object.keys(s.results).filter(k => s.results[k] && s.results[k].by === "you" && s.results[k].mean);   /* marked wrong, then counted as right by the student */
+  a.own = (a.own || 0) + own.length + Object.keys(s.results).filter(k => s.results[k] && s.results[k].by === "self" && s.results[k].mean).length;   /* and with Marking myself, every one of them */
+  own.forEach(k => { if (!times.has(k)) times.set(k, 0); });
+  C.record({
+    ref: M.id + "@" + a.start, homework_id: M.hw ? M.hw.id : null, kind: "drill", module: mine ? "" : M.hw ? M.src || "" : M.id,
+    title: (mine ? "Their own word list" : M.hw ? M.hw.title : fullTitle(M) + (a.kind === "set" && a.label ? " · " + a.label : "")).slice(0, 200),
+    dir: first.dir || "", total: first.total, first_right: first.right, rounds: a.rounds.length, done: !!a.done, own_marked: a.own,
+    wrong: mine ? [] : [...times].map(([k, n]) => { const w = map.get(k) || [k, "", ""], r = s.results[k]; return [w[0], w[1], w[2], r && r.typed && r.by !== "dunno" ? r.typed : "", n]; }),
+    secs: Math.min(86400, a.rounds.reduce((t, r) => t + (r.secs || 0), 0)), started_at: new Date(a.start).toISOString(), finished_at: new Date(last.date).toISOString()
+  });
+}
+
 /* Work out how a finished round went, and what comes next. */
 function closeRound(s) {
   const keys = s.pool;
@@ -2152,7 +2346,9 @@ function closeRound(s) {
     if (!s.best || s.takes < s.best.takes) s.best = { takes: s.takes, date: Date.now() };
   } else s.stage = missed.length ? "summary" : "cleared";
   if (s.stage === "cleared" || s.stage === "done") { attempt.end = Date.now(); attempt.done = true; }
+  attempt.rounds[attempt.rounds.length - 1].secs = s.secs || 0; s.secs = 0;
   if (M && (s.stage === "cleared" || s.stage === "done")) markCleared(M, s.whole || (typeof s.scope === "number" && s.set ? s.set : M.words.map(w => w[0])));
+  try { classRecord(s, attempt); } catch (e) {}
   s.pool = []; s.pos = 0; s.results = {}; s.broken = false;
   return s;
 }
@@ -2424,15 +2620,15 @@ const nudgeDone = () => veilSeenThisVisit(ASKED_KEY);
 document.body.appendChild($("nudge"));
 function showNudge() {
   nudgeSeen = 0;
-  if (navigator.webdriver && !window.BJ_TEST_VEIL) return;   // automated tests run without it
+  if (CLEAN || (navigator.webdriver && !window.BJ_TEST_VEIL)) return;   // automated tests run without it
   visitMark(ASKED_KEY);
   $("nudge").hidden = false;
 }
 function closeNudge() { $("nudge").hidden = true; nudgeSeen = 0; }
 $("nudge-x").addEventListener("click", closeNudge);
-const veilBusy = () => { try { return !$("scr-drill").hidden && (phase === "answer" || phase === "pinyin"); } catch (e) { return false; } };
+const veilBusy = () => { try { return !$("scr-sheet").hidden || (!$("scr-drill").hidden && (phase === "answer" || phase === "pinyin")); } catch (e) { return false; } };
 function showVeil(why) {   /* why: "open" (opening a tool) or "round" (a round just finished) */
-  if (navigator.webdriver && !window.BJ_TEST_VEIL) return;   // automated tests run without it
+  if (CLEAN || (navigator.webdriver && !window.BJ_TEST_VEIL)) return;   // automated tests run without it
   if (!$("veil").hidden) return;
   const key = why === "round" ? VEIL_ROUND_KEY : VEIL_VISIT_KEY;
   if (veilSeenThisVisit(key) || (why === "round" && veilSnoozed())) return;   /* once each per visit; donors this week skip the second */
@@ -2492,7 +2688,7 @@ const ASK_KEY = "bj-ask-closed";
 let askScreen = null;
 function askUpdate(id) {
   if (id) askScreen = id;
-  const on = !(navigator.webdriver && !window.BJ_TEST_VEIL) && !veilSeenThisVisit(ASK_KEY) && askScreen !== "scr-drill";
+  const on = !CLEAN && !(navigator.webdriver && !window.BJ_TEST_VEIL) && !veilSeenThisVisit(ASK_KEY) && askScreen !== "scr-drill" && askScreen !== "scr-sheet";
   $("ask-bar").hidden = !on;
 }
 $("ask-x").addEventListener("click", () => { visitMark(ASK_KEY); askUpdate(); });
@@ -2508,22 +2704,22 @@ setInterval(() => {   /* three minutes of the page on screen, counted only while
   if (!$("veil").hidden || dt > 5000) return;
   veilSeen += dt;
   if (veilWaiting && !veilBusy()) showVeil(veilWaiting);
-  if (veilSnoozed() && !nudgeDone() && $("scr-scribe").hidden && $("nudge").hidden && $("veil").hidden) {   /* the week off: the small window instead, once per visit */
+  if (veilSnoozed() && !nudgeDone() && $("scr-scribe").hidden && $("scr-sheet").hidden && $("nudge").hidden && $("veil").hidden) {   /* the week off: the small window instead, once per visit */
     nudgeSeen += dt;
     if (nudgeSeen >= NUDGE_EVERY) showNudge();
   }
 }, 1000);
 function veilOnShow(id) {   /* every screen change: the banner shows except during a round */
-  const tool = id === "scr-scribe" ? "scribe" : "driller";
+  const tool = id === "scr-scribe" || id === "scr-sheet" ? "scribe" : "driller";
   if (tool === "scribe") $("nudge").hidden = true;   /* the small window is the Word Driller's only */
   veilTool = tool; askUpdate(id);
 }
 function show(id) {
   veilOnShow(id);
-  ["scr-intro", "scr-modules", "scr-locked", "scr-group", "scr-module", "scr-drill", "scr-scribe", "scr-lists", "scr-saves"].forEach(s => { $(s).hidden = s !== id; });
-  $("appbar").hidden = id === "scr-modules" || id === "scr-intro" || id === "scr-locked" || id === "scr-scribe" || id === "scr-lists" || id === "scr-saves";
+  ["scr-intro", "scr-modules", "scr-locked", "scr-group", "scr-module", "scr-drill", "scr-scribe", "scr-sheet", "scr-lists", "scr-saves"].forEach(s => { $(s).hidden = s !== id; });
+  $("appbar").hidden = id === "scr-modules" || id === "scr-intro" || id === "scr-locked" || id === "scr-scribe" || id === "scr-sheet" || id === "scr-lists" || id === "scr-saves";
   closeRestartMenu();
-  document.body.classList.toggle("scribing", id === "scr-scribe");
+  document.body.classList.toggle("scribing", id === "scr-scribe" || id === "scr-sheet");
   document.body.classList.toggle("intro-wide", id === "scr-intro");
   setMusicZone(id === "scr-drill" ? "drill" : ["scr-modules", "scr-group", "scr-module", "scr-locked", "scr-saves"].includes(id) ? "lobby" : "off");
   document.body.classList.toggle("drilling", id === "scr-drill");
@@ -2543,7 +2739,7 @@ function statusText(m) {
   if (!s || s.stage === "fresh") return s && s.best ? "✓ Completed before in " + takesText(s.best.takes) : "";
   if (s.stage === "round") return tryName(s) + " is in progress, currently on word " + (s.pos + 1) + " of " + s.pool.length + ". Keep going !";
   if (s.stage === "summary") return plural(s.last.missed.length, "word") + " to retry. Keep going !";
-  if (s.stage === "cleared") return isSet(s) ? "Practice set cleared" : "Ready for the entire module";
+  if (s.stage === "cleared") return m.hw ? "✓ Homework done" : isSet(s) ? "Practice set cleared" : "Ready for the entire module";
   return "✓ Completed in " + takesText(s.last.take);
 }
 const isDone = (m) => { const s = progress[m.id]; return !!(s && (s.stage === "done" || (s.stage === "fresh" && s.best))); };
@@ -2558,9 +2754,36 @@ const FREE_MODULES = new Set(["hsk-1-3", "hsk-1"]);
 const FREE_GROUPS = new Set(["holy-night"]);   /* every module in these groups is free, so new verses are too */
 const AUTH_KEY = "sb-cimcloobozftzyxacfjh-auth-token";
 const loggedIn = () => { try { return !!localStorage.getItem(AUTH_KEY); } catch (e) { return false; } };
-const isLocked = (m) => !!m && !m.mine && !FREE_MODULES.has(m.id) && !FREE_GROUPS.has(m.group) && !loggedIn();
+const isLocked = (m) => !!m && !m.mine && !m.hw && !m.free && !FREE_MODULES.has(m.id) && !FREE_GROUPS.has(m.group) && !loggedIn();
 const LOCK_TEXT = "🔒 Log in to unlock";
+/* one piece of homework in a list: what it is, who set it, when it's due and how it's going */
+const HW_STATE = { todo: "Not started", doing: "In progress", done: "Done ✓" };
+const scoreText = (b) => b ? b.right + " of " + b.total + (b.right === b.total ? " right first time" : " right first time") : "";
+function hwCard(m) {
+  const C = window.BJClass, h = m.hw, p = C.progressOf(h, progress), a = el("a", "module-card compact hw-card " + p.s); a.href = href(m.id);
+  const left = el("div"); left.append(el("h3", "mc-title", m.title));
+  left.append(el("p", "mc-status", [h.tutor ? "From " + h.tutor : "", h.kind === "sheet" ? "Scribe sheet, typed" : DIR_NAME[(h.options || {}).dir] || "", plural(m.words.length, "word")].filter(Boolean).join(" · ")));
+  const side = el("div", "mc-side"), due = C.dueText(h);
+  side.append(el("div", "hw-state " + p.s, HW_STATE[p.s]));
+  if (p.s === "done" && p.best) side.append(el("div", "mc-count", p.best.right + " of " + p.best.total));
+  else if (due) side.append(el("div", "mc-count" + (C.late(h) ? " late" : ""), due));
+  a.append(left, side);
+  return a;
+}
+const hwToDo = () => MODULES.filter(m => m.hw && window.BJClass.progressOf(m.hw, progress).s !== "done");
+/* the strip on the first screen and above Modules, only when there's something to do */
+function renderHwStrip() {
+  const todo = MODULES.some(m => m.hw) ? hwToDo() : [];
+  document.querySelectorAll(".hw-strip").forEach(b => {
+    b.hidden = !todo.length; if (!todo.length) return;
+    const next = todo.slice().sort((x, y) => (window.BJClass.dueTime(x.hw) || 9e15) - (window.BJClass.dueTime(y.hw) || 9e15))[0], due = window.BJClass.dueText(next.hw);
+    b.href = todo.length === 1 ? href(next.id) : "#homework";
+    b.querySelector("b").textContent = todo.length === 1 ? "Homework: " + next.title : "Homework: " + todo.length + " to do";
+    b.querySelector("b ~ small").textContent = [todo.length > 1 ? "Next: " + next.title : next.hw.tutor ? "From " + next.hw.tutor : "", due].filter(Boolean).join(" · ") || "Set by your tutor";
+  });
+}
 function moduleCard(m, compact) {
+  if (m.hw) return hwCard(m);
   const a = el("a", "module-card" + (compact ? " compact" : "") + (m.all ? " all" : "") + (isLocked(m) ? " locked" : "")); a.href = href(m.id);
   const s = progress[m.id];
   const st = el("p", "mc-status" + (isDone(m) ? " done" : ""));
@@ -2581,6 +2804,11 @@ function moduleCard(m, compact) {
   return a;
 }
 function groupCard(g) {
+  if (g.id === "homework") {
+    const all = MODULES.filter(m => m.hw), todo = hwToDo().length, t = el("a", "tile hw-tile"); t.href = "#homework";
+    t.append(el("span", "tile-name", g.title), el("span", "tile-sub" + (todo ? "" : " done"), todo ? todo + " to do" : "✓ All " + all.length + " done"));
+    return t;
+  }
   if (g.id === "lists") {   /* Your own words: how many you've made, or an invitation to make one */
     const mods = MODULES.filter(m => m.mine), t = el("a", "tile mine-tile"); t.href = "#lists";
     t.appendChild(el("span", "tile-name", g.title));
@@ -2623,7 +2851,8 @@ function renderModulesGrid() {
   feat.hidden = !feat.children.length;
   renderMineBox();
   childGroups("").forEach(g => list.appendChild(groupCard(g)));
-  MODULES.filter(m => !m.mine && (!m.group || !groupById(m.group))).forEach(m => list.appendChild(moduleCard(m, false)));
+  renderHwStrip();
+  MODULES.filter(m => !m.mine && !m.hidden && (!m.group || !groupById(m.group))).forEach(m => list.appendChild(moduleCard(m, false)));
   $("no-modules").hidden = MODULES.length > 0;
   renderSavesCount();
 }
@@ -2671,7 +2900,7 @@ function renderContinue() {
 function showIntro() {
   leaveForList();
   document.title = "Beijing Jake's Word Driller";
-  renderContinue();
+  renderContinue(); renderHwStrip();
   show("scr-intro");
   window.scrollTo(0, 0);
 }
@@ -2684,7 +2913,11 @@ function showGroup(g) {
   $("g-title").textContent = g.title;
   $("g-desc").textContent = g.blurb || ""; $("g-desc").hidden = !g.blurb;
   const body = $("g-body"); body.textContent = "";
-  const mods = groupModules(g.id), kids = childGroups(g.id);
+  let mods = groupModules(g.id); const kids = childGroups(g.id);
+  if (g.id === "homework") {   /* still to do first, the soonest first; then what's done */
+    const C = window.BJClass, rank = (m) => C.progressOf(m.hw, progress).s === "done" ? 1 : 0;
+    mods = mods.slice().sort((x, y) => rank(x) - rank(y) || (rank(x) ? 0 : (C.dueTime(x.hw) || 9e15) - (C.dueTime(y.hw) || 9e15)));
+  }
   const tileGrid = () => {
     if (!kids.length) return;
     if (mods.length) body.appendChild(el("h2", "sec-h", "Levels"));
@@ -2727,6 +2960,7 @@ function showLocked(m) {
 }
 function openModule(m) {
   if (isLocked(m)) { resumeFromCode = null; showLocked(m); return; }
+  if (m.hw && m.hw.kind === "sheet") { leaveForList(); BJSheet.homework(m); return; }
   if (!$("scr-drill").hidden && M && M !== m) pauseRound();
   M = m; ST = stateFor(m);
   showModuleScreen();
@@ -2736,7 +2970,7 @@ function openModule(m) {
 const NUDGE_KEY = "bj-support-hidden";
 function updateSupportNudge(s) {
   let hiddenUntil = 0; try { hiddenUntil = +localStorage.getItem(NUDGE_KEY) || 0; } catch (e) {}
-  $("m-support").hidden = !(s && s.last) || Date.now() < hiddenUntil;
+  $("m-support").hidden = CLEAN || !(s && s.last) || Date.now() < hiddenUntil;
 }
 $("m-support-x").addEventListener("click", () => { try { localStorage.setItem(NUDGE_KEY, String(Date.now() + 14 * 864e5)); } catch (e) {} $("m-support").hidden = true; });
 function showModuleScreen() {
@@ -2754,6 +2988,7 @@ function showModuleScreen() {
   $("m-title").textContent = m.title;
   $("m-scribe").href = "#scribe/" + href(m.id).slice(1);
   $("m-edit").hidden = !m.mine;
+  $("m-sethw").hidden = !isTutor() || !!m.hw || !!m.free; $("m-sethw").href = "../teach#set/" + href(m.id).slice(1);
   if (m.mine) { $("m-edit").href = "#lists/edit/" + encodeURIComponent(m.id); $("m-back").href = "#lists"; $("m-back").textContent = "← Your own words"; }
   $("m-desc").textContent = m.blurb || ""; $("m-desc").hidden = !m.blurb;
   const nSaves = savesOf(m).length, ms = $("m-saves");
@@ -2801,10 +3036,17 @@ function showModuleScreen() {
     box.append(cb);
   };
 
-  if (s.stage === "fresh") {
-    box.append(setupPanel(n, codeFor));
-    if (s.best) box.append(el("p", "mc-status done", "✓ Completed before in " + takesText(s.best.takes)));
-    addBtn("Start", "", startSession, "m-primary");
+  if (s.stage === "fresh" && m.hw) {
+    const o = m.hw.options || {}, C = window.BJClass, due = C.dueText(m.hw), p = C.progressOf(m.hw, progress), set = { dir: S_DIR.includes(o.dir) ? o.dir : "ce", answer: o.answer === "choice" ? "choice" : "type", pinyin: S_PY.includes(o.pinyin) ? o.pinyin : "quiz" };
+    const mode = modeOf(set);
+    box.append(el("p", "big-line", (mode ? mode.name + ": " : "") + plural(n, "word")), el("p", "hint", mode ? mode.what : mixText(set)),
+      el("p", "hint", ["Set by " + (m.hw.tutor || "your tutor"), due].filter(Boolean).join(" · ") + ". Get every word right, however many rounds it takes. Your tutor sees your score and the words you missed"));
+    if (p.best) box.append(el("p", "mc-status done", "✓ Best so far: " + scoreText(p.best)));
+    addBtn(p.tries ? "Do it again" : "Start", "", startSession, "m-primary");
+  } else if (s.stage === "fresh") {
+    const panel = setupPanel(n, codeFor); box.append(panel);
+    if (s.best) panel.querySelector(".setup-start").append(el("p", "mc-status done", "✓ Completed before in " + takesText(s.best.takes)));
+    addBtn("Start", "", startSession, "m-primary"); panel.querySelector(".setup-start").appendChild(row);
   } else if (s.stage === "round") {
     box.append(el("p", "big-line", s.kind === "retry" ? "Round " + s.round + " · retrying " + plural(s.pool.length, "word") : roundName(s)),
       el("p", "hint", "Paused at word " + (s.pos + 1) + " of " + s.pool.length));
@@ -2822,6 +3064,14 @@ function showModuleScreen() {
     addBtn("Export wrong words to PDF", "ghost", () => exportPdf(L.missed, L), "pdf-btn");
     addBtn("Pleco file", "ghost small", () => downloadPleco(L.missed), "pleco-btn");
     resultsBtn(); box.append(row); newTestLink();
+  } else if (s.stage === "cleared" && m.hw) {
+    const p = window.BJClass.progressOf(m.hw, progress), rounds = (s.rounds || []).length, f = s.first;
+    box.append(el("p", "big-line", "Homework done ✓"), el("p", "hint", (f ? f.right + " of " + f.total + " right first time" + (rounds > 1 ? ", all right after " + plural(rounds, "round") : "") + ". " : "") + "Your tutor can see how you did"));
+    if (p.tries > 1 && p.best) box.append(el("p", "mc-status done", "✓ Your best: " + scoreText(p.best)));
+    const next = hwToDo()[0];
+    if (next) { const a = el("a", "btn", "Next homework"); a.id = "m-primary"; a.href = href(next.id); row.appendChild(a); }
+    addBtn("Do it again", next ? "ghost" : "", newTest, next ? "hw-again" : "m-primary");
+    resultsBtn();
   } else if (s.stage === "cleared" && isSet(s)) {
     const total = (s.whole || s.set || []).length || (s.first && s.first.total) || 0, rounds = (s.rounds || []).length;
     const chunk = s.origin && s.origin.type === "chunk";
@@ -2868,6 +3118,15 @@ function chosenCount(n, root) {
   }
   return Math.min(n, +size);
 }
+/* Four ways to practise. Each one just sets the direction, the answer type and the pinyin. More options has every combination */
+const MODES = [
+  { id: "learn", name: "Learn", what: "See the Chinese and the pinyin, pick the meaning", set: { dir: "ce", answer: "choice", pinyin: "show" } },
+  { id: "practise", name: "Practise", what: "Pick the pinyin, then type the English", set: { dir: "ce", answer: "type", pinyin: "quiz" } },
+  { id: "test", name: "Test", what: "See the English, type the Chinese", set: { dir: "ec", answer: "type" } },
+  { id: "listen", name: "Listen", what: "Hear it, then type the meaning", set: { dir: "listen", answer: "type" } }
+];
+const modeOf = (s) => MODES.find(m => Object.keys(m.set).every(k => m.set[k] === s[k])) || null;
+const mixText = (s) => [DIR_NAME[s.dir] || DIR_NAME.ce, ({ type: "typing", choice: "multiple choice", self: "marking yourself" })[s.answer], (s.dir || "ce") === "ce" ? ({ show: "pinyin showing", quiz: "pick the pinyin first", hide: "pinyin hidden" })[s.pinyin] : ""].filter(Boolean).join(" · ");
 const CHUNK_SIZES = ["10", "25", "50", "100"];
 function setupPanel(n, codeFor) {
   const wrap = el("div", "setup");
@@ -2882,33 +3141,48 @@ function setupPanel(n, codeFor) {
     fs.appendChild(box);
     return fs;
   };
-  wrap.appendChild(seg("setup-dir", "Direction", [["ce", "Chinese → English"], ["ec", "English → Chinese"], ["listen", "Listening"]], settings.dir));
-  /* how you answer: typing, multiple choice (with or without pinyin for English → Chinese) or marking yourself */
-  const ansNow = ["type", "choice", "self"].includes(settings.answer) ? settings.answer : "type";
-  const ansFs = seg("setup-ans", "Answer type", [["type", "Typing"], ["choice", "Multiple choice"], ["self", "Marking myself"]], ansNow);
-  const mcLab = ansFs.querySelector('label[for="setup-ans-choice"]'); if (mcLab) mcLab.append(" ", el("small", "rec", "recommended for learning"));
+  /* how: one of four, or your own mix from More options */
+  const modeFs = el("fieldset"), four = el("div", "modes"), mix = el("p", "hint mode-mix"); mix.id = "setup-mix";
+  modeFs.appendChild(el("legend", "", "How do you want to practise?"));
+  MODES.forEach(m => {
+    const i = el("input"); i.type = "radio"; i.name = "setup-mode"; i.id = "setup-mode-" + m.id; i.value = m.id;
+    const l = el("label"); l.htmlFor = i.id; l.append(el("b", "", m.name), el("small", "", m.what));
+    i.addEventListener("change", () => { Object.assign(settings, m.set); saveSettings(); fromSettings(); });
+    four.append(i, l);
+  });
+  modeFs.append(four, mix); wrap.appendChild(modeFs);
+
+  /* everything else, out of the way until you want it */
+  const more = el("details", "more-opts"), moreBody = el("div", "more-body"); more.id = "setup-more";
+  more.append(el("summary", "", "More options"), moreBody);
+  moreBody.appendChild(seg("setup-dir", "Direction", [["ce", "Chinese → English"], ["ec", "English → Chinese"], ["listen", "Listening"]], settings.dir));
+  if (!["type", "choice", "self"].includes(settings.answer)) settings.answer = "type";
+  const ansFs = seg("setup-ans", "Answer type", [["type", "Typing"], ["choice", "Multiple choice"], ["self", "Marking myself"]], settings.answer);
   const pyTick = el("label", "check"); pyTick.id = "setup-mcpy-row";
-  const pyIn = el("input"); pyIn.type = "checkbox"; pyIn.id = "setup-mcpy"; pyIn.checked = !!settings.mcPy;
+  const pyIn = el("input"); pyIn.type = "checkbox"; pyIn.id = "setup-mcpy";
   pyTick.append(pyIn, " With pinyin under the Chinese choices");
   ansFs.appendChild(pyTick);
-  wrap.appendChild(ansFs);
-  /* pinyin under the characters (Chinese → English): the same setting as Options → Pinyin, out where beginners can see it */
-  const pyFs = seg("setup-py", "Pinyin", [["show", "Show it"], ["quiz", "Pick it first"], ["hide", "Hide it until I answer"]], S_PY.includes(settings.pinyin) ? settings.pinyin : "quiz");
-  pyFs.id = "setup-py-fs";
-  const showLab = pyFs.querySelector('label[for="setup-py-show"]'); if (showLab) showLab.append(" ", el("small", "rec", "for beginners"));
-  wrap.appendChild(pyFs);
-  const syncAns = (e) => {
-    const a = (wrap.querySelector('input[name="setup-ans"]:checked') || {}).value || "type";
-    const d = (wrap.querySelector('input[name="setup-dir"]:checked') || {}).value || settings.dir;
-    pyTick.hidden = !(a === "choice" && d === "ec");
-    pyFs.hidden = d !== "ce";
-    if (e && (e.target.name === "setup-ans" || e.target === pyIn)) { settings.answer = a; settings.mcPy = pyIn.checked; saveSettings(); }
-    if (e && e.target.name === "setup-py") {
-      settings.pinyin = e.target.value; saveSettings();
-      document.querySelectorAll('input[name="pinyin"]').forEach(i => { i.checked = i.value === settings.pinyin; });
-    }
+  moreBody.appendChild(ansFs);
+  /* pinyin under the characters (Chinese → English): the same setting as Settings → How you're tested */
+  const pyFs = seg("setup-py", "Pinyin", [["show", "Show it"], ["quiz", "Pick it first"], ["hide", "Hide it until I answer"]], settings.pinyin); pyFs.id = "setup-py-fs";
+  moreBody.appendChild(pyFs);
+  const fromSettings = () => {
+    if (!S_PY.includes(settings.pinyin)) settings.pinyin = "quiz";
+    const m = modeOf(settings);
+    four.querySelectorAll("input").forEach(i => { i.checked = !!m && i.value === m.id; });
+    mix.hidden = !!m; mix.textContent = m ? "" : "Your own mix: " + mixText(settings);
+    [["setup-dir", settings.dir], ["setup-ans", settings.answer], ["setup-py", settings.pinyin]].forEach(([name, v]) => moreBody.querySelectorAll('input[name="' + name + '"]').forEach(i => { i.checked = i.value === v; }));
+    pyIn.checked = !!settings.mcPy;
+    pyTick.hidden = !(settings.answer === "choice" && settings.dir === "ec");
+    pyFs.hidden = settings.dir !== "ce";
   };
-  wrap.addEventListener("change", syncAns); syncAns();
+  moreBody.addEventListener("change", (e) => {
+    const t = e.target, key = { "setup-dir": "dir", "setup-ans": "answer", "setup-py": "pinyin" }[t.name];
+    if (key) settings[key] = t.value; else if (t === pyIn) settings.mcPy = pyIn.checked; else return;
+    saveSettings(); fromSettings();
+  });
+  fromSettings();
+  const startRow = el("div", "setup-start");   /* the Start button goes here, above More options */
   const study = el("div", "study");
   const studyP = el("p", "", "Study first: print the list, read it through, then cover one side and test yourself on paper");
   const printBtn = el("button", "btn ghost small", "Print the list (PDF)"); printBtn.type = "button"; printBtn.id = "print-btn";
@@ -2925,7 +3199,7 @@ function setupPanel(n, codeFor) {
     const other = el("button", "linkish", "Choose words myself instead"); other.type = "button"; other.id = "drop-code";
     other.addEventListener("click", () => { pendingCode = null; showModuleScreen(); });
     fs.appendChild(other);
-    wrap.append(fs, study, note);
+    moreBody.prepend(study); wrap.append(fs, note, startRow, more);
     printBtn.addEventListener("click", () => printList(alphaKeys(M).filter(k => codeFor.keys.includes(k)), "Words from your code"));
     note.textContent = "Retry the ones you get wrong until none are left";
     return wrap;
@@ -2977,7 +3251,7 @@ function setupPanel(n, codeFor) {
   const customRow = el("div", "row"); customRow.id = "setup-custom-row"; customRow.append(custom, el("span", "hint", "of " + n));
   randBox.append(randFs, customRow);
   wrap.appendChild(randBox);
-  wrap.append(study, note);
+  moreBody.prepend(study); wrap.append(note, startRow, more);
 
   let lastSize = null;
   const update = () => {
@@ -3019,7 +3293,15 @@ function currentChunk(root) {
   const keys = chunksOf(M, cs)[+sel.value];
   return { keys, size: cs, index: +sel.value, label: chunkName(+sel.value, cs, keys.length) };
 }
+/* Homework runs the way the tutor set it, whatever your own settings are */
+function startHomework() {
+  const o = M.hw.options || {}, keep = { dir: settings.dir, pinyin: settings.pinyin };
+  settings.dir = S_DIR.includes(o.dir) ? o.dir : "ce"; settings.pinyin = S_PY.includes(o.pinyin) ? o.pinyin : "quiz";
+  try { startKeys(M.words.map(w => w[0]), "Homework", { type: "hw" }); } finally { Object.assign(settings, keep); }
+}
+const ansMode = () => M && M.hw ? (((M.hw.options || {}).answer) === "choice" ? "choice" : "type") : settings.answer;
 function startSession() {
+  if (M.hw) return startHomework();
   const n = M.words.length;
   const dir = (document.querySelector('input[name="setup-dir"]:checked') || {}).value || settings.dir;
   settings.dir = dir;
@@ -3071,12 +3353,23 @@ function wordTable(keys, pyMissed, hinted) {
 }
 function route() {
   const id = location.hash.replace(/^#/, "").split("/").map(s => { try { return decodeURIComponent(s); } catch (e) { return s; } }).join("/");
+  if (id === "tricky") trickyModule();
   const m = id ? modById(id) : null;
   const g = !m && id ? groupById(id) : null;
   if (/^code=/i.test(id)) { if (!useCode(id.slice(5), null)) { showIntro(); const msg = document.querySelector("#code-form-intro .code-msg"); if (msg) msg.textContent = decodeCode(id.slice(5)).error; } return; }
   if (id === "scribe" || id.startsWith("scribe/")) { lsSyncSoon(); showScribe(id.slice(7)); return; }
   if (id === "lists" || id.startsWith("lists/")) { if (LISTS_READY) showLists(id.slice(6)); else showModules(); return; }
   if (id === "saves" || id.startsWith("saves/")) { showSaves(id.slice(6)); return; }
+  if (id === "sheet" || id.startsWith("sheet=")) { leaveForList(); BJSheet.open(id.slice(6)); return; }
+  if (!m && (id === "homework" || /^hw-/.test(id))) {   /* homework that isn't on this device yet, or a link opened before logging in */
+    if (!loggedIn()) { showLocked({ id, title: "Homework" }); return; }
+    if (!g) {
+      showModules(); if (!window.BJClass) return;
+      flashNote("Fetching your homework…");
+      window.BJClass.refresh(true).then(() => { hwModules(); if (location.hash.replace(/^#/, "") !== id) return; if (modById(id) || groupById(id)) route(); else flashNote(id === "homework" ? "No homework at the moment" : isTutor() ? "That's one you set. It opens here for your students" : "That homework isn't there any more"); }, () => flashNote("Couldn't reach your account just now"));
+      return;
+    }
+  }
   if (id === "modules" || /^my-/.test(id)) lsSyncSoon();   /* your own lists, fresh from your account */
   if (!m && /^my-/.test(id) && LISTS_READY && loggedIn()) { lsPendingRoute = id; showModules(); lsSyncSoon(true); return; }   /* a list from another device that hasn't arrived yet */
   if (!id) showIntro();
@@ -3218,7 +3511,7 @@ function showChoices() {
   $("mc-dunno").disabled = false;
 }
 function pickChoice(k) {
-  if (phase !== "answer" || settings.answer !== "choice") return;
+  if (phase !== "answer" || ansMode() !== "choice") return;
   const btns = [...document.querySelectorAll("#mc-opts .opt")];
   const chosen = k < 0 ? null : btns[k];
   if (k >= 0 && (!chosen || chosen.disabled)) return;
@@ -3313,6 +3606,8 @@ function judgeStrict(typed, en) {   // dictionary meanings: the whole meaning mu
 /* Where the module's own meaning comes from */
 function srcLabel(m) {
   if (m && m.mine) return "Your definition";
+  if (m && m.hw && !m.src) return "Your tutor's definition";
+  if (m && m.src) m = modById(m.src) || m;
   const g = (m && m.group) || "";
   if (g.startsWith("hsk")) return "HSK definition";
   if (g.startsWith("gcse/aqa")) return "AQA definition";
@@ -3635,6 +3930,7 @@ function res() { const k = cur[0]; return ST.results[k] || (ST.results[k] = { py
 function enterDrill() {
   if (!M || !ST || ST.stage !== "round") return;
   if (!ST.dir) { ST.dir = settings.dir; ST.py = settings.pinyin; saveProgress(); }   // a test from before tests kept their direction
+  takeSecs(); lastTouch = Date.now();
   preloadFx();
   show("scr-drill");
   if (ST.pos >= ST.pool.length) return finishRound();
@@ -3681,7 +3977,7 @@ function showCard() {
 }
 function openAnswer() {
   phase = "answer";
-  const self = settings.answer === "self", choice = settings.answer === "choice";
+  const self = ansMode() === "self", choice = ansMode() === "choice";
   $("phase-answer").hidden = false;
   $("ask-label").textContent = choice ? (cardDir === "ec" ? "Pick the Chinese" : "Pick the meaning") : cardDir === "ec" ? "What's the Chinese?" : "What does it mean?";
   const inp = $("ans-input");
@@ -3739,7 +4035,7 @@ function submitAnswer(dunno) {
   showVerdict(note, false);
 }
 function reveal() {
-  if (phase !== "answer" || settings.answer !== "self") return;
+  if (phase !== "answer" || ansMode() !== "self") return;
   phase = "reveal"; $("reveal-btn").disabled = true;
   showVerdict("", true);
 }
@@ -3801,6 +4097,7 @@ function showVerdict(note, waiting) {
 }
 function next() {
   if (phase !== "result") return;
+  const sec = takeSecs(), r = ST.results[cur[0]]; ST.secs = (ST.secs || 0) + sec; tally(1, r && r.mean ? 1 : 0, sec);
   ST.pos++; saveProgress();
   if (ST.pos >= ST.pool.length) finishRound(); else { showCard(); window.scrollTo(0, 0); }
 }
@@ -4074,6 +4371,14 @@ function syncSettings() {
   const pn = $("py-note");
   pn.hidden = ce && !busy;
   pn.textContent = busy ? "This test keeps the settings it started with, on every device. Change pinyin here for your next test" : "Pinyin options are for Chinese → English. The other directions show pinyin with the answer. You choose the direction before each test";
+  const v = VOICES[settings.voice];
+  $("now-tests").textContent = (modeOf(settings) || {}).name || "Your own mix";
+  $("now-chars").textContent = settings.script === "trad" ? "Traditional" : "Simplified";
+  $("now-voice").textContent = (v ? v.zh + " " + v.py : "A mix") + (settings.speed === "slow" ? ", slow" : "") + (settings.audio ? "" : ", off");
+  $("now-sound").textContent = settings.music || settings.sfx ? (settings.music ? "On" : "Music off") + (settings.sfx ? "" : ", effects off") : "Off";
+  const kid = !!(window.BJClass && window.BJClass.under18());
+  $("set-clean").checked = CLEAN; $("set-clean").disabled = kid;
+  $("clean-note").textContent = kid ? "On, because you're in a class for under-18s" : "Hides the rude slang, the drinking chapter and the donation asks on this device";
   pickVoice();
   const vs = $("voice-status"); vs.classList.remove("warn");
   vs.textContent = "";
@@ -4090,8 +4395,12 @@ document.querySelectorAll('#dlg-settings input[name="voice"]').forEach(i => i.ad
 document.querySelectorAll('#dlg-settings .seg input[type="radio"]').forEach(i => i.addEventListener("change", () => {
   settings[i.name] = i.value; saveSettings(); applyScript(); settingsChanged = true; syncSettings();
 }));
-$("set-audio").addEventListener("change", (e) => { settings.audio = e.target.checked; saveSettings(); settingsChanged = true; });
+$("set-audio").addEventListener("change", (e) => { settings.audio = e.target.checked; saveSettings(); settingsChanged = true; syncSettings(); });
 $("set-mcpy").addEventListener("change", (e) => { settings.mcPy = e.target.checked; saveSettings(); settingsChanged = true; });
+$("set-clean").addEventListener("change", (e) => {
+  try { if (window.BJClass) window.BJClass.setClean(e.target.checked); else if (e.target.checked) localStorage.setItem("bj-clean", "1"); else localStorage.removeItem("bj-clean"); } catch (x) {}
+  location.reload();   /* the lists are built when the page opens */
+});
 $("set-extras").addEventListener("change", (e) => { settings.extras = e.target.checked; saveSettings(); settingsChanged = true; });
 function showVolumes() {
   $("music-vol-out").textContent = Math.round(settings.musicVol * 100) + "%";
@@ -4102,9 +4411,9 @@ function showVolumes() {
 $("set-music-mute").addEventListener("change", (e) => {
   settings.music = !e.target.checked; saveSettings(); unlockAudio(e); applyVolumes();
   if (settings.music) startMusic(true); else stopMusic();
-  showVolumes();
+  showVolumes(); syncSettings();
 });
-$("set-sfx-mute").addEventListener("change", (e) => { settings.sfx = !e.target.checked; saveSettings(); unlockAudio(e); applyVolumes(); showVolumes(); });
+$("set-sfx-mute").addEventListener("change", (e) => { settings.sfx = !e.target.checked; saveSettings(); unlockAudio(e); applyVolumes(); showVolumes(); syncSettings(); });
 $("music-vol").addEventListener("input", (e) => { settings.musicVol = +e.target.value / 100; applyVolumes(); showVolumes(); });
 $("sfx-vol").addEventListener("input", (e) => { settings.sfxVol = +e.target.value / 100; applyVolumes(); showVolumes(); });
 ["music-vol", "sfx-vol"].forEach(id => $(id).addEventListener("change", () => saveSettings()));
@@ -4175,7 +4484,7 @@ $("hint-speak").addEventListener("click", () => speak(cur[3]));
 $("hint-btn").addEventListener("click", () => {
   if (phase !== "answer") return;
   res().hint = true; saveProgress();
-  if (settings.answer === "choice") { mcHint(); $("hint-btn").hidden = true; return; }
+  if (ansMode() === "choice") { mcHint(); $("hint-btn").hidden = true; return; }
   const hz = $("hint-zh"), hp = $("hint-py"), he = $("hint-en");
   [hz, hp, he, $("hint-speak")].forEach(x => { x.hidden = true; });
   if (litOf(cur) && cardDir !== "listen") { he.textContent = "Literally: " + litOf(cur); he.hidden = false; }
@@ -4187,7 +4496,7 @@ $("hint-btn").addEventListener("click", () => {
   else if (cardDir === "listen") { hp.textContent = cur[1]; hp.hidden = false; }
   else { setZh(hz, exOf(cur)); hp.textContent = cur[4]; hz.hidden = false; hp.hidden = false; $("hint-speak").hidden = false; if (settings.audio) speak(cur[3]); }
   $("hint-box").hidden = false; $("hint-btn").hidden = true;
-  if (settings.answer !== "self") $("ans-input").focus({ preventScroll: true });
+  if (ansMode() !== "self") $("ans-input").focus({ preventScroll: true });
 });
 $("mc-dunno").addEventListener("click", () => pickChoice(-1));
 $("listen-fallback").addEventListener("click", () => {
@@ -4221,8 +4530,8 @@ document.addEventListener("keydown", (e) => {
   if ($("scr-drill").hidden || e.metaKey || e.ctrlKey || e.altKey || document.querySelector("dialog[open]")) return;
   const typing = document.activeElement && document.activeElement.tagName === "INPUT" && document.activeElement.type === "text";
   if (phase === "pinyin" && /^[1-6]$/.test(e.key)) { pickPinyin(+e.key - 1); e.preventDefault(); }
-  else if (phase === "answer" && settings.answer === "choice" && !typing && /^[1-6]$/.test(e.key)) { pickChoice(+e.key - 1); e.preventDefault(); }
-  else if (phase === "answer" && settings.answer === "self" && !typing && (e.key === "Enter" || e.key === " ") && document.activeElement !== $("reveal-btn")) { reveal(); e.preventDefault(); }
+  else if (phase === "answer" && ansMode() === "choice" && !typing && /^[1-6]$/.test(e.key)) { pickChoice(+e.key - 1); e.preventDefault(); }
+  else if (phase === "answer" && ansMode() === "self" && !typing && (e.key === "Enter" || e.key === " ") && document.activeElement !== $("reveal-btn")) { reveal(); e.preventDefault(); }
   else if (phase === "reveal" && /^[yY]$/.test(e.key)) { selfMark(true); e.preventDefault(); }
   else if (phase === "reveal" && /^[nN]$/.test(e.key)) { selfMark(false); e.preventDefault(); }
   else if (phase === "result" && e.key === "Enter" && document.activeElement !== $("next-btn") && document.activeElement !== $("mean-override")) { next(); e.preventDefault(); }
@@ -4287,6 +4596,7 @@ window.BJ_DRILL = {
   current: () => (M ? M.id : null),
   busy: () => (!$("scr-drill").hidden && M ? M.id : null),
   apply(p, c) {
+    const here = progress;
     progress = p && typeof p === "object" && !Array.isArray(p) ? p : {};
     cleared = c && typeof c === "object" && !Array.isArray(c) ? c : {};
     const testing = !$("scr-drill").hidden && M && ST;
@@ -4294,6 +4604,7 @@ window.BJ_DRILL = {
     const incoming = testing ? progress[M.id] : null;
     const caughtUp = testing && incoming && incoming.stage && sig(incoming) !== sig(ST);   // another device got further more recently
     if (testing && !caughtUp) progress[M.id] = ST;   // same test: keep this device's copy
+    if (here.tricky && !progress.tricky) progress.tricky = here.tricky;   // kept on this device only (see account.js)
     tidyProgress();
     writeJSON(PROG_KEY, progress);
     try { localStorage.setItem("bj-tester-cleared", JSON.stringify(cleared)); } catch (e) {}
@@ -4302,7 +4613,7 @@ window.BJ_DRILL = {
       ST = progress[M.id];
       if (ST && ST.stage === "round") enterDrill(); else route();
       flashNote("Moved on to where you got to on your other device");
-    } else if (!testing) { const y = window.scrollY; route(); window.scrollTo(0, y); }
+    } else if (!testing && $("scr-sheet").hidden) { const y = window.scrollY; route(); window.scrollTo(0, y); }
   }
 };
 /* ================= Scribe: writing sheets, posters and phone backgrounds =================
@@ -4362,7 +4673,8 @@ function scTidy() {
 }
 
 /* ---------- the words and the pages ---------- */
-const scMod = () => { const m = modById(SC.mod); return m && m.words.length ? m : (modById("hsk-1") || MODULES[0]); };
+let scCustom = null;   /* the words of a sheet that isn't on the Scribe's own screen: homework, or one somebody sent */
+const scMod = () => { if (scCustom) return scCustom.m; const m = modById(SC.mod); return m && m.words.length ? m : (modById("hsk-1") || MODULES[0]); };
 function scChunks(m) {   /* alphabetical by pinyin, the list's own order (a song stays in song order), or one fixed shuffle per module */
   const ks = SC.order === "random" ? scShuffle(alphaKeys(m), scRng(fnv("bj-scribe:" + m.id))) : SC.order === "list" ? m.words.map(w => w[0]) : alphaKeys(m), out = [];
   if (!SC.size) return ks.length ? [ks] : [];
@@ -4375,7 +4687,7 @@ function scPart() {
   SC.chunk = Math.max(0, Math.min(+SC.chunk || 0, parts.length - 1));
   return parts[SC.chunk] || [];
 }
-function scWords() { const m = scMod(), off = new Set(SC.off), map = wmap(m); return scPart().filter(k => !off.has(k)).map(k => map.get(k)).filter(Boolean); }
+function scWords() { if (scCustom) return scCustom.words; const m = scMod(), off = new Set(SC.off), map = wmap(m); return scPart().filter(k => !off.has(k)).map(k => map.get(k)).filter(Boolean); }
 function scRng(seed) {   /* mulberry32: small, fast and the same everywhere */
   let a = seed >>> 0;
   return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -4451,7 +4763,8 @@ function scFoot(G, ty, words, pageNo, pages, noVocab) {
   const meta = [{ lab: "Lovingly made by", val: [["Beijing Jake"]] }];
   if (!phone) meta.push({ lab: "The painstaking study of", val: [["Writing Chinese and correct tones"]] });   // a phone background keeps the title block slim
   meta.push({ lab: "Module", val: [[fullTitle(m)]] });
-  if (!phone) meta.push({ lab: "Chunk (" + (SC.order === "random" ? "random" : SC.order === "list" ? "in order" : "alphabetical") + ")", val: [[SC.size ? two(SC.chunk + 1) + " / " + two(nChunks) : "Whole module"]] }, { lab: "Sheet", val: [[two(pageNo) + " / " + two(pages)]] });
+  if (scCustom) meta.push({ lab: "Words", val: [[String(scCustom.words.length)]] }, { lab: "Sheet", val: [[two(pageNo) + " / " + two(pages)]] });   /* homework, or a sheet somebody sent */
+  else if (!phone) meta.push({ lab: "Chunk (" + (SC.order === "random" ? "random" : SC.order === "list" ? "in order" : "alphabetical") + ")", val: [[SC.size ? two(SC.chunk + 1) + " / " + two(nChunks) : "Whole module"]] }, { lab: "Sheet", val: [[two(pageNo) + " / " + two(pages)]] });
   const vocab = noVocab ? [] : words.map(w => ({ lab: scGloss(w[2]), val: [[zhOf(w), 1], ["  " + w[1]]], word: true }));
   const labS = ty.labS * k, valS = ty.valS * k, padX = 7 * k, rowH = 24 * k, avail = G.x1 - G.x0;
   meta.concat(vocab).forEach(c => {
@@ -4868,6 +5181,7 @@ function scCaption(P, pages) {
   $("sc-download").disabled = !n || isLocked(scMod());
   $("sc-download").textContent = SC.fmt === "phone" ? "Download this page" : SC.grid !== "none" ? "Download " + plural(n, "sheet") + " + grids" : n > 1 ? "Download " + n + " pages" : "Download";
   const ws = scWords().length;
+  BJSheet.note($("sc-type-note"), [$("sc-type"), $("sc-send"), $("sc-sethw")]);
   $("sc-count").textContent = plural(ws, "word") + " · " + scPerPage() + " per page · " + plural(n, "page");
   if (P && P.once && SC.fmt !== "phone") {   /* Just once: say how big the main line prints */
     const main = SC.once.includes("zh") ? "Characters" : SC.once.includes("py") ? "Pinyin" : "English";
@@ -4916,6 +5230,21 @@ async function scDownload() {
     }
   } catch (e) { st.textContent = "Sorry, that didn't work in this browser"; }
   finally { btn.disabled = !scPages().length || isLocked(scMod()); }
+}
+/* The printed version of any typed sheet: always Follow the path, on A4 */
+async function scPathPdf(m, words, per) {
+  const keep = SC, F = SC_FMT.a4, W = Math.round(F.W * F.px), H = Math.round(F.H * F.px);
+  scCustom = { m, words }; SC = Object.assign({}, SC, { layout: "path", fmt: "a4", grid: "none", per, order: "list", size: 0, chunk: 0, off: [] });
+  try {
+    const pages = scPages(), images = []; await scFonts(scText(pages));
+    for (let i = 0; i < pages.length; i++) {
+      const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      scDraw(cv.getContext("2d"), scLayout(i, pages), F.px);
+      images.push(new Uint8Array(await (await scBlob(cv, "image/jpeg", 0.92)).arrayBuffer()));
+    }
+    const bytes = buildPdf(images, W, H, F.pdf[0], F.pdf[1], "Beijing Jake's Scribe Tool · " + fullTitle(m), []);
+    saveBlob(new Blob([bytes], { type: "application/pdf" }), ("Beijing Jake's Scribe Tool - " + fullTitle(m)).replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim() + ".pdf");
+  } finally { SC = keep; scCustom = null; }
 }
 const SC_SPEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.3 6.5a8 8 0 0 1 0 11"/></svg>';
 function scRadios(box, name, opts, swatches) {
@@ -5057,8 +5386,13 @@ function scBuild() {
   $("sc-next").addEventListener("click", () => { scPage++; scSoon(0); });
   $("sc-shuffle").addEventListener("click", () => { SC.seed = Math.floor(Math.random() * 2147483646); scSave(); scSoon(0); });
   $("sc-download").addEventListener("click", scDownload);
+  $("sc-type").addEventListener("click", () => { BJSheet.forget(); location.hash = "#sheet"; });
+  $("sc-send").addEventListener("click", () => BJSheet.send(BJSheet.fromScribe(), $("sc-send-msg")));
+  $("sc-sethw").addEventListener("click", () => BJSheet.setAsHomework());
   $("sc-jump").addEventListener("click", (e) => { e.preventDefault(); $("sc-stage").scrollIntoView({ behavior: "smooth", block: "start" }); });
-  window.addEventListener("resize", () => { if (!$("scr-scribe").hidden) scSoon(120); });
+  window.addEventListener("resize", () => { if (!$("scr-scribe").hidden) { scSoon(120); stick(); } });
+  function stick() { const s = $("sc-stage"), h = s.offsetHeight; if (h) s.style.setProperty("--sc-top", Math.min(24, window.innerHeight - h - 20) + "px"); }   /* taller than the window: stick by its bottom edge, so every button stays in reach */
+  try { new ResizeObserver(stick).observe($("sc-stage")); } catch (e) {}
   try { document.fonts.addEventListener("loadingdone", () => { if (!$("scr-scribe").hidden) scSoon(80); }); } catch (e) {}
 }
 function scSyncAll() {
@@ -5162,7 +5496,62 @@ function lsModules() {
   });
   MINE_ONLY = only;
 }
-function mineOnly(text) { return MINE_ONLY.has(text); }
+function mineOnly(text) { return MINE_ONLY.has(text) || HW_ONLY.has(text); }
+
+/* ================= Homework from your tutor =================
+   Each piece of homework becomes a module of its own (hw-<id>), so its score stays separate from your own practice.
+   Words from one of our modules keep their examples, tips and recordings. Words from the tutor's own list travel with the homework. */
+const HW_GROUP = { id: "homework", order: .5, title: "Homework", blurb: "Set by your tutor. They see your score, the words you missed and when you did it" };
+let HW_ONLY = new Set();   /* words only the homework has: no recordings, so the device voice reads them */
+const isTutor = () => { try { return !!window.BJClass.state().tutor; } catch (e) { return false; } };
+function hwModule(h) {
+  const src = h.module ? MODULES.find(m => m.id === h.module && !m.mine && !m.hw) : null, map = src ? wmap(src) : null, extra = {}, seen = new Set(), words = [];
+  (Array.isArray(h.words) ? h.words : []).forEach(w => {
+    if (!Array.isArray(w) || !w[0] || !w[1] || !w[2] || seen.has(w[0])) return;
+    seen.add(w[0]);
+    if (map && map.has(w[0])) { words.push(map.get(w[0])); return; }
+    const ex = String(w[5] || "").trim(), zhEx = reHan.test(ex);
+    words.push([String(w[0]), String(w[1]), String(w[2]), zhEx ? ex : "", "", zhEx ? "" : ex, "", String(w[3] || ""), "", 0]);
+    if (w[4]) extra[String(w[0])] = String(w[4]);
+  });
+  if (!words.length) return null;
+  const of = (k) => (src && src[k]) || undefined;
+  return { id: "hw-" + h.id, group: "homework", title: h.title, tag: "Homework", blurb: h.note || "", hw: h, src: src ? src.id : "", words, cite: of("cite") || {}, extra: Object.assign({}, of("extra"), extra), alt: of("alt"), lit: of("lit"), nopy: of("nopy"), novoice: of("novoice") };
+}
+function hwModules() {
+  const list = window.BJClass ? window.BJClass.state().homework : [], old = new Map();
+  for (let i = MODULES.length - 1; i >= 0; i--) if (MODULES[i].hw) old.set(MODULES[i].id, MODULES.splice(i, 1)[0]);
+  const at = GROUPS.findIndex(g => g.id === "homework"); if (at >= 0) GROUPS.splice(at, 1);
+  HW_ONLY = new Set();
+  const mods = list.map(h => { const o = old.get("hw-" + h.id); return o && JSON.stringify(o.hw) === JSON.stringify(h) ? o : hwModule(h); }).filter(Boolean);   /* unchanged homework keeps its module, so a test in progress isn't disturbed */
+  mods.forEach(m => { alphaCache.delete(m.id); if (!m.src) m.words.forEach(w => { if (!BUILTIN_WORDS.has(w[0])) HW_ONLY.add(w[0]); }); MODULES.push(m); });
+  if (mods.length) GROUPS.push(HW_GROUP);
+}
+/* The words that trip you up, picked on the dashboard: a set of their own, kept on this device */
+function trickyModule() {
+  const t = readJSON("bj-tricky", null), i = MODULES.findIndex(m => m.id === "tricky");
+  if (i >= 0) { if (MODULES[i].at === (t && t.at)) return; MODULES.splice(i, 1); alphaCache.delete("tricky"); }
+  if (!t || !Array.isArray(t.keys)) return;
+  const words = [], cite = {}, extra = {}, alt = {}, nopy = [], novoice = [];
+  t.keys.forEach(k => {
+    const m = MODULES.find(x => !x.all && wmap(x).has(k)) || MODULES.find(x => wmap(x).has(k)); if (!m) return;
+    words.push(wmap(m).get(k));
+    if (m.cite && m.cite[k]) cite[k] = m.cite[k]; if (m.extra && m.extra[k]) extra[k] = m.extra[k]; if (m.alt && m.alt[k]) alt[k] = m.alt[k];
+    if (noPy(m, k)) nopy.push(k); if (noVoice(m, k)) novoice.push(k);
+  });
+  if (words.length) MODULES.push({ id: "tricky", at: t.at, title: "Words that trip you up", tag: "Just for you", blurb: "The words you've missed most lately, from every list", free: true, hidden: true, words, cite, extra, alt, nopy, novoice });
+}
+/* new homework, a new class or signing out: bring the screen up to date, unless you're in the middle of a test */
+function classChanged() {
+  hwModules();
+  document.querySelectorAll(".tutor-only").forEach(e => { e.hidden = !isTutor(); });
+  if (!$("scr-drill").hidden || !$("scr-sheet").hidden) return;
+  if (window.BJClass.clean() !== CLEAN) { location.reload(); return; }   /* joined, or left, a class for under-18s */
+  renderHwStrip();
+  if (!$("scr-modules").hidden) renderModulesGrid();
+  else if (!$("scr-group").hidden && location.hash === "#homework") route();
+  else if (!$("scr-scribe").hidden) { try { scFillModules(); } catch (e) {} }
+}
 
 /* ---------- reading files: everything happens on this device ---------- */
 function lsDecodeBytes(buf) {   /* UTF-8, UTF-16 with a byte-order mark, then GB18030 and Big5 for older Chinese files */
@@ -6003,6 +6392,9 @@ $("le-file").addEventListener("change", () => { const f = $("le-file").files && 
   document.addEventListener("drop", (e) => { if ($("ls-edit").hidden || $("scr-lists").hidden || z.contains(e.target)) return; e.preventDefault(); const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) lsTakeFile(f); });
 })();
 lsModules();
+hwModules(); trickyModule();
+document.querySelectorAll(".tutor-only").forEach(e => { e.hidden = !isTutor(); });
+try { window.BJClass && BJClass.on(classChanged); } catch (e) {}
 if (LISTS_READY) setTimeout(() => lsSyncSoon(true), 300);
 else { const u = document.querySelector(".sc-upload"); if (u) { const sp = el("span", "sc-upload soon"); sp.setAttribute("aria-disabled", "true"); sp.innerHTML = '<span aria-hidden="true">＋</span> Upload your own words <em>Coming soon</em>'; u.replaceWith(sp); } }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") lsSyncSoon(); });
