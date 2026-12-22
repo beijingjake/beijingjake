@@ -1,6 +1,6 @@
 // Keeps the site working offline. Network first, so updates show straight away.
 // Bump CACHE when you change what's in ASSETS.
-const CACHE = "bj-v76";
+const CACHE = "bj-v77";
 // Fonts and character strokes are big and never change, so they stay from one update to the next and come straight
 // from the device. If one of those files ever does change, change this number too.
 const KEEP = "bj-keep-1";
@@ -108,7 +108,7 @@ const kept = (path) => /\/(fonts|strokes)\//.test(path);
 self.addEventListener("install", (e) => {
   e.waitUntil(
     Promise.all([caches.open(CACHE), caches.open(KEEP)])
-      .then(([c, k]) => Promise.all(ASSETS.map((url) => (kept(url) ? k.match(url).then((hit) => hit || k.add(url)) : c.add(url)).catch(() => {}))))
+      .then(([c, k]) => Promise.all(ASSETS.map((url) => (kept(url) ? k.match(url).then((hit) => hit || k.add(url)) : c.add(new Request(url, { cache: "no-cache" }))).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
@@ -120,6 +120,12 @@ self.addEventListener("activate", (e) => {
       .then(() => self.clients.claim())
   );
 });
+
+/* Browsers keep a file for ten minutes, so somebody on the site during an update could get the new page with the old styling. Two things stop that:
+   pages always ask GitHub if there's a newer one (nearly always a quick no), and pages ask for style.css?v=77, not style.css, so a new page can't
+   be handed an old file. In here it's kept without the ?v=77, so there's only ever one copy */
+const versioned = (req) => new URL(req.url).searchParams.has("v"), key = (req) => { const u = new URL(req.url); return versioned(req) ? u.origin + u.pathname : req; };
+const fresh = (req) => versioned(req) || /\.(?:mp3|png|jpe?g|webp|gif|svg|pdf|json|woff2)$/i.test(new URL(req.url).pathname) ? fetch(req) : fetch(req, { cache: "no-cache" });
 
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
@@ -136,16 +142,16 @@ self.addEventListener("fetch", (e) => {
   }
 
   e.respondWith(
-    fetch(e.request)
+    fresh(e.request)
       .then((res) => {
         if (res.ok && res.status === 200 && res.type === "basic") {   // only keep whole, successful files
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+          caches.open(CACHE).then((c) => c.put(key(e.request), copy)).catch(() => {});
         }
         return res;
       })
       .catch(() =>
-        caches.match(e.request).then((hit) => {
+        caches.match(key(e.request)).then((hit) => {
           if (hit) return hit;
           // Offline and not cached: send page requests to the nearest shell.
           if (e.request.mode === "navigate") {

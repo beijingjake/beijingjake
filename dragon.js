@@ -15,7 +15,7 @@
 (function () {
   "use strict";
   if (window.BJDragon) return;
-  const BASE = new URL(".", (document.currentScript && document.currentScript.src) || location.href);
+  const ME = new URL((document.currentScript && document.currentScript.src) || location.href), BASE = new URL(".", ME), V = /^\?v=\d+$/.test(ME.search) ? ME.search : "";   /* V: the version on this file's own address, for the files it fetches later */
   const SHEET = new URL("img/dragon.png", BASE).href;
   const SW = 1312, SH = 1199, BOX_W = 680, BOX_H = 600;   /* the picture's size, and a box every pose fits in */
   const POSES = { point: [18, 16, 630, 575], cheer: [691, 20, 601, 578], shy: [19, 618, 579, 554], talk: [630, 617, 664, 557] };
@@ -129,7 +129,7 @@ html[data-fx="medium"] .bjd.idle > i { animation: none; }
     if (now) return Promise.resolve(now);
     if (!listPromise) listPromise = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = new URL("drill/modules.js", BASE).href;
+      s.src = new URL("drill/modules.js" + V, BASE).href;
       s.async = true;
       s.onload = () => { const got = find(); if (got) resolve(got); else { listPromise = null; reject(new Error("empty")); } };
       s.onerror = () => { listPromise = null; reject(new Error("offline")); };
@@ -229,7 +229,7 @@ html[data-fx="medium"] .bjd.idle > i { animation: none; }
   let inkReady = null;
   function inkLib() {
     if (window.BJInk) return Promise.resolve(window.BJInk);
-    if (!inkReady) inkReady = new Promise((ok, no) => { const s = document.createElement("script"); s.src = new URL("ink.js", BASE).href; s.onload = () => ok(window.BJInk); s.onerror = () => { inkReady = null; no(new Error("offline")); }; document.head.appendChild(s); });
+    if (!inkReady) inkReady = new Promise((ok, no) => { const s = document.createElement("script"); s.src = new URL("ink.js" + V, BASE).href; s.onload = () => ok(window.BJInk); s.onerror = () => { inkReady = null; no(new Error("offline")); }; document.head.appendChild(s); });
     return inkReady;
   }
   function writeIn(cells, w) {

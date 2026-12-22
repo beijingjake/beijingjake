@@ -151,9 +151,9 @@ html[data-fx="low"] .flower .petal { fill: #3a3a37; } html[data-fx="low"] .flowe
 .field, .contact-form { display: grid; gap: 7px; } .contact-form { gap: 8px; }
 .contact-form label, .field > span, .field > label, .legend, legend { font-size: 18px; font-weight: 700; }
 .contact-form label { margin-top: 10px; }
-input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="number"], input:not([type]), textarea, select, .in { font: inherit; font-size: 20px; color: var(--ink); background: var(--sheet); border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 11px 12px 10px; width: 100%; min-width: 0; }
+input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="number"], input:not([type]), textarea, select, .in:where(:not(html)) { font: inherit; font-size: 20px; color: var(--ink); background: var(--sheet); border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 11px 12px 10px; width: 100%; min-width: 0; }
 input::placeholder, textarea::placeholder { color: var(--ink-2); opacity: .85; }
-input:focus-visible, textarea:focus-visible, select:focus-visible, .in:focus-visible { outline: 3px solid var(--sky); outline-offset: 0; }
+input:focus-visible, textarea:focus-visible, select:focus-visible, .in:where(:not(html)):focus-visible { outline: 3px solid var(--sky); outline-offset: 0; }
 textarea { resize: vertical; min-height: 140px; line-height: 1.45; }
 .hp { display: none; }
 .form-status, .msg { margin: 0; font-weight: 700; } .form-status { min-height: 1.4em; } .msg:empty { display: none; } .form-status.ok, .msg.ok { color: var(--jade); } .form-status.bad, .msg.bad { color: var(--red); }
