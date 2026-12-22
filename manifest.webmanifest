@@ -2,13 +2,13 @@
   "id": "./drill/",
   "name": "Beijing Jake's Word Driller",
   "short_name": "Word Driller",
-  "description": "Chinese vocabulary tests for HSK, GCSE and chengyu, with pinyin and sound. Works offline.",
+  "description": "Ten Chinese words a day, tests for HSK, GCSE and chengyu, and a game. Works offline",
   "lang": "en",
   "start_url": "./drill/",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f7f5",
-  "theme_color": "#1B3A5C",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "categories": [
     "education"
   ],
@@ -30,6 +30,52 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today's ten",
+      "url": "./drill/#today/go",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Wrong Door",
+      "url": "./run",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Dragon Gate",
+      "url": "./play",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Scribe",
+      "url": "./drill/#scribe",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

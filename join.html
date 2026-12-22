@@ -3,16 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Join your Chinese class · Beijing Jake</title>
+<title>Join your Chinese class | Beijing Jake</title>
+<meta name="description" content="Your tutor uses Beijing Jake to set homework and see how you're doing. Open the link to join.">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="same-origin">
+<link rel="canonical" href="https://beijingjake.co.uk/join">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beijing Jake">
 <meta property="og:title" content="Join your Chinese class">
 <meta property="og:description" content="Your tutor uses Beijing Jake to set homework and see how you're doing. Open the link to join.">
-<meta property="og:image" content="https://beijingjake.co.uk/icons/icon-512.png">
+<meta property="og:url" content="https://beijingjake.co.uk/join">
+<meta property="og:image" content="https://beijingjake.co.uk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15392f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Beijing Jake">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dash.css">
+<script src="fx.js"></script>
+<style>
+.intro-c { display: grid; gap: 22px; } .contact-email { margin: 0; font-size: 22px; } .contact-email a { font-weight: 700; } .tint { display: grid; gap: 12px; } .tint input, .tint textarea { background: var(--paper); } .contact-form .btn { margin-top: 16px; }
+</style>
 <script>
-/* An invitation link, beijingjake.co.uk/join#CODE: hand the code to the dashboard */
-(function () { var c = (location.hash.slice(1) || new URLSearchParams(location.search).get("code") || "").replace(/[^0-9A-Za-z]/g, "").slice(0, 6); location.replace("dashboard" + (c ? "#join=" + c : "#join")); })();
+/* A class code goes straight to the dashboard: beijingjake.co.uk/join#ABC234. Anything else is a tutor's own link: join#ms-li */
+(function () { var h = decodeURIComponent(location.hash.slice(1) || new URLSearchParams(location.search).get("code") || "").trim(); window.BJ_JOIN = h; if (!h || (/^[0-9A-Za-z]{6}$/.test(h) && /[0-9A-Z]/.test(h))) location.replace("dashboard" + (h ? "#join=" + h.toUpperCase() : "#join")); })();
 </script>
 </head>
-<body><main class="wrap"><p>Opening your invitation… <a href="dashboard">Go to your dashboard</a></p></main></body>
+<body>
+
+<main class="wrap">
+  <header class="top">
+    <a class="logo" href="./" aria-label="Beijing Jake, home"><span class="tzg" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake<span class="beta">beta</span></a>
+    <nav class="top-nav" aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Games</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav>
+    <a class="btn small login-pill" href="account">Log in / Sign up</a>
+    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Wrong Door</a><a href="play">Dragon Gate</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav></details>
+  </header>
+
+  <section class="tutor-page" id="j-body" aria-live="polite"><p class="lede">One moment…</p></section>
+
+  <footer class="foot">
+    <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
+    <p class="foot-count" data-count-control></p>
+    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="privacy">Privacy</a></p>
+    <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
+  </footer>
+</main>
+
+<script src="count.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id), box = $("j-body"), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, link = (x, h, c) => { const a = el("a", c, x); a.href = h; return a; }, A = window.BJ_API, kid = () => document.documentElement.classList.contains("clean");
+  async function show() {
+    const h = window.BJ_JOIN = decodeURIComponent(location.hash.slice(1)).trim() || window.BJ_JOIN || ""; let t = null; box.textContent = ""; box.append(el("p", "lede", "One moment…"));
+    try { const r = await fetch(A.url + "/rest/v1/rpc/peek_tutor", { method: "POST", headers: { "content-type": "application/json", apikey: A.key, authorization: "Bearer " + A.key }, body: JSON.stringify({ p_handle: h.toLowerCase() }) }); if (!r.ok && r.status !== 404) throw 0; t = r.ok ? (await r.json())[0] : null; if (r.status === 404) throw 1; }
+    catch (e) { return sorry(e === 1 ? "This isn't switched on yet" : "That didn't load", e === 1 ? "Try again in a day or two" : "Check your connection and open the link again"); }
+    if (!t) { if (/^[a-z]{6}$/i.test(h)) return location.replace("dashboard#join=" + h.toUpperCase()); return sorry("I can't find that tutor", "Check the link with them. It should look like beijingjake.co.uk/join#ms-li"); }
+    document.title = "Learn Chinese with " + t.name + " | Beijing Jake"; box.textContent = ""; const l = el("div", "tp-l"), r = el("div", "tp-r"), h1 = el("h1", "", t.name), zh = el("p", "tp-zh"), s = el("span", "tzg", "师"); s.lang = "zh-CN"; s.setAttribute("aria-hidden", "true");
+    zh.append(Object.assign(el("b", "zh", "老师"), { lang: "zh-CN" }), " lǎoshī, teacher"); l.append(s); r.append(zh, h1); if (t.about) r.append(el("p", "lede", t.about)); if (t.code) { r.append(link("Join " + t.class_name, "dashboard#join=" + t.code, "btn go big"), el("p", "fine", "It's free. You'll make an account, and " + t.name + " can see how you get on and set you homework")); } else r.append(el("p", "", t.name + " isn't taking new students at the moment"));
+    if ((t.links || []).length && !kid()) { const b = el("div", "btns"); t.links.forEach(x => { if (!/^https:\/\//i.test(x[1])) return; const a = link(x[0], x[1], "btn ghost small"); a.target = "_blank"; a.rel = "noopener nofollow ugc"; b.append(a); }); r.append(b); } box.append(l, r);
+  }
+  function sorry(h, p) { box.textContent = ""; const r = el("div", "tp-r"); r.append(el("h1", "", h), el("p", "lede", p), link("Go to your dashboard", "dashboard", "btn ghost")); box.append(r); }
+  addEventListener("hashchange", show); if (window.BJ_JOIN) show();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
+</script>
+<script>
+/* signed in on this device: the button says My account */
+try { if (localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) { document.documentElement.classList.add("in"); document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account"); } } catch (e) {}
+/* child-friendly, or in a class for under-18s: no asking for money */
+try { if (localStorage.getItem("bj-clean") === "1" || (JSON.parse(localStorage.getItem("bj-class") || "{}").classes || []).some(c => c.under18)) document.documentElement.classList.add("clean"); } catch (e) {}
+document.addEventListener("click", (e) => { document.querySelectorAll(".top-menu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+</script>
+<!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
+<script>(function () {
+  var off = false, said = "";
+  try {
+    var q = location.search;
+    if (/[?&]notrack(=|&|$)/.test(q)) { localStorage.setItem("bj-notrack", "1"); said = "This device is no longer counted in the site's analytics"; }
+    else if (/[?&]track(=|&|$)/.test(q)) { localStorage.removeItem("bj-notrack"); said = "This device is counted in the site's analytics again"; }
+    if (said && history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+    off = !!localStorage.getItem("bj-notrack");
+  } catch (e) {}
+  if (said) window.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.textContent = said; n.setAttribute("role", "status");
+    n.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:12px;background:#1d2433;color:#e6e9f0;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center";
+    document.body.appendChild(n); setTimeout(function () { n.remove(); }, 5000);
+  });
+  if (off) return;
+  var s = document.createElement("script"); s.type = "module"; s.async = true; s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js?token=9b058014718340d2a3017944b8f4bf87";
+  s.setAttribute("data-cf-beacon", '{"token": "9b058014718340d2a3017944b8f4bf87"}');
+  document.head.appendChild(s);
+  window.addEventListener("load", function () {
+    var m = document.createElement("script"); m.src = "https://tracker.metricool.com/resources/be.js";
+    m.onload = function () { try { beTracker.t({ hash: "351eac14c35fe4a33e57230a7bf54a19" }); } catch (e) {} };
+    document.head.appendChild(m);
+  });
+})();</script>
+<!-- End analytics -->
+</body>
 </html>

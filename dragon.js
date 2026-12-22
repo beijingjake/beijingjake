@@ -20,7 +20,7 @@
   const SW = 1312, SH = 1199, BOX_W = 680, BOX_H = 600;   /* the picture's size, and a box every pose fits in */
   const POSES = { point: [18, 16, 630, 575], cheer: [691, 20, 601, 578], shy: [19, 618, 579, 554], talk: [630, 617, 664, 557] };
   const CHENGYU_ID = "chengyu-videos";
-  const reduced = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+  const reduced = () => { try { return window.BJFx ? !window.BJFx.moves() : matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
 
   const css = `
 .bjd { position: relative; display: inline-block; flex: none; width: 120px; aspect-ratio: ${BOX_W} / ${BOX_H}; vertical-align: bottom; pointer-events: none; }
@@ -35,55 +35,43 @@
 @keyframes bjd-wobble { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-7deg); } 45% { transform: rotate(5deg); } 70% { transform: rotate(-3deg); } }
 @keyframes bjd-talk { from { transform: scale(1, 1); } to { transform: scale(1.025, .965); } }
 @keyframes bjd-idle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5%); } }
-@media (prefers-reduced-motion: reduce) { .bjd, .bjd > i { animation: none !important; } }
 
-.bjd-ask { all: unset; box-sizing: border-box; display: inline-flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; text-align: center; -webkit-tap-highlight-color: transparent; }
+.bjd-ask { all: unset; box-sizing: border-box; display: inline-flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; text-align: center; -webkit-tap-highlight-color: transparent; }
 .bjd-ask .bjd { width: var(--bjd-size, 132px); transition: transform .25s cubic-bezier(.2, 1.5, .4, 1); }
 .bjd-ask:hover .bjd, .bjd-ask:focus-visible .bjd { transform: translateY(-4px) rotate(-3deg); }
-.bjd-ask-t { position: relative; display: inline-block; font: 700 15px/1.25 "Helvetica Neue", Helvetica, Arial, sans-serif; color: inherit; padding: 9px 14px; border-radius: 14px; background: var(--bjd-bubble, #fff); border: 1.5px solid currentColor; max-width: 15em; }
-.bjd-ask-t::before { content: ""; position: absolute; left: 50%; top: -8px; width: 12px; height: 12px; margin-left: -6px; background: inherit; border-left: 1.5px solid currentColor; border-top: 1.5px solid currentColor; transform: rotate(45deg); }
-.bjd-ask:focus-visible .bjd-ask-t { outline: 3px solid currentColor; outline-offset: 3px; }
-.bjd-ask.row { flex-direction: row; gap: 10px; text-align: left; }
+.bjd-ask-t { position: relative; display: inline-block; font: 700 18px/1.2 var(--font-ui); color: var(--ink); padding: 9px 14px 8px; border-radius: 14px; background: var(--paper); border: 2px solid var(--ink); max-width: 14em; }
+.bjd-ask-t::before { content: ""; position: absolute; left: 50%; top: -8px; width: 11px; height: 11px; margin-left: -6px; background: inherit; border-left: 2px solid var(--ink); border-top: 2px solid var(--ink); transform: rotate(45deg); }
+.bjd-ask:focus-visible .bjd-ask-t { outline: 3px solid var(--sky); outline-offset: 3px; }
+.bjd-ask.row { flex-direction: row; gap: 14px; text-align: left; flex-wrap: nowrap; }
 .bjd-ask.row .bjd-ask-t::before { left: -8px; top: 50%; margin: -6px 0 0; transform: rotate(-45deg); }
-@media (prefers-color-scheme: dark) { .bjd-ask-t { background: var(--bjd-bubble-dark, #16293a); } }
 
-.bjd-veil { position: fixed; inset: 0; z-index: 10050; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); background: rgba(12, 20, 32, .62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: bjd-fade .25s ease-out; overflow-y: auto; }
+.bjd-veil { position: fixed; inset: 0; z-index: 10050; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); background: rgba(10, 20, 48, .66); animation: bjd-fade .2s ease-out; overflow-y: auto; }
 .bjd-veil[hidden] { display: none; }
 @keyframes bjd-fade { from { opacity: 0; } }
-.bjd-card { position: relative; width: min(560px, 100%); box-sizing: border-box; padding: 30px 30px 24px; border-radius: 4px; background: #fbf8f1; color: #1b2433; box-shadow: 0 30px 70px -25px rgba(0, 0, 0, .7); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; animation: bjd-rise .38s cubic-bezier(.2, 1.3, .4, 1); outline: none; }
-@keyframes bjd-rise { from { opacity: 0; transform: translateY(18px) scale(.97); } }
-.bjd-card::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(27, 36, 51, .14); pointer-events: none; }
-.bjd-x { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border: 0; background: none; color: inherit; font: 400 28px/1 inherit; cursor: pointer; opacity: .6; z-index: 1; }
-.bjd-x:hover, .bjd-x:focus-visible { opacity: 1; }
-.bjd-kick { margin: 0 0 14px; font: 600 12px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .18em; text-transform: uppercase; color: #b3241f; }
-.bjd-kick span { font-family: "Noto Serif SC", "Songti SC", serif; letter-spacing: .05em; text-transform: none; font-size: 14px; }
-.bjd-zh { margin: 0; font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-weight: 700; font-size: clamp(48px, 13vw, 76px); line-height: 1.08; letter-spacing: .04em; color: #13213f; overflow-wrap: anywhere; }
-.bjd-py { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-size: 22px; font-weight: 600; color: #1d4fa3; }
-.bjd-say { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(29, 79, 163, .35); background: #fff; color: #1d4fa3; cursor: pointer; padding: 0; }
-.bjd-say svg { width: 20px; height: 20px; }
-.bjd-say:focus-visible { outline: 3px solid #1d4fa3; outline-offset: 2px; }
-.bjd-lines { display: grid; gap: 10px; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(27, 36, 51, .14); }
-.bjd-lines p { margin: 0; font-size: 17px; line-height: 1.45; }
-.bjd-lines b { display: block; font: 600 11px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; color: #5b6578; margin-bottom: 2px; }
+.bjd-card { position: relative; width: min(560px, 100%); box-sizing: border-box; padding: 26px 26px 22px; background: var(--paper); color: var(--ink); border: 2px solid var(--grid); animation: bjd-rise .34s cubic-bezier(.2, 1.2, .4, 1); outline: none; font-family: var(--font-ui); font-size: 20px; line-height: 1.35; }
+@keyframes bjd-rise { from { opacity: 0; transform: translateY(22px) rotate(-1.2deg); } }
+.bjd-x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font: 400 32px/1 var(--font-ui); cursor: pointer; z-index: 1; }
+.bjd-kick { margin: 0 44px 14px 0; font: 400 25px/1.15 var(--font-head); }
+.bjd-zh { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 400px; } .bjd-zh .tzg { width: 100%; font-size: clamp(54px, 15vw, 78px); margin-right: -1.5px; } .bjd-zh.plain { display: block; font: 700 clamp(44px, 12vw, 70px)/1.1 var(--font-zh); }
+.bjd-py { display: flex; align-items: center; gap: 12px; margin: 12px 0 0; font-size: 26px; font-weight: 700; color: var(--jade); }
+.bjd-say { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 4px; border: 1.5px solid var(--grid); background: none; color: var(--ink); cursor: pointer; padding: 0; }
+.bjd-say svg { width: 22px; height: 22px; }
+.bjd-lines { display: grid; gap: 8px; margin: 14px 0 0; }
+.bjd-lines p { margin: 0; } .bjd-lines b { font-weight: 800; }
 .bjd-foot { display: flex; align-items: flex-end; gap: 14px; margin-top: 18px; }
-.bjd-foot .bjd { width: 112px; margin: -6px 0 -10px -10px; }
-.bjd-acts { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-left: auto; justify-content: flex-end; }
-.bjd-again { font: inherit; font-weight: 700; font-size: 16px; padding: 11px 20px; border-radius: 999px; border: 0; background: #1b3a5c; color: #fff; cursor: pointer; }
-.bjd-again:focus-visible { outline: 3px solid #1d4fa3; outline-offset: 3px; }
-.bjd-go { font-weight: 700; font-size: 15px; color: #1f7a54; text-decoration: none; }
-.bjd-go:hover { text-decoration: underline; }
-.bjd-wait { margin: 0; font-size: 17px; color: #5b6578; }
-@media (prefers-color-scheme: dark) {
-  .bjd-card { background: #f2eee4; }
-}
+.bjd-foot .bjd { width: 118px; margin: -6px 0 -6px -8px; }
+.bjd-acts { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-left: auto; justify-content: flex-end; }
+.bjd-go { font-weight: 700; }
+.bjd-wait { margin: 0; color: var(--ink-2); }
 @media (max-width: 520px) {
-  .bjd-card { padding: 26px 20px 20px; }
+  .bjd-card { padding: 22px 18px 18px; }
   .bjd-foot { align-items: center; gap: 10px; }
-  .bjd-foot .bjd { width: 96px; }
+  .bjd-foot .bjd { width: 92px; }
   .bjd-acts { flex-direction: column; align-items: stretch; flex: 1; gap: 12px; }
   .bjd-go { text-align: center; }
 }
-@media (prefers-reduced-motion: reduce) { .bjd-veil, .bjd-card { animation: none; } }`;
+html[data-fx="medium"] .bjd.idle > i { animation: none; }
+`;
   const style = document.createElement("style");
   style.textContent = css;
   (document.head || document.documentElement).appendChild(style);
@@ -194,7 +182,7 @@
     foot = el("div", "bjd-foot");
     vDragon = make("talk");
     const acts = el("div", "bjd-acts");
-    const again = el("button", "bjd-again", "Another one"); again.type = "button"; again.addEventListener("click", () => show(true));
+    const again = el("button", "bjd-again btn", "Another one"); again.type = "button"; again.addEventListener("click", () => show(true));
     const go = el("a", "bjd-go"); go.href = new URL("drill/#" + CHENGYU_ID, BASE).href; go.id = "bjd-go";
     acts.append(again, go);
     foot.append(vDragon, acts);
@@ -220,7 +208,9 @@
     body.textContent = "";
     const kick = el("p", "bjd-kick"); kick.append("A random ");
     const z = el("span", "", "成语"); z.lang = "zh-CN"; kick.append(z, " chéngyǔ");
-    const zh = el("p", "bjd-zh", w.zh); zh.lang = "zh-CN"; zh.id = "bjd-zh";
+    const zh = el("p", "bjd-zh"), four = [...w.zh].length === 4; zh.lang = "zh-CN"; zh.id = "bjd-zh"; zh.setAttribute("aria-label", w.zh);
+    if (!four) { zh.classList.add("plain"); zh.textContent = w.zh; }
+    else { const cells = [...w.zh].map(c => { const t = el("span", "tzg", c); zh.appendChild(t); return t; }); writeIn(cells, w); }
     const py = el("p", "bjd-py"); py.append(el("span", "", w.py));
     const say = el("button", "bjd-say"); say.type = "button"; say.innerHTML = SPEAKER; say.setAttribute("aria-label", "Hear it"); say.addEventListener("click", () => sayZh(w.zh, vDragon));
     py.appendChild(say);
@@ -230,10 +220,25 @@
     body.append(kick, zh, py);
     if (lines.children.length) body.appendChild(lines);
     veil.setAttribute("aria-labelledby", "bjd-zh");
-    document.getElementById("bjd-go").textContent = "Practise all " + list.length + " in the Word Driller →";
+    document.getElementById("bjd-go").textContent = "Practise all " + list.length + " in the Word Driller";
     set(vDragon, "talk", true); restart(vDragon, "pop");
     if (soundOn()) sayZh(w.zh, vDragon); else talk(vDragon, 1400);
     if (again) { const b = card.querySelector(".bjd-again"); if (b) b.focus({ preventScroll: true }); }
+  }
+  /* the characters write themselves in, one after another (ink.js, fetched the first time) */
+  let inkReady = null;
+  function inkLib() {
+    if (window.BJInk) return Promise.resolve(window.BJInk);
+    if (!inkReady) inkReady = new Promise((ok, no) => { const s = document.createElement("script"); s.src = new URL("ink.js", BASE).href; s.onload = () => ok(window.BJInk); s.onerror = () => { inkReady = null; no(new Error("offline")); }; document.head.appendChild(s); });
+    return inkReady;
+  }
+  function writeIn(cells, w) {
+    if (reduced() || (window.BJFx && !window.BJFx.rich())) return;
+    inkLib().then(I => I.get(w.zh).then(async (inks) => {
+      if (current !== w || !cells[0].isConnected) return;
+      const pens = [...w.zh].map((c, i) => { if (!inks[c]) return null; const p = I.draw(c, inks[c]); cells[i].textContent = ""; cells[i].appendChild(p.el); return p; });
+      for (const p of pens) { if (current !== w) return; if (p) await p.write(1.8); }
+    })).catch(() => {});
   }
   function show(again) {
     if (!veil) buildVeil();
@@ -276,5 +281,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => mount());
   else mount();
 
-  window.BJDragon = { make, set, react, talk, hush, ask: () => show(false), close, mount, poses: Object.keys(POSES) };
+  window.BJDragon = { say: (t) => { if (soundOn()) sayZh(t, null); }, make, set, react, talk, hush, ask: () => show(false), close, mount, poses: Object.keys(POSES) };
 })();

@@ -4,16 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Your account | Beijing Jake</title>
-<meta name="robots" content="noindex">
-<meta name="referrer" content="same-origin">
 <link rel="canonical" href="https://beijingjake.co.uk/account">
-<meta name="theme-color" content="#1B3A5C">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15392f" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BJ Drill">
+<meta name="apple-mobile-web-app-title" content="Beijing Jake">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<script src="fx.js"></script>
+<meta name="referrer" content="same-origin">
+<link rel="stylesheet" href="dash.css">
 <style id="framed">body { display: none !important; }</style>
 <script>
 /* Only show this page in its own window, so no other site can trick you into pressing its buttons */
@@ -30,59 +36,21 @@ window.BJ_LINK = null;
   } catch (e) {}
 })();
 </script>
-<style>
-/* Account page extras, on top of style.css */
-.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.btn.ghost { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
-.btn.danger { background: transparent; color: #b2362e; box-shadow: inset 0 0 0 2px #b2362e; }
-.btn.danger.solid { background: #b2362e; color: #ffffff; box-shadow: none; }
-.btn[disabled] { opacity: .6; cursor: default; }
-.linkish { font: inherit; background: none; border: 0; padding: 0; color: var(--jade); text-decoration: underline; cursor: pointer; }
-.linkish:focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; }
-.contact-form input[type="password"] {
-  font: inherit; font-size: 17px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px;
-  background: var(--bg); color: var(--ink); width: 100%;
-}
-.pw { position: relative; }
-.pw input { padding-right: 70px !important; }
-.pw .show { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: inherit; font-size: 14px; font-weight: 600;
-  background: none; border: 0; color: var(--jade); cursor: pointer; padding: 6px; }
-.form-hint { font-size: 14px; color: var(--muted); margin: -2px 0 0; }
-.confirm { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 8px; border: 1px solid #b2362e; }
-.card strong { color: var(--ink); }
-@media (prefers-color-scheme: dark) {
-  .btn.danger { color: #f08d83; box-shadow: inset 0 0 0 2px #f08d83; }
-  .btn.danger.solid { background: #f08d83; color: #0e1b26; }
-  .confirm { border-color: #f08d83; }
-}
-.who { border: 0; margin: 0 0 6px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .who legend { font-size: 15px; font-weight: 600; margin-bottom: 8px; padding: 0; } .who input { position: absolute; opacity: 0; }
-.contact-form .who label { margin: 0; padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-weight: 400; } .who b { display: block; font-size: 18px; } .who small { display: block; font-size: 14px; line-height: 1.35; color: var(--muted); } .who input:checked + label { border-color: var(--jade); box-shadow: inset 0 0 0 1.5px var(--jade); background: var(--jade-soft); } .who input:focus-visible + label { outline: 3px solid var(--jade); outline-offset: 2px; }
-.bj-captcha { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--surface, #fff); border: 1px solid var(--line, #ddd); border-radius: 16px; padding: 12px 14px 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18); z-index: 60; display: none; text-align: center; }
-.bj-captcha.on { display: block; }
-.bj-captcha p { margin: 0 0 8px; font-weight: 600; font-size: 15px; }
-</style>
 </head>
 <body>
 
 <main class="wrap">
-  <div class="fret" aria-hidden="true"></div>
-
-  <a class="bj-badge" href="./" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
-  <nav class="zone-nav" aria-label="Site">
-    <a class="home" href="./">Home</a>
-    <a href="drill/">Word Driller</a>
-    <a href="contact">Contact</a>
-    <a href="about">About</a>
-    <a href="resources">Useful links</a>
-    <a href="services">Work with me</a>
-  </nav>
-
-  <header class="zone-head">
-    <h1>Your account</h1>
-    <p class="lede" id="a-lede">Optional. Sign in to keep your progress on all your devices</p>
+  <header class="top">
+    <a class="logo" href="./" aria-label="Beijing Jake, home"><span class="tzg" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake<span class="beta">beta</span></a>
+    <nav class="top-nav" aria-label="Site"><a href="dashboard">Dashboard</a><a href="drill/">Word Driller</a><a href="run">Games</a><a href="drill/#scribe">Scribe</a><a href="teach" class="nav-teach" hidden>Teaching</a><a href="account" aria-current="page">My account</a></nav>
+    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="dashboard">Dashboard</a><a href="drill/">Word Driller</a><a href="run">Wrong Door</a><a href="play">Dragon Gate</a><a href="drill/#scribe">Scribe</a><a href="teach" class="nav-teach" hidden>Teaching</a><a href="account" aria-current="page">My account</a></nav></details>
   </header>
 
-  <!-- While we check whether you're signed in -->
+  <header class="page-head">
+    <h1>Your account</h1>
+    <p class="lede" id="a-lede">Log in and your progress follows you to any device. It's free</p>
+  </header>
+
   <section class="card" id="acct-wait">
     <p id="wait-msg">One moment…</p>
   </section>
@@ -90,8 +58,8 @@ window.BJ_LINK = null;
   <!-- Arrived from the button in a welcome or reset email -->
   <section class="card" id="acct-link" hidden aria-labelledby="link-h">
     <h2 id="link-h">Confirm your email</h2>
-    <p id="link-p">Press the button to confirm your email and sign in on this device</p>
-    <div class="row" id="link-row"><button class="btn" id="link-go" type="button">Confirm and sign in</button></div>
+    <p id="link-p">Press the button to confirm your email and log in on this device</p>
+    <div class="row" id="link-row"><button class="btn" id="link-go" type="button">Confirm and log in</button></div>
     <p class="form-status" id="link-msg" role="status" aria-live="polite"></p>
     <form class="contact-form" id="relink-form" hidden novalidate>
       <label for="rl-email">Your email</label>
@@ -99,18 +67,18 @@ window.BJ_LINK = null;
       <button class="btn" id="rl-go" type="submit">Email me a new link</button>
       <p class="form-status" id="rl-msg" role="status" aria-live="polite"></p>
     </form>
-    <p class="fine" id="link-new" hidden><button class="linkish" id="link-restart" type="button">Go to sign in</button></p>
+    <p class="fine" id="link-new" hidden><button class="linkish" id="link-restart" type="button">Go to log in</button></p>
   </section>
 
   <!-- Sign in -->
   <section class="card" id="acct-signin" hidden aria-labelledby="signin-h">
-    <h2 id="signin-h">Sign in</h2>
+    <h2 id="signin-h">Log in</h2>
     <form class="contact-form" id="signin-form" novalidate>
       <label for="si-email">Email</label>
       <input id="si-email" name="email" type="email" required autocomplete="username" maxlength="200" spellcheck="false">
       <label for="si-pw">Password</label>
       <div class="pw"><input id="si-pw" name="password" type="password" required autocomplete="current-password" maxlength="72"><button class="show" type="button" aria-controls="si-pw">Show</button></div>
-      <button class="btn" id="si-go" type="submit">Sign in</button>
+      <button class="btn" id="si-go" type="submit">Log in</button>
       <p class="form-status" id="si-msg" role="status" aria-live="polite"></p>
     </form>
     <p class="fine"><button class="linkish" id="to-forgot" type="button">Forgot your password?</button></p>
@@ -126,7 +94,7 @@ window.BJ_LINK = null;
         <input type="radio" name="kind" id="su-learn" value="" checked><label for="su-learn"><b>Learn</b><small>Practise, see your stats, do homework</small></label>
         <input type="radio" name="kind" id="su-teach" value="tutor"><label for="su-teach"><b>Teach</b><small>Set homework, see how students are doing</small></label>
       </fieldset>
-      <p class="form-hint" id="su-teach-note" hidden>For tutors with students aged 18 or over. Teaching children, or in a school? <a href="mailto:nihao@beijingjake.uk?subject=Teaching%20under-18s">Email nihao@beijingjake.uk</a> and we'll tell you when it opens</p>
+      <p class="form-hint" id="su-teach-note" hidden>For tutors with students aged 18 or over. Teaching children, or in a school? <a href="mailto:nihao@beijingjake.uk?subject=Teaching%20under-18s">Email nihao@beijingjake.uk</a> and I'll tell you when it opens</p>
       <label for="su-email">Email</label>
       <input id="su-email" name="email" type="email" required autocomplete="email" maxlength="200" spellcheck="false">
       <label for="su-pw">Choose a password</label>
@@ -135,30 +103,30 @@ window.BJ_LINK = null;
       <button class="btn" id="su-go" type="submit">Create account</button>
       <p class="form-status" id="su-msg" role="status" aria-live="polite"></p>
     </form>
-    <p class="fine">We keep your email address, your password (scrambled, so nobody can read it) and your progress. Under 13? Ask a parent or teacher first. <a href="privacy">How we look after your data</a></p>
-    <p>Already have an account? <button class="linkish" id="to-signin" type="button">Sign in</button></p>
+    <p class="fine">I keep your email address, your password (scrambled, so nobody can read it) and your progress. Under 13? Ask a parent or teacher first. <a href="privacy">How I look after your data</a></p>
+    <p>Already have an account? <button class="linkish" id="to-signin" type="button">Log in</button></p>
   </section>
 
   <!-- After creating an account -->
   <section class="card" id="acct-check" hidden aria-labelledby="check-h">
     <h2 id="check-h">Check your email</h2>
-    <p>We've sent a welcome email to <strong id="check-email"></strong>. Press the button in it to confirm your address, then sign in with your password on any device</p>
-    <div class="row"><button class="btn ghost" id="check-done" type="button">I've confirmed it, sign in</button></div>
-    <p class="fine">Nothing after a few minutes? Check your spam folder, or <button class="linkish" id="check-resend" type="button">send it again</button>. Already have an account with this email? <button class="linkish" id="check-signin" type="button">Sign in</button> instead</p>
+    <p>I've sent a welcome email to <strong id="check-email"></strong>. Press the button in it to confirm your address, then log in with your password on any device</p>
+    <div class="row"><button class="btn ghost" id="check-done" type="button">I've confirmed it, log in</button></div>
+    <p class="fine">Nothing after a few minutes? Check your spam folder, or <button class="linkish" id="check-resend" type="button">send it again</button>. Already have an account with this email? <button class="linkish" id="check-signin" type="button">Log in</button> instead</p>
     <p class="form-status" id="check-msg" role="status" aria-live="polite"></p>
   </section>
 
   <!-- Forgot password -->
   <section class="card" id="acct-forgot" hidden aria-labelledby="forgot-h">
     <h2 id="forgot-h">Reset your password</h2>
-    <p>Enter your email and we'll send you a link to choose a new password</p>
+    <p>Enter your email and I'll send you a link to choose a new password</p>
     <form class="contact-form" id="forgot-form" novalidate>
       <label for="fp-email">Email</label>
       <input id="fp-email" name="email" type="email" required autocomplete="email" maxlength="200" spellcheck="false">
       <button class="btn" id="fp-go" type="submit">Send reset link</button>
       <p class="form-status" id="fp-msg" role="status" aria-live="polite"></p>
     </form>
-    <p><button class="linkish" id="fp-back" type="button">Back to sign in</button></p>
+    <p><button class="linkish" id="fp-back" type="button">Back to log in</button></p>
   </section>
 
   <!-- Choose a new password (from the reset email) -->
@@ -176,7 +144,7 @@ window.BJ_LINK = null;
   <!-- After signing in, if this device already had progress -->
   <section class="card" id="acct-merge" hidden aria-labelledby="merge-h">
     <h2 id="merge-h">Progress on this device</h2>
-    <p>This device has Word Driller progress from before you signed in. Add it to your account?</p>
+    <p>This device has Word Driller progress from before you logged in. Add it to your account?</p>
     <div class="row">
       <button class="btn" id="merge-yes" type="button">Yes, add it</button>
       <button class="btn ghost" id="merge-no" type="button">No, use my account only</button>
@@ -186,16 +154,16 @@ window.BJ_LINK = null;
 
   <!-- Signed in -->
   <section class="card" id="acct-in" hidden aria-labelledby="in-h">
-    <h2 id="in-h">You're signed in</h2>
-    <p>Signed in as <strong id="in-email"></strong>. Your progress saves to your account and follows you to any device you sign in on</p>
+    <h2 id="in-h">You're logged in</h2>
+    <p>Logged in as <strong id="in-email"></strong>. Your progress saves to your account and follows you to any device you log in on</p>
     <p class="form-status" id="in-status" role="status" aria-live="polite"></p>
     <div class="row">
       <a class="btn" href="dashboard" id="in-dash">My dashboard</a>
       <a class="btn ghost" href="teach" id="in-teach" hidden>Teaching</a>
       <a class="btn ghost" href="drill/">Word Driller</a>
-      <button class="btn ghost" id="sign-out" type="button">Sign out</button>
+      <button class="btn ghost" id="sign-out" type="button">Log out</button>
     </div>
-    <p class="fine">Signing out takes your progress off this device. It stays safe in your account for next time</p>
+    <p class="fine">Logging out takes your progress off this device. It stays safe in your account for next time</p>
   </section>
 
   <section class="card" id="acct-pw" hidden aria-labelledby="pw-h">
@@ -211,13 +179,13 @@ window.BJ_LINK = null;
 
   <section class="card" id="acct-data" hidden aria-labelledby="data-h">
     <h2 id="data-h">Your data</h2>
-    <p>Download a copy of everything we keep about you, or delete your account</p>
+    <p>Download a copy of everything I keep about you, or delete your account</p>
     <div class="row">
       <button class="btn ghost" id="data-dl" type="button">Download my data</button>
       <button class="btn danger" id="data-del" type="button">Delete my account</button>
     </div>
     <div class="confirm" id="del-confirm" hidden>
-      <p><strong>Delete your account?</strong> This deletes your email address, password and saved progress for good, from our servers and from this device. If you teach, your classes and homework go too. It can't be undone</p>
+      <p><strong>Delete your account?</strong> This deletes your email address, password and saved progress for good, from my servers and from this device. If you teach, your classes and homework go too. It can't be undone</p>
       <div class="row">
         <button class="btn danger solid" id="del-yes" type="button">Yes, delete it</button>
         <button class="btn ghost" id="del-cancel" type="button">Keep my account</button>
@@ -226,9 +194,15 @@ window.BJ_LINK = null;
     <p class="form-status" id="data-msg" role="status" aria-live="polite"></p>
   </section>
 
-  <footer><a href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" class="foot-support">♥ Support Beijing Jake</a><br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="privacy">Privacy</a></footer>
+  <footer class="foot">
+    <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
+    <p class="foot-count" data-count-control></p>
+    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="privacy">Privacy</a></p>
+    <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
+  </footer>
 </main>
 
+<script src="count.js"></script>
 <script src="account.js"></script>
 <script>
 (function () {
@@ -244,7 +218,7 @@ window.BJ_LINK = null;
 
   if (!S) {   // account.js didn't load, most likely no internet
     show("acct-wait");
-    $("wait-msg").textContent = "The sign-in page didn't load. Check your internet and refresh the page";
+    $("wait-msg").textContent = "The log-in page didn't load. Check your internet and refresh the page";
     return;
   }
 
@@ -259,9 +233,9 @@ window.BJ_LINK = null;
   const STATUS = {
     checking: ["Checking your account…", ""],
     saving: ["Saving…", ""],
-    saved: ["Your progress is saved ✓", "ok"],
+    saved: ["Your progress is saved", "ok"],
     offline: ["You're offline. Progress on this device will sync when you reconnect", "bad"],
-    error: ["Couldn't reach your account just now. We'll keep trying", "bad"],
+    error: ["Couldn't reach your account just now. I'll keep trying", "bad"],
     denied: ["Your account didn't accept the save, so your other devices won't see it yet. Your progress is safe on this device", "bad"]
   };
   S.on((s) => {
@@ -307,7 +281,7 @@ window.BJ_LINK = null;
   }
   async function finish(u, stay) {
     show("acct-wait");
-    $("wait-msg").textContent = "Signing you in…";
+    $("wait-msg").textContent = "Logging you in…";
     await S.afterSignIn(u, askAdd);
     if (stay) return showSignedIn();
     show("acct-wait"); $("wait-msg").textContent = "You're in. Opening your dashboard…";
@@ -317,7 +291,7 @@ window.BJ_LINK = null;
   $("to-signup").addEventListener("click", showSignUp);
   const teachNote = () => { $("su-teach-note").hidden = !$("su-teach").checked; };
   if (AS === "tutor") { $("su-teach").checked = true; $("a-lede").textContent = "Set homework, see scores and know what to go over next"; }
-  else if (invited()) $("a-lede").textContent = "Your tutor has invited you. Sign up or sign in, and you'll go straight to their class";
+  else if (invited()) $("a-lede").textContent = "Your tutor has invited you. Sign up or log in, and you'll go straight to their class";
   document.querySelectorAll('input[name="kind"]').forEach(i => i.addEventListener("change", teachNote)); teachNote();
   $("to-signin").addEventListener("click", () => showSignIn($("su-email").value.trim()));
   $("check-signin").addEventListener("click", () => { S.clearPending(); showSignIn($("check-email").textContent); });
@@ -331,7 +305,7 @@ window.BJ_LINK = null;
     const email = $("si-email").value.trim(), pw = $("si-pw").value;
     if (!looksLikeEmail(email)) return say($("si-msg"), "That email address doesn't look right. Check it and try again", "bad");
     if (!pw) return say($("si-msg"), "Type your password", "bad");
-    busy($("si-go"), true, "Signing in…");
+    busy($("si-go"), true, "Logging in…");
     say($("si-msg"), "");
     $("si-resend").hidden = true;
     try { await finish(await S.signIn(email, pw)); }
@@ -340,7 +314,7 @@ window.BJ_LINK = null;
       say($("si-msg"), S.describeError(err), "bad");
       if (err && (err.code === "email_not_confirmed" || /not confirmed/i.test(err.message || ""))) $("si-resend").hidden = false;
     }
-    finally { busy($("si-go"), false, "Sign in"); }
+    finally { busy($("si-go"), false, "Log in"); }
   });
   $("si-resend-btn").addEventListener("click", async () => {
     try { await S.resendWelcome($("si-email").value.trim()); showCheck($("si-email").value.trim()); }
@@ -443,7 +417,7 @@ window.BJ_LINK = null;
     const pw = $("np-pw").value;
     if (!goodPassword(pw)) return say($("np-msg"), "Please choose a stronger password: at least 8 characters, with letters and numbers", "bad");
     busy($("np-go"), true, "Saving…");
-    try { await S.setPassword(pw); await finish(JSON.parse($("newpw-form").dataset.user), true); say($("in-status"), "Password changed. You're signed in", "ok"); }
+    try { await S.setPassword(pw); await finish(JSON.parse($("newpw-form").dataset.user), true); say($("in-status"), "Password changed. You're logged in", "ok"); }
     catch (err) { show("acct-newpw"); say($("np-msg"), S.describeError(err), "bad"); }
     finally { busy($("np-go"), false, "Save password"); }
   });
@@ -459,10 +433,10 @@ window.BJ_LINK = null;
     finally { busy($("cp-go"), false, "Change password"); }
   });
   $("sign-out").addEventListener("click", async () => {
-    busy($("sign-out"), true, "Signing out…");
-    try { await S.signOut(); showSignIn("", "You're signed out. Your progress is safe in your account", "ok"); }
+    busy($("sign-out"), true, "Logging out…");
+    try { await S.signOut(); showSignIn("", "You're logged out. Your progress is safe in your account", "ok"); }
     catch (err) { say($("in-status"), S.describeError(err), "bad"); }
-    finally { busy($("sign-out"), false, "Sign out"); }
+    finally { busy($("sign-out"), false, "Log out"); }
   });
   $("data-dl").addEventListener("click", async () => {
     busy($("data-dl"), true, "Getting your data…");
@@ -507,5 +481,39 @@ window.BJ_LINK = null;
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
 </script>
+<script>
+/* signed in on this device: the button says My account */
+try { if (localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) { document.documentElement.classList.add("in"); document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account"); } } catch (e) {}
+/* child-friendly, or in a class for under-18s: no asking for money */
+try { if (localStorage.getItem("bj-clean") === "1" || (JSON.parse(localStorage.getItem("bj-class") || "{}").classes || []).some(c => c.under18)) document.documentElement.classList.add("clean"); } catch (e) {}
+document.addEventListener("click", (e) => { document.querySelectorAll(".top-menu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+</script>
+<!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
+<script>(function () {
+  var off = false, said = "";
+  try {
+    var q = location.search;
+    if (/[?&]notrack(=|&|$)/.test(q)) { localStorage.setItem("bj-notrack", "1"); said = "This device is no longer counted in the site's analytics"; }
+    else if (/[?&]track(=|&|$)/.test(q)) { localStorage.removeItem("bj-notrack"); said = "This device is counted in the site's analytics again"; }
+    if (said && history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+    off = !!localStorage.getItem("bj-notrack");
+  } catch (e) {}
+  if (said) window.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.textContent = said; n.setAttribute("role", "status");
+    n.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:12px;background:#1d2433;color:#e6e9f0;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center";
+    document.body.appendChild(n); setTimeout(function () { n.remove(); }, 5000);
+  });
+  if (off) return;
+  var s = document.createElement("script"); s.type = "module"; s.async = true; s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js?token=9b058014718340d2a3017944b8f4bf87";
+  s.setAttribute("data-cf-beacon", '{"token": "9b058014718340d2a3017944b8f4bf87"}');
+  document.head.appendChild(s);
+  window.addEventListener("load", function () {
+    var m = document.createElement("script"); m.src = "https://tracker.metricool.com/resources/be.js";
+    m.onload = function () { try { beTracker.t({ hash: "351eac14c35fe4a33e57230a7bf54a19" }); } catch (e) {} };
+    document.head.appendChild(m);
+  });
+})();</script>
+<!-- End analytics -->
 </body>
 </html>

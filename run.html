@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wrong Door: run through the right Chinese word</title>
+<meta name="description" content="Four doors, one English word, and he's already running. A free game with real Chinese in it, and no Chinese needed to start.">
+<link rel="canonical" href="https://beijingjake.co.uk/run">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beijing Jake">
+<meta property="og:title" content="Wrong Door: run through the right Chinese word">
+<meta property="og:description" content="Four doors, one English word, and he's already running. A free game with real Chinese in it, and no Chinese needed to start.">
+<meta property="og:url" content="https://beijingjake.co.uk/run">
+<meta property="og:image" content="https://beijingjake.co.uk/img/og-run.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15392f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Beijing Jake">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script src="fx.js"></script>
+<link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="run.css">
+</head>
+<body>
+
+<main class="wrap" id="home">
+  <header class="top">
+    <a class="logo" href="./" aria-label="Beijing Jake, home"><span class="tzg" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake<span class="beta">beta</span></a>
+    <nav class="top-nav" aria-label="Site"><a href="drill/">Word Driller</a><a href="run" aria-current="page">Games</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav>
+    <a class="btn small login-pill" href="account">Log in / Sign up</a>
+    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="drill/">Word Driller</a><a href="run" aria-current="page">Wrong Door</a><a href="play">Dragon Gate</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav></details>
+  </header>
+
+  <p class="msg bad" id="page-note" role="alert" hidden></p>
+
+  <section class="dg-hero rn-hero" aria-labelledby="dg-h">
+    <div class="dg-pic rn-pic" id="pic-box"><canvas id="pic-back" class="art" aria-hidden="true"></canvas><canvas id="pic" class="art" role="img" aria-label="Somebody in a Chinese school tracksuit, running at a red wall with four paper doors in it"></canvas></div>
+    <div class="dg-card">
+      <h1 id="dg-h">Wrong Door <span class="zp"><span class="zh" lang="zh-CN">闯关</span> chuǎng guān</span></h1>
+      <p class="lede">One English word, four doors with Chinese on them, and he's already running. Get him through the right one</p>
+      <button class="btn go big" id="start-b" type="button">Start running</button>
+      <p class="fine">No Chinese needed. A run takes about a minute</p>
+    </div>
+  </section>
+
+  <div class="dg-two">
+    <section class="dg-block" aria-labelledby="today-h"><h2 id="today-h">Today's run</h2><p id="today-t"></p><button class="btn" id="today-b" type="button">Run today's</button></section>
+    <section class="dg-block" aria-labelledby="endless-h"><h2 id="endless-h">Keep running</h2><p id="best-t"></p><button class="btn ghost" id="endless-b" type="button">How far can he get?</button></section>
+  </div>
+
+  <section class="dg-block" id="duels" aria-labelledby="duels-h" hidden><h2 id="duels-h">You and your friends</h2><ul class="rn-duels" id="duel-l"></ul></section>
+
+  <section class="dg-block" aria-labelledby="runs-h"><h2 id="runs-h">The runs</h2><p>Eight of them, six words in each. Start with hello</p><ol class="climbs" id="runs"></ol></section>
+
+  <section class="dg-block" aria-labelledby="own-h">
+    <h2 id="own-h">Any words you like</h2>
+    <p>Put my lists on the doors, or your own words</p>
+    <div class="rn-own">
+      <label class="field"><span>Words</span><select class="in" id="src"><option value="first">First words</option><option value="tricky">Words that trip you up</option></select></label>
+      <fieldset class="rn-set"><legend>How fast?</legend><div class="seg"><input type="radio" name="rn-speed" id="sp-1" value="1"><label for="sp-1">Walk</label><input type="radio" name="rn-speed" id="sp-2" value="2"><label for="sp-2">Jog</label><input type="radio" name="rn-speed" id="sp-3" value="3"><label for="sp-3">Run</label></div></fieldset>
+      <fieldset class="rn-set"><legend>Pinyin on the doors</legend><div class="seg"><input type="radio" name="rn-py" id="py-1" value="1"><label for="py-1">Show it</label><input type="radio" name="rn-py" id="py-0" value="0"><label for="py-0">Hide it</label></div></fieldset>
+    </div>
+    <button class="btn" id="own-b" type="button">Run ten doors</button>
+  </section>
+
+  <section class="dg-block" aria-labelledby="story-h">
+    <h2 id="story-h">Why it's called that</h2>
+    <p>In Chinese this is <span class="zh" lang="zh-CN">闯关</span> chuǎng guān, to charge at the gate. It's what they say for a game show with an obstacle course in it, and for getting past a level in any game</p>
+    <p>Have a look at the first character. <span class="zh" lang="zh-CN">闯</span> chuǎng is a horse, <span class="zh" lang="zh-CN">马</span> mǎ, inside a door, <span class="zh" lang="zh-CN">门</span> mén. That's him</p>
+  </section>
+
+  <section class="dg-block rn-other" aria-labelledby="other-h">
+    <h2 id="other-h">The other game</h2>
+    <p>Dragon Gate, <span class="zh" lang="zh-CN">龙门</span> lóngmén. Get the carp up the waterfall and he turns into a dragon. Slower, and you learn how the characters are put together</p>
+    <a class="btn ghost" href="play">Play Dragon Gate</a>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
+    <p class="foot-count" data-count-control></p>
+    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="privacy">Privacy</a></p>
+    <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
+  </footer>
+</main>
+
+<div class="game rn" id="game" role="dialog" aria-modal="true" aria-labelledby="game-t" hidden>
+  <div class="game-bar">
+    <button class="icon-btn" id="quit" type="button" aria-label="Stop running">×</button>
+    <div class="far"><small><b id="game-t">Wrong Door</b><span id="far-t"></span></small><div class="far-line" aria-hidden="true"><i id="far-f"></i></div></div>
+    <span class="scales helmets" id="helmets" role="img" aria-label="3 helmets left"></span>
+    <button class="icon-btn" id="mute" type="button" aria-label="Sound is on. Turn it off"></button>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="back" class="art" aria-hidden="true"></canvas><canvas id="field" class="art" aria-hidden="true"></canvas>
+    <svg id="ropes" aria-hidden="true" hidden></svg>
+    <div class="banner" id="banner" hidden><h2 id="q-h"></h2><div class="clock"><i id="clock"></i></div></div>
+    <div class="signs" id="signs" role="group" aria-labelledby="q-h" hidden></div>
+    <div class="note" id="note" hidden></div>
+    <p class="vs-t" id="vs-t" hidden></p>
+    <span class="tag" id="tag" aria-hidden="true" hidden></span>
+    <p class="coach" id="coach" hidden></p>
+    <div class="panel" id="panel" hidden></div>
+  </div>
+  <p class="vh" id="live" role="status"></p>
+</div>
+
+<script src="count.js"></script>
+<script src="sound.js"></script>
+<script src="dragon.js"></script>
+<script src="land.js"></script>
+<script src="run-scene.js"></script>
+<script src="game-kit.js"></script>
+<script src="run-data.js"></script>
+<script src="account.js"></script>
+<script src="class.js"></script>
+<script src="duel.js"></script>
+<script src="run.js"></script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
+</script>
+<script>
+/* signed in on this device: the button says My account */
+try { if (localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) { document.documentElement.classList.add("in"); document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account"); } } catch (e) {}
+/* child-friendly, or in a class for under-18s: no asking for money */
+try { if (localStorage.getItem("bj-clean") === "1" || (JSON.parse(localStorage.getItem("bj-class") || "{}").classes || []).some(c => c.under18)) document.documentElement.classList.add("clean"); } catch (e) {}
+document.addEventListener("click", (e) => { document.querySelectorAll(".top-menu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+</script>
+<!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
+<script>(function () {
+  var off = false, said = "";
+  try {
+    var q = location.search;
+    if (/[?&]notrack(=|&|$)/.test(q)) { localStorage.setItem("bj-notrack", "1"); said = "This device is no longer counted in the site's analytics"; }
+    else if (/[?&]track(=|&|$)/.test(q)) { localStorage.removeItem("bj-notrack"); said = "This device is counted in the site's analytics again"; }
+    if (said && history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+    off = !!localStorage.getItem("bj-notrack");
+  } catch (e) {}
+  if (said) window.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.textContent = said; n.setAttribute("role", "status");
+    n.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:12px;background:#1d2433;color:#e6e9f0;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center";
+    document.body.appendChild(n); setTimeout(function () { n.remove(); }, 5000);
+  });
+  if (off) return;
+  var s = document.createElement("script"); s.type = "module"; s.async = true; s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js?token=9b058014718340d2a3017944b8f4bf87";
+  s.setAttribute("data-cf-beacon", '{"token": "9b058014718340d2a3017944b8f4bf87"}');
+  document.head.appendChild(s);
+  window.addEventListener("load", function () {
+    var m = document.createElement("script"); m.src = "https://tracker.metricool.com/resources/be.js";
+    m.onload = function () { try { beTracker.t({ hash: "351eac14c35fe4a33e57230a7bf54a19" }); } catch (e) {} };
+    document.head.appendChild(m);
+  });
+})();</script>
+<!-- End analytics -->
+</body>
+</html>

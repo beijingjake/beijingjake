@@ -4,44 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Contact | Beijing Jake</title>
+<meta name="description" content="Feedback, partnership and collaboration, or anything else. Email nihao@beijingjake.uk or send a message here.">
 <link rel="canonical" href="https://beijingjake.co.uk/contact">
-<meta name="theme-color" content="#1B3A5C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beijing Jake">
+<meta property="og:title" content="Contact | Beijing Jake">
+<meta property="og:description" content="Feedback, partnership and collaboration, or anything else. Email nihao@beijingjake.uk or send a message here.">
+<meta property="og:url" content="https://beijingjake.co.uk/contact">
+<meta property="og:image" content="https://beijingjake.co.uk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15392f" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BJ Drill">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap">
+<meta name="apple-mobile-web-app-title" content="Beijing Jake">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<script src="fx.js"></script>
+<style>
+.intro-c { display: grid; gap: 22px; } .contact-email { margin: 0; font-size: 22px; } .contact-email a { font-weight: 700; } .tint { display: grid; gap: 12px; } .tint input, .tint textarea { background: var(--paper); } .contact-form .btn { margin-top: 16px; }
+</style>
 </head>
 <body>
 
 <main class="wrap">
-  <div class="fret" aria-hidden="true"></div>
-
-  <a class="bj-badge" href="./" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
-  <nav class="zone-nav" aria-label="Site">
-    <a href="drill/">Word Driller</a>
-    <a class="home" href="./">Home</a>
-    <a href="about">About</a>
-    <a href="resources">Useful links</a>
-    <a href="services">Work with me</a>
-  </nav>
-
-  <header class="zone-head">
-    <h1>Contact</h1>
+  <header class="top">
+    <a class="logo" href="./" aria-label="Beijing Jake, home"><span class="tzg" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake<span class="beta">beta</span></a>
+    <nav class="top-nav" aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Games</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact" aria-current="page">Contact</a></nav>
+    <a class="btn small login-pill" href="account">Log in / Sign up</a>
+    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Wrong Door</a><a href="play">Dragon Gate</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact" aria-current="page">Contact</a></nav></details>
   </header>
 
+  <div class="page-head"><h1>Contact</h1></div>
+
   <div class="cols">
-  <section class="card contact-intro">
-    <p class="lead">I'd love to hear from you</p>
-    <ul class="reasons">
-      <li><strong>Feedback</strong>: comments, suggestions, criticism</li>
-      <li><strong>Partnership and collaboration</strong></li>
-      <li><strong>Or anything else</strong></li>
+  <section class="intro-c">
+    <h2>I'd love to hear from you</h2>
+    <ul class="rowlist">
+      <li><b>Feedback</b><span>Comments, suggestions, criticism</span></li>
+      <li><b>Partnership and collaboration</b></li>
+      <li><b>Or anything else</b></li>
     </ul>
     <p class="contact-email">Email <a href="mailto:nihao@beijingjake.uk">nihao@beijingjake.uk</a></p>
   </section>
@@ -49,8 +57,7 @@
   <!-- Contact form. Messages are sent by Web3Forms to nihao@beijingjake.uk.
        The access key below is meant to be public: it only lets this form send messages to that inbox.
        If the key is blank the form stays hidden and only the email address shows. -->
-  <section class="card" id="form-card" hidden aria-labelledby="form-h">
-    <p class="alt">Alternatively</p>
+  <section class="tint" id="form-card" hidden aria-labelledby="form-h">
     <h2 id="form-h">Send a message here</h2>
     <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="d6d3d8b0-dfff-477b-abdd-59b58eaf6c07">
@@ -65,16 +72,29 @@
       <textarea id="cf-message" name="message" rows="6" required maxlength="5000"></textarea>
       <button class="btn" id="cf-send" type="submit">Send</button>
       <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
-      <p class="fine">Your message comes straight to nihao@beijingjake.uk, and your details are only used to reply to you · <a href="privacy">More about privacy</a></p>
+      <p class="fine">Your message comes straight to nihao@beijingjake.uk, and your details are only used to reply to you. <a href="privacy">More about privacy</a></p>
     </form>
   </section>
   </div>
 
-  <footer><a href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" class="foot-support">♥ Support Beijing Jake</a><br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="privacy">Privacy</a></footer>
+  <footer class="foot">
+    <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
+    <p class="foot-count" data-count-control></p>
+    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="privacy">Privacy</a></p>
+    <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
+  </footer>
 </main>
 
+<script src="count.js"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
+</script>
+<script>
+/* signed in on this device: the button says My account */
+try { if (localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) { document.documentElement.classList.add("in"); document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account"); } } catch (e) {}
+/* child-friendly, or in a class for under-18s: no asking for money */
+try { if (localStorage.getItem("bj-clean") === "1" || (JSON.parse(localStorage.getItem("bj-class") || "{}").classes || []).some(c => c.under18)) document.documentElement.classList.add("clean"); } catch (e) {}
+document.addEventListener("click", (e) => { document.querySelectorAll(".top-menu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
 </script>
 <script>
 (function () {
@@ -103,7 +123,6 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
   });
 })();
 </script>
-
 <!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
 <script>(function () {
   var off = false, said = "";

@@ -4,48 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Privacy | Beijing Jake</title>
-<meta name="description" content="What Beijing Jake collects, why, who handles it and how to have it deleted.">
+<meta name="description" content="How Beijing Jake looks after your details.">
 <link rel="canonical" href="https://beijingjake.co.uk/privacy">
-<meta name="theme-color" content="#1B3A5C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beijing Jake">
+<meta property="og:title" content="Privacy | Beijing Jake">
+<meta property="og:description" content="How Beijing Jake looks after your details.">
+<meta property="og:url" content="https://beijingjake.co.uk/privacy">
+<meta property="og:image" content="https://beijingjake.co.uk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15392f" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BJ Drill">
+<meta name="apple-mobile-web-app-title" content="Beijing Jake">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<script src="fx.js"></script>
 <style>
 .card h3 { margin: 6px 0 0; font-size: 17px; color: var(--ink); }
 .updated { font-size: 15px; color: var(--muted); margin: 0; }
-</style>
+.card { max-width: 44em; }</style>
 </head>
 <body>
 
 <main class="wrap">
-  <div class="fret" aria-hidden="true"></div>
-
-  <a class="bj-badge" href="./" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
-  <nav class="zone-nav" aria-label="Site">
-    <a class="home" href="./">Home</a>
-    <a href="drill/">Word Driller</a>
-    <a href="contact">Contact</a>
-    <a href="about">About</a>
-    <a href="resources">Useful links</a>
-    <a href="services">Work with me</a>
-  </nav>
-
-  <header class="zone-head">
-    <h1>Privacy</h1>
-    <p class="lede">What we collect, why, who handles it and how to have it deleted.</p>
-    <p class="updated">Last updated 22 December 2026</p>
+  <header class="top">
+    <a class="logo" href="./" aria-label="Beijing Jake, home"><span class="tzg" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake<span class="beta">beta</span></a>
+    <nav class="top-nav" aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Games</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav>
+    <a class="btn small login-pill" href="account">Log in / Sign up</a>
+    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Wrong Door</a><a href="play">Dragon Gate</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav></details>
   </header>
+
+  <div class="page-head"><h1>Privacy</h1>
+    <p class="lede">What we collect, why, who handles it and how to have it deleted.</p>
+    <p class="updated">Last updated 22 December 2026</p></div>
+
 
   <section class="card" aria-labelledby="short-h">
     <h2 id="short-h">The short version</h2>
     <ul>
       <li>You can use the whole site without telling us anything about yourself.</li>
-      <li>The Word Driller saves your progress on your own device. Nothing is sent to us unless you sign in.</li>
+      <li>The Word Driller, Wrong Door and Dragon Gate save your progress on your own device. It's only sent to us if you sign in.</li>
       <li>Accounts are optional. If you make one, we keep your email address, your password (scrambled so nobody can read it) and your progress. Nothing else.</li>
       <li>If you join a tutor's class, your tutor sees how you're doing. Joining is your choice, and you can leave at any time.</li>
+      <li>We count how many people use the site, never who. You can <a href="#counting">switch that off</a>.</li>
       <li>We don't use cookies, we don't show ads and we never sell your information.</li>
     </ul>
   </section>
@@ -57,11 +66,11 @@
   </section>
 
   <section class="card" aria-labelledby="device-h">
-    <h2 id="device-h">Word Driller progress on your device</h2>
-    <p>The driller, the Scribe and your dashboard keep your progress and settings in your browser's storage, so you can pick up where you left off. It stays on your device.</p>
+    <h2 id="device-h">Your progress on your device</h2>
+    <p>The Word Driller, the Scribe, Wrong Door, Dragon Gate and your dashboard keep your progress, scores and settings in your browser's storage, so you can pick up where you left off. It stays on your device.</p>
     <p>A Scribe sheet you send to someone travels inside the link itself. We don't keep a copy.</p>
     <p>A progress code holds your progress inside the code itself. We don't keep a copy.</p>
-    <p>To clear it, reset a module in the driller's settings, or clear this site's data in your browser.</p>
+    <p>To clear it, reset a module in the Word Driller's settings, or clear this site's data in your browser.</p>
   </section>
 
   <section class="card" aria-labelledby="account-h">
@@ -70,7 +79,7 @@
     <p>Your email address. Your password, stored scrambled (hashed), so nobody can read it, us included. Your saved progress: which lists and words you've practised, how you did, and how many answers you gave each day and for how long. When your account was made and last used.</p>
     <p>Our account provider also keeps short technical logs of sign-ins, including your IP address and browser type, to keep accounts secure.</p>
     <h3>Why</h3>
-    <p>To save your progress and let you carry on from any device, because you asked us to. Our legal basis is legitimate interests: giving you the feature you chose to use.</p>
+    <p>To save your progress and let you carry on from any device, because you asked us to. We also add accounts up into totals, such as how many people signed up this week. Our legal basis is legitimate interests: giving you the feature you chose to use.</p>
     <h3>Who handles it</h3>
     <p>Supabase looks after the accounts on servers in London. Some of its technical logs are processed in the EU, and its staff may reach data from other countries to fix problems, with the safeguards UK law requires. Account emails (welcome and password reset) are sent through Zoho Mail, our email provider, from its UK data centre.</p>
     <h3>How long</h3>
@@ -78,18 +87,27 @@
     <p>You can download your data or delete your account at any time on the <a href="account">Account page</a>.</p>
   </section>
 
+  <section class="card" id="friends" aria-labelledby="friends-h">
+    <h2 id="friends-h">Sending a game to a friend (optional)</h2>
+    <p>When you send somebody a run in Wrong Door or a climb in Dragon Gate, the words, your score and the first name you typed travel inside the link itself. Anyone you give the link to can see them.</p>
+    <p>So you can both see who won, we keep a scoreboard for that link: the first name, score and time of each person who plays it. There's no account, no surname and no email address. A random code made on each device stops your second go counting twice, and nobody is shown it. Only people with the link can see the scoreboard.</p>
+    <p>We delete it after 60 days. Our legal basis is legitimate interests: giving you the feature you chose to use. Supabase keeps it for us, on servers in London.</p>
+  </section>
+
   <section class="card" id="tutors" aria-labelledby="tutors-h">
     <h2 id="tutors-h">Tutors and their students (optional)</h2>
     <p>No tutor sees anything about you unless you join their class with their code.</p>
     <h3>What your tutor sees</h3>
-    <p>The name you give them. The tests and typed Scribe sheets you do from the day you join: what it was, when you did it, how long it took, your score, the words you missed and what you typed for them. They don't see your email address. If you practise one of your own word lists they see that you did and your score, not the list or its words.</p>
+    <p>The name you give them. The tests, typed Scribe sheets and Wrong Door homework you do from the day you join: what it was, when you did it, how long it took, your score, the words you missed and what you typed for them. They don't see your email address. If you practise one of your own word lists they see that you did and your score, not the list or its words.</p>
     <p>If your tutor asks for emails, we send them one when you finish, with your name, your score and when you did it. Zoho Mail sends it, from its UK data centre.</p>
     <h3>Why</h3>
     <p>So your tutor can help you between lessons, because you chose to join. Our legal basis is legitimate interests: giving you the feature you chose to use. Your tutor is responsible for what they do with what they see.</p>
     <h3>How long</h3>
     <p>Up to 400 days. Leave your last class, or delete your account, and the results kept for tutors are deleted straight away. You can leave from your <a href="dashboard">dashboard</a>. Your own progress stays with you.</p>
+    <h3>Class against class</h3>
+    <p>If your tutor puts your class up against another one, your own tutor sees how each of you did. The other class and its tutor only see your class's name, how many of you have played and the class's score.</p>
     <h3>If you're a tutor</h3>
-    <p>We keep the name your students see, your classes, the homework you set and whether you'd like emails, until you delete them or your account. Use your students' results only to help them learn, don't pass them on, and remove anyone who asks.</p>
+    <p>Anyone with your link can see your page: your name, what you write about yourself and the links you add. We keep those, the name your students see, your classes, the homework you set, the notes you pin and whether you'd like emails, until you delete them or your account. Use your students' results only to help them learn, don't pass them on, and remove anyone who asks.</p>
   </section>
 
   <section class="card" aria-labelledby="contact-h">
@@ -113,14 +131,24 @@
       <li>The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security.</li>
       <li>We count visits with Cloudflare Web Analytics and Metricool. Neither uses cookies, follows you around the web or builds a profile of you. Metricool sees your IP address to load its counter but says it doesn't store it.</li>
       <li>When you sign up, sign in or reset your password, Cloudflare Turnstile checks you're a person and not a bot. Most people never see it. It looks at basic signals from your browser for that check only, and isn't used for advertising.</li>
-      <li>Chinese characters and some lettering use fonts from Google Fonts. To send them, Google receives your IP address. Google says this involves no cookies.</li>
+      <li>The Scribe's printed sheets use fonts from Google Fonts. To send them, Google receives your IP address. Google says this involves no cookies. Every other font comes from this website.</li>
     </ul>
     <p>Our legal basis is legitimate interests: running a website that works and seeing roughly how many people visit.</p>
   </section>
 
+  <section class="card" id="counting" aria-labelledby="counting-h">
+    <h2 id="counting-h">Our own count</h2>
+    <p>We keep a count of how the site is used, so we know what's worth making. All it does is add one to a total: one more visit, one more person who finished a run, one more time somebody missed a word from our lists.</p>
+    <p>What gets counted: visits, which pages, roughly where people came from (TikTok, say), whether it's a phone or a computer, the time zone, games and rounds started and finished, and which of our own words people get right. Words from your own lists are never counted.</p>
+    <p>It never sends your name, your email address or any code for you or your device. To tell somebody new from somebody coming back, your browser remembers a few dates. The most it sends is something like "somebody who first came in the week of 21 December came back a week later".</p>
+    <p>The totals are kept by Supabase in London. Like any website it sees your IP address when the count arrives, and it keeps short technical logs for security. We don't use them for this.</p>
+    <p>UK law lets us count like this without asking first, because it's only for our own statistics and you can say no. You can say no here, or at the bottom of any page. If your browser tells sites not to track you, it's off already.</p>
+    <p class="foot-count" data-count-control></p>
+  </section>
+
   <section class="card" aria-labelledby="cookies-h">
     <h2 id="cookies-h">Cookies</h2>
-    <p>We don't use cookies. The site does save a few things in your browser's storage: your Word Driller progress and settings, whether you've seen the home page intro and, if you sign in, your sign-in. These are needed for the features you use, so we don't ask first.</p>
+    <p>We don't use cookies. The site does save a few things in your browser's storage: your progress, scores and settings and, if you sign in, your sign-in. These are needed for the features you use, so we don't ask first. It also saves a few dates for <a href="#counting">our own count</a>, which you can switch off.</p>
   </section>
 
   <section class="card" aria-labelledby="kids-h">
@@ -147,13 +175,25 @@
     <p>If anything here changes we'll update this page and the date at the top.</p>
   </section>
 
-  <footer><a href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" class="foot-support">♥ Support Beijing Jake</a><br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="privacy">Privacy</a></footer>
+    <footer class="foot">
+    <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
+    <p class="foot-count" data-count-control></p>
+    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="privacy">Privacy</a></p>
+    <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
+  </footer>
 </main>
 
+<script src="count.js"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
 </script>
-
+<script>
+/* signed in on this device: the button says My account */
+try { if (localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) { document.documentElement.classList.add("in"); document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account"); } } catch (e) {}
+/* child-friendly, or in a class for under-18s: no asking for money */
+try { if (localStorage.getItem("bj-clean") === "1" || (JSON.parse(localStorage.getItem("bj-class") || "{}").classes || []).some(c => c.under18)) document.documentElement.classList.add("clean"); } catch (e) {}
+document.addEventListener("click", (e) => { document.querySelectorAll(".top-menu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+</script>
 <!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
 <script>(function () {
   var off = false, said = "";

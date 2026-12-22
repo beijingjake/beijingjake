@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dragon Gate: a game that teaches you Chinese</title>
+<meta name="description" content="Get the carp up the waterfall and he turns into a dragon. A free game with real Chinese in it, and no Chinese needed to start.">
+<link rel="canonical" href="https://beijingjake.co.uk/play">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beijing Jake">
+<meta property="og:title" content="Dragon Gate: a game that teaches you Chinese">
+<meta property="og:description" content="Get the carp up the waterfall and he turns into a dragon. A free game with real Chinese in it, and no Chinese needed to start.">
+<meta property="og:url" content="https://beijingjake.co.uk/play">
+<meta property="og:image" content="https://beijingjake.co.uk/img/og-play.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15392f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Beijing Jake">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script src="fx.js"></script>
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+
+<main class="wrap" id="home">
+  <header class="top">
+    <a class="logo" href="./" aria-label="Beijing Jake, home"><span class="tzg" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake<span class="beta">beta</span></a>
+    <nav class="top-nav" aria-label="Site"><a href="drill/">Word Driller</a><a href="run" aria-current="page">Games</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav>
+    <a class="btn small login-pill" href="account">Log in / Sign up</a>
+    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Wrong Door</a><a href="play" aria-current="page">Dragon Gate</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav></details>
+  </header>
+
+  <p class="msg bad" id="page-note" role="alert" hidden></p>
+
+  <section class="dg-hero" aria-labelledby="dg-h">
+    <div class="dg-pic"><canvas id="pic" class="art" role="img" aria-label="A carp at the bottom of a waterfall, and a red gate at the top"></canvas></div>
+    <div class="dg-card">
+      <h1 id="dg-h">Dragon Gate <span class="zp"><span class="zh" lang="zh-CN">龙门</span> lóngmén</span></h1>
+      <p class="lede">Get the carp up the waterfall and he turns into a dragon. He can't do it on his own</p>
+      <button class="btn go big" id="start-b" type="button">Start climbing</button>
+      <p class="fine">No Chinese needed. A climb takes about two minutes</p>
+    </div>
+  </section>
+
+  <div class="dg-two">
+    <section class="dg-block" aria-labelledby="today-h"><h2 id="today-h">Today's climb</h2><p id="today-t"></p><button class="btn" id="today-b" type="button">Play today's</button></section>
+    <section class="dg-block" aria-labelledby="endless-h"><h2 id="endless-h">Keep climbing</h2><p id="best-t"></p><button class="btn ghost" id="endless-b" type="button">How high can you go?</button></section>
+  </div>
+
+  <section class="dg-block" id="duels" aria-labelledby="duels-h" hidden><h2 id="duels-h">You and your friends</h2><ul class="rn-duels" id="duel-l"></ul></section>
+
+  <section class="dg-block" aria-labelledby="climbs-h"><h2 id="climbs-h">The climbs</h2><p>Eight of them. Start at the first one, or anywhere you like</p><ol class="climbs" id="climbs"></ol></section>
+
+  <section class="dg-block" id="seals" aria-labelledby="seals-h" hidden><h2 id="seals-h">Your seals</h2><p id="seal-n"></p><div class="seal-l" id="seal-l"></div></section>
+
+  <section class="dg-block" aria-labelledby="story-h">
+    <h2 id="story-h">The story</h2>
+    <p><span class="zh" lang="zh-CN">鲤鱼跃龙门</span> lǐyú yuè lóngmén, the carp leaps the Dragon Gate</p>
+    <p>Every spring, the story goes, the carp of the Yellow River swim up to a gap in the mountains called the Dragon Gate and try to get over it. Seventy-two a year make it. The clouds open, their tails catch fire and they turn into dragons. The rest go home</p>
+    <p>It came to mean passing the imperial exams, and people still say it when somebody gets into a good university</p>
+    <p><a href="drill/">Drill those words bb</a></p>
+  </section>
+
+  <section class="dg-block" aria-labelledby="other-h">
+    <h2 id="other-h">The other game</h2>
+    <p>Wrong Door, <span class="zh" lang="zh-CN">闯关</span> chuǎng guān. One English word, four doors with Chinese on them, and he's already running</p>
+    <a class="btn ghost" href="run">Play Wrong Door</a>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
+    <p class="foot-count" data-count-control></p>
+    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="privacy">Privacy</a></p>
+    <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
+  </footer>
+</main>
+
+<div class="game" id="game" role="dialog" aria-modal="true" aria-labelledby="game-t" hidden>
+  <div class="game-bar">
+    <button class="icon-btn" id="quit" type="button" aria-label="Leave the climb">×</button>
+    <div class="far"><small><b id="game-t">Dragon Gate</b><span id="far-t"></span></small><div class="far-line" aria-hidden="true"><i id="far-f"></i></div></div>
+    <span class="scales" id="scales" role="img"></span>
+    <button class="icon-btn" id="mute" type="button"></button>
+  </div>
+  <div class="stage" id="stage" aria-hidden="true"><canvas id="falls" class="art"></canvas><span class="dg-d" id="dg-d" hidden></span></div>
+  <div class="panel" id="panel"></div>
+  <p class="vh" id="live" aria-live="polite"></p>
+</div>
+
+<noscript><p class="lede" style="padding:20px">Dragon Gate needs JavaScript switched on</p></noscript>
+<script src="count.js"></script>
+<script src="ink.js"></script>
+<script src="carp.js"></script>
+<script src="sound.js"></script>
+<script src="dragon.js"></script>
+<script src="land.js"></script>
+<script src="play-data.js"></script>
+<script src="play-scene.js"></script>
+<script src="game-kit.js"></script>
+<script src="account.js"></script>
+<script src="duel.js"></script>
+<script src="play.js"></script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
+</script>
+<script>
+/* signed in on this device: the button says My account */
+try { if (localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) { document.documentElement.classList.add("in"); document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account"); } } catch (e) {}
+/* child-friendly, or in a class for under-18s: no asking for money */
+try { if (localStorage.getItem("bj-clean") === "1" || (JSON.parse(localStorage.getItem("bj-class") || "{}").classes || []).some(c => c.under18)) document.documentElement.classList.add("clean"); } catch (e) {}
+document.addEventListener("click", (e) => { document.querySelectorAll(".top-menu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+</script>
+<!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
+<script>(function () {
+  var off = false, said = "";
+  try {
+    var q = location.search;
+    if (/[?&]notrack(=|&|$)/.test(q)) { localStorage.setItem("bj-notrack", "1"); said = "This device is no longer counted in the site's analytics"; }
+    else if (/[?&]track(=|&|$)/.test(q)) { localStorage.removeItem("bj-notrack"); said = "This device is counted in the site's analytics again"; }
+    if (said && history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+    off = !!localStorage.getItem("bj-notrack");
+  } catch (e) {}
+  if (said) window.addEventListener("DOMContentLoaded", function () {
+    var n = document.createElement("div"); n.textContent = said; n.setAttribute("role", "status");
+    n.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:12px;background:#1d2433;color:#e6e9f0;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center";
+    document.body.appendChild(n); setTimeout(function () { n.remove(); }, 5000);
+  });
+  if (off) return;
+  var s = document.createElement("script"); s.type = "module"; s.async = true; s.defer = true;
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js?token=9b058014718340d2a3017944b8f4bf87";
+  s.setAttribute("data-cf-beacon", '{"token": "9b058014718340d2a3017944b8f4bf87"}');
+  document.head.appendChild(s);
+  window.addEventListener("load", function () {
+    var m = document.createElement("script"); m.src = "https://tracker.metricool.com/resources/be.js";
+    m.onload = function () { try { beTracker.t({ hash: "351eac14c35fe4a33e57230a7bf54a19" }); } catch (e) {} };
+    document.head.appendChild(m);
+  });
+})();</script>
+<!-- End analytics -->
+</body>
+</html>

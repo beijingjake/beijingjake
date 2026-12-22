@@ -4,53 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Useful links | Beijing Jake</title>
+<meta name="description" content="Apps, websites and programs Beijing Jake uses and recommends for learning Chinese.">
 <link rel="canonical" href="https://beijingjake.co.uk/resources">
-<meta name="theme-color" content="#1B3A5C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beijing Jake">
+<meta property="og:title" content="Useful links | Beijing Jake">
+<meta property="og:description" content="Apps, websites and programs Beijing Jake uses and recommends for learning Chinese.">
+<meta property="og:url" content="https://beijingjake.co.uk/resources">
+<meta property="og:image" content="https://beijingjake.co.uk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15392f" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BJ Drill">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap">
+<meta name="apple-mobile-web-app-title" content="Beijing Jake">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<script src="fx.js"></script>
 </head>
 <body>
 
 <main class="wrap">
-  <div class="fret" aria-hidden="true"></div>
-
-  <a class="bj-badge" href="./" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
-  <nav class="zone-nav" aria-label="Site">
-    <a href="drill/">Word Driller</a>
-    <a href="contact">Contact</a>
-    <a href="about">About</a>
-    <a class="home" href="./">Home</a>
-    <a href="services">Work with me</a>
-  </nav>
-
-  <header class="zone-head">
-    <h1>Useful links</h1>
+  <header class="top">
+    <a class="logo" href="./" aria-label="Beijing Jake, home"><span class="tzg" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake<span class="beta">beta</span></a>
+    <nav class="top-nav" aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Games</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources" aria-current="page">Useful links</a><a href="contact">Contact</a></nav>
+    <a class="btn small login-pill" href="account">Log in / Sign up</a>
+    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Wrong Door</a><a href="play">Dragon Gate</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources" aria-current="page">Useful links</a><a href="contact">Contact</a></nav></details>
   </header>
 
-  <section class="card">
-    <p class="lead">Apps, websites and programs I use and recommend for learning Chinese</p>
-    <!-- To add a link, copy one <li> line and change the address, name and description -->
-    <ul class="res-list">
-      <li><a href="downloads/Beijing-Jake-Everyday-Chinese.pdf" target="_blank" rel="noopener" type="application/pdf">Everyday Chinese</a> <span class="res-note">Beijing Jake's 258 words and phrases for your first day in China (PDF). Practise them in the <a href="drill/#everyday">Word Driller</a></span></li>
-      <li><a href="https://www.pleco.com" target="_blank" rel="noopener">Pleco</a> <span class="res-note">THE Chinese–English dictionary app</span></li>
-    </ul>
-  </section>
+  <div class="page-head"><h1>Useful links</h1></div>
 
-  <footer><a href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" class="foot-support">♥ Support Beijing Jake</a><br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="privacy">Privacy</a></footer>
+  <p class="lede">Apps, websites and programs I use and recommend for learning Chinese</p>
+  <!-- To add a link, copy one <li> line and change the address, name and description -->
+  <ul class="rowlist">
+    <li><a class="t" href="downloads/Beijing-Jake-Everyday-Chinese.pdf" target="_blank" rel="noopener" type="application/pdf">Everyday Chinese</a><span>Beijing Jake's 258 words and phrases for your first day in China (PDF). Practise them in the <a href="drill/#everyday">Word Driller</a></span></li>
+    <li><a class="t" href="https://www.pleco.com" target="_blank" rel="noopener">Pleco</a><span>THE Chinese–English dictionary app</span></li>
+  </ul>
+
+  <footer class="foot">
+    <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
+    <p class="foot-count" data-count-control></p>
+    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="privacy">Privacy</a></p>
+    <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
+  </footer>
 </main>
 
+<script src="count.js"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
 </script>
-
+<script>
+/* signed in on this device: the button says My account */
+try { if (localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) { document.documentElement.classList.add("in"); document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account"); } } catch (e) {}
+/* child-friendly, or in a class for under-18s: no asking for money */
+try { if (localStorage.getItem("bj-clean") === "1" || (JSON.parse(localStorage.getItem("bj-class") || "{}").classes || []).some(c => c.under18)) document.documentElement.classList.add("clean"); } catch (e) {}
+document.addEventListener("click", (e) => { document.querySelectorAll(".top-menu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+</script>
 <!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
 <script>(function () {
   var off = false, said = "";

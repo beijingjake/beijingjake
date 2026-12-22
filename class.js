@@ -137,13 +137,19 @@
   }
   function describe(e) {
     const m = String((e && e.message) || "");
-    if (/no_such_class/.test(m)) return "We can't find a class with that code. Check it with your tutor";
+    if (/no_such_class/.test(m)) return "I can't find a class with that code. Check it with your tutor";
     if (/class_closed/.test(m)) return "This class isn't taking new students at the moment. Ask your tutor";
     if (/own_class/.test(m)) return "That's your own class";
     if (/under18_not_open/.test(m)) return "This tutor isn't set up to teach under-18s here yet. Ask them to email nihao@beijingjake.uk";
     if (/class_full/.test(m)) return "This class is full";
     if (/too_many_classes/.test(m)) return "That's the most classes one account can have";
     if (/not_a_tutor/.test(m)) return "This needs a tutor account";
+    if (/handle_taken/.test(m)) return "Somebody's already got that one. Try another";
+    if (/bad_handle/.test(m)) return "Use small letters, numbers and hyphens, between 3 and 24 of them";
+    if (/bad_link/.test(m)) return "Links need a name, and an address that starts with https://";
+    if (/match_closed/.test(m)) return "That match has already started, or it's finished";
+    if (/too_many_matches/.test(m)) return "That's the most matches one tutor can have. Delete some old ones";
+    if (/no_such_match|not_in_match/.test(m)) return "I can't find that match. Ask your tutor";
     if (gone(e)) return "Tutor accounts aren't switched on yet. Please try again soon";
     return S && S.describeError ? S.describeError(e) : "Something went wrong. Please try again";
   }
@@ -165,8 +171,10 @@
     let best = null; log.forEach(a => { const r = a.rounds[0]; if (r.total && (!best || r.right / r.total > best.right / best.total)) best = { right: r.right, total: r.total }; });
     const half = get("bj-sheet", {})["h|" + h.id];   /* a typed sheet that's been started on this device */
     const done = log.some(a => a.done), doing = !done && (log.length > 0 || !!(p && (p.stage === "round" || p.stage === "summary")) || !!(half && !half.done && half.step > 0));
-    return { s: done ? "done" : doing ? "doing" : "todo", best, tries: log.length };
+    return { s: done ? "done" : extra(h) ? "extra" : doing ? "doing" : "todo", best, tries: log.length };
   }
+  /* something a tutor put there for whenever, rather than homework */
+  const extra = (h) => !!(h && h.options && h.options.extra), toDo = (h, progress) => !/^(done|extra)$/.test(progressOf(h, progress).s);
 
   /* ---------- child-friendly mode ---------- */
   const under18 = () => st.classes.some(c => c.under18);
@@ -183,5 +191,5 @@
     window.addEventListener("online", () => flush());
   }
   window.BJClass = { state: () => st, refresh, on(fn) { listeners.add(fn); return () => listeners.delete(fn); }, inClass, record, flush, peek, join, leave, pending, describe, tidyCode, gone,
-    dueText, dueTime, late, progressOf, under18, clean, setClean };
+    dueText, dueTime, late, progressOf, extra, toDo, under18, clean, setClean };
 })();

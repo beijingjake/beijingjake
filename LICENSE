@@ -20,6 +20,13 @@ credited sources, which are used with credit, and these files:
   (WordNet licence, Princeton University).
 - supabase.js is the Supabase client library, under the MIT licence printed
   at the top of that file.
+- the fonts in fonts/ are under the SIL Open Font License, with the credits in
+  fonts/LICENCES.txt.
+- the character strokes in strokes/, play-ink.json and idioms/ come from Make
+  Me a Hanzi and Arphic Technology, under the Arphic Public License in
+  strokes/ARPHICPL.TXT.
+- drill/vendor/hanzi-writer.min.js is Hanzi Writer by David Chanin, under the
+  MIT licence in that folder.
 - drill/vendor/pdfjs/ is pdf.js by Mozilla, under the Apache License 2.0
   in that folder.
 

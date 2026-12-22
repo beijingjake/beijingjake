@@ -1,10 +1,53 @@
 // Keeps the site working offline. Network first, so updates show straight away.
 // Bump CACHE when you change what's in ASSETS.
-const CACHE = "bj-v74";
+const CACHE = "bj-v76";
+// Fonts and character strokes are big and never change, so they stay from one update to the next and come straight
+// from the device. If one of those files ever does change, change this number too.
+const KEEP = "bj-keep-1";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
+  "./fonts.css",
+  "./fx.js",
+  "./ink.js",
+  "./carp.js",
+  "./sound.js",
+  "./habit.js",
+  "./run.html",
+  "./run",
+  "./run.css",
+  "./run.js",
+  "./run-scene.js",
+  "./run-data.js",
+  "./game-kit.js",
+  "./land.js",
+  "./duel.js",
+  "./count.js",
+  "./match.js",
+  "./play.html",
+  "./play",
+  "./play.css",
+  "./play.js",
+  "./play-data.js",
+  "./play-scene.js",
+  "./play-ink.json",
+  "./drill/drill.css",
+  "./drill/today.js",
+  "./drill/tree.js",
+  "./drill/write.js",
+  "./drill/vendor/hanzi-writer.min.js",
+  "./fonts/display.woff2",
+  "./fonts/pen.woff2",
+  "./fonts/text-400.woff2",
+  "./fonts/text-400i.woff2",
+  "./fonts/text-500.woff2",
+  "./fonts/text-700.woff2",
+  "./fonts/text-800.woff2",
+  "./fonts/kai-00.woff2",
+  "./fonts/kai-01.woff2",
+  "./fonts/kai-02.woff2",
+  "./fonts/kai-03.woff2",
   "./tester.html",
   "./services.html",
   "./donate.html",
@@ -59,11 +102,13 @@ const ASSETS = [
   "./icons/apple-touch-icon.png"
 ];
 
+const kept = (path) => /\/(fonts|strokes)\//.test(path);
+
 // Cache each asset on its own: one missing file no longer breaks the whole install.
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(CACHE)
-      .then((c) => Promise.all(ASSETS.map((url) => c.add(url).catch(() => {}))))
+    Promise.all([caches.open(CACHE), caches.open(KEEP)])
+      .then(([c, k]) => Promise.all(ASSETS.map((url) => (kept(url) ? k.match(url).then((hit) => hit || k.add(url)) : c.add(url)).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
@@ -71,7 +116,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== KEEP).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -81,6 +126,14 @@ self.addEventListener("fetch", (e) => {
   if (e.request.headers.has("range")) return;   // audio and video streaming: leave it to the browser
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
+
+  if (kept(url.pathname)) {   // a font or a stroke file: from the device if it's there
+    e.respondWith(caches.open(KEEP).then((c) => c.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
+      if (res.ok && res.status === 200 && res.type === "basic") c.put(e.request, res.clone()).catch(() => {});
+      return res;
+    }))));
+    return;
+  }
 
   e.respondWith(
     fetch(e.request)
@@ -96,7 +149,7 @@ self.addEventListener("fetch", (e) => {
           if (hit) return hit;
           // Offline and not cached: send page requests to the nearest shell.
           if (e.request.mode === "navigate") {
-            return caches.match(url.pathname.includes("/drill") ? "./drill/index.html" : "./index.html");
+            return caches.match(url.pathname.includes("/drill") ? "./drill/index.html" : /\/play\/?$/.test(url.pathname) ? "./play.html" : "./index.html");
           }
           return Response.error();
         })

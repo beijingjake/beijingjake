@@ -4,36 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Beijing Jake: Chinese idioms, culture and language</title>
-<meta name="description" content="Chinese four-character idioms (chengyu) explained simply, with the stories behind them. Free HSK drill, resources and workshops.">
+<meta name="description" content="Chinese four-character idioms, explained simply, with the stories behind them. Play Dragon Gate, drill HSK words and print writing sheets.">
 <link rel="canonical" href="https://beijingjake.co.uk/">
-
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Beijing Jake">
 <meta property="og:title" content="Beijing Jake: Chinese idioms, culture and language">
-<meta property="og:description" content="Chinese four-character idioms explained simply, with the stories behind them. Free HSK drill and resources.">
+<meta property="og:description" content="Chinese four-character idioms, explained simply, with the stories behind them. Play Dragon Gate, drill HSK words and print writing sheets.">
 <meta property="og:url" content="https://beijingjake.co.uk/">
-<meta property="og:image" content="https://beijingjake.co.uk/icons/icon-512.png">
+<meta property="og:image" content="https://beijingjake.co.uk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-
-<meta name="theme-color" content="#1B3A5C">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15392f" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BJ Drill">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap">
+<meta name="apple-mobile-web-app-title" content="Beijing Jake">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
-<script src="dragon.js" defer></script>
+<script src="fx.js"></script>
 <script>
 /* Show the 成 chéng intro whenever someone arrives from outside (typed address, bookmark, link from TikTok etc.).
-   Skip it when they come from another page of this site (e.g. tapping Home) or press Back, and for reduced motion */
+   Skip it when they come from another page of this site or press Back, and unless graphics are on High */
 try { var bjInside = false; try { bjInside = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
   var bjNav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
-  if (!bjInside && bjNav.type !== "back_forward" && !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.hidden && "animate" in document.documentElement) { document.documentElement.classList.add("intro-on"); setTimeout(function () { document.documentElement.classList.remove("intro-on"); }, 6000); } } catch (e) {}
+  if (!bjInside && bjNav.type !== "back_forward" && window.BJFx && BJFx.rich() && !document.hidden && "animate" in document.documentElement) { document.documentElement.classList.add("intro-on"); setTimeout(function () { document.documentElement.classList.remove("intro-on"); }, 5000); } } catch (e) {}
 </script>
+<style>
+.intro { display: none; } .intro-on .intro { display: block; position: fixed; inset: 0; z-index: 90; cursor: pointer; }
+.intro-back { position: absolute; inset: 0; background: var(--paper); } .intro-char { position: absolute; left: 50%; top: 42%; width: min(62vw, 320px); height: min(62vw, 320px); transform: translate(-50%, -50%); color: var(--ink); } .intro-char svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.intro-skip { position: absolute; right: 18px; bottom: max(18px, env(safe-area-inset-bottom, 0px)); font: inherit; color: var(--ink-2); background: none; border: 0; padding: 8px; cursor: pointer; text-decoration: underline; }
+
+.hero { display: grid; gap: 22px; } .hero-head { display: grid; grid-template-columns: 1fr auto; gap: 6px 26px; align-items: end; } .hero-head h1 { font-size: clamp(46px, 11.5vw, 96px); }
+.hero-dragon { --bjd-size: clamp(104px, 15vw, 172px); }
+.four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0; border: 2px solid var(--grid); border-width: 2px 1px 1px 2px; }
+.four button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-rows: auto auto auto; border: 0 solid var(--grid); border-width: 0 1px 1px 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+.four .p { text-align: center; font-size: clamp(21px, 5.4vw, 30px); line-height: 1; padding: 9px 4px 10px; background: linear-gradient(var(--grid-2), var(--grid-2)) 0 33% / 100% 1.5px no-repeat, linear-gradient(var(--grid-2), var(--grid-2)) 0 70% / 100% 1.5px no-repeat; color: var(--jade); }
+.four .tzg { width: 100%; font-size: clamp(110px, 32vw, 180px); border-width: 1.5px 0; background-color: var(--paper); } .four .tzg .ink { width: 88%; height: 88%; }
+.four .g { text-align: center; font-size: clamp(20px, 5vw, 27px); line-height: 1.1; min-height: 2.35em; display: grid; place-items: center; padding: 8px 6px; opacity: 0; transform: translateY(-6px); transition: opacity .3s, transform .3s var(--ease); font-weight: 500; } .four .on .g { opacity: 1; transform: none; }
+.four button:hover .tzg { background-color: var(--sheet); } .four button:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; }
+@media (min-width: 760px) { .four { grid-template-columns: repeat(4, minmax(0, 1fr)); } .four .tzg { font-size: 190px; } .four .g { min-height: 2em; } }
+.ask-it { display: grid; gap: 16px; } .ask-it h2 { font-size: clamp(27px, 5.4vw, 40px); } .ask-it .lit { margin: 0; font-size: clamp(22px, 4.6vw, 28px); line-height: 1.25; }
+.guess { display: grid; } @media (min-width: 760px) { .guess { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.guess button { position: relative; font: inherit; font-size: 20px; line-height: 1.3; font-weight: 500; text-align: left; color: var(--ink); background: var(--paper); border: 2px solid var(--grid); margin: 0 -2px -2px 0; padding: 18px 56px 18px 18px; cursor: pointer; transition: background .15s; min-height: 74px; } .guess button:hover:not([disabled]) { background: var(--sheet); } .guess button[disabled] { cursor: default; color: inherit; }
+.guess .right { background: var(--good-soft); font-weight: 700; } .guess .pen-tick { width: 50px; right: 6px; top: 50%; margin-top: -24px; } .guess .pen-cross { width: 38px; right: 12px; top: 50%; margin-top: -19px; }
+.after { display: grid; gap: 16px; align-items: center; } .after .pen-note { font-size: clamp(25px, 5.4vw, 34px); margin: 0; }
+.four-low .tzg { color: var(--ink); }
+.cover-art .carp { width: 82%; } @media (max-width: 859px) { .cover-art .carp { width: 72%; margin-top: -10%; } } .cover-art .tzg { width: 38%; font-size: clamp(38px, 10vw, 54px); background-color: #fff; color: #14234a; } .cover-art .copy { display: flex; width: 86%; } .cover-art .copy .tzg { width: 33.4%; margin-right: -1.5px; font-size: clamp(30px, 8vw, 44px); } .cover-art .copy .tzg:nth-child(2) { color: #e79a90; } .cover-art .copy .tzg:nth-child(3) { color: transparent; }
+.cover-art .word { background: #fff; color: #14234a; padding: 10px 40px 9px 14px; position: relative; font-size: clamp(18px, 4.6vw, 22px); line-height: 1.12; } .cover-art .word .zh { font-size: 1.6em; display: block; } @media (max-width: 859px) { .cover-art .word { padding: 6px 30px 6px 10px; font-size: 17px; } .cover-art .word .en { display: none; } .cover-art .word .pen-tick { width: 38px; } } .cover-art .word .py { color: #1c7a5b; } .cover-art .word .pen-tick { width: 46px; right: -6px; top: -8px; }
+.cover-art .waves { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; } .cover .carp { animation: hop 3.4s ease-in-out infinite; } @keyframes hop { 0%, 100% { transform: translateY(5%) rotate(-13deg); } 50% { transform: translateY(-7%) rotate(-19deg); } } html[data-fx="medium"] .cover .carp { animation: none; transform: rotate(-15deg); } html[data-fx="low"] .cover .carp { transform: rotate(-15deg); }
+.carp-tail { animation: wag .7s ease-in-out infinite alternate; } @keyframes wag { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } } html[data-fx="medium"] .carp-tail { animation: none; }
+.vids { display: flex; flex-wrap: wrap; gap: 8px 34px; align-items: baseline; } .vids a { font: 400 clamp(27px, 5vw, 36px)/1.1 var(--font-head); }
+.today-strip { display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; align-items: center; padding: 16px 20px; background: var(--sheet); text-decoration: none; color: var(--ink); } .today-strip b { font: 400 25px/1.1 var(--font-head); } .today-strip small { grid-column: 1; font-size: 18px; color: var(--ink-2); } .today-strip .btn { grid-row: 1 / 3; grid-column: 2; align-self: center; }
+</style>
 </head>
 <body>
 
@@ -44,52 +71,123 @@ try { var bjInside = false; try { bjInside = !!document.referrer && new URL(docu
 </div>
 
 <main class="wrap">
-  <div class="fret" aria-hidden="true"></div>
+  <header class="top">
+    <a class="logo" href="./" aria-current="page"><span class="tzg" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake<span class="beta">beta</span></a>
+    <nav class="top-nav" aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Games</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav>
+    <a class="btn small login-pill" href="account">Log in / Sign up</a>
+    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Wrong Door</a><a href="play">Dragon Gate</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav></details>
+  </header>
 
-  <div class="topbar"><a class="login-pill" href="account">Log in / Sign up</a></div>
+  <a class="today-strip" id="home-dash" href="dashboard" hidden><b>Your dashboard</b><small id="home-dash-t">Your scores, your words and your homework</small><span class="btn small" aria-hidden="true">Open</span></a>
 
-  <div class="home-head">
-    <header>
-      <div class="mark" lang="zh-CN">京<small>jīng</small></div>
-      <h1>Beijing Jake <span class="beta-tag">Beta</span></h1>
-      <p class="lede">Chinese four-character idioms, explained simply, with the stories behind them</p>
-    </header>
-    <button class="bjd-ask home-dragon" type="button" data-bj-dragon="point" data-bj-idle data-bj-ask aria-haspopup="dialog"><span class="bjd-ask-t">Ask me for a random phrase</span></button>
-  </div>
-
-  <a class="home-dash" id="home-dash" href="dashboard" hidden><span><b>Your dashboard</b><small id="home-dash-t">Your scores, your words and your homework</small></span><span class="arrow" aria-hidden="true">→</span></a>
-
-  <nav class="zones" aria-label="Site">
-    <a class="featured" href="drill/"><span class="kick">Beijing Jake's</span><span class="label">Word Driller</span><span class="arrow" aria-hidden="true">→</span></a>
-    <a href="contact">Contact</a>
-    <a href="about">About</a>
-    <a href="resources">Useful links</a>
-    <a href="services">Work with me</a>
-    <a class="support-tile" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener"><span aria-hidden="true">♥&nbsp;</span>Support Beijing Jake</a>
-  </nav>
-
-  <p class="teach-line">Teach Chinese? <a href="teach">Set homework and see how your students are doing</a></p>
-
-
-  <section class="social-section" aria-labelledby="social-h">
-    <div class="social-wrap">
-    <h2 id="social-h" class="lede" style="font-size:18px;margin:0 0 10px;">Find the videos</h2>
-    <div class="social">
-      <a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a>
-      <a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a>
-      <a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-head">
+      <div class="page-head">
+        <h1 id="hero-h">Beijing Jake</h1>
+        <p class="lede">Chinese four-character idioms, explained simply, with the stories behind them</p>
+      </div>
+      <button class="bjd-ask hero-dragon" id="another-d" type="button" data-bj-dragon="point" data-bj-idle><span class="bjd-ask-t">Ask me for a random phrase</span></button>
     </div>
+    <div class="four" id="four" role="group" aria-label="Today's four characters"></div>
+    <div class="ask-it" id="ask-it" hidden>
+      <p class="lit" id="lit"></p>
+      <h2 id="ask-h">So what does it mean?</h2>
+      <div class="guess" id="guess" role="group" aria-labelledby="ask-h"></div>
+      <div class="after" id="after" role="status" aria-live="polite"></div>
     </div>
+    <noscript><p class="lede">画蛇添足 huà shé tiān zú. Draw a snake and add feet: spoil something by overdoing it</p></noscript>
   </section>
 
-  <footer style="text-align:center;"><a href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" class="foot-support">♥ Support Beijing Jake</a><br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="privacy">Privacy</a></footer>
+  <a class="poster" href="run">
+    <picture><source media="(min-width: 700px) and (prefers-color-scheme: dark)" srcset="img/run-wide-night.webp"><source media="(min-width: 700px)" srcset="img/run-wide.webp"><source media="(prefers-color-scheme: dark)" srcset="img/run-tall-night.webp"><img src="img/run-tall.webp" width="900" height="820" alt="Somebody in a Chinese school tracksuit, running at a red wall with four paper doors in it" loading="lazy" decoding="async"></picture>
+    <span class="poster-t"><b>Wrong Door</b><span><span class="zh" lang="zh-CN">闯关</span> chuǎng guān, to charge at the gate</span></span>
+    <span class="poster-b"><span>One English word, four doors with Chinese on them, and he's already running</span><span class="btn go">Run !</span></span>
+  </a>
+
+  <nav class="covers" aria-label="What you can do here">
+    <a class="cover sky" href="play"><span class="cover-in"><span class="label"><b>Dragon Gate</b><span class="zh" lang="zh-CN">小人书</span><small>xiǎorénshū<span>, picture book</span></small></span><span class="cover-art" id="art-carp"></span><span class="cover-line">A game. No Chinese needed</span></span></a>
+    <a class="cover" href="drill/"><span class="cover-in"><span class="label"><b>Word Driller</b><span class="zh" lang="zh-CN">生词本</span><small>shēngcíběn<span>, word book</span></small></span><span class="cover-art"><span class="word" id="art-word"><span class="zh" lang="zh-CN">苹果</span><span class="py">píngguǒ</span><span class="en"> apple</span></span></span><span class="cover-line">Drill those words bb</span></span></a>
+    <a class="cover red" href="drill/#scribe"><span class="cover-in"><span class="label"><b>Scribe</b><span class="zh" lang="zh-CN">习字本</span><small>xízìběn<span>, writing book</span></small></span><span class="cover-art"><span class="copy" aria-hidden="true"><span class="tzg" lang="zh-CN">永</span><span class="tzg" lang="zh-CN">永</span><span class="tzg" lang="zh-CN">永</span></span></span><span class="cover-line">Practise writing here</span></span></a>
+    <a class="cover yolk" href="drill/#lists/new"><span class="cover-in"><span class="label"><b>Your own words</b><span class="zh" lang="zh-CN">笔记本</span><small>bǐjìběn<span>, notebook</span></small></span><span class="cover-art"><span class="tzg" aria-hidden="true" style="font-family:var(--font-head)">+</span></span><span class="cover-line">Any word list, song or PDF</span></span></a>
+  </nav>
+
+  <section class="card" aria-labelledby="vid-h">
+    <h2 id="vid-h">Find the videos</h2>
+    <div class="vids"><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a></div>
+  </section>
+
+  <section class="card" aria-labelledby="teach-h">
+    <h2 id="teach-h">Teach Chinese?</h2>
+    <p><a href="teach">Set homework and see how your students are doing</a></p>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
+    <p class="foot-count" data-count-control></p>
+    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="privacy">Privacy</a></p>
+    <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
+  </footer>
 </main>
 
+<script src="count.js"></script>
+<script src="ink.js"></script>
+<script src="carp.js"></script>
+<script src="dragon.js"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
 </script>
 <script>
-/* The 成 chéng intro: the character writes itself stroke by stroke, then its six strokes fly into the six buttons.
+/* signed in on this device: the button says My account */
+try { if (localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) { document.documentElement.classList.add("in"); document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account"); } } catch (e) {}
+/* child-friendly, or in a class for under-18s: no asking for money */
+try { if (localStorage.getItem("bj-clean") === "1" || (JSON.parse(localStorage.getItem("bj-class") || "{}").classes || []).some(c => c.under18)) document.documentElement.classList.add("clean"); } catch (e) {}
+document.addEventListener("click", (e) => { document.querySelectorAll(".top-menu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+</script>
+<script>
+/* Four characters a day, from the videos. They write themselves, you guess what they mean */
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id), COUNT = 72, PER = 12, X = window.BJFx;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000), packs = new Map();
+  const pack = (n) => { if (!packs.has(n)) packs.set(n, fetch("idioms/" + n + ".json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(p => { BJInk.learn(p.ink); return p; }).catch(e => { packs.delete(n); throw e; })); return packs.get(n); };
+  let turn = 0, at = ((day * 5) % COUNT + COUNT) % COUNT, seen = 0;   /* 5 apart, so neighbours in the list aren't neighbours in the week */
+  $("art-carp").appendChild(BJCarp.svg()); X.mark($("art-word"), "tick", { delay: 900 });
+
+  async function show(i, asked) {
+    const mine = ++turn, p = await pack(Math.floor(i / PER)), w = p.rows[i % PER], box = $("four"); if (mine !== turn) return;
+    at = i; box.textContent = ""; $("ask-it").hidden = true; $("guess").textContent = ""; $("after").textContent = "";
+    const inks = await BJInk.get(w.zh), cells = [...w.zh].map((ch, k) => {
+      const b = el("button"), t = el("span", "tzg"), pen = inks[ch] ? BJInk.draw(ch, inks[ch]) : null; b.type = "button"; b.setAttribute("aria-label", ch + ", " + w.py[k] + ": " + w.g[k]); t.lang = "zh-CN";
+      if (pen) t.appendChild(pen.el); else t.textContent = ch;
+      b.append(el("span", "p", w.py[k]), t, el("span", "g", w.g[k])); box.appendChild(b);
+      b.addEventListener("click", () => { b.classList.add("on"); if (pen) pen.write(1.2); BJDragon.say(ch); });
+      return { b, pen };
+    });
+    if (document.documentElement.classList.contains("intro-on")) await new Promise(r => { document.addEventListener("bj-intro-done", r, { once: true }); setTimeout(r, 5000); });
+    for (const c of cells) { if (mine !== turn) return; c.b.classList.add("on"); if (c.pen) { if (X.rich()) await c.pen.write(1.7); else c.pen.show(); } await new Promise(r => setTimeout(r, X.rich() ? 120 : 0)); }
+    if (mine !== turn) return;
+    ask(w, p.rows, asked);
+  }
+  function ask(w, rows, asked) {
+    const wrong = rows.filter(r => r.zh !== w.zh).sort((a, b) => Math.abs(a.en.length - w.en.length) - Math.abs(b.en.length - w.en.length)).slice(0, 4).sort(() => Math.random() - .5).slice(0, 2), list = wrong.concat([w]).sort(() => Math.random() - .5), box = $("guess");
+    $("lit").textContent = w.lit; $("ask-it").hidden = false;
+    list.forEach(r => { const b = el("button", "", r.en); b.type = "button"; b.addEventListener("click", () => {
+      [...box.children].forEach((x, k) => { x.disabled = true; if (list[k] === w) x.classList.add("right"); }); const ok = r === w;
+      X.mark(b, ok ? "tick" : "cross"); if (!ok) X.mark(box.children[list.indexOf(w)], "tick", { delay: 350 }); if (ok) X.petals(b, 22);
+      try { BJDragon.react(document.querySelector(".hero-dragon .bjd"), ok ? "correct" : "incorrect"); } catch (e) {}
+      BJDragon.say(w.zh); seen++;
+      const a = $("after"), r1 = el("div", "btns"), play = el("a", "btn go", "Play Dragon Gate"), more = el("button", "btn ghost", "Another one"); play.href = "play"; more.type = "button"; more.addEventListener("click", another);
+      a.append(el("p", "pen-note", ok ? (seen > 1 ? "Very good ! Again !" : "Very good !") : "Not quite"), r1); r1.append(play, more);
+    }); box.appendChild(b); });
+  }
+  function another() { let n; do n = Math.floor(Math.random() * COUNT); while (n === at); show(n, true).catch(() => {}); $("four").scrollIntoView({ block: "center", behavior: X.moves() ? "smooth" : "auto" }); }
+  $("another-d").addEventListener("click", another);
+  show(at).catch(() => { $("four").hidden = true; });
+})();
+</script>
+<script>
+/* The 成 chéng intro: the character writes itself stroke by stroke, then its six strokes fly into the four writing boxes and the first two covers.
    Stroke shapes from Make Me a Hanzi (via hanzi-writer-data), derived from fonts by Arphic Technology,
    used under the Arphic Public License: https://github.com/skishore/makemeahanzi */
 (function () {
@@ -99,7 +197,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
   const MEDIANS = [[[309,521],[327,510],[357,513],[570,565],[644,590],[713,598]],[[231,539],[263,515],[273,492],[268,337],[249,229],[229,173],[197,118],[153,68],[97,30]],[[300,322],[334,344],[419,362],[434,362],[454,343],[447,252],[435,191],[409,134],[392,118],[327,162]],[[452,841],[507,790],[524,616],[552,493],[616,315],[667,217],[700,168],[760,98],[814,49],[849,25],[893,12],[908,15],[918,44],[938,177]],[[722,463],[748,425],[723,347],[682,265],[650,219],[600,167],[499,93]],[[653,777],[727,741],[763,708]]];
   const NS = "http://www.w3.org/2000/svg";
   const intro = document.getElementById("intro"), box = document.getElementById("intro-char");
-  const tiles = Array.from(document.querySelectorAll(".zones a"));
+  const tiles = Array.from(document.querySelectorAll(".hero .tzg, .covers .cover:nth-child(-n+2)"));
   const anims = [], timers = [];
   let done = false;
 
@@ -110,6 +208,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
     anims.forEach(a => { try { a.cancel(); } catch (e) {} });
     intro.remove();
     root.classList.remove("intro-on");
+    document.dispatchEvent(new Event("bj-intro-done"));
   }
   intro.addEventListener("click", finish);
   document.addEventListener("keydown", finish, { once: true });
@@ -145,13 +244,13 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
   }); }
 
   /* write the character */
-  let t = 250;
+  let t = 120;
   parts.forEach(p => {
-    const dur = Math.max(180, Math.min(380, p.len * 0.35));
+    const dur = Math.max(110, Math.min(230, p.len * 0.21));
     anims.push(p.ink.animate([{ strokeDashoffset: p.len }, { strokeDashoffset: 0 }], { duration: dur, delay: t, easing: "ease-in-out", fill: "forwards" }));
-    t += dur + 40;
+    t += dur + 22;
   });
-  timers.push(setTimeout(burst, t + 350));
+  timers.push(setTimeout(burst, t + 180));
 
   /* send each stroke to the button nearest its place in the character */
   function pairUp(a, b) {
@@ -208,7 +307,6 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
   }
 })();
 </script>
-
 <!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
 <script>(function () {
   var off = false, said = "";
@@ -244,9 +342,9 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
   document.getElementById("home-dash").hidden = false;
   const s = document.createElement("script"); s.src = "stats.js";
   s.onload = () => { try {
-    const St = window.BJStats, p = St.read("bj-tester-progress"), c = JSON.parse(localStorage.getItem("bj-class") || "{}"), todo = (c.homework || []).filter(h => { const x = p["hw-" + h.id]; return !(x && (x.log || []).some(a => a.done)); }).length;
+    const St = window.BJStats, p = St.read("bj-tester-progress"), c = JSON.parse(localStorage.getItem("bj-class") || "{}"), todo = (c.homework || []).filter(h => { const x = p["hw-" + h.id]; return !(h.options || {}).extra && !(x && (x.log || []).some(a => a.done)); }).length;
     const days = St.week(St.days(p)).filter(d => d.on).length, known = St.known(St.read("bj-tester-cleared")).size;
-    const line = [todo ? (todo === 1 ? "1 piece of homework to do" : todo + " pieces of homework to do") : "", known ? known.toLocaleString("en-GB") + (known === 1 ? " word known" : " words known") : "", days ? (days === 1 ? "1 day this week" : days + " days this week") : ""].filter(Boolean).join(" · ");
+    const line = [todo ? (todo === 1 ? "1 piece of homework to do" : todo + " pieces of homework to do") : "", known ? known.toLocaleString("en-GB") + (known === 1 ? " word known" : " words known") : "", days ? (days === 1 ? "1 day this week" : days + " days this week") : ""].filter(Boolean).join(", ");
     if (line) document.getElementById("home-dash-t").textContent = line;
   } catch (e) {} };
   document.head.appendChild(s);

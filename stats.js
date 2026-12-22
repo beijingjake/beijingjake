@@ -2,7 +2,8 @@
    Everything here is worked out on this device from the progress the Word Driller already keeps. Nothing is sent anywhere.
 
    progress[module].log   the last 25 attempts at a module, each with its rounds: { right, total, missed, date, dir, py… }
-   progress.days          answers, right answers and seconds for each day: d["20261222"][device] = [answers, right, seconds] */
+   progress.days          answers, right answers and seconds for each day: d["20261222"][device] = [answers, right, seconds]
+   progress.mem           what you remember, word by word (see GAP below) */
 (function () {
   "use strict";
   const DAY = 86400000;
@@ -71,14 +72,14 @@
     }));
     return w;
   }
-  /* The words that trip you up: every miss counts, and older ones count for less (half as much every three weeks) */
-  function tricky(progress, n, now) {
-    const t0 = now || Date.now(), m = new Map();
+  /* Every miss of every word, from every module: older ones count for less (half as much after so many weeks) */
+  function misses(progress, t0, weeks) {
+    const m = new Map();
     Object.keys(progress).forEach(id => {
       const s = progress[id], dated = new Map();
       logOf(s).forEach(a => a.rounds.forEach(r => (r.missed || []).forEach(k => {
         const o = m.get(k) || { zh: k, times: 0, score: 0, last: 0 };
-        o.times++; o.score += Math.pow(.5, Math.max(0, t0 - (r.date || t0)) / (21 * DAY)); o.last = Math.max(o.last, r.date || 0);
+        o.times++; o.score += Math.pow(.5, Math.max(0, t0 - (r.date || t0)) / (weeks * 7 * DAY)); o.last = Math.max(o.last, r.date || 0);
         m.set(k, o); dated.set(k, (dated.get(k) || 0) + 1);
       })));
       if (isObj(s) && isObj(s.misses)) Object.keys(s.misses).forEach(k => {   // misses from attempts too old to be in the log
@@ -86,8 +87,42 @@
         const o = m.get(k) || { zh: k, times: 0, score: 0, last: 0 }; o.times += more; o.score += more * .1; m.set(k, o);
       });
     });
-    return [...m.values()].filter(o => o.score >= .2).sort((a, b) => b.score - a.score || b.times - a.times).slice(0, n || 10);
+    return m;
   }
+  const worst = (a, b) => b.score - a.score || b.times - a.times || b.last - a.last || (a.zh < b.zh ? -1 : 1);
+  /* The words missed most lately */
+  const tricky = (progress, n, now) => [...misses(progress, now || Date.now(), 3).values()].filter(o => o.score >= .2).sort(worst).slice(0, n || 10);
+
+  /* What you remember: progress.mem.w[word] = [box 0–6, last answered (minutes since 1970), times seen, times missed], kept by drill/today.js.
+     GAP: how many days a word in each box waits before it comes back */
+  const GAP = [0, 1, 3, 7, 16, 35, 90], memOf = (progress) => (isObj(progress.mem) && isObj(progress.mem.w) ? progress.mem.w : {});
+  /* The words that trip you up, worst first. After one test it's simply the ones you got wrong. After months it's the ones you get
+     wrong most often: each miss counts for half as much after ten weeks. Get a word right on three different days and it leaves the list.
+     has(word) says whether we still teach it. The same on every device, because it's worked out from what syncs */
+  function stuck(progress, n, has, now) {
+    const t0 = now || Date.now(), m = misses(progress, t0, 10), w = memOf(progress);
+    Object.keys(w).forEach(k => {   /* a test that isn't finished yet: its misses aren't in the log, but they're here */
+      const e = w[k], times = +e[3] || 0; if (!times) return; const o = m.get(k);
+      if (!o) m.set(k, { zh: k, times, score: times * Math.pow(.5, Math.max(0, t0 - e[1] * 60000) / (70 * DAY)), last: 0 });
+      else if (times > o.times) { o.score += (times - o.times) * .8; o.times = times; }
+    });
+    const learnt = (o) => { const e = w[o.zh]; return !!e && e[0] >= 3 && e[1] * 60000 > o.last; };
+    return [...m.values()].filter(o => !learnt(o) && (!has || has(o.zh))).map(o => { const e = w[o.zh]; o.box = e ? e[0] : 0; o.score *= 1 / (1 + (e && e[1] * 60000 > o.last ? e[0] * .35 : 0)); return o; }).sort(worst).slice(0, n || 100);
+  }
+  /* A little red flower for a day with this many answers, and a big one for this many flowers in a week */
+  const DAILY = 10, FLOWERS = 5;
+  /* The old imperial exams, 科举 kējǔ, by how many words you know */
+  const RANKS = [
+    { at: 0, zh: "童生", py: "tóngshēng", what: "Hasn't passed anything yet. Everyone starts here" },
+    { at: 50, zh: "秀才", py: "xiùcai", what: "Passed the local exam" },
+    { at: 150, zh: "举人", py: "jǔrén", what: "Passed the provincial exam. Long-lost relatives start to visit" },
+    { at: 300, zh: "贡士", py: "gòngshì", what: "Passed the exam in the capital" },
+    { at: 600, zh: "进士", py: "jìnshì", what: "Passed the palace exam, in front of the Emperor" },
+    { at: 1000, zh: "探花", py: "tànhuā", what: "Third in the whole empire" },
+    { at: 1600, zh: "榜眼", py: "bǎngyǎn", what: "Second in the whole empire. So close" },
+    { at: 2500, zh: "状元", py: "zhuàngyuán", what: "First in the whole empire" }
+  ];
+  const rankAt = (n) => { let i = 0; RANKS.forEach((r, k) => { if (n >= r.at) i = k; }); return i; };
   /* Finished rounds and sheets, newest first */
   function recent(progress, n) {
     const out = [];
@@ -99,5 +134,5 @@
   }
   const minutes = (secs) => { const m = Math.round(secs / 60); return m < 1 ? (secs ? "Under a minute" : "0 min") : m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : ""); };
   const pct = (p) => p[1] ? Math.round(100 * p[0] / p[1]) : null;
-  window.BJStats = { read, dayKey, dayStart, addDays, dateOf, days, week, lastDays, runs, known, ways, tricky, recent, logOf, minutes, pct };
+  window.BJStats = { read, dayKey, dayStart, addDays, dateOf, days, week, lastDays, runs, known, ways, tricky, stuck, GAP, DAILY, FLOWERS, RANKS, rankAt, recent, logOf, minutes, pct };
 })();

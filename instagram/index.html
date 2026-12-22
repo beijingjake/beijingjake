@@ -7,14 +7,15 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://beijingjake.co.uk/">
 <link rel="icon" href="../icons/icon-192.png">
-<style>html,body{margin:0;height:100%;background:#f3f6fb;color:#1b2433;font:600 17px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif}body{display:grid;place-items:center;text-align:center}a{color:#1d4fa3}</style>
+<style>html,body{margin:0;height:100%}body{display:grid;place-items:center;text-align:center;background:#fff;color:#14234a;font:500 21px/1.45 "Gill Sans","Gill Sans MT",Calibri,sans-serif}a{color:#1c7a5b}p{margin:0;padding:26px 30px;border:2px solid #8ccaaf}@media (prefers-color-scheme:dark){body{background:#15392f;color:#f5f6ec}a{color:#97e4c6}p{border-color:#5f9583}}</style>
 <!-- Arrivals from Instagram: the link in the Instagram bio points here, so visits from Instagram show up as /instagram/ in Cloudflare and Metricool, then go on to the site.
-     ?to=drill (or any page, e.g. ?to=progress) goes there instead of the home page -->
+     ?to=drill (or any page, e.g. ?to=play for the game) goes there instead of the home page -->
 <script>(function () {
   var to = "../";
   try {
     var t = (new URLSearchParams(location.search).get("to") || "").replace(/[^a-z0-9-]/gi, "");
-    if (t) to = "../" + t + "/";
+    if (t) to = "../" + t + (t === "drill" ? "/" : "");   /* drill is a folder, everything else is a page */
+    localStorage.setItem("bj-via", "instagram|" + Date.now());   /* for the visit counter (count.js) */
     if (!localStorage.getItem("bj-from")) localStorage.setItem("bj-from", JSON.stringify({ src: "instagram", at: Date.now() }));   /* the first place this device came from */
   } catch (e) {}
   var gone = false;
@@ -37,7 +38,7 @@
   } catch (e) {}
   if (said) window.addEventListener("DOMContentLoaded", function () {
     var n = document.createElement("div"); n.textContent = said; n.setAttribute("role", "status");
-    n.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:12px;background:#1d2433;color:#e6e9f0;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center";
+    n.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:10000;padding:10px 16px;background:#14234a;color:#fff;font:500 17px/1.4 'Gill Sans',Calibri,sans-serif;max-width:90vw;text-align:center";
     document.body.appendChild(n); setTimeout(function () { n.remove(); }, 5000);
   });
   if (off) return;

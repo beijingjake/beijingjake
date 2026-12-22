@@ -80,7 +80,7 @@
     return hasData(e) ? e : null;
   }
 
-  function freshMeta() { return { v: 1, user: null, t: {}, r: {}, h: {}, f: {}, rv: {}, rh: {}, dirty: {}, since: null, full: 0, pulled: 0 }; }
+  function freshMeta() { return { v: 1, user: null, t: {}, r: {}, h: {}, f: {}, rv: {}, rh: {}, dirty: {}, u: {}, since: null, stamp: 0, full: 0, pulled: 0 }; }
   function loadMeta() {
     const m = readJSON(META_KEY, null), fresh = freshMeta();
     if (!isObj(m) || m.v !== 1) return fresh;
@@ -90,17 +90,17 @@
   let meta = loadMeta();
   const saveMeta = () => store.set(META_KEY, JSON.stringify(meta));
   const anyDirty = () => Object.keys(meta.dirty).length > 0;
+  /* The memory is the biggest thing to send and it changes with every answer, so in the middle of a round it goes once a minute, and as soon as you stop */
+  let memSent = 0; const due = () => Object.keys(meta.dirty).filter(id => id !== "mem" || !busyId() || Date.now() - memSent > 60000);
 
-  /* "tricky" is a set picked on this device from the words you've missed. It isn't a module, so it isn't synced */
-  const noTricky = (o) => { if (!("tricky" in o)) return o; const x = Object.assign({}, o); delete x.tricky; return x; };
   function readLocal() {
     const d = window.BJ_DRILL;
     if (d && typeof d.read === "function") {
       const x = d.read() || {};
-      return { progress: isObj(x.progress) ? noTricky(x.progress) : {}, cleared: isObj(x.cleared) ? noTricky(x.cleared) : {} };
+      return { progress: isObj(x.progress) ? x.progress : {}, cleared: isObj(x.cleared) ? x.cleared : {} };
     }
     const p = readJSON(PROG_KEY, {}), c = readJSON(CLEARED_KEY, {});
-    return { progress: isObj(p) ? noTricky(p) : {}, cleared: isObj(c) ? noTricky(c) : {} };
+    return { progress: isObj(p) ? p : {}, cleared: isObj(c) ? c : {} };
   }
   const localEntry = (L, id) => { const e = entry(meta.t[id], meta.r[id], session(L.progress[id]), words(L.cleared[id])); return hasData(e) ? e : null; };
   function localEntries(L) {
@@ -124,6 +124,27 @@
     });
     return entry(Math.max((A && A.t) || 0, (D && D.t) || 0), 0, { v: 1, stage: "days", pos, d }, []);
   }
+  /* What you remember, word by word: the newest answer to each word wins. An answer is [box, when, times seen, times missed] */
+  const isKind = (x, k) => !!(x && x.p && x.p.stage === k);
+  function mergeMem(A, D) {
+    const a = isKind(A, "mem") && isObj(A.p.w) ? A.p.w : {}, b = isKind(D, "mem") && isObj(D.p.w) ? D.p.w : {}, w = {}; let pos = 0;
+    ids(a, b).forEach(k => {
+      const x = Array.isArray(a[k]) ? a[k] : null, y = Array.isArray(b[k]) ? b[k] : null; if (!x || !y) { w[k] = (x || y).slice(0, 4); pos += +w[k][2] || 0; return; }
+      const n = (+x[1] || 0) !== (+y[1] || 0) ? ((+x[1] || 0) > (+y[1] || 0) ? x : y) : (+x[2] || 0) !== (+y[2] || 0) ? ((+x[2] || 0) > (+y[2] || 0) ? x : y) : (+x[0] || 0) <= (+y[0] || 0) ? x : y;
+      w[k] = [+n[0] || 0, +n[1] || 0, Math.max(+x[2] || 0, +y[2] || 0), Math.max(+x[3] || 0, +y[3] || 0)]; pos += w[k][2];
+    });
+    return entry(Math.max((A && A.t) || 0, (D && D.t) || 0), 0, { v: 1, stage: "mem", pos, w }, []);
+  }
+  /* Dragon Gate: the best of both, level by level, day by day and seal by seal */
+  function mergeGame(A, D) {
+    const a = isKind(A, "game") ? A.p : {}, b = isKind(D, "game") ? D.p : {}, out = { v: 1, stage: "game", pos: 0, best: Math.max(+a.best || 0, +b.best || 0), l: {}, d: {}, s: {} };
+    const top = (x, y) => { x = Array.isArray(x) ? x : []; y = Array.isArray(y) ? y : []; return Array.from({ length: Math.max(x.length, y.length) }, (_, i) => Math.max(+x[i] || 0, +y[i] || 0)); };
+    ids(a.l, b.l).forEach(k => { out.l[k] = top((a.l || {})[k], (b.l || {})[k]); });
+    ids(a.d, b.d).sort().slice(-400).forEach(k => { out.d[k] = top((a.d || {})[k], (b.d || {})[k]); });
+    ids(a.s, b.s).forEach(k => { const x = +(a.s || {})[k] || 0, y = +(b.s || {})[k] || 0; out.s[k] = x && y ? Math.min(x, y) : x || y; });
+    const sum = (o) => Object.values(o).reduce((n, x) => n + x.reduce((p, q) => p + q, 0), 0); out.pos = out.best + sum(out.l) + sum(out.d) + count(out.s);   /* the same sum the game uses, so any improvement counts as a change */
+    return entry(Math.max((A && A.t) || 0, (D && D.t) || 0), 0, out, []);
+  }
   /* The history of attempts: finished tests from the side that isn't kept are history too, so they're added in.
      A test that's still open stays last, because the driller carries on from the last one. Same limit as the driller: 25 */
   function mergeLogs(p, q) {
@@ -138,6 +159,8 @@
   function mergeModule(A, D, keepDevice) {
     if (!A && !D) return null;
     if (isDays(A) || isDays(D)) return mergeDays(A, D);
+    if (isKind(A, "mem") || isKind(D, "mem")) return mergeMem(A, D);
+    if (isKind(A, "game") || isKind(D, "game")) return mergeGame(A, D);
     const reset = Math.max((A && A.r) || 0, (D && D.r) || 0);
     const live = (x) => (x && (x.t || 0) >= reset) ? x : null;
     const a = live(A), d = live(D);
@@ -268,10 +291,11 @@
   const table = () => client.from("progress");
   const noteSince = (ts) => { if (ts && (!meta.since || Date.parse(ts) > Date.parse(meta.since))) meta.since = ts; };
   /* What changed on the account since we last looked: first just module names and version numbers,
-     then the full data only for modules this device hasn't seen yet. */
+     then the full data only for modules this device hasn't seen yet. Asking only for rows newer than the last look is
+     quicker, but it only works if the database stamps every save with the time (meta.stamp, checked whenever we save) */
   async function pullChanges(full) {
     let q = table().select("module, version, updated_at").eq("user_id", user.id);
-    if (!full && meta.since) q = q.gt("updated_at", new Date(Date.parse(meta.since) - 5000).toISOString());
+    if (!full && meta.since && meta.stamp) q = q.gt("updated_at", new Date(Date.parse(meta.since) - 5000).toISOString());
     const { data: heads, error } = await q;
     if (error) throw error;
     const need = (heads || []).filter(h => meta.rv[h.module] !== h.version).map(h => h.module);
@@ -281,7 +305,7 @@
       if (e2) throw e2;
       rows = data || [];
     }
-    (heads || []).forEach(h => noteSince(h.updated_at));
+    (heads || []).forEach(h => { noteSince(h.updated_at); meta.u[h.module] = h.updated_at; });
     if (full) meta.full = Date.now();
     return rows;
   }
@@ -336,10 +360,10 @@
     setStatus("saving");
     try {
       await loadClient();
-      for (const id of Object.keys(meta.dirty)) await pushModule(id);
+      for (const id of due()) { await pushModule(id); if (id === "mem") memSent = Date.now(); }
       saveMeta();
-      if (anyDirty()) { pushAgain = true; setStatus("saving"); } else ok();
-      return !anyDirty();
+      if (due().length) { pushAgain = true; setStatus("saving"); } else ok();
+      return !due().length;
     } catch (e) { saveMeta(); fail(e); return false; }
     finally {
       pushing = false;
@@ -355,14 +379,15 @@
       const v = meta.rv[id];
       let back = null, error = null;
       if (v == null) {
-        ({ data: back, error } = await table().insert({ user_id: user.id, module: id, data: e }).select("version"));
+        ({ data: back, error } = await table().insert({ user_id: user.id, module: id, data: e }).select("version, updated_at"));
         if (error && error.code !== "23505") return skipOrThrow(id, error);   // 23505: the account already has this module
       } else {
-        ({ data: back, error } = await table().update({ data: e, version: v + 1 }).eq("user_id", user.id).eq("module", id).eq("version", v).select("version"));
+        ({ data: back, error } = await table().update({ data: e, version: v + 1 }).eq("user_id", user.id).eq("module", id).eq("version", v).select("version, updated_at"));
         if (error) return skipOrThrow(id, error);
       }
       if (!error && back && back.length) {
-        meta.rv[id] = back[0].version; meta.rh[id] = h;
+        meta.rv[id] = back[0].version; meta.rh[id] = h; const at = back[0].updated_at;
+        if (at) { if (v != null && meta.u[id]) meta.stamp = Date.parse(at) > Date.parse(meta.u[id]) ? 1 : 0; meta.u[id] = at; }
         const now = localEntry(readLocal(), id);
         if (now && entryHash(now) === h) delete meta.dirty[id];   // still the same as what we sent
         return;
@@ -380,14 +405,14 @@
     throw error;
   }
 
-  /* Save a moment after the last change. In the middle of a test, save every couple of minutes,
+  /* Save a moment after the last change. In the middle of a test, save every few seconds,
      and straight away when you leave the test or switch away from the page. */
   function schedulePush() {
     if (!user) return;
     const now = Date.now(), testing = !!busyId();
     if (!pushTimer) firstPending = now;
     clearTimeout(pushTimer);
-    const wait = testing ? 4000 : 3000, most = testing ? 15000 : 10000;   // mid-test: a few seconds after you stop, at least every 15s
+    const wait = testing ? 1600 : 900, most = testing ? 6000 : 4000;   // a second or so after you stop, and at least every six seconds
     pushTimer = setTimeout(() => { pushTimer = null; push(); }, now - firstPending >= most ? 0 : wait);
     setStatus("saving");
   }
@@ -434,26 +459,29 @@
     }
   }
 
-  function start() {
+  function start(quiet) {   /* quiet: the page has already asked the account, so just keep an eye on it */
     if (started) return;
     started = true;
     /* Check the account when you come back to this tab or window, or open a module a while after the last check */
     const freshen = (age) => { if (user && client && (anyDirty() || Date.now() - (meta.pulled || 0) > age)) sync(); };
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) { if (user && client && anyDirty()) push(); return; }
-      freshen(30000);
+      freshen(3000);
     });
-    window.addEventListener("focus", () => freshen(30000));
-    window.addEventListener("hashchange", () => freshen(60000));
+    window.addEventListener("focus", () => freshen(3000));
+    window.addEventListener("hashchange", () => freshen(15000));
+    /* Both devices open at once: look for news every 12 seconds while this one's on screen and being used */
+    let used = Date.now(); ["pointerdown", "keydown", "scroll"].forEach(t => window.addEventListener(t, () => { used = Date.now(); }, { passive: true, capture: true }));
+    setInterval(() => { if (!document.hidden && Date.now() - used < 180000) freshen(11000); }, 12000);
     window.addEventListener("online", () => { if (user && client) sync(); });
     window.addEventListener("pagehide", () => { if (user && client && anyDirty()) push(); });
     /* Leaving a test: save within a few seconds rather than waiting for the in-test timer */
     const scr = document.getElementById("scr-drill");
     if (scr && "MutationObserver" in window) new MutationObserver(() => {
-      if (scr.hidden && pushTimer) { clearTimeout(pushTimer); pushTimer = setTimeout(() => { pushTimer = null; push(); }, 3000); }
+      if (scr.hidden && user && client && anyDirty()) { clearTimeout(pushTimer); pushTimer = setTimeout(() => { pushTimer = null; push(); }, 700); }
     }).observe(scr, { attributes: true, attributeFilter: ["hidden"] });
     mountDrillNotes();
-    if (hasSession()) init(); else setStatus("out");
+    if (quiet) return; if (hasSession()) init(); else setStatus("out");
   }
 
   /* ---------- signing in, out and deleting (used by the account page) ---------- */
@@ -686,20 +714,21 @@
     const STATUS = {
       checking: ["Checking your account…", ""],
       saving: ["Saving to your account…", ""],
-      saved: ["Progress saved to your account ✓", "ok"],
+      saved: ["Progress saved to your account", "ok"],
       offline: ["Offline. Your progress is safe on this device and will sync when you're back online", "warn"],
       error: ["Couldn't reach your account just now. Your progress is safe on this device", "warn"],
       denied: ["Your account didn't accept the save, so your other devices won't see it yet. Your progress is safe on this device", "warn"]
     };
     on((s) => {
       const signedIn = s.state !== "out";
-      const note = signedIn ? "Signed in as " + (s.email || "you") : "Create a free account or log in to keep your progress on all your devices";
+      const note = signedIn ? "Logged in as " + (s.email || "you") : "Create a free account or log in to keep your progress on all your devices";
       const [text, cls] = signedIn ? (STATUS[s.state] || ["", ""]) : ["", ""];
       const fill = (scope, noteId, statusId, btnId) => {
         scope.hidden = false;
         scope.querySelector(noteId).textContent = note;
         scope.querySelector(btnId).textContent = signedIn ? "My account" : "Log in / Sign up";
         document.querySelectorAll(".login-pill").forEach(p => p.textContent = signedIn ? "My account" : "Log in / Sign up");
+        document.documentElement.classList.toggle("in", signedIn);
         document.querySelectorAll(".signed-in-only").forEach(e => { e.hidden = !signedIn; });
         document.querySelectorAll(".signed-out-only").forEach(e => { e.hidden = signedIn; });
         const st = scope.querySelector(statusId);
@@ -710,11 +739,14 @@
     });
   }
 
+  /* the Teaching link is there for tutors on every page with the site's menu (class.js keeps who's a tutor) */
+  try { const c = JSON.parse(localStorage.getItem("bj-class")), u = hasSession() ? storedUser() : null; if (u && c && c.uid === u.id && c.tutor) document.querySelectorAll(".nav-teach").forEach(a => { a.hidden = false; }); } catch (e) {}
+
   touch();   // learn what's already saved on this device before the driller starts
   window.BJSync = {
     touch, reset, start, on, init, sync, push,
     status: () => status, hasSession, storedUser, db: loadClient, uid: uidNow, pendingEmail, clearPending: () => store.del(PENDING_KEY),
     pullLists, pushLists, signUp, signIn, resendWelcome, sendReset, verifyLink, setPassword, afterSignIn, signOut, deleteAccount, exportData, describeError,
-    _test: { mergeModule, mergeDays, localEntries, canon, meta: () => meta, readLocal }
+    _test: { mergeModule, mergeDays, mergeMem, mergeGame, localEntries, canon, meta: () => meta, readLocal }
   };
 })();

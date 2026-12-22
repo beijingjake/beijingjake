@@ -4,56 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>About | Beijing Jake</title>
+<meta name="description" content="Beijing Jake taught and designed courses in language and culture at a university in Beijing. Now he introduces Western learners to Chinese language and culture.">
 <link rel="canonical" href="https://beijingjake.co.uk/about">
-<meta name="theme-color" content="#1B3A5C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beijing Jake">
+<meta property="og:title" content="About | Beijing Jake">
+<meta property="og:description" content="Beijing Jake taught and designed courses in language and culture at a university in Beijing. Now he introduces Western learners to Chinese language and culture.">
+<meta property="og:url" content="https://beijingjake.co.uk/about">
+<meta property="og:image" content="https://beijingjake.co.uk/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15392f" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BJ Drill">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap">
+<meta name="apple-mobile-web-app-title" content="Beijing Jake">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<script src="fx.js"></script>
+<style>
+.about { font-size: clamp(21px, 2.6vw, 25px); line-height: 1.45; max-width: 33em; } .about p { margin: 0 0 1em; } .about ul { margin: 0; padding-left: 24px; display: grid; gap: 6px; } .about li::marker { color: var(--red); }
+</style>
 </head>
 <body>
 
 <main class="wrap">
-  <div class="fret" aria-hidden="true"></div>
-
-  <a class="bj-badge" href="./" aria-label="Beijing Jake home"><span class="bj-seal" lang="zh-CN" aria-hidden="true">京</span><span>Beijing Jake</span></a>
-  <nav class="zone-nav" aria-label="Site">
-    <a href="drill/">Word Driller</a>
-    <a href="contact">Contact</a>
-    <a class="home" href="./">Home</a>
-    <a href="resources">Useful links</a>
-    <a href="services">Work with me</a>
-  </nav>
-
-  <header class="zone-head">
-    <h1>About</h1>
+  <header class="top">
+    <a class="logo" href="./" aria-label="Beijing Jake, home"><span class="tzg" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake<span class="beta">beta</span></a>
+    <nav class="top-nav" aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Games</a><a href="drill/#scribe">Scribe</a><a href="about" aria-current="page">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav>
+    <a class="btn small login-pill" href="account">Log in / Sign up</a>
+    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Wrong Door</a><a href="play">Dragon Gate</a><a href="drill/#scribe">Scribe</a><a href="about" aria-current="page">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav></details>
   </header>
 
-  <section class="card about">
+  <div class="page-head"><h1>About</h1></div>
+
+  <section class="about">
     <p>Beijing Jake started as a TikTok page teaching a Chinese word a day. One post covering a chengyu (Chinese four-character phrases) got a lot of interest, both from the audience and from the creator. From then the channel has explored more of these.</p>
     <p>The creator, Beijing Jake, taught and designed courses in language and culture at a university in Beijing. After years of exploring Western culture with Chinese learners, the creator of Beijing Jake is now focused on introducing Western learners to Chinese language and culture. A classics graduate, with years of language / linguistics who seeks to make language learning and world culture accessible to a wider audience.</p>
-    <p>On the website, you can use Beijing Jake's <a class="accent" href="drill/">Word Driller</a>, a vocab tester with modules for qualifications and for fun. This is designed after years of helping students to communicate more confidently.</p>
+    <p>On the website, you can use Beijing Jake's <a href="drill/">Word Driller</a>, a vocab tester with modules for qualifications and for fun. This is designed after years of helping students to communicate more confidently.</p>
     <p>Alongside the channel, Beijing Jake offers:</p>
     <ul>
       <li>in-person events</li>
       <li>voiceover services</li>
       <li>brand partnerships</li>
     </ul>
-  </section>
+    </section>
 
-  <footer><a href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener" class="foot-support">♥ Support Beijing Jake</a><br>Copyright © 2026 Beijing Jake · All rights reserved · <a href="privacy">Privacy</a></footer>
+  <footer class="foot">
+    <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
+    <p class="foot-count" data-count-control></p>
+    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="privacy">Privacy</a></p>
+    <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
+  </footer>
 </main>
 
+<script src="count.js"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
 </script>
-
+<script>
+/* signed in on this device: the button says My account */
+try { if (localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token")) { document.documentElement.classList.add("in"); document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account"); } } catch (e) {}
+/* child-friendly, or in a class for under-18s: no asking for money */
+try { if (localStorage.getItem("bj-clean") === "1" || (JSON.parse(localStorage.getItem("bj-class") || "{}").classes || []).some(c => c.under18)) document.documentElement.classList.add("clean"); } catch (e) {}
+document.addEventListener("click", (e) => { document.querySelectorAll(".top-menu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
+</script>
 <!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
 <script>(function () {
   var off = false, said = "";

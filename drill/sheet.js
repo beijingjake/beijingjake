@@ -19,7 +19,7 @@
   const FIELD = { zh: "Characters", py: "Pinyin", en: "English" };
   let S = null;   /* the sheet on screen: { key, m, words, per, title, label, from, hw, custom } */
   let T = null;   /* how it's going: { v, start, n, round, step, todo, a: typed, k: marked, first, secs, own, tap, done } */
-  let warned = false;
+  let warned = false, fresh = 0;   /* fresh: the red pen is going down the page, one mark at a time */
 
   /* ================= the sheet ================= */
   const askOf = (b) => ["zh", "py", "en"].filter(f => !SC_PATH[b].show.includes(f));
@@ -178,23 +178,23 @@
     if (straight && T.step < 0) T.step = 0;
     S.words.forEach(w => { if (!BUILTIN_WORDS.has(w[0])) HW_ONLY.add(w[0]); });   /* no recordings of these: the device's own voice reads them */
     show("scr-sheet"); try { scLoadCss(); } catch (e) {}
-    document.title = S.title + " · Beijing Jake's Scribe Tool";
-    const back = $("st-back"); back.href = S.from === "homework" ? "#homework" : "#scribe"; back.textContent = S.from === "homework" ? "← Homework" : "← Scribe";
-    $("st-kicker").textContent = S.from === "homework" ? "Homework" : "Beijing Jake's Scribe Tool";
+    document.title = S.title + " | Beijing Jake's Scribe Tool";
+    const back = $("st-back"); back.href = S.from === "homework" ? "#homework" : "#scribe"; back.textContent = S.from === "homework" ? "Homework" : "Scribe";
+    $("st-kicker").textContent = "";
     $("st-title").textContent = S.title;
     draw(true);
   }
   function broken() {
     S = T = null; show("scr-sheet"); try { scLoadCss(); } catch (e) {}
-    document.title = "Beijing Jake's Scribe Tool"; $("st-back").href = "#scribe"; $("st-back").textContent = "← Scribe";
-    $("st-kicker").textContent = "Beijing Jake's Scribe Tool"; $("st-title").textContent = "This sheet won't open"; $("st-sub").textContent = ""; $("st-trail").hidden = true;
+    document.title = "Beijing Jake's Scribe Tool"; $("st-back").href = "#scribe"; $("st-back").textContent = "Scribe";
+    $("st-kicker").textContent = ""; $("st-title").textContent = "This sheet won't open"; $("st-sub").textContent = ""; $("st-trail").hidden = true;
     const p = paper(); p.textContent = "";
     const go = el("a", "btn", "Make your own sheet"); go.href = "#scribe"; const acts = el("div", "st-acts"); acts.append(go);
     p.append(el("p", "", "The link may have been cut short. Ask whoever sent it to send it again"), acts);
     window.scrollTo(0, 0);
   }
   function draw(top) {
-    $("st-sub").textContent = [S.label, plural(S.words.length, "word"), T.todo ? plural(T.todo.length, "gap") + " to try again" : plural(gapsOf(S).length, "gap") + " to fill"].filter(Boolean).join(" · ");
+    $("st-sub").textContent = [S.label, plural(S.words.length, "word"), T.todo ? plural(T.todo.length, "gap") + " to try again" : plural(gapsOf(S).length, "gap") + " to fill"].filter(Boolean).join(", ");
     const list = steps(); if (T.step >= list.length) T.step = list.length - 1;
     trail(list);
     const p = paper(); p.textContent = "";
@@ -212,9 +212,9 @@
   function drawStart(p) {
     if (S.hw) {
       const C = window.BJClass, due = C.dueText(S.hw), was = C.progressOf(S.hw, progress);
-      p.append(el("p", "st-lead", [S.hw.tutor ? "Set by " + S.hw.tutor : "Set by your tutor", due].filter(Boolean).join(" · ")));
+      p.append(el("p", "st-lead", [S.hw.tutor ? "Set by " + S.hw.tutor : "Set by your tutor", due].filter(Boolean).join(", ")));
       if (S.hw.note) p.append(el("p", "st-note", S.hw.note));
-      if (was.best) p.append(el("p", "st-note", "✓ Your best so far: " + was.best.right + " of " + was.best.total));
+      if (was.best) p.append(el("p", "st-note", "Your best so far: " + was.best.right + " of " + was.best.total));
     } else p.append(el("p", "st-lead", "Someone sent you this sheet"));
     const how = el("ol", "st-how");
     ["Learn the words. Print the sheet if you like writing by hand", "Fill in the gaps on screen, one box at a time", "Get your score" + (S.hw ? ". Your tutor sees it too, with the ones you missed" : "")].forEach(t => how.appendChild(el("li", "", t)));
@@ -233,8 +233,8 @@
   function drawStep(p, st, n, list) {
     const box = SC_PATH[st.b], done = st.b > 0 && isMarkedStep(st), head = el("div", "st-box"), words = el("div");
     words.append(el("b", "", st.b ? WRITE[st.b] : "Read them aloud"),
-      el("small", "", [T.todo ? "The ones you missed" : "You can see the " + box.show.map(f => FIELD[f].toLowerCase()).join(" and the ").replace("english", "English"), !T.todo && pagesOf(S) > 1 ? "Page " + (st.p + 1) + " of " + pagesOf(S) : ""].filter(Boolean).join(" · ")));
-    if (!st.b) words.lastChild.textContent = "Take your time. After this they're covered up, a bit at a time" + (pagesOf(S) > 1 ? " · Page " + (st.p + 1) + " of " + pagesOf(S) : "");
+      el("small", "", [T.todo ? "The ones you missed" : "You can see the " + box.show.map(f => FIELD[f].toLowerCase()).join(" and the ").replace("english", "English"), !T.todo && pagesOf(S) > 1 ? "Page " + (st.p + 1) + " of " + pagesOf(S) : ""].filter(Boolean).join(". ")));
+    if (!st.b) words.lastChild.textContent = "Take your time. After this they're covered up, a bit at a time" + (pagesOf(S) > 1 ? ". Page " + (st.p + 1) + " of " + pagesOf(S) : "");
     const letter = el("span", "st-letter", box.l); letter.setAttribute("aria-hidden", "true");
     head.append(letter, words); p.append(head);
     if (st.b && !done) tips(p, st);
@@ -282,30 +282,33 @@
     if (!done) return d;
     i.readOnly = true; i.tabIndex = -1;
     const m = el("div", "st-mark");
-    if (good(k)) { m.textContent = "✓" + (k[0] === 2 ? " Counted as right" : k[2] ? " " + k[2] : ""); }
+    if (good(k)) { m.append(el("span", "vh", "Right. "), k[0] === 2 ? "Counted as right" : k[2] || ""); }
     else {
-      const a = el("b", "", g.f === "zh" ? zhOf(w) : g.f === "py" ? w[1] : w[2]); if (g.f === "zh") a.lang = "zh-CN"; m.append(a); if (k[2]) m.append(" · " + k[2]);
+      const a = el("b", "", g.f === "zh" ? zhOf(w) : g.f === "py" ? w[1] : w[2]); if (g.f === "zh") a.lang = "zh-CN"; m.append(el("span", "vh", "Wrong. The answer is "), a); if (k[2]) m.append(". " + k[2]);
       if (g.f === "en" && k[1]) { const b = el("button", "", "That means the same. Count it as right"); b.type = "button"; b.addEventListener("click", () => { T.k[g.i] = [2, k[1], ""]; T.own++; tally(0, 1, 0); saveProgress(); save(); d.replaceWith(drawGap(g, row, true)); count(); }); m.append(b); }
     }
-    d.append(m); return d;
+    d.append(m); const p = BJFx.mark(d, good(k) ? "tick" : "cross", { delay: fresh ? 110 * (fresh++ - 1) : 0 }); if (!fresh && p && p.getAnimations) p.getAnimations({ subtree: true }).forEach(x => x.finish()); return d;
   }
   function count() { const st = steps()[T.step], all = st.rows.flatMap(r => r.gaps), right = all.filter(g => good(T.k[g.i])).length; $("st-msg").textContent = right === all.length ? "All " + all.length + " right" : right + " of " + all.length + " right"; }
   function go(n) { T.step = n; warned = false; save(); draw(true); const p = paper(); p.setAttribute("tabindex", "-1"); if (!p.contains(document.activeElement)) p.focus({ preventScroll: true }); }
   function mark(st) {
     const inputs = [...paper().querySelectorAll("input[data-g]")], empty = inputs.filter(i => !i.value.trim());
     if (empty.length && !warned) { warned = true; $("st-msg").textContent = (empty.length === inputs.length ? "Nothing's filled in yet" : plural(empty.length, "gap") + " still empty") + ". Press Mark it again to mark it anyway"; empty[0].focus(); return; }
+    if (!Object.keys(T.k).length) try { BJCount("start", "sheet:typed"); } catch (e) {}
     inputs.forEach(i => { T.a[i.dataset.g] = i.value; });
     let right = 0, n = 0;
     st.rows.forEach(r => { const z = r.gaps.find(g => g.f === "zh"), rowZh = z ? T.a[z.i] || "" : "";
       r.gaps.forEach(g => { const typed = String(T.a[g.i] || "").normalize("NFC").trim().slice(0, 200), j = judge(g, typed, rowZh); T.k[g.i] = [j.ok ? 1 : 0, typed, j.note || ""]; delete T.a[g.i]; n++; if (j.ok) right++; }); });
     const secs = takeSecs(); T.secs += secs; tally(n, right, secs); saveProgress();
-    warned = false; save(); draw(true);
-    try { if (right === n) playFx("correct"); } catch (e) {}
+    BJDaily.answered(); warned = false; save(); fresh = 1; draw(true); fresh = 0;
+    try { if (right === n) { playFx("correct"); BJFx.petals(paper().querySelector(".st-letter"), 26); } } catch (e) {}
     const b = paper().querySelector(".st-acts .btn"); if (b) b.focus({ preventScroll: true });
   }
 
   /* ---------- the end: the score, saved to your progress and, in a class, to your tutor ---------- */
   function finish() {
+    try { BJCount("end", "sheet:typed"); } catch (e) {}
+    const rankWas = BJDaily.numbers();
     const t = tallyOf(T.k), id = S.custom ? "sheets" : S.m.id;
     const s = S.custom ? progress[id] || (progress[id] = { v: 1, stage: "log", log: [] }) : stateFor(S.m);
     s.log = Array.isArray(s.log) ? s.log : [];
@@ -314,7 +317,7 @@
     let a = s.log.find(x => x && x.kind === "scribe" && x.start === T.start);
     if (T.round === 1 || !a) {
       round.f = t.f;
-      a = { start: T.start, kind: "scribe", label: "Scribe sheet" + (S.label ? " · " + S.label : ""), total: t.total, rounds: [round], end: Date.now(), done: true };
+      a = { start: T.start, kind: "scribe", label: "Scribe sheet" + (S.label ? ", " + S.label : ""), total: t.total, rounds: [round], end: Date.now(), done: true };
       if (S.custom) a.title = S.title;
       const last = s.log[s.log.length - 1]; if (last && !last.end) s.log.splice(-1, 0, a); else s.log.push(a);   /* a test that's still open stays last */
       if (s.log.length > LOG_MAX) s.log = s.log.slice(-LOG_MAX);
@@ -323,10 +326,11 @@
     s.misses = s.misses || {}; missed.forEach(k => { s.misses[k] = (s.misses[k] || 0) + 1; });
     s.at = Date.now();
     if (!S.custom && T.round === 1) { const bad = new Set(missed), all = S.words.map(w => w[0]).filter(k => !bad.has(k)); if (all.length) markCleared(S.m, all); }   /* every gap right first time: you know that word */
-    saveProgress();
+    if (T.round === 1) S.words.forEach(w => { if (BJDaily.homeOf(w[0])) BJDaily.remember(w[0], !missed.includes(w[0])); });   /* writing it from memory counts for the spaced review too */
+    BJDaily.build(); saveProgress();
     report(a);
     T.left = gapsOf(S).filter(g => T.k[g.i] && !good(T.k[g.i])).map(g => g.i);
-    T.secs = 0; T.done = true; save(); draw(true);
+    T.secs = 0; T.done = true; save(); BJDaily.mark(rankWas); draw(true); BJDaily.finished();
   }
   /* word → { typed: the first wrong answer for each field, n: how many gaps were missed }. own: include the ones the student counted as right themselves */
   function wrongByWord(k, own) {
@@ -337,23 +341,23 @@
   function report(a) {
     const C = window.BJClass; if (!C || !C.inClass()) return;
     const hidden = S.custom || S.m.mine, first = a.rounds[0], last = a.rounds[a.rounds.length - 1];
-    const wrong = hidden ? [] : [...wrongByWord(T.first || T.k, true)].map(([i, o]) => { const w = S.words[i]; return [w[0], w[1], w[2], Object.keys(o.typed).filter(f => o.typed[f]).map(f => FIELD[f] + ": " + o.typed[f]).join(" · "), o.n]; });
+    const wrong = hidden ? [] : [...wrongByWord(T.first || T.k, true)].map(([i, o]) => { const w = S.words[i]; return [w[0], w[1], w[2], Object.keys(o.typed).filter(f => o.typed[f]).map(f => FIELD[f] + ": " + o.typed[f]).join(", "), o.n]; });
     C.record({ ref: (S.custom ? "sheets" : S.m.id) + "@" + a.start, homework_id: S.hw ? S.hw.id : null, kind: "sheet", module: hidden ? "" : S.hw ? S.m.src || "" : S.m.id,
-      title: (S.custom ? "A sheet they were sent" : S.m.mine ? "Their own word list" : S.hw ? S.hw.title : S.title + (S.label ? " · " + S.label : "")).slice(0, 200),
+      title: (S.custom ? "A sheet they were sent" : S.m.mine ? "Their own word list" : S.hw ? S.hw.title : S.title + (S.label ? ", " + S.label : "")).slice(0, 200),
       dir: "sheet", total: first.total, first_right: first.right, rounds: a.rounds.length, done: true, own_marked: T.own, wrong,
       secs: Math.min(86400, a.rounds.reduce((n, r) => n + (r.secs || 0), 0)), started_at: new Date(a.start).toISOString(), finished_at: new Date(last.date).toISOString() });
   }
   function drawEnd(p) {
     const t = tallyOf(T.first || T.k), left = T.left || [], pct = Math.round(100 * t.right / Math.max(1, t.total));
-    const score = el("p", "st-score", String(t.right)); score.append(el("small", "", " / " + t.total)); score.setAttribute("aria-label", t.right + " out of " + t.total);
-    p.append(el("p", "st-lead", t.right === t.total ? "Every gap right" : pct >= 80 ? "Nearly there" : pct >= 50 ? "Good start" : "One more go will help"), score);
+    const score = el("p", "st-score", String(t.right)); score.append(el("small", "", "/" + t.total)); BJFx.mark(score, t.right === t.total ? "double" : "circle", { delay: 260 }); if (t.right === t.total) setTimeout(() => BJFx.petals(score, 46), 420); score.setAttribute("aria-label", t.right + " out of " + t.total);
+    p.append(score, el("p", "paper-note", t.right === t.total ? "Perfect ! Every gap right" : pct >= 80 ? "So close. Very good !" : pct >= 50 ? "Over halfway. Keep going !" : "Persevere"));
     if (T.round > 1) p.append(el("p", "st-note", left.length ? plural(left.length, "gap") + " still to get after " + plural(T.round, "go", "goes") : "All of them right after " + plural(T.round, "go", "goes")));
     const dl = el("dl", "st-meters");
     ["en", "py", "zh"].forEach(f => { const x = t.f[f]; if (!x[1]) return; const d = el("div"), bar = el("i"), fill = el("span"); fill.style.width = 100 * x[0] / x[1] + "%"; bar.appendChild(fill); bar.setAttribute("aria-hidden", "true"); d.append(el("dt", "", FIELD[f]), bar, el("dd", "", x[0] + " of " + x[1])); dl.appendChild(d); });
     p.append(dl);
-    if (S.hw) p.append(el("p", "st-note", "✓ Homework done. " + (S.hw.tutor || "Your tutor") + " can see your score and the ones you missed"));
+    if (S.hw) p.append(el("p", "st-note", "Homework done. " + (S.hw.tutor || "Your tutor") + " can see your score and the ones you missed"));
     else if (!loggedIn()) { const n = el("p", "st-note"), a = el("a", "", "Log in or sign up"); a.href = "../account"; n.append("Your score is saved on this device. ", a, " to keep it on all of them"); p.append(n); }
-    else p.append(el("p", "st-note", "✓ Saved to your dashboard"));
+    else p.append(el("p", "st-note", "Saved to your dashboard"));
     const acts = el("div", "st-acts"), msg = el("p", "st-tip"); msg.setAttribute("role", "status");
     if (left.length) acts.append(btn("Try the " + (left.length === 1 ? "one" : left.length) + " you missed", "", () => { Object.assign(T, { round: T.round + 1, step: 0, todo: left, a: {}, k: {}, done: false }); save(); draw(true); }));
     acts.append(btn("Do the whole sheet again", left.length ? "ghost" : "", () => { start(); T.step = 0; save(); draw(true); }));
@@ -385,7 +389,7 @@
       const st = steps()[T.step], chars = [...new Set(st.rows.flatMap(r => [...stripZh(zhOf(S.words[r.w]))].filter(c => c !== "/")))];
       help = el("div", "st-bank"); help.setAttribute("aria-label", "Characters to tap"); help.setAttribute("role", "group");
       scShuffle(chars, scRng((T.start + T.step) >>> 0)).forEach(c => { const b = el("button", "", c); b.type = "button"; b.lang = "zh-CN"; b.tabIndex = -1; tap(b, () => { const at = inp.selectionStart == null ? inp.value.length : inp.selectionStart; inp.value = inp.value.slice(0, at) + c + inp.value.slice(at); try { inp.setSelectionRange(at + c.length, at + c.length); } catch (e) {} T.tap = true; typed(inp); }); help.appendChild(b); });
-      const x = el("button", "wide", "⌫ Undo"); x.type = "button"; x.tabIndex = -1; tap(x, () => { inp.value = [...inp.value].slice(0, -1).join(""); typed(inp); }); help.appendChild(x);
+      const x = el("button", "wide", "Undo"); x.type = "button"; x.tabIndex = -1; tap(x, () => { inp.value = [...inp.value].slice(0, -1).join(""); typed(inp); }); help.appendChild(x);
     }
     if (help) row.appendChild(help);
   }
@@ -419,7 +423,7 @@
   }
   function setAsHomework() {
     const s = fromScribe(), m = s.m; if (!s.words.length || s.words.length > MAX) return;
-    put(DRAFT_KEY, { at: Date.now(), kind: "sheet", module: m.mine ? "" : m.id, title: (s.title + (s.label ? " · " + s.label : "")).slice(0, 90), per: s.per,
+    put(DRAFT_KEY, { at: Date.now(), kind: "sheet", module: m.mine ? "" : m.id, title: (s.title + (s.label ? ", " + s.label : "")).slice(0, 90), per: s.per,
       words: s.words.map(w => [w[0], w[1], w[2], w[7] || "", (m.extra && m.extra[w[0]]) || "", w[3] || w[5] || ""]) });
     location.href = "../teach#new";
   }
@@ -427,9 +431,9 @@
   function note(line, buttons) {
     const s = fromScribe(), n = s.words.length, ok = n > 0 && n <= MAX, t = ok ? saved(s) : null, half = t && !t.done && (t.step > 0 || t.todo);
     buttons.forEach(b => { b.disabled = !ok; });
-    buttons[0].textContent = half ? "Carry on typing" : "Type it in, get a score";
-    line.textContent = !n ? "Pick some words first" : !ok ? "That's " + n + " words. Pick 50 or fewer to type it in" : half ? "You've started this one: box " + (SC_PATH[(steps2(s, t) || {}).b] || SC_PATH[0]).l + " is next"
-      : plural(n, "word") + ", " + gapsOf(s).length + " gaps to fill: English, pinyin and characters" + (loggedIn() ? ". Your score goes on your dashboard" : "");
+    buttons[0].textContent = half ? "Carry on typing" : "Type them in, get a score";
+    line.textContent = !n ? "Pick some words first" : !ok ? "That's " + n + " words. Pick 50 or fewer to test yourself on them" : half ? "You've started this one: box " + (SC_PATH[(steps2(s, t) || {}).b] || SC_PATH[0]).l + " is next"
+      : "Test yourself: " + plural(n, "word") + ", " + gapsOf(s).length + " gaps to fill, in English, pinyin and characters" + (loggedIn() ? ". Your score goes on your dashboard" : "");
   }
   function steps2(s, t) { const S0 = S, T0 = T; S = s; T = t; try { return steps()[Math.max(0, t.step)]; } finally { S = S0; T = T0; } }
 
