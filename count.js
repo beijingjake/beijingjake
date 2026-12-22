@@ -4,7 +4,7 @@
      back "2026-12-21+1"                    somebody whose first week began on 21 December came back the week after
      start, end, quit, share "run:first-1"  a game or a round, and which one
      words: asked and missed                only words from the site's own lists, never anybody's own
-   BJCount(name, detail)      BJCount.word("茶", right)      BJCount.off(true) stops it on this device (it's in the footer, and on the privacy page) */
+   BJCount(name, detail)      BJCount.word("茶", right)      BJCount.off(true) stops it on this device (the button's on the privacy page) */
 (function () {
   "use strict";
   if (window.BJCount) return;

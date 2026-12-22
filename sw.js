@@ -1,6 +1,6 @@
 // Keeps the site working offline. Network first, so updates show straight away.
 // Bump CACHE when you change what's in ASSETS.
-const CACHE = "bj-v77";
+const CACHE = "bj-v78";
 // Fonts and character strokes are big and never change, so they stay from one update to the next and come straight
 // from the device. If one of those files ever does change, change this number too.
 const KEEP = "bj-keep-1";
@@ -21,6 +21,7 @@ const ASSETS = [
   "./run-scene.js",
   "./run-data.js",
   "./game-kit.js",
+  "./words.js",
   "./land.js",
   "./duel.js",
   "./count.js",

@@ -24,10 +24,10 @@
 <meta name="apple-mobile-web-app-title" content="Beijing Jake">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=77">
-<link rel="stylesheet" href="style.css?v=77">
-<script src="fx.js?v=77"></script>
-<link rel="stylesheet" href="play.css?v=77">
+<link rel="stylesheet" href="fonts.css?v=78">
+<link rel="stylesheet" href="style.css?v=78">
+<script src="fx.js?v=78"></script>
+<link rel="stylesheet" href="play.css?v=78">
 </head>
 <body>
 
@@ -46,14 +46,14 @@
     <div class="dg-card">
       <h1 id="dg-h">Dragon Gate <span class="zp"><span class="zh" lang="zh-CN">龙门</span> lóngmén</span></h1>
       <p class="lede">Get the carp up the waterfall and he turns into a dragon. He can't do it on his own</p>
-      <button class="btn go big" id="start-b" type="button">Start climbing</button>
+      <div class="ways"><button class="btn go way" id="start-b" type="button"><b>I'm a complete beginner</b><small>Start at the river</small></button><button class="btn way" id="own-b" type="button"><b>Not my first rodeo</b><small>Choose my own words</small></button></div>
       <p class="fine">No Chinese needed. A climb takes about two minutes</p>
     </div>
   </section>
 
   <div class="dg-two">
     <section class="dg-block" aria-labelledby="today-h"><h2 id="today-h">Today's climb</h2><p id="today-t"></p><button class="btn" id="today-b" type="button">Play today's</button></section>
-    <section class="dg-block" aria-labelledby="endless-h"><h2 id="endless-h">Keep climbing</h2><p id="best-t"></p><button class="btn ghost" id="endless-b" type="button">How high can you go?</button></section>
+    <section class="dg-block" aria-labelledby="endless-h"><h2 id="endless-h">Keep climbing</h2><p id="best-t"></p><p class="fine" id="with-t"></p><button class="btn ghost" id="endless-b" type="button">How high can you go?</button></section>
   </div>
 
   <section class="dg-block" id="duels" aria-labelledby="duels-h" hidden><h2 id="duels-h">You and your friends</h2><ul class="rn-duels" id="duel-l"></ul></section>
@@ -78,7 +78,6 @@
 
   <footer class="foot">
     <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
-    <p class="foot-count" data-count-control></p>
     <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="privacy">Privacy</a></p>
     <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
   </footer>
@@ -97,18 +96,19 @@
 </div>
 
 <noscript><p class="lede" style="padding:20px">Dragon Gate needs JavaScript switched on</p></noscript>
-<script src="count.js?v=77"></script>
-<script src="ink.js?v=77"></script>
-<script src="carp.js?v=77"></script>
-<script src="sound.js?v=77"></script>
-<script src="dragon.js?v=77"></script>
-<script src="land.js?v=77"></script>
-<script src="play-data.js?v=77"></script>
-<script src="play-scene.js?v=77"></script>
-<script src="game-kit.js?v=77"></script>
-<script src="account.js?v=77"></script>
-<script src="duel.js?v=77"></script>
-<script src="play.js?v=77"></script>
+<script src="count.js?v=78"></script>
+<script src="ink.js?v=78"></script>
+<script src="carp.js?v=78"></script>
+<script src="sound.js?v=78"></script>
+<script src="dragon.js?v=78"></script>
+<script src="land.js?v=78"></script>
+<script src="play-data.js?v=78"></script>
+<script src="play-scene.js?v=78"></script>
+<script src="game-kit.js?v=78"></script>
+<script src="words.js?v=78"></script>
+<script src="account.js?v=78"></script>
+<script src="duel.js?v=78"></script>
+<script src="play.js?v=78"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
 </script>

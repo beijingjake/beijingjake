@@ -24,11 +24,11 @@
 <meta name="apple-mobile-web-app-title" content="Beijing Jake">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=77">
-<link rel="stylesheet" href="style.css?v=77">
-<script src="fx.js?v=77"></script>
-<link rel="stylesheet" href="play.css?v=77">
-<link rel="stylesheet" href="run.css?v=77">
+<link rel="stylesheet" href="fonts.css?v=78">
+<link rel="stylesheet" href="style.css?v=78">
+<script src="fx.js?v=78"></script>
+<link rel="stylesheet" href="play.css?v=78">
+<link rel="stylesheet" href="run.css?v=78">
 </head>
 <body>
 
@@ -47,14 +47,14 @@
     <div class="dg-card">
       <h1 id="dg-h">Wrong Door <span class="zp"><span class="zh" lang="zh-CN">闯关</span> chuǎng guān</span></h1>
       <p class="lede">One English word, four doors with Chinese on them, and he's already running. Get him through the right one</p>
-      <button class="btn go big" id="start-b" type="button">Start running</button>
+      <div class="ways"><button class="btn go way" id="start-b" type="button"><b>I'm a complete beginner</b><small>Start with hello</small></button><button class="btn way" id="own-b" type="button"><b>Not my first rodeo</b><small>Choose my own words</small></button></div>
       <p class="fine">No Chinese needed. A run takes about a minute</p>
     </div>
   </section>
 
   <div class="dg-two">
     <section class="dg-block" aria-labelledby="today-h"><h2 id="today-h">Today's run</h2><p id="today-t"></p><button class="btn" id="today-b" type="button">Run today's</button></section>
-    <section class="dg-block" aria-labelledby="endless-h"><h2 id="endless-h">Keep running</h2><p id="best-t"></p><button class="btn ghost" id="endless-b" type="button">How far can he get?</button></section>
+    <section class="dg-block" aria-labelledby="endless-h"><h2 id="endless-h">Keep running</h2><p id="best-t"></p><p class="fine" id="with-t"></p><button class="btn ghost" id="endless-b" type="button">How far can he get?</button></section>
   </div>
 
   <section class="dg-block" id="duels" aria-labelledby="duels-h" hidden><h2 id="duels-h">You and your friends</h2><ul class="rn-duels" id="duel-l"></ul></section>
@@ -62,14 +62,11 @@
   <section class="dg-block" aria-labelledby="runs-h"><h2 id="runs-h">The runs</h2><p>Eight of them, six words in each. Start with hello</p><ol class="climbs" id="runs"></ol></section>
 
   <section class="dg-block" aria-labelledby="own-h">
-    <h2 id="own-h">Any words you like</h2>
-    <p>Put my lists on the doors, or your own words</p>
+    <h2 id="own-h">Speed and pinyin</h2>
     <div class="rn-own">
-      <label class="field"><span>Words</span><select class="in" id="src"><option value="first">First words</option><option value="tricky">Words that trip you up</option></select></label>
       <fieldset class="rn-set"><legend>How fast?</legend><div class="seg"><input type="radio" name="rn-speed" id="sp-1" value="1"><label for="sp-1">Walk</label><input type="radio" name="rn-speed" id="sp-2" value="2"><label for="sp-2">Jog</label><input type="radio" name="rn-speed" id="sp-3" value="3"><label for="sp-3">Run</label></div></fieldset>
       <fieldset class="rn-set"><legend>Pinyin on the doors</legend><div class="seg"><input type="radio" name="rn-py" id="py-1" value="1"><label for="py-1">Show it</label><input type="radio" name="rn-py" id="py-0" value="0"><label for="py-0">Hide it</label></div></fieldset>
     </div>
-    <button class="btn" id="own-b" type="button">Run ten doors</button>
   </section>
 
   <section class="dg-block" aria-labelledby="story-h">
@@ -86,7 +83,6 @@
 
   <footer class="foot">
     <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
-    <p class="foot-count" data-count-control></p>
     <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="privacy">Privacy</a></p>
     <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
   </footer>
@@ -113,17 +109,18 @@
   <p class="vh" id="live" role="status"></p>
 </div>
 
-<script src="count.js?v=77"></script>
-<script src="sound.js?v=77"></script>
-<script src="dragon.js?v=77"></script>
-<script src="land.js?v=77"></script>
-<script src="run-scene.js?v=77"></script>
-<script src="game-kit.js?v=77"></script>
-<script src="run-data.js?v=77"></script>
-<script src="account.js?v=77"></script>
-<script src="class.js?v=77"></script>
-<script src="duel.js?v=77"></script>
-<script src="run.js?v=77"></script>
+<script src="count.js?v=78"></script>
+<script src="sound.js?v=78"></script>
+<script src="dragon.js?v=78"></script>
+<script src="land.js?v=78"></script>
+<script src="run-scene.js?v=78"></script>
+<script src="game-kit.js?v=78"></script>
+<script src="words.js?v=78"></script>
+<script src="run-data.js?v=78"></script>
+<script src="account.js?v=78"></script>
+<script src="class.js?v=78"></script>
+<script src="duel.js?v=78"></script>
+<script src="run.js?v=78"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
 </script>
