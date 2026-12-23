@@ -22,7 +22,10 @@
   function who() { let w = get(WHO, ""); if (typeof w !== "string" || !/^[a-z0-9]{8,24}$/.test(w)) { w = code(12); put(WHO, w); } return w; }
   const tagOf = (w) => { let h = 7; for (const c of w) h = (h * 31 + c.charCodeAt(0)) >>> 0; return 100 + h % 900; };
   const me = () => ({ who: who(), name: clean() ? "" : tidy(get(NAME, "")), tag: tagOf(who()), animal: known((get(SETS, {}) || {}).who) });
-  const rename = (s) => { const n = tidy(s); put(NAME, n || null); return n; };
+  /* a new nickname goes on the scores you've already got as well (door_rename). TOLD: the name the database last heard */
+  const TOLD = "bj-duel-told", ASKED = "bj-duel-asked"; let told = Promise.resolve(false);
+  const announce = () => told = (async () => { const n = me().name; if (clean() || n === get(TOLD, "")) return !!n; const ok = await call("door_rename", { p_who: who(), p_name: n }) !== null; if (ok) put(TOLD, n || null); return ok; })();
+  const rename = (s) => { const n = tidy(s); put(NAME, n || null); announce(); return n; };
   /* child-friendly: no names at all, only animals */
   const label = (r) => r.name && !clean() ? r.name : CAST.find(c => c[0] === known(r.animal))[3] + " " + (r.tag || "");
 
@@ -37,11 +40,16 @@
     const m = me(), row = { p_board: board, p_who: m.who, p_name: m.name, p_tag: m.tag, p_animal: m.animal, p_score: num(r.score, 0, 1000), p_good: num(r.good, 0, 8), p_ms: num(r.ms, 0, 3600000) }, ok = await call("door_add", row, true);
     if (ok === null) put(UNSENT, get(UNSENT, []).filter(x => x && x.p_board !== board).concat(row).slice(-6)); return ok !== null;
   }
+  /* the first score of somebody with no nickname waits while they pick one, or say no. It's written down first, so it's never lost */
+  let held = null; const wants = () => !clean() && listed() && !me().name && !get(ASKED, 0);
+  function hold(boards, r) { const m = me(), p = { p_who: m.who, p_name: "", p_tag: m.tag, p_animal: m.animal, p_score: num(r.score, 0, 1000), p_good: num(r.good, 0, 8), p_ms: num(r.ms, 0, 3600000) }; put(UNSENT, get(UNSENT, []).filter(x => x && !boards.includes(x.p_board)).concat(boards.map(b => Object.assign({ p_board: b }, p))).slice(-6)); return new Promise(done => { held = done; }); }
+  async function release(said) { if (said) put(ASKED, 1); if (!held) return; const done = held; held = null; await resend(); done(true); }
+  addEventListener("pagehide", () => release(false));
   /* scores that didn't get through, for instance on the Underground */
-  async function resend() { const l = get(UNSENT, []); if (!Array.isArray(l) || !l.length) return; put(UNSENT, null); for (const r of l) if (await call("door_add", r) === null) put(UNSENT, get(UNSENT, []).concat(r).slice(-6)); }
+  async function resend() { const l = get(UNSENT, []); if (!Array.isArray(l) || !l.length) return; const n = me().name; await Promise.all(l.map(async (r) => { if (n && !r.p_name) r.p_name = n; if (await call("door_add", r, true) !== null) { const left = get(UNSENT, []).filter(x => x && x.p_board !== r.p_board); put(UNSENT, left.length ? left : null); } })); }
   async function see(board) {
     const l = await call("door_see", { p_board: board, p_who: who() }); if (!Array.isArray(l)) return null;
-    return { total: l.length ? +l[0].total || l.length : 0, rows: l.map(r => ({ place: +r.place, name: tidy(r.name), tag: +r.tag, animal: known(r.animal), score: +r.score, good: +r.good, ms: +r.ms, me: !!r.mine })) };
+    return { total: l.length ? +l[0].total || l.length : 0, rows: l.map(r => ({ place: +r.place, name: r.mine && me().name || tidy(r.name), tag: +r.tag, animal: known(r.animal), score: +r.score, good: +r.good, ms: +r.ms, me: !!r.mine })) };
   }
   async function create(c) { const m = me(), r = await call("door_new", { p_who: m.who, p_name: m.name, p_tag: m.tag, p_animal: m.animal, p_title: String(c.title || "").slice(0, 60), p_day: c.day || "", p_doors: c.doors }); return typeof r === "string" && /^[a-z2-9]{6}$/.test(r) ? r : null; }
   async function open(k) {
@@ -62,5 +70,5 @@
     return { id, people: () => people, busy: (b) => { card.busy = !!b; track(); }, send: (e, d) => { try { const p = ch.send({ type: "broadcast", event: e, payload: Object.assign({ id }, d) }); if (p && p.catch) p.catch(() => {}); } catch (x) {} }, leave: () => { if (gone) return; gone = true; try { ch.untrack(); db.removeChannel(ch); } catch (x) {} } };
   }
 
-  window.BJFriends = { linky, me, listed, label, rename, add, resend, see, create, open, room, tidy, clean };
+  window.BJFriends = { linky, holding: () => !!held, wants, hold, release, announce, told: () => told, me, listed, label, rename, add, resend, see, create, open, room, tidy, clean };
 })();
