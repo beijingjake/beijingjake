@@ -60,7 +60,5 @@
     return { id, people: () => people, busy: (b) => { card.busy = !!b; track(); }, send: (e, d) => { try { const p = ch.send({ type: "broadcast", event: e, payload: Object.assign({ id }, d) }); if (p && p.catch) p.catch(() => {}); } catch (x) {} }, leave: () => { if (gone) return; gone = true; try { ch.untrack(); db.removeChannel(ch); } catch (x) {} } };
   }
 
-  /* the phone's own share sheet, or the clipboard */
-  async function hand(b, data, label2) { try { if (navigator.share) { await navigator.share(data); return true; } } catch (x) { if (x && x.name === "AbortError") return false; } const text = data.url ? data.text + "\n" + data.url : data.text; try { await navigator.clipboard.writeText(text); if (b) { b.textContent = "Copied"; setTimeout(() => { b.textContent = label2; }, 2200); } return true; } catch (x) { prompt("Copy this", text); return true; } }
-  window.BJFriends = { me, listed, label, rename, add, resend, see, create, open, room, hand, tidy, clean };
+  window.BJFriends = { me, listed, label, rename, add, resend, see, create, open, room, tidy, clean };
 })();

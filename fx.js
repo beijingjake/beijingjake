@@ -137,5 +137,15 @@
   function mount(scope) { (scope || document).querySelectorAll("[data-fx-control]").forEach(control); (scope || document).querySelectorAll("details.fold").forEach(fold); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => mount()); else mount();
 
-  window.BJFx = { level, set, moves, rich, on: (fn) => { listeners.add(fn); return () => listeners.delete(fn); }, control, mount, fold, mark, flower, stick, petals, count, NAMES };
+  /* The device's own Chinese voice, for words with no recording. Google's first, then the natural ones, then the plain ones.
+     A Mac also comes with joke voices (Eddy, Grandpa, Rocko and friends) and lists them first: they're only used if there's nothing else */
+  const JOKES = /\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i, MEN = /li-?mu|kangkang|yunxi|yunyang|yunjian|yunye|yunze|yunfeng|yunhao|yunxia|zhiwei|yunjhe|\bmale\b|\u7537/i;
+  function voice(man) {
+    let all = []; try { all = speechSynthesis.getVoices() || []; } catch (e) {} const tag = (v) => (v.lang || "").toLowerCase().replace("_", "-");
+    const mark = (v) => (/^(zh-cn|cmn|zh-hans|zh-sg)/.test(tag(v)) ? 60 : /^zh-tw|^zh-hant/.test(tag(v)) ? 5 : 20) + (/google/i.test(v.name) ? 30 : /premium|enhanced|natural|neural|online/i.test(v.name) ? 20 : /ting-?ting|\u5a77\u5a77|xiaoxiao|huihui/i.test(v.name) ? 10 : 0) - (JOKES.test(v.name) ? 50 : 0) + (!man === !MEN.test(v.name) ? 12 : 0);
+    return all.filter(v => /^(zh|cmn)/.test(tag(v)) && !/^zh-(hk|mo)/.test(tag(v)) && !/cantonese|\u7ca4|\u7cb5/i.test(v.name)).sort((a, b) => mark(b) - mark(a))[0] || null;
+  }
+  try { speechSynthesis.getVoices(); } catch (e) {}   /* the list takes a moment to arrive, so it's asked for early */
+
+  window.BJFx = { voice, level, set, moves, rich, on: (fn) => { listeners.add(fn); return () => listeners.delete(fn); }, control, mount, fold, mark, flower, stick, petals, count, NAMES };
 })();

@@ -163,7 +163,7 @@ html[data-fx="medium"] .bjd.idle > i { animation: none; }
     a.addEventListener("ended", () => hush(dragon));
     a.play().catch(() => {   /* no recording: the device's own Chinese voice, if it has one */
       try {
-        const u = new SpeechSynthesisUtterance(text); u.lang = "zh-CN"; u.rate = .85;
+        const u = new SpeechSynthesisUtterance(text), v = window.BJFx && window.BJFx.voice(); u.lang = "zh-CN"; if (v) u.voice = v; u.rate = .85;
         u.onstart = () => talk(dragon, 2500); u.onend = () => hush(dragon);
         speechSynthesis.cancel(); speechSynthesis.speak(u);
       } catch (e) {}

@@ -24,9 +24,9 @@
 <meta name="apple-mobile-web-app-title" content="Beijing Jake">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=80">
-<link rel="stylesheet" href="style.css?v=80">
-<script src="fx.js?v=80"></script>
+<link rel="stylesheet" href="fonts.css?v=82">
+<link rel="stylesheet" href="style.css?v=82">
+<script src="fx.js?v=82"></script>
 <script>
 /* Show the 成 chéng intro whenever someone arrives from outside (typed address, bookmark, link from TikTok etc.).
    Skip it when they come from another page of this site or press Back, and unless graphics are on High */
@@ -101,8 +101,14 @@ try { var bjInside = false; try { bjInside = !!document.referrer && new URL(docu
   <a class="poster" href="run">
     <picture><source media="(min-width: 700px) and (prefers-color-scheme: dark)" srcset="img/run-wide-night.webp"><source media="(min-width: 700px)" srcset="img/run-wide.webp"><source media="(prefers-color-scheme: dark)" srcset="img/run-tall-night.webp"><img src="img/run-tall.webp" width="900" height="820" alt="A pig in a Chinese school tracksuit, running at four paper doors with a tiger right behind" loading="lazy" decoding="async"></picture>
     <span class="poster-t"><b>Door Run</b></span>
-    <span class="poster-b"><span>Escape the tiger</span><span class="btn go">Run !</span></span>
+    <span class="poster-b"><span class="press"><span class="press-s" aria-label="Five stars" role="img"><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.900 4.600 1.200 6.600L12 17.600l-5.900 3.200 1.200-6.600L2.400 9.600l6.700-.9Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.900 4.600 1.200 6.600L12 17.600l-5.900 3.200 1.200-6.600L2.400 9.600l6.700-.9Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.900 4.600 1.200 6.600L12 17.600l-5.900 3.200 1.200-6.600L2.400 9.600l6.700-.9Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.900 4.600 1.200 6.600L12 17.600l-5.900 3.200 1.200-6.600L2.400 9.600l6.700-.9Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6.1 6.7.9-4.900 4.600 1.200 6.600L12 17.600l-5.900 3.200 1.200-6.600L2.400 9.600l6.700-.9Z"/></svg></span><q>Like Kahoot meets Temple Run</q><small>The Chengde Morning Post, a newspaper I made up</small></span><span class="btn go">Run !</span></span>
   </a>
+
+  <section class="top3" id="top3" aria-labelledby="top3-h">
+    <h2 id="top3-h">Today's fastest</h2>
+    <ol id="top3-l"><li class="none">Nobody yet today. You could be first</li></ol>
+    <a class="btn ghost small" href="run#board">Leaderboard</a>
+  </section>
 
   <nav class="covers" aria-label="What you can do here">
     <a class="cover sky" href="run#today"><span class="cover-in"><span class="label"><b>Daily doors</b><span class="zh" lang="zh-CN">日历</span><small>rìlì<span>, calendar</span></small></span><span class="cover-art"><span class="tzg" id="art-day" aria-hidden="true" style="font-family:var(--font-head)">1</span></span><span class="cover-line">Eight new ones today</span></span></a>
@@ -128,9 +134,9 @@ try { var bjInside = false; try { bjInside = !!document.referrer && new URL(docu
   </footer>
 </main>
 
-<script src="count.js?v=80"></script>
-<script src="ink.js?v=80"></script>
-<script src="dragon.js?v=80"></script>
+<script src="count.js?v=82"></script>
+<script src="ink.js?v=82"></script>
+<script src="dragon.js?v=82"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
 </script>
@@ -180,6 +186,12 @@ document.addEventListener("click", (e) => { document.querySelectorAll(".top-menu
     }); box.appendChild(b); });
   }
   function another() { let n; do n = Math.floor(Math.random() * COUNT); while (n === at); show(n, true).catch(() => {}); $("four").scrollIntoView({ block: "center", behavior: X.moves() ? "smooth" : "auto" }); }
+  /* today's first three in Door Run, for anybody to see. Child-friendly: animals only, no nicknames */
+  (async () => {
+    const d = new Date(), A = window.BJ_API, two = (n) => String(n).padStart(2, "0"), box = $("top3-l"), kid = document.documentElement.classList.contains("clean"); let me = "none"; try { me = JSON.parse(localStorage.getItem("bj-duel-me")) || me; } catch (e) {}
+    const r = await fetch(A.url + "/rest/v1/rpc/door_see", { method: "POST", headers: { "content-type": "application/json", apikey: A.key, authorization: "Bearer " + A.key }, body: JSON.stringify({ p_board: "d" + d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()), p_who: me }) }), l = r.ok ? await r.json() : null; if (!l) { $("top3").hidden = true; return; } if (!l.length) return; box.textContent = "";
+    l.slice(0, 3).forEach(x => { const who = /^(pig|rooster|goat|rabbit|ox|rat|dog|monkey|horse|snake|tiger|dragon)$/.test(x.animal) ? x.animal : "pig", li = el("li"), pic = el(who === "dragon" ? "span" : "img", "pt" + (who === "dragon" ? " dragon" : "")), w = el("span"); if (who !== "dragon") { pic.src = "img/who/" + who + ".webp"; pic.alt = ""; pic.loading = "lazy"; pic.width = pic.height = 240; } w.append(el("b", "", x.mine ? "You" : !kid && x.name ? x.name : who[0].toUpperCase() + who.slice(1) + " " + x.tag), el("small", "", (+x.score).toLocaleString("en-GB") + " in " + Math.max(1, Math.round(x.ms / 1000)) + "s")); li.append(el("i", "", String(x.place)), pic, w); box.appendChild(li); });
+  })().catch(() => { $("top3").hidden = true; });
   $("another-d").addEventListener("click", another);
   show(at).catch(() => { $("four").hidden = true; });
 })();

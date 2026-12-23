@@ -10,11 +10,13 @@
   const loggedIn = () => !!(window.BJSync && window.BJSync.hasSession && window.BJSync.hasSession()), kid = () => { try { if (localStorage.getItem("bj-clean") === "1") return true; } catch (e) {} return !!(window.BJClass && window.BJClass.under18 && window.BJClass.under18()); };
 
   /* ================= one word ================= */
+  /* the lists keep the traditional form fourth, or eighth in the long HSK rows */
+  const tradOf = (w) => w.length >= 10 ? w[7] : w[3];
   /* short enough to read at a run: the first meaning, or two if they're short. The whole of it is in full */
   const strip = (en) => { const all = String(en || ""), tidy = (x) => x.replace(/\s+/g, " ").replace(/\s+([,;])/g, "$1").replace(/^[\s,;/]+|[\s,;/]+$/g, "").trim(); let g = tidy(all.replace(/\s*\([^)]*\)\s*/g, " ")) || tidy(all); if (g.length > 24) { const c = g.split(/\s*;\s*/).filter(Boolean); g = c[0]; if (g.length > 24) { const k = g.split(/\s*,\s*/).filter(Boolean); if (k.length > 1 && k[0].length > 2) g = k[1] && (k[0] + ", " + k[1]).length <= 24 ? k[0] + ", " + k[1] : k[0]; } } return g || all; };
   /* what the Word Driller calls the same answer: "to look" and "look" shouldn't be two different doors */
   const senses = (en) => String(en || "").toLowerCase().replace(/\([^)]*\)/g, " ").split(/[;,/]/).map(x => x.replace(/^\s*(to|a|an|the|be)\s+/g, "").replace(/[^a-z0-9' ]/g, "").trim()).filter(Boolean);
-  function W(zh, py, en, v, own) { const z = String(zh).split("/")[0].trim(), p = String(py || "").split(/\s*\/\s*/)[0].trim(), han = [...z].filter(c => HAN.test(c)), syl = han.length ? syllables(z, p) : null; return { key: zh, zh: z, han, py: p, syl, en: strip(en), full: en, sen: senses(en), v, own: !!own }; }
+  function W(zh, py, en, v, own, tr) { const z = String(zh).split("/")[0].trim(), t = String(tr || "").split("/")[0].trim(), p = String(py || "").split(/\s*\/\s*/)[0].trim(), han = [...z].filter(c => HAN.test(c)), syl = han.length ? syllables(z, p) : null; return { key: zh, zh: z, tr: t && t !== z && [...t].length === [...z].length ? t : "", han, py: p, syl, en: strip(en), full: en, sen: senses(en), v, own: !!own }; }
 
   /* ================= the lists. They're big, so they're only fetched when they're wanted ================= */
   const script = (src) => new Promise((ok, no) => { const s = el("script"); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error("offline")); }; document.head.appendChild(s); });
@@ -27,13 +29,13 @@
   const alpha = (m) => { const l = words(m); return m.mine || m.group === "holy-night" || l.length <= 25 ? l : l.slice().sort((a, b) => pyKey(a[1]).localeCompare(pyKey(b[1])) || toneKey(a[1]).localeCompare(toneKey(b[1])) || a[0].localeCompare(b[0], "zh")); };   /* the Word Driller's order, so words 1 to 50 are the same fifty */
   const usable = (m) => m && Array.isArray(m.words) && !m.hidden && !m.all && allowed(m) && words(m).filter(w => [...String(w[0]).split("/")[0]].length <= 8).length > 3;
   const usable2 = (m) => m && Array.isArray(m.words) && !m.hidden && !m.all && allowed(m);
-  function fromModule(m, part) { let ws = alpha(m); const all = words(m), r = /^(\d+)-(\d+)$/.exec(part || ""); if (r) ws = ws.slice(+r[1] - 1, +r[2]); const mk = (w) => W(w[0], w[1], w[2], m.novoice && m.novoice.includes(w[0]) ? -1 : m.mine ? 0 : 1, m.mine), fit = (w) => [...w.zh].length <= 8 && w.zh && w.py; return { words: ws.map(mk).filter(fit), pool: (all.length < 400 ? all : ws.length > 11 ? ws : all).map(mk).filter(fit) }; }
+  function fromModule(m, part) { let ws = alpha(m); const all = words(m), r = /^(\d+)-(\d+)$/.exec(part || ""); if (r) ws = ws.slice(+r[1] - 1, +r[2]); const mk = (w) => W(w[0], w[1], w[2], m.novoice && m.novoice.includes(w[0]) ? -1 : m.mine ? 0 : 1, m.mine, tradOf(w)), fit = (w) => [...w.zh].length <= 8 && w.zh && w.py; return { words: ws.map(mk).filter(fit), pool: (all.length < 400 ? all : ws.length > 11 ? ws : all).map(mk).filter(fit) }; }
   const find = (id) => window.BJ_MODULES.find(y => y.id === id && allowed(y)) || mine().find(y => y.id === id);
 
   async function get(src) {
     await load(); let m;
     if (src === "everyday") { const seen = new Set(), ws = []; window.BJ_MODULES.filter(x => x.group === "everyday" && usable2(x)).forEach(x => fromModule(x).words.forEach(w => { if (!seen.has(w.zh)) { seen.add(w.zh); ws.push(w); } })); return { title: "Everyday Chinese", words: ws, pool: ws }; }
-    if (src === "tricky") { const book = new Map(); window.BJ_MODULES.filter(x => !x.all && allowed(x)).forEach(x => words(x).forEach(w => { if (!book.has(w[0])) book.set(w[0], w); })); const t = window.BJStats.stuck(readAll(), 100, k => book.has(k)).map(o => book.get(o.zh)).map(w => W(w[0], w[1], w[2], 1)); if (t.length < 4) throw { say: "Get a few words wrong first. Then they'll be waiting for you here" }; return { title: "Words that trip you up", words: t, pool: t }; }
+    if (src === "tricky") { const book = new Map(); window.BJ_MODULES.filter(x => !x.all && allowed(x)).forEach(x => words(x).forEach(w => { if (!book.has(w[0])) book.set(w[0], w); })); const t = window.BJStats.stuck(readAll(), 100, k => book.has(k)).map(o => book.get(o.zh)).map(w => W(w[0], w[1], w[2], 1, false, tradOf(w))); if (t.length < 4) throw { say: "Get a few words wrong first. Then they'll be waiting for you here" }; return { title: "Words that trip you up", words: t, pool: t }; }
     if ((m = /^mod:([^/]+)(?:\/(\d+-\d+))?$/.exec(src))) { const x = find(m[1]); if (!x) throw { say: "That list isn't on this device" }; const w = fromModule(x, m[2]); if (w.words.length < 4) throw { say: "That list needs at least four words" }; return { title: title(x) + (m[2] ? ", words " + m[2].replace("-", " to ") : ""), words: w.words, pool: w.pool, locked: !free(x), mine: x.mine }; }
     throw { say: "That list isn't here any more" };
   }
@@ -59,5 +61,5 @@
   }
   /* the two ways in, at the top of each game. How far a beginner's got goes in small letters underneath */
   function doors(a, b, where) { const two = (n, t, s) => { n.textContent = ""; n.append(el("b", "", t), el("small", "", s)); }; two(a, "I'm a complete beginner", where); const c = last(); two(b, "Not my first rodeo", c.src && c.title ? "Choose my own words. Last time: " + c.title : "Choose my own words"); }
-  window.BJWords = { W, load, get, src, last, set, route, choose, doors, usable, loggedIn, mine, free, title, count: (m) => words(m).length };
+  window.BJWords = { tradOf, W, load, get, src, last, set, route, choose, doors, usable, loggedIn, mine, free, title, count: (m) => words(m).length };
 })();

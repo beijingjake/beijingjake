@@ -5,16 +5,18 @@
    rip() thud() boing() splat() step(n) crowd(big) whistle()   Door Run: through the paper, into the wall, off the panda, in the mud
    growl() roar() swipe() beat()   the tiger, and a heart going faster than it should      count(last) unlock()   3, 2, 1, and somebody new to run as
    tune(vol, speed)   the music while he runs, played on the same strings (tune(0) stops it)
+   smash()   a porcelain door going     phrase(n)   the nth line of the running tune on china bowls, 瓯乐 ōuyuè: eight right doors play all of it
+   pearl(i)  picking up the ith pearl     flood()  the paint spreading     dragon()  he goes by     land()
    BJSound.use(fn) lets the Word Driller lend its own sound output: fn() → [context, node] */
 (function () {
   "use strict";
   if (window.BJSound) return;
-  let own = null, lend = null; const strings = new Map();
+  let own = null, lend = null, lim = null; const strings = new Map();
   const curve = (v) => Math.max(0, Math.min(1, v == null ? .8 : v)) ** 2;
   function out() {
     if (lend) { const x = lend(); return x && x[0] && x[0].state === "running" ? { c: x[0], to: x[0].destination } : null; }
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
-    if (!own) try { own = new A(); } catch (e) { return null; } return own.state === "running" ? { c: own, to: own.destination } : null;
+    if (!own) try { own = new A(); lim = own.createDynamicsCompressor(); lim.threshold.value = -7; lim.knee.value = 5; lim.ratio.value = 14; lim.attack.value = .002; lim.release.value = .14; lim.connect(own.destination); } catch (e) { return null; } return own.state === "running" ? { c: own, to: lim } : null;   /* the eighth door is a lot at once, so nothing may go over the top */
   }
   const wake = () => { try { if (!lend) { out(); if (own && own.state !== "running") own.resume(); } } catch (e) {} };
   ["pointerdown", "keydown", "touchend"].forEach(t => document.addEventListener(t, wake, { passive: true, capture: true }));
@@ -70,6 +72,17 @@
     const sr = o.c.sampleRate, n = sr * 4, b = o.c.createBuffer(1, n, sr), d = b.getChannelData(0); let a = 0, q = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; a = a * .985 + w * .12; q = q * .7 + w * .3; d[i] = a * .7 + q * .3; } for (let i = 0; i < 4000; i++) { const k = i / 4000; d[i] = d[i] * k + d[n - 4000 + i] * (1 - k); }
     const s = o.c.createBufferSource(), f = o.c.createBiquadFilter(), g = o.c.createGain(), l = o.c.createOscillator(), lg = o.c.createGain(); s.buffer = b; s.loop = true; s.loopEnd = (n - 4000) / sr; f.type = "lowpass"; f.frequency.value = 1300; g.gain.value = 0; g.gain.setTargetAtTime(v, o.c.currentTime, .8); l.frequency.value = .13; lg.gain.value = 420; l.connect(lg); lg.connect(f.frequency); s.connect(f); f.connect(g); g.connect(o.to); s.start(); l.start(); flow = { c: o.c, s, g, l };
   }
+  /* ---------- china ---------- */
+  /* a porcelain bowl, tapped with a stick: a clear note with a few glassy ones over it that don't last */
+  function bowl(o, f, at, v, long) { [[1, 1, .95], [2.74, .36, .42], [5.38, .17, .2], [8.9, .07, .09]].forEach(([k, a, d]) => { if (f * k > 15000) return; const s = o.c.createOscillator(), g = o.c.createGain(); s.frequency.value = f * k; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v * a, at + .003); g.gain.exponentialRampToValueAtTime(.0005, at + d * (long || 1)); s.connect(g); g.connect(o.to); s.start(at); s.stop(at + d * (long || 1) + .03); }); }
+  const smash = (vol) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime; noise(o, t, .09, v * .6, 7200, 3000, .5, "highpass"); noise(o, t + .02, .34, v * .26, 5200, 1700, .8); sweep(o, "sine", t, .16, v * .55, [[0, 190], [1, 62]]); for (let i = 0; i < 9; i++) bowl(o, 1500 + Math.random() * 3300, t + .012 + Math.pow(Math.random(), 1.7) * .5, v * (.05 + Math.random() * .06), .34); };
+  /* one line of his tune for every right door. The eighth finishes it */
+  function phrase(n, vol) { const o = out(), v = curve(vol) * (n % 8 ? .62 : 1);   /* under the voice, which is saying the word */
+    if (!o || !v) return; const t = o.c.currentTime + .02, l = TUNE[((n - 1) % 8 + 8) % 8].filter(x => x != null); l.forEach((k, i) => { bowl(o, freq(k + 5), t + i * .088, v * (i === l.length - 1 ? .3 : .22), i === l.length - 1 ? 1.5 : .8); if (i === l.length - 1) note(o, freq(k), t + i * .088, v * .4); }); if (n % 8 === 0) { const e = t + l.length * .088 + .1; [5, 7, 9, 10, 12, 15].forEach((k, i) => bowl(o, freq(k), e + i * .055, v * .2, 1.7)); gong(vol * .75); } }
+  const pearl = (i, vol) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime; bowl(o, freq(12 + i), t, v * .2, .5); bowl(o, freq(14 + i), t + .045, v * .12, .5); };
+  const flood = (vol) => { const o = out(), v = curve(vol); if (o && v) noise(o, o.c.currentTime + .03, .95, v * .42, 260, 5200, .8); };
+  const land = (vol) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime; sweep(o, "sine", t, .13, v * .42, [[0, 132], [1, 58]]); noise(o, t, .16, v * .1, 900, 300, .7); };
+  function dragon(vol) { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime + .02; noise(o, t, 2.3, v * .3, 240, 1500, .7); for (let i = 0; i < 17; i++) note(o, freq(i - 2), t + .1 + i * .034, v * (.12 + i * .009)); [10, 12, 14, 15].forEach((k, i) => bowl(o, freq(k), t + .8 + i * .09, v * .16, 1.6)); }
   /* ---------- the tiger ---------- */
   /* a voice made of a rough low note and breath. from, to: how high it starts and ends */
   function throat(o, t, d, v, from, to, rough) { const s = o.c.createOscillator(), s2 = o.c.createOscillator(), m = o.c.createOscillator(), mg = o.c.createGain(), f = o.c.createBiquadFilter(), g = o.c.createGain(); s.type = "sawtooth"; s2.type = "square"; m.frequency.value = rough || 27; mg.gain.value = from * .42; m.connect(mg); [s, s2].forEach((x, i) => { x.frequency.setValueAtTime(from * (i ? .5 : 1), t); x.frequency.linearRampToValueAtTime(from * (i ? .56 : 1.16), t + d * .25); x.frequency.exponentialRampToValueAtTime(to * (i ? .5 : 1), t + d); mg.connect(x.frequency); x.connect(f); x.start(t); x.stop(t + d + .05); }); m.start(t); m.stop(t + d + .05); f.type = "lowpass"; f.Q.value = 3; f.frequency.setValueAtTime(420, t); f.frequency.linearRampToValueAtTime(1500, t + d * .3); f.frequency.exponentialRampToValueAtTime(260, t + d); f.connect(g); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + d * .16); g.gain.setValueAtTime(v, t + d * .5); g.gain.exponentialRampToValueAtTime(.0001, t + d); g.connect(o.to); noise(o, t, d * .9, v * .7, 900, 300, .6, "lowpass"); }
@@ -80,5 +93,5 @@
   const count = (vol, last) => { const o = out(), v = curve(vol); if (!o || !v) return; note(o, freq(last ? 10 : 5), o.c.currentTime, v * .6); if (last) { note(o, freq(12), o.c.currentTime, v * .4); drum(vol); } };
   function unlock(vol) { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime + .02; [0, 2, 4, 5, 7, 9, 10, 12].forEach((n, i) => note(o, freq(n), t + i * .07, v * (.3 + i * .02))); gong(vol * .7); }
 
-  window.BJSound = { growl, roar, swipe, beat, count, unlock, use: (fn) => { lend = fn; }, wake, pluck, flower, gong, drum, leap, splash, tap, river, rip, thud, boing, splat, step, whistle, crowd, tune, context: () => own };
+  window.BJSound = { smash, phrase, pearl, flood, land, dragon, growl, roar, swipe, beat, count, unlock, use: (fn) => { lend = fn; }, wake, pluck, flower, gong, drum, leap, splash, tap, river, rip, thud, boing, splat, step, whistle, crowd, tune, context: () => own };
 })();

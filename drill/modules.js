@@ -6271,13 +6271,13 @@ window.BJ_MODULES = [
     extra: {},
     words: [
       ["你好", "nǐ hǎo", "hello", "", "", "", "", "", "", 0],
-      ["谢谢", "xièxie", "thank you", "", "", "", "", "", "", 0],
-      ["再见", "zàijiàn", "goodbye", "", "", "", "", "", "", 0],
+      ["谢谢", "xièxie", "thank you", "", "", "", "", "謝謝", "", 0],
+      ["再见", "zàijiàn", "goodbye", "", "", "", "", "再見", "", 0],
       ["好的", "hǎo de", "OK", "", "", "", "", "", "", 0],
-      ["对不起", "duìbuqǐ", "sorry", "", "", "", "", "", "", 0],
-      ["多少钱", "duōshao qián", "how much?", "", "", "", "", "", "", 0],
-      ["我要这个", "wǒ yào zhège", "I'll have this one", "", "", "", "Point as you say it", "", "", 0],
-      ["厕所在哪里", "cèsuǒ zài nǎlǐ", "where's the toilet?", "", "", "", "", "", "", 0]
+      ["对不起", "duìbuqǐ", "sorry", "", "", "", "", "對不起", "", 0],
+      ["多少钱", "duōshao qián", "how much?", "", "", "", "", "多少錢", "", 0],
+      ["我要这个", "wǒ yào zhège", "I'll have this one", "", "", "", "Point as you say it", "我要這個", "", 0],
+      ["厕所在哪里", "cèsuǒ zài nǎlǐ", "where's the toilet?", "", "", "", "", "廁所在哪裡", "", 0]
     ]
   },
   {
@@ -6291,15 +6291,15 @@ window.BJ_MODULES = [
     cite: {"不客气": "bù kèqi", "不用": "bù yòng", "等一下": "děng yīxià"},
     extra: {},
     words: [
-      ["没关系", "méi guānxi", "it doesn't matter", "", "", "", "", "", "", 0],
-      ["没事", "méi shì", "it's nothing", "", "", "", "", "", "", 0],
-      ["没问题", "méi wèntí", "no problem", "", "", "", "", "", "", 0],
+      ["没关系", "méi guānxi", "it doesn't matter", "", "", "", "", "沒關係", "", 0],
+      ["没事", "méi shì", "it's nothing", "", "", "", "", "沒事", "", 0],
+      ["没问题", "méi wèntí", "no problem", "", "", "", "", "沒問題", "", 0],
       ["不好意思", "bù hǎoyìsi", "sorry; excuse me", "", "", "", "Softer than 对不起 duìbuqǐ", "", "", 0],
-      ["不客气", "bú kèqi", "you're welcome", "", "", "", "", "", "", 0],
+      ["不客气", "bú kèqi", "you're welcome", "", "", "", "", "不客氣", "", 0],
       ["不用", "bú yòng", "no need", "", "", "", "", "", "", 0],
-      ["麻烦", "máfan", "hassle; troublesome", "", "", "", "", "", "", 0],
+      ["麻烦", "máfan", "hassle; troublesome", "", "", "", "", "麻煩", "", 0],
       ["等一下", "děng yíxià", "wait a moment", "", "", "", "", "", "", 0],
-      ["可以吗", "kěyǐ ma", "is that OK?", "", "", "", "", "", "", 0]
+      ["可以吗", "kěyǐ ma", "is that OK?", "", "", "", "", "可以嗎", "", 0]
     ]
   },
   {
@@ -6313,24 +6313,24 @@ window.BJ_MODULES = [
     cite: {"不是": "bù shì", "不要": "bù yào", "不错": "bùcuò"},
     extra: {},
     words: [
-      ["对", "duì", "right", "", "", "", "Often doubled or tripled: 对对对 duì duì duì", "", "", 0],
+      ["对", "duì", "right", "", "", "", "Often doubled or tripled: 对对对 duì duì duì", "對", "", 0],
       ["嗯", "èn", "mm; yeah", "", "", "", "嗯嗯嗯 èn èn èn", "", "", 0],
       ["行", "xíng", "OK; fine", "", "", "", "行行行 xíng xíng xíng", "", "", 0],
       ["不行", "bù xíng", "no good", "", "", "", "", "", "", 0],
       ["不是", "bú shì", "no, it isn't", "", "", "", "", "", "", 0],
       ["不要", "bú yào", "don't want", "", "", "", "", "", "", 0],
-      ["没错", "méi cuò", "that's right", "", "", "", "Literally not wrong", "", "", 0],
-      ["不错", "búcuò", "not bad", "", "", "", "", "", "", 0],
-      ["还可以吧", "hái kěyǐ ba", "it's alright", "", "", "", "", "", "", 0],
+      ["没错", "méi cuò", "that's right", "", "", "", "Literally not wrong", "沒錯", "", 0],
+      ["不错", "búcuò", "not bad", "", "", "", "", "不錯", "", 0],
+      ["还可以吧", "hái kěyǐ ba", "it's alright", "", "", "", "", "還可以吧", "", 0],
       ["很好", "hěn hǎo", "very good", "", "", "", "", "", "", 0],
       ["太好了", "tài hǎo le", "great", "", "", "", "", "", "", 0],
-      ["是吗", "shì ma", "really?", "", "", "", "", "", "", 0],
-      ["真的吗", "zhēn de ma", "really?", "", "", "", "", "", "", 0],
-      ["当然", "dāngrán", "of course", "", "", "", "", "", "", 0],
+      ["是吗", "shì ma", "really?", "", "", "", "", "是嗎", "", 0],
+      ["真的吗", "zhēn de ma", "really?", "", "", "", "", "真的嗎", "", 0],
+      ["当然", "dāngrán", "of course", "", "", "", "", "當然", "", 0],
       ["可能", "kěnéng", "maybe", "", "", "", "", "", "", 0],
-      ["没办法", "méi bànfǎ", "nothing to be done", "", "", "", "", "", "", 0],
-      ["必须的", "bìxū de", "you must", "", "", "", "", "", "", 0],
-      ["必须的吗", "bìxū de ma", "must I?", "", "", "", "", "", "", 0]
+      ["没办法", "méi bànfǎ", "nothing to be done", "", "", "", "", "沒辦法", "", 0],
+      ["必须的", "bìxū de", "you must", "", "", "", "", "必須的", "", 0],
+      ["必须的吗", "bìxū de ma", "must I?", "", "", "", "", "必須的嗎", "", 0]
     ]
   },
   {
@@ -6345,12 +6345,12 @@ window.BJ_MODULES = [
     extra: {},
     words: [
       ["我不知道", "wǒ bù zhīdào", "I don't know", "", "", "", "", "", "", 0],
-      ["我听不懂", "wǒ tīng bu dǒng", "I don't understand", "", "", "", "", "", "", 0],
-      ["请说慢一点", "qǐng shuō màn yìdiǎn", "please speak slower", "", "", "", "", "", "", 0],
-      ["你会说英语吗", "nǐ huì shuō Yīngyǔ ma", "do you speak English?", "", "", "", "", "", "", 0],
+      ["我听不懂", "wǒ tīng bu dǒng", "I don't understand", "", "", "", "", "我聽不懂", "", 0],
+      ["请说慢一点", "qǐng shuō màn yìdiǎn", "please speak slower", "", "", "", "", "請說慢一點", "", 0],
+      ["你会说英语吗", "nǐ huì shuō Yīngyǔ ma", "do you speak English?", "", "", "", "", "你會說英語嗎", "", 0],
       ["中文", "Zhōngwén", "Chinese", "", "", "", "Point at a thing and say it as a question", "", "", 0],
-      ["我会说一点点中文", "wǒ huì shuō yìdiǎndiǎn Zhōngwén", "I speak a little Chinese", "", "", "", "", "", "", 0],
-      ["慢慢来", "mànmàn lái", "it'll come in time", "", "", "", "The standard reply when you say you're learning", "", "", 0],
+      ["我会说一点点中文", "wǒ huì shuō yìdiǎndiǎn Zhōngwén", "I speak a little Chinese", "", "", "", "", "我會說一點點中文", "", 0],
+      ["慢慢来", "mànmàn lái", "it'll come in time", "", "", "", "The standard reply when you say you're learning", "慢慢來", "", 0],
       ["哇你的中文太好了", "wā nǐ de Zhōngwén tài hǎo le", "wow, your Chinese is so good", "", "", "", "", "", "", 0]
     ]
   },
@@ -6365,36 +6365,36 @@ window.BJ_MODULES = [
     cite: {},
     extra: {},
     words: [
-      ["什么", "shénme", "what", "", "", "", "", "", "", 0],
+      ["什么", "shénme", "what", "", "", "", "", "什麼", "", 0],
       ["啥", "shá", "what", "", "", "", "Northern colloquial", "", "", 0],
       ["啥意思", "shá yìsi", "what does that mean?", "", "", "", "Northern", "", "", 0],
-      ["干嘛呢", "gànmá ne", "what are you up to?", "", "", "", "", "", "", 0],
-      ["然后", "ránhòu", "and then", "", "", "", "", "", "", 0],
-      ["其实", "qíshí", "actually", "", "", "", "", "", "", 0],
-      ["那个", "nàge", "that one", "", "", "", "Also the universal filler word", "", "", 0],
+      ["干嘛呢", "gànmá ne", "what are you up to?", "", "", "", "", "幹嘛呢", "", 0],
+      ["然后", "ránhòu", "and then", "", "", "", "", "然後", "", 0],
+      ["其实", "qíshí", "actually", "", "", "", "", "其實", "", 0],
+      ["那个", "nàge", "that one", "", "", "", "Also the universal filler word", "那個", "", 0],
       ["差不多", "chàbuduō", "more or less", "", "", "", "", "", "", 0],
-      ["马上", "mǎshàng", "right away", "", "", "", "", "", "", 0],
+      ["马上", "mǎshàng", "right away", "", "", "", "", "馬上", "", 0],
       ["算了吧", "suàn le ba", "forget it", "", "", "", "", "", "", 0],
-      ["随便", "suíbiàn", "whatever; up to you", "", "", "", "", "", "", 0],
+      ["随便", "suíbiàn", "whatever; up to you", "", "", "", "", "隨便", "", 0],
       ["我想", "wǒ xiǎng", "I'd like to", "", "", "", "", "", "", 0],
       ["想要", "xiǎng yào", "want to; intend to", "", "", "", "", "", "", 0],
-      ["我喜欢", "wǒ xǐhuan", "I like", "", "", "", "", "", "", 0],
+      ["我喜欢", "wǒ xǐhuan", "I like", "", "", "", "", "我喜歡", "", 0],
       ["看一看", "kàn yi kàn", "have a look", "", "", "", "", "", "", 0],
       ["你吃吧", "nǐ chī ba", "eat!", "", "", "", "", "", "", 0],
-      ["东西", "dōngxi", "thing", "", "", "", "", "", "", 0],
-      ["讲", "jiǎng", "to speak; explain; tell", "", "", "", "", "", "", 0],
-      ["再来说", "zài lái shuō", "to come back to something", "", "", "", "", "", "", 0],
-      ["我觉得", "wǒ juéde", "I think; I reckon", "", "", "", "", "", "", 0],
-      ["有点儿", "yǒudiǎnr", "a little bit", "", "", "", "", "", "", 0],
-      ["还没", "hái méi", "not yet", "", "", "", "", "", "", 0],
-      ["我来", "wǒ lái", "I'll do it; leave it to me", "", "", "", "", "", "", 0],
-      ["帮", "bāng", "to help", "", "", "", "", "", "", 0],
+      ["东西", "dōngxi", "thing", "", "", "", "", "東西", "", 0],
+      ["讲", "jiǎng", "to speak; explain; tell", "", "", "", "", "講", "", 0],
+      ["再来说", "zài lái shuō", "to come back to something", "", "", "", "", "再來說", "", 0],
+      ["我觉得", "wǒ juéde", "I think; I reckon", "", "", "", "", "我覺得", "", 0],
+      ["有点儿", "yǒudiǎnr", "a little bit", "", "", "", "", "有點兒", "", 0],
+      ["还没", "hái méi", "not yet", "", "", "", "", "還沒", "", 0],
+      ["我来", "wǒ lái", "I'll do it; leave it to me", "", "", "", "", "我來", "", 0],
+      ["帮", "bāng", "to help", "", "", "", "", "幫", "", 0],
       ["打", "dǎ", "to hit; to strike", "", "", "", "Also to make a call, to play a sport", "", "", 0],
-      ["别", "bié", "don't…", "", "", "", "别走 bié zǒu, don't go", "", "", 0],
-      ["虽然……但是……", "suīrán… dànshì…", "although… nevertheless…", "", "", "", "", "", "", 0],
-      ["你这周过得怎么样", "nǐ zhè zhōu guò de zěnmeyàng", "how's your week been?", "", "", "", "", "", "", 0],
-      ["你最近过得怎么样", "nǐ zuìjìn guò de zěnmeyàng", "how have you been lately?", "", "", "", "", "", "", 0],
-      ["你的肚子变大了", "nǐ de dùzi biàn dà le", "your belly's got bigger", "", "", "", "", "", "", 0]
+      ["别", "bié", "don't…", "", "", "", "别走 bié zǒu, don't go", "別", "", 0],
+      ["虽然……但是……", "suīrán… dànshì…", "although… nevertheless…", "", "", "", "", "雖然……但是……", "", 0],
+      ["你这周过得怎么样", "nǐ zhè zhōu guò de zěnmeyàng", "how's your week been?", "", "", "", "", "你這周過得怎麼樣", "", 0],
+      ["你最近过得怎么样", "nǐ zuìjìn guò de zěnmeyàng", "how have you been lately?", "", "", "", "", "你最近過得怎麼樣", "", 0],
+      ["你的肚子变大了", "nǐ de dùzi biàn dà le", "your belly's got bigger", "", "", "", "", "你的肚子變大了", "", 0]
     ]
   },
   {
@@ -6423,13 +6423,13 @@ window.BJ_MODULES = [
     cite: {},
     extra: {},
     words: [
-      ["好厉害", "hǎo lìhai", "really impressive", "", "", "", "", "", "", 0],
+      ["好厉害", "hǎo lìhai", "really impressive", "", "", "", "", "好厲害", "", 0],
       ["超", "chāo", "super; very", "", "", "", "Also 超级 chāojí", "", "", 0],
       ["搞笑", "gǎoxiào", "funny", "", "", "", "", "", "", 0],
       ["哎呀", "āiyā", "oh dear", "", "", "", "", "", "", 0],
       ["我去", "wǒ qù", "bloody hell", "", "", "", "Mild", "", "", 0],
       ["我天呐", "wǒ tiān na", "oh my god", "", "", "", "", "", "", 0],
-      ["我的妈呀", "wǒ de mā ya", "oh my god", "", "", "", "", "", "", 0],
+      ["我的妈呀", "wǒ de mā ya", "oh my god", "", "", "", "", "我的媽呀", "", 0],
       ["傻瓜", "shǎguā", "fool; silly", "", "", "", "Affectionate", "", "", 0]
     ]
   },
@@ -6446,7 +6446,7 @@ window.BJ_MODULES = [
     extra: {},
     words: [
       ["牛逼", "niúbī", "awesome", "", "", "", "Vulgar. Written NB in texts", "", "", 0],
-      ["卧槽", "wò cáo", "bloody hell", "", "", "", "Vulgar", "", "", 0],
+      ["卧槽", "wò cáo", "bloody hell", "", "", "", "Vulgar", "臥槽", "", 0],
       ["傻逼", "shǎbī", "idiot", "", "", "", "Very vulgar. Written SB in texts", "", "", 0]
     ]
   },
@@ -6463,11 +6463,11 @@ window.BJ_MODULES = [
     words: [
       ["笑死了", "xiào sǐ le", "dying of laughter", "", "", "", "", "", "", 0],
       ["累死了", "lèi sǐ le", "exhausted", "", "", "", "Also 累死我了 lèi sǐ wǒ le", "", "", 0],
-      ["饿死了", "è sǐ le", "starving", "", "", "", "", "", "", 0],
+      ["饿死了", "è sǐ le", "starving", "", "", "", "", "餓死了", "", 0],
       ["渴死了", "kě sǐ le", "parched", "", "", "", "", "", "", 0],
-      ["热死了", "rè sǐ le", "boiling", "", "", "", "", "", "", 0],
+      ["热死了", "rè sǐ le", "boiling", "", "", "", "", "熱死了", "", 0],
       ["冷死了", "lěng sǐ le", "freezing", "", "", "", "", "", "", 0],
-      ["无聊死我了", "wúliáo sǐ wǒ le", "bored to death", "", "", "", "", "", "", 0],
+      ["无聊死我了", "wúliáo sǐ wǒ le", "bored to death", "", "", "", "", "無聊死我了", "", 0],
       ["困", "kùn", "sleepy", "", "", "", "", "", "", 0]
     ]
   },
@@ -6483,12 +6483,12 @@ window.BJ_MODULES = [
     extra: {},
     words: [
       ["漂亮", "piàoliang", "pretty", "", "", "", "", "", "", 0],
-      ["帅", "shuài", "handsome", "", "", "", "", "", "", 0],
-      ["可爱", "kě'ài", "cute", "", "", "", "", "", "", 0],
-      ["聪明", "cōngmíng", "clever", "", "", "", "", "", "", 0],
+      ["帅", "shuài", "handsome", "", "", "", "", "帥", "", 0],
+      ["可爱", "kě'ài", "cute", "", "", "", "", "可愛", "", 0],
+      ["聪明", "cōngmíng", "clever", "", "", "", "", "聰明", "", 0],
       ["乖乖", "guāiguāi", "good boy; good girl", "", "", "", "", "", "", 0],
       ["你好乖", "nǐ hǎo guāi", "you're so well behaved", "", "", "", "", "", "", 0],
-      ["可怜", "kělián", "poor thing", "", "", "", "", "", "", 0],
+      ["可怜", "kělián", "poor thing", "", "", "", "", "可憐", "", 0],
       ["幸福", "xìngfú", "happy; blessed", "", "", "", "", "", "", 0]
     ]
   },
@@ -6509,14 +6509,14 @@ window.BJ_MODULES = [
       ["阿姨", "āyí", "auntie", "", "", "", "", "", "", 0],
       ["叔叔", "shūshu", "uncle", "", "", "", "", "", "", 0],
       ["奶奶", "nǎinai", "grandma", "", "", "", "", "", "", 0],
-      ["爷爷", "yéye", "grandpa", "", "", "", "", "", "", 0],
+      ["爷爷", "yéye", "grandpa", "", "", "", "", "爺爺", "", 0],
       ["老太太", "lǎotàitai", "old lady", "", "", "", "", "", "", 0],
       ["小朋友", "xiǎo péngyou", "child", "", "", "", "", "", "", 0],
-      ["女孩儿", "nǚháir", "girl", "", "", "", "Also 女孩子 nǚháizi", "", "", 0],
+      ["女孩儿", "nǚháir", "girl", "", "", "", "Also 女孩子 nǚháizi", "女孩兒", "", 0],
       ["兄弟", "xiōngdì", "bro", "", "", "", "", "", "", 0],
-      ["哥们儿", "gēmenr", "mate", "", "", "", "", "", "", 0],
-      ["老板", "lǎobǎn", "boss", "", "", "", "Say it to any shopkeeper", "", "", 0],
-      ["师傅", "shīfu", "driver; master", "", "", "", "Taxi drivers and workmen", "", "", 0],
+      ["哥们儿", "gēmenr", "mate", "", "", "", "", "哥們兒", "", 0],
+      ["老板", "lǎobǎn", "boss", "", "", "", "Say it to any shopkeeper", "老闆", "", 0],
+      ["师傅", "shīfu", "driver; master", "", "", "", "Taxi drivers and workmen", "師傅", "", 0],
       ["老外", "lǎowài", "foreigner", "", "", "", "What you'll be called", "", "", 0]
     ]
   },
@@ -6531,9 +6531,9 @@ window.BJ_MODULES = [
     cite: {"抱一下": "bào yīxià"},
     extra: {},
     words: [
-      ["我爱你", "wǒ ài nǐ", "I love you", "", "", "", "", "", "", 0],
+      ["我爱你", "wǒ ài nǐ", "I love you", "", "", "", "", "我愛你", "", 0],
       ["想你", "xiǎng nǐ", "I miss you", "", "", "", "", "", "", 0],
-      ["亲你", "qīn nǐ", "kiss you", "", "", "", "", "", "", 0],
+      ["亲你", "qīn nǐ", "kiss you", "", "", "", "", "親你", "", 0],
       ["抱抱", "bàobào", "hug", "", "", "", "", "", "", 0],
       ["抱一下", "bào yíxià", "give me a hug", "", "", "", "", "", "", 0],
       ["拉手", "lā shǒu", "hold hands", "", "", "", "", "", "", 0]
@@ -6551,12 +6551,12 @@ window.BJ_MODULES = [
     cite: {},
     extra: {},
     words: [
-      ["上厕所", "shàng cèsuǒ", "go to the toilet", "", "", "", "", "", "", 0],
+      ["上厕所", "shàng cèsuǒ", "go to the toilet", "", "", "", "", "上廁所", "", 0],
       ["尿尿", "niào niào", "pee", "", "", "", "", "", "", 0],
       ["拉屎", "lā shǐ", "shit", "", "", "", "", "", "", 0],
       ["拉肚子", "lā dùzi", "diarrhoea", "", "", "", "", "", "", 0],
       ["吐了", "tù le", "puke", "", "", "", "", "", "", 0],
-      ["头疼", "tóu téng", "headache", "", "", "", "", "", "", 0]
+      ["头疼", "tóu téng", "headache", "", "", "", "", "頭疼", "", 0]
     ]
   },
   {
@@ -6571,19 +6571,19 @@ window.BJ_MODULES = [
     extra: {},
     words: [
       ["好吃", "hǎochī", "tasty", "", "", "", "", "", "", 0],
-      ["吃饱了", "chī bǎo le", "I'm full", "", "", "", "", "", "", 0],
-      ["服务员", "fúwùyuán", "waiter", "", "", "", "How you call them over", "", "", 0],
-      ["菜单", "càidān", "menu", "", "", "", "", "", "", 0],
-      ["有没有", "yǒu méiyǒu", "do you have?", "", "", "", "", "", "", 0],
-      ["一碗米饭", "yì wǎn mǐfàn", "a bowl of rice", "", "", "", "", "", "", 0],
+      ["吃饱了", "chī bǎo le", "I'm full", "", "", "", "", "吃飽了", "", 0],
+      ["服务员", "fúwùyuán", "waiter", "", "", "", "How you call them over", "服務員", "", 0],
+      ["菜单", "càidān", "menu", "", "", "", "", "菜單", "", 0],
+      ["有没有", "yǒu méiyǒu", "do you have?", "", "", "", "", "有沒有", "", 0],
+      ["一碗米饭", "yì wǎn mǐfàn", "a bowl of rice", "", "", "", "", "一碗米飯", "", 0],
       ["不要辣", "bú yào là", "no chilli", "", "", "", "", "", "", 0],
       ["不要香菜", "bú yào xiāngcài", "no coriander", "", "", "", "", "", "", 0],
       ["我不吃肉", "wǒ bù chī ròu", "I don't eat meat", "", "", "", "", "", "", 0],
-      ["热水", "rè shuǐ", "hot water", "", "", "", "", "", "", 0],
+      ["热水", "rè shuǐ", "hot water", "", "", "", "", "熱水", "", 0],
       ["打包", "dǎbāo", "to take away", "", "", "", "", "", "", 0],
-      ["外卖", "wàimài", "food delivery", "", "", "", "", "", "", 0],
+      ["外卖", "wàimài", "food delivery", "", "", "", "", "外賣", "", 0],
       ["要不要", "yào bu yào", "do you want?", "", "", "", "", "", "", 0],
-      ["你要…吗", "nǐ yào … ma", "do you want…?", "", "", "", "", "", "", 0]
+      ["你要…吗", "nǐ yào … ma", "do you want…?", "", "", "", "", "你要…嗎", "", 0]
     ]
   },
   {
@@ -6598,10 +6598,10 @@ window.BJ_MODULES = [
     cite: {"来一瓶啤酒": "lái yī píng píjiǔ", "来一杯红酒": "lái yī bēi hóngjiǔ", "再来一杯": "zài lái yī bēi"},
     extra: {},
     words: [
-      ["来一瓶啤酒", "lái yì píng píjiǔ", "a bottle of beer", "", "", "", "", "", "", 0],
-      ["来一杯红酒", "lái yì bēi hóngjiǔ", "a glass of red wine", "", "", "", "", "", "", 0],
-      ["再来一杯", "zài lái yì bēi", "another one", "", "", "", "", "", "", 0],
-      ["干杯", "gānbēi", "cheers", "", "", "", "It means drain it", "", "", 0],
+      ["来一瓶啤酒", "lái yì píng píjiǔ", "a bottle of beer", "", "", "", "", "來一瓶啤酒", "", 0],
+      ["来一杯红酒", "lái yì bēi hóngjiǔ", "a glass of red wine", "", "", "", "", "來一杯紅酒", "", 0],
+      ["再来一杯", "zài lái yì bēi", "another one", "", "", "", "", "再來一杯", "", 0],
+      ["干杯", "gānbēi", "cheers", "", "", "", "It means drain it", "乾杯", "", 0],
       ["我喝不了", "wǒ hē bu liǎo", "I can't drink", "", "", "", "", "", "", 0]
     ]
   },
@@ -6616,16 +6616,16 @@ window.BJ_MODULES = [
     cite: {"便宜一点": "piányi yīdiǎn"},
     extra: {},
     words: [
-      ["买单", "mǎidān", "the bill", "", "", "", "", "", "", 0],
-      ["太贵了", "tài guì le", "too expensive", "", "", "", "", "", "", 0],
-      ["便宜一点", "piányi yìdiǎn", "a bit cheaper", "", "", "", "", "", "", 0],
-      ["现金", "xiànjīn", "cash", "", "", "", "", "", "", 0],
-      ["可以刷卡吗", "kěyǐ shuā kǎ ma", "can I pay by card?", "", "", "", "", "", "", 0],
+      ["买单", "mǎidān", "the bill", "", "", "", "", "買單", "", 0],
+      ["太贵了", "tài guì le", "too expensive", "", "", "", "", "太貴了", "", 0],
+      ["便宜一点", "piányi yìdiǎn", "a bit cheaper", "", "", "", "", "便宜一點", "", 0],
+      ["现金", "xiànjīn", "cash", "", "", "", "", "現金", "", 0],
+      ["可以刷卡吗", "kěyǐ shuā kǎ ma", "can I pay by card?", "", "", "", "", "可以刷卡嗎", "", 0],
       ["微信", "Wēixìn", "WeChat", "", "", "", "", "", "", 0],
-      ["支付宝", "Zhīfùbǎo", "Alipay", "", "", "", "", "", "", 0],
-      ["扫码", "sǎo mǎ", "scan the code", "", "", "", "", "", "", 0],
+      ["支付宝", "Zhīfùbǎo", "Alipay", "", "", "", "", "支付寶", "", 0],
+      ["扫码", "sǎo mǎ", "scan the code", "", "", "", "", "掃碼", "", 0],
       ["袋子", "dàizi", "bag", "", "", "", "", "", "", 0],
-      ["没了", "méi le", "all gone; sold out", "", "", "", "", "", "", 0]
+      ["没了", "méi le", "all gone; sold out", "", "", "", "", "沒了", "", 0]
     ]
   },
   {
@@ -6643,23 +6643,23 @@ window.BJ_MODULES = [
       ["走吧", "zǒu ba", "let's go", "", "", "", "", "", "", 0],
       ["快走", "kuài zǒu", "hurry up", "", "", "", "", "", "", 0],
       ["你先走", "nǐ xiān zǒu", "you go first", "", "", "", "", "", "", 0],
-      ["借过", "jièguò", "coming through", "", "", "", "", "", "", 0],
-      ["过来", "guòlái", "come over here", "", "", "", "", "", "", 0],
+      ["借过", "jièguò", "coming through", "", "", "", "", "借過", "", 0],
+      ["过来", "guòlái", "come over here", "", "", "", "", "過來", "", 0],
       ["去", "qù", "go", "", "", "", "", "", "", 0],
-      ["去哪儿", "qù nǎr", "where are you going?", "", "", "", "Also 去哪里 qù nǎlǐ", "", "", 0],
-      ["你想去哪里", "nǐ xiǎng qù nǎlǐ", "where do you want to go?", "", "", "", "", "", "", 0],
+      ["去哪儿", "qù nǎr", "where are you going?", "", "", "", "Also 去哪里 qù nǎlǐ", "去哪兒", "", 0],
+      ["你想去哪里", "nǐ xiǎng qù nǎlǐ", "where do you want to go?", "", "", "", "", "你想去哪裡", "", 0],
       ["我想要去成都", "wǒ xiǎng yào qù Chéngdū", "I want to go to Chengdu", "", "", "", "", "", "", 0],
-      ["怎么走", "zěnme zǒu", "how do I get there?", "", "", "", "", "", "", 0],
+      ["怎么走", "zěnme zǒu", "how do I get there?", "", "", "", "", "怎麼走", "", 0],
       ["我迷路了", "wǒ mílù le", "I'm lost", "", "", "", "", "", "", 0],
       ["到了", "dào le", "we're here", "", "", "", "", "", "", 0],
       ["快", "kuài", "fast", "", "", "", "", "", "", 0],
       ["方便", "fāngbiàn", "convenient", "", "", "", "", "", "", 0],
-      ["好远", "hǎo yuǎn", "so far", "", "", "", "", "", "", 0],
+      ["好远", "hǎo yuǎn", "so far", "", "", "", "", "好遠", "", 0],
       ["地方", "dìfang", "place", "", "", "", "", "", "", 0],
-      ["在哪儿", "zài nǎr", "where is it?", "", "", "", "", "", "", 0],
-      ["我的手机呢", "wǒ de shǒujī ne", "where's my phone?", "", "", "", "Add 呢 ne after anything to ask where it is", "", "", 0],
+      ["在哪儿", "zài nǎr", "where is it?", "", "", "", "", "在哪兒", "", 0],
+      ["我的手机呢", "wǒ de shǒujī ne", "where's my phone?", "", "", "", "Add 呢 ne after anything to ask where it is", "我的手機呢", "", 0],
       ["小心", "xiǎoxīn", "careful", "", "", "", "", "", "", 0],
-      ["下次见", "xià cì jiàn", "see you next time", "", "", "", "", "", "", 0]
+      ["下次见", "xià cì jiàn", "see you next time", "", "", "", "", "下次見", "", 0]
     ]
   },
   {
@@ -6674,11 +6674,11 @@ window.BJ_MODULES = [
     extra: {},
     words: [
       ["票", "piào", "ticket", "", "", "", "", "", "", 0],
-      ["地铁", "dìtiě", "subway", "", "", "", "", "", "", 0],
-      ["高铁", "gāotiě", "high speed rail", "", "", "", "", "", "", 0],
-      ["火车站", "huǒchēzhàn", "train station", "", "", "", "", "", "", 0],
-      ["飞机", "fēijī", "plane", "", "", "", "", "", "", 0],
-      ["机场", "jīchǎng", "airport", "", "", "", "", "", "", 0],
+      ["地铁", "dìtiě", "subway", "", "", "", "", "地鐵", "", 0],
+      ["高铁", "gāotiě", "high speed rail", "", "", "", "", "高鐵", "", 0],
+      ["火车站", "huǒchēzhàn", "train station", "", "", "", "", "火車站", "", 0],
+      ["飞机", "fēijī", "plane", "", "", "", "", "飛機", "", 0],
+      ["机场", "jīchǎng", "airport", "", "", "", "", "機場", "", 0],
       ["滴滴", "Dīdī", "Didi", "", "", "", "The taxi app", "", "", 0]
     ]
   },
@@ -6695,10 +6695,10 @@ window.BJ_MODULES = [
     words: [
       ["上班", "shàng bān", "go to work", "", "", "", "", "", "", 0],
       ["下班", "xià bān", "finish work", "", "", "", "", "", "", 0],
-      ["上课", "shàng kè", "start class", "", "", "", "", "", "", 0],
-      ["下课", "xià kè", "finish class", "", "", "", "", "", "", 0],
-      ["上车", "shàng chē", "get on", "", "", "", "", "", "", 0],
-      ["下车", "xià chē", "get off", "", "", "", "", "", "", 0]
+      ["上课", "shàng kè", "start class", "", "", "", "", "上課", "", 0],
+      ["下课", "xià kè", "finish class", "", "", "", "", "下課", "", 0],
+      ["上车", "shàng chē", "get on", "", "", "", "", "上車", "", 0],
+      ["下车", "xià chē", "get off", "", "", "", "", "下車", "", 0]
     ]
   },
   {
@@ -6712,15 +6712,15 @@ window.BJ_MODULES = [
     cite: {},
     extra: {},
     words: [
-      ["几点", "jǐ diǎn", "what time?", "", "", "", "", "", "", 0],
+      ["几点", "jǐ diǎn", "what time?", "", "", "", "", "幾點", "", 0],
       ["今天", "jīntiān", "today", "", "", "", "", "", "", 0],
       ["明天", "míngtiān", "tomorrow", "", "", "", "", "", "", 0],
       ["昨天", "zuótiān", "yesterday", "", "", "", "", "", "", 0],
       ["多久", "duō jiǔ", "how long?", "", "", "", "", "", "", 0],
-      ["分钟", "fēnzhōng", "minute", "", "", "", "", "", "", 0],
-      ["小时", "xiǎoshí", "hour", "", "", "", "", "", "", 0],
-      ["上个月", "shàng ge yuè", "last month", "", "", "", "", "", "", 0],
-      ["下个月", "xià ge yuè", "next month", "", "", "", "", "", "", 0],
+      ["分钟", "fēnzhōng", "minute", "", "", "", "", "分鐘", "", 0],
+      ["小时", "xiǎoshí", "hour", "", "", "", "", "小時", "", 0],
+      ["上个月", "shàng ge yuè", "last month", "", "", "", "", "上個月", "", 0],
+      ["下个月", "xià ge yuè", "next month", "", "", "", "", "下個月", "", 0],
       ["星期一", "xīngqī yī", "Monday", "", "", "", "Count up to 星期六 xīngqī liù for Saturday", "", "", 0],
       ["星期日", "xīngqī rì", "Sunday", "", "", "", "Also 星期天 xīngqī tiān", "", "", 0]
     ]
@@ -6751,13 +6751,13 @@ window.BJ_MODULES = [
     cite: {},
     extra: {},
     words: [
-      ["我是英国人", "wǒ shì Yīngguó rén", "I'm British", "", "", "", "", "", "", 0],
-      ["你来自哪里", "nǐ láizì nǎlǐ", "where are you from?", "", "", "", "", "", "", 0],
-      ["你是哪国人", "nǐ shì nǎ guó rén", "what nationality are you?", "", "", "", "", "", "", 0],
-      ["你是哪个国家的", "nǐ shì nǎge guójiā de", "which country are you from?", "", "", "", "", "", "", 0],
-      ["你是中国哪里的", "nǐ shì Zhōngguó nǎlǐ de", "where in China are you from?", "", "", "", "", "", "", 0],
-      ["你喜欢中国吗", "nǐ xǐhuan Zhōngguó ma", "do you like China?", "", "", "", "", "", "", 0],
-      ["你做什么工作", "nǐ zuò shénme gōngzuò", "what do you do for work?", "", "", "", "", "", "", 0]
+      ["我是英国人", "wǒ shì Yīngguó rén", "I'm British", "", "", "", "", "我是英國人", "", 0],
+      ["你来自哪里", "nǐ láizì nǎlǐ", "where are you from?", "", "", "", "", "你來自哪裡", "", 0],
+      ["你是哪国人", "nǐ shì nǎ guó rén", "what nationality are you?", "", "", "", "", "你是哪國人", "", 0],
+      ["你是哪个国家的", "nǐ shì nǎge guójiā de", "which country are you from?", "", "", "", "", "你是哪個國家的", "", 0],
+      ["你是中国哪里的", "nǐ shì Zhōngguó nǎlǐ de", "where in China are you from?", "", "", "", "", "你是中國哪裡的", "", 0],
+      ["你喜欢中国吗", "nǐ xǐhuan Zhōngguó ma", "do you like China?", "", "", "", "", "你喜歡中國嗎", "", 0],
+      ["你做什么工作", "nǐ zuò shénme gōngzuò", "what do you do for work?", "", "", "", "", "你做什麼工作", "", 0]
     ]
   },
   {
@@ -6772,9 +6772,9 @@ window.BJ_MODULES = [
     extra: {},
     words: [
       ["你多大", "nǐ duō dà", "how old are you?", "", "", "", "", "", "", 0],
-      ["你几岁", "nǐ jǐ suì", "how old are you?", "", "", "", "To a child", "", "", 0],
+      ["你几岁", "nǐ jǐ suì", "how old are you?", "", "", "", "To a child", "你幾歲", "", 0],
       ["你多高", "nǐ duō gāo", "how tall are you?", "", "", "", "", "", "", 0],
-      ["你一米几", "nǐ yì mǐ jǐ", "you're one metre and how much?", "", "", "", "", "", "", 0],
+      ["你一米几", "nǐ yì mǐ jǐ", "you're one metre and how much?", "", "", "", "", "你一米幾", "", 0],
       ["一米九", "yì mǐ jiǔ", "1.9 metres", "", "", "", "", "", "", 0]
     ]
   },
@@ -6792,17 +6792,17 @@ window.BJ_MODULES = [
       ["我", "wǒ", "I; me", "", "", "", "我们 wǒmen, we", "", "", 0],
       ["你", "nǐ", "you", "", "", "", "你们 nǐmen, you (plural)", "", "", 0],
       ["他", "tā", "he; she; it", "", "", "", "Written 她 tā for she, 它 tā for it. All sound the same", "", "", 0],
-      ["他们", "tāmen", "they", "", "", "", "", "", "", 0],
-      ["这个", "zhège", "this one", "", "", "", "", "", "", 0],
-      ["中国", "Zhōngguó", "China", "", "", "", "", "", "", 0],
-      ["英国", "Yīngguó", "Britain", "", "", "", "", "", "", 0],
-      ["美国", "Měiguó", "America", "", "", "", "", "", "", 0],
+      ["他们", "tāmen", "they", "", "", "", "", "他們", "", 0],
+      ["这个", "zhège", "this one", "", "", "", "", "這個", "", 0],
+      ["中国", "Zhōngguó", "China", "", "", "", "", "中國", "", 0],
+      ["英国", "Yīngguó", "Britain", "", "", "", "", "英國", "", 0],
+      ["美国", "Měiguó", "America", "", "", "", "", "美國", "", 0],
       ["日本", "Rìběn", "Japan", "", "", "", "", "", "", 0],
-      ["东", "dōng", "east", "", "", "", "", "", "", 0],
+      ["东", "dōng", "east", "", "", "", "", "東", "", 0],
       ["西", "xī", "west", "", "", "", "", "", "", 0],
       ["南方人", "nánfāng rén", "southerner", "", "", "", "", "", "", 0],
       ["北方", "běifāng", "northern", "", "", "", "", "", "", 0],
-      ["东北", "Dōngběi", "the Northeast", "", "", "", "The three northeastern provinces", "", "", 0]
+      ["东北", "Dōngběi", "the Northeast", "", "", "", "The three northeastern provinces", "東北", "", 0]
     ]
   },
   {
@@ -6830,7 +6830,7 @@ window.BJ_MODULES = [
       ["三十", "sānshí", "30", "", "", "", "", "", "", 0],
       ["一百", "yìbǎi", "100", "", "", "", "", "", "", 0],
       ["一千", "yìqiān", "1,000", "", "", "", "", "", "", 0],
-      ["一万", "yíwàn", "10,000", "", "", "", "", "", "", 0]
+      ["一万", "yíwàn", "10,000", "", "", "", "", "一萬", "", 0]
     ]
   },
   {
@@ -6845,8 +6845,8 @@ window.BJ_MODULES = [
     extra: {},
     nopy: ["KTV"],
     words: [
-      ["手机", "shǒujī", "mobile phone", "", "", "", "", "", "", 0],
-      ["音乐", "yīnyuè", "music", "", "", "", "", "", "", 0],
+      ["手机", "shǒujī", "mobile phone", "", "", "", "", "手機", "", 0],
+      ["音乐", "yīnyuè", "music", "", "", "", "", "音樂", "", 0],
       ["足球", "zúqiú", "football", "", "", "", "", "", "", 0],
       ["坐", "zuò", "sit", "", "", "", "", "", "", 0],
       ["跑步", "pǎobù", "to run; jogging", "", "", "", "", "", "", 0],
@@ -6864,8 +6864,8 @@ window.BJ_MODULES = [
     cite: {},
     extra: {},
     words: [
-      ["来来来", "lái lái lái", "come here", "", "", "", "Palm down, fingers scooping towards you", "", "", 0],
-      ["没有", "méiyǒu", "we don't have it", "", "", "", "One hand waved flat, side to side", "", "", 0]
+      ["来来来", "lái lái lái", "come here", "", "", "", "Palm down, fingers scooping towards you", "來來來", "", 0],
+      ["没有", "méiyǒu", "we don't have it", "", "", "", "One hand waved flat, side to side", "沒有", "", 0]
     ]
   },
   {
@@ -6880,7 +6880,7 @@ window.BJ_MODULES = [
     extra: {},
     words: [
       ["熟能生巧", "shú néng shēng qiǎo", "practice makes perfect", "", "", "", "", "", "", 0],
-      ["入乡随俗", "rù xiāng suí sú", "when in Rome, do as the Romans do", "", "", "", "", "", "", 0]
+      ["入乡随俗", "rù xiāng suí sú", "when in Rome, do as the Romans do", "", "", "", "", "入鄉隨俗", "", 0]
     ]
   },
   {

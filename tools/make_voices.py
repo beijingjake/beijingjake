@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Beijing Jake voice maker
-Makes an mp3 of every word and example sentence in the Word Driller, and every word in Dragon Gate,
+Makes an mp3 of every word and example sentence in the Word Driller, and every word in Door Run,
 in four Google Chirp 3 HD voices, and saves them in drill/voice/.
 
 How to run (on your Mac):
@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 MODULES = os.path.join(SITE, "drill", "modules.js")
-GAME = os.path.join(SITE, "play-data.js")
+GAMES = [os.path.join(SITE, "play-data.js"), os.path.join(SITE, "run-data.js"), os.path.join(SITE, "run-cast.js")]   # Dragon Gate, Door Run and its twelve runners
 OUT = os.path.join(SITE, "drill", "voice")
 
 # Folder name -> Google voice. Order = the order they are made in.
@@ -69,11 +69,13 @@ def load_texts():
                 t = row[i] if len(row) > i else ""
                 if isinstance(t, str) and t.strip() and t not in seen:
                     seen.add(t); bucket.append(t)
-    # the words in Dragon Gate that aren't in any module. (长 on its own is recorded for the modules, where it's zhǎng, so the game doesn't use it)
-    if os.path.exists(GAME):
-        with open(GAME, encoding="utf-8") as f:
-            for t in re.findall(r'"zh":"([^"]+)"', f.read()):
-                if t not in seen: seen.add(t); words.append(t)
+    # the words in the games that aren't in any module. (长 on its own is recorded for the modules, where it's zhǎng, so the game doesn't use it)
+    for path in GAMES:
+        if not os.path.exists(path): continue
+        with open(path, encoding="utf-8") as f: text = f.read()
+        found = re.findall(r'"zh":"([^"]+)"', text) + re.findall(r'\["([\u3400-\u9fff，。？！]+)","[^"]*","[^"]*",-?\d\]', text) + re.findall(r'\["[a-z]+", "([\u3400-\u9fff]+)", "[^"]*", "[^"]*", \d+\]', text)
+        for t in found:
+            if t not in seen: seen.add(t); words.append(t)
     return [t for t in EXTRA + [w for w in words if w not in EXTRA] + examples if t not in SKIP]
 
 def make(key, voice, text, path):

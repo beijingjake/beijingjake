@@ -11,7 +11,7 @@
 <meta property="og:title" content="Door Run: outrun the tiger in Chinese">
 <meta property="og:description" content="Four doors, one English word and a hungry tiger. Run through the right Chinese word. New doors every day, and you can race your friends.">
 <meta property="og:url" content="https://beijingjake.co.uk/run">
-<meta property="og:image" content="https://beijingjake.co.uk/img/og-door-run.png">
+<meta property="og:image" content="https://beijingjake.co.uk/img/og-door-run.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,10 +23,10 @@
 <meta name="apple-mobile-web-app-title" content="Door Run">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=80">
-<link rel="stylesheet" href="style.css?v=80">
-<script src="fx.js?v=80"></script>
-<link rel="stylesheet" href="run.css?v=80">
+<link rel="stylesheet" href="fonts.css?v=82">
+<link rel="stylesheet" href="style.css?v=82">
+<script src="fx.js?v=82"></script>
+<link rel="stylesheet" href="run.css?v=82">
 </head>
 <body class="dr">
 
@@ -41,7 +41,7 @@
       <button class="ib who" id="who-b" type="button" aria-label="Choose your runner"></button>
     </div>
     <div class="hd">
-      <h1 id="dr-h" class="plaque">Door Run</h1>
+      <h1 id="dr-h" class="plaque"><span>Door Run</span></h1>
       <a class="wd" href="drill/">word driller</a>
       <div class="copy"><p>The tiger chases, evade him with linguistic knowledge</p><p>Run through the correct door</p><p>Language strength denies the tiger's dinner</p></div>
     </div>
@@ -52,6 +52,7 @@
     <button class="st own" id="own-b" type="button"><span>Choose my doors</span></button>
     <button class="st day" id="today-b" type="button"><span>Daily doors</span><i class="tagl" id="today-t">new</i></button>
   </nav>
+  <button class="tops" id="tops-b" type="button" aria-label="Leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0ZM7 6H3.500c0 3 1.500 5 4 5M17 6h3.500c0 3-1.500 5-4 5M12 14v4M8 21h8M9.500 18h5"/></svg><span class="tops-l" id="tops-l">Leaderboard</span></button>
   <p class="under" id="under"></p>
 </main>
 
@@ -79,19 +80,20 @@
   <p class="vh" id="live" role="status"></p>
 </div>
 
-<script src="count.js?v=80"></script>
-<script src="sound.js?v=80"></script>
-<script src="land.js?v=80"></script>
-<script src="run-cast.js?v=80"></script>
-<script src="run-scene.js?v=80"></script>
-<script src="game-kit.js?v=80"></script>
-<script src="words.js?v=80"></script>
-<script src="run-data.js?v=80"></script>
-<script src="account.js?v=80"></script>
-<script src="class.js?v=80"></script>
-<script src="match.js?v=80"></script>
-<script src="friends.js?v=80"></script>
-<script src="run.js?v=80"></script>
+<script src="count.js?v=82"></script>
+<script src="sound.js?v=82"></script>
+<script src="run-cast.js?v=82"></script>
+<script src="run-world.js?v=82"></script>
+<script src="run-scene.js?v=82"></script>
+<script src="game-kit.js?v=82"></script>
+<script src="words.js?v=82"></script>
+<script src="run-data.js?v=82"></script>
+<script src="account.js?v=82"></script>
+<script src="class.js?v=82"></script>
+<script src="match.js?v=82"></script>
+<script src="friends.js?v=82"></script>
+<script src="share.js?v=82"></script>
+<script src="run.js?v=82"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
 </script>

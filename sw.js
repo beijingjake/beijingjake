@@ -1,7 +1,7 @@
 // Keeps the site working offline. Network first, so updates show straight away.
 // Bump CACHE when you change what's in ASSETS.
-const CACHE = "bj-v80";
-// Fonts and character strokes are big and never change, so they stay from one update to the next and come straight
+const CACHE = "bj-v82";
+// Fonts, character strokes and the drawings for Door Run are big and never change, so they stay from one update to the next and come straight
 // from the device. If one of those files ever does change, change this number too.
 const KEEP = "bj-keep-1";
 const ASSETS = [
@@ -18,9 +18,13 @@ const ASSETS = [
   "./run",
   "./run.css",
   "./run.js",
+  "./run-world.js",
   "./run-scene.js",
+  "./img/run/art-1.webp",
+  "./img/run/tiles-1.webp",
   "./run-cast.js",
   "./friends.js",
+  "./share.js",
   "./img/who/pig.webp",
   "./img/who/rooster.webp",
   "./img/who/goat.webp",
@@ -108,7 +112,7 @@ const ASSETS = [
   "./icons/apple-touch-icon.png"
 ];
 
-const kept = (path) => /\/(fonts|strokes)\//.test(path);
+const kept = (path) => /\/(fonts|strokes|img\/run)\//.test(path);
 
 // Cache each asset on its own: one missing file no longer breaks the whole install.
 self.addEventListener("install", (e) => {
@@ -161,7 +165,8 @@ self.addEventListener("fetch", (e) => {
           if (hit) return hit;
           // Offline and not cached: send page requests to the nearest shell.
           if (e.request.mode === "navigate") {
-            return caches.match(url.pathname.includes("/drill") ? "./drill/index.html" : /\/play\/?$/.test(url.pathname) ? "./play.html" : "./index.html");
+            // /contact is kept as contact.html
+            return caches.match(url.origin + url.pathname.replace(/\/$/, "") + ".html").then((page) => page || caches.match(url.pathname.includes("/drill") ? "./drill/index.html" : "./index.html"));
           }
           return Response.error();
         })

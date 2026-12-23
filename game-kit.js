@@ -9,7 +9,7 @@
   const X = window.BJFx, S = window.BJSound, PROG = "bj-tester-progress", SETS = "bj-tester-settings", MUTE = "bj-play-mute";
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const btn = (cls, text, fn) => { const b = el("button", cls, text); b.type = "button"; if (fn) b.addEventListener("click", fn); return b; };
-  const zhEl = (tag, cls, text) => { const e = el(tag, cls, text); e.lang = "zh-CN"; return e; }, zhPy = (zh, py) => { const s = el("span", "zp"); s.append(zhEl("span", "zh", zh), " " + py); return s; };
+  const zhEl = (tag, cls, text) => { const e = el(tag, cls, text); e.lang = setting("script", "simp") === "trad" ? "zh-Hant" : "zh-CN"; return e; }, zhPy = (zh, py) => { const s = el("span", "zp"); s.append(zhEl("span", "zh", zh), " " + py); return s; };
   const plural = (n, one, many) => n.toLocaleString("en-GB") + " " + (n === 1 ? one : many || one + "s"), cap = (s) => s.charAt(0).toUpperCase() + s.slice(1), sleep = (ms) => new Promise(r => setTimeout(r, ms));
   const two = (n) => String(n).padStart(2, "0"), dayKey = (d) => { d = d || new Date(); return d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()); }, dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
   const seeded = (n) => { let a = (n * 2654435761) >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
@@ -37,6 +37,9 @@
 
   /* ================= sound ================= */
   const setting = (k, d) => { try { const s = JSON.parse(localStorage.getItem(SETS) || "{}"); return s && s[k] != null ? s[k] : d; } catch (e) { return d; } };
+  const setTo = (k, v) => { try { const s = JSON.parse(localStorage.getItem(SETS) || "{}") || {}; s[k] = v; localStorage.setItem(SETS, JSON.stringify(s)); } catch (e) {} };
+  /* simplified or traditional: the same setting as in the Word Driller. w.zh is always the simplified form, because that's what recordings and progress go by; shown(w) is what's put on the screen */
+  const trad = () => setting("script", "simp") === "trad", shown = (w) => trad() && w.tr ? w.tr : w.zh, langOf = () => trad() ? "zh-Hant" : "zh-CN", FEW = { "猪": "豬", "鸡": "雞", "马": "馬", "龙": "龍", "终点": "終點", "谢谢": "謝謝", "再见": "再見", "猫": "貓", "青绿山水": "青綠山水", "鲤鱼": "鯉魚", "明黄": "明黃", "孔雀蓝": "孔雀藍", "窑变": "窯變", "景泰蓝": "景泰藍" }, fixed = (zh) => trad() && FEW[zh] || zh;
   let mute = false; try { mute = localStorage.getItem(MUTE) === "1"; } catch (e) {}
   const vol = () => mute || setting("sfx", true) === false ? 0 : +setting("sfxVol", .9), voice = () => { let v = setting("voice", "xiaomei"); v = v === "female" ? "xiaomei" : v === "male" ? "xiaoming" : v; const all = ["xiaomei", "xiaoming", "wang", "li"]; return v === "mix" ? all[Math.floor(Math.random() * 4)] : all.includes(v) ? v : "xiaomei"; };
   function voiceFile(text) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < text.length; i++) { const ch = text.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16); }
@@ -47,7 +50,7 @@
     const mine = ++saying; try { speechSynthesis.cancel(); } catch (e) {} if (!player) player = new Audio();
     return new Promise(done => { let over = false; const end = () => { if (over) return; over = true; done(mine === saying); }; const fail = () => { if (mine === saying && fallback) fallback(end); else end(); }; player.onended = end; player.onerror = fail; player.src = url; const p = player.play(); if (p && p.catch) p.catch(e => { if (!e || e.name !== "AbortError") fail(); else end(); }); setTimeout(end, 4000); });
   }
-  const device = (zh) => (end) => { try { const u = new SpeechSynthesisUtterance(zh), v = (speechSynthesis.getVoices() || []).find(x => /^(zh-CN|cmn)/i.test(x.lang.replace("_", "-"))); u.lang = "zh-CN"; if (v) u.voice = v; u.rate = .85; u.onend = u.onerror = () => end(); speechSynthesis.speak(u); } catch (e) { end(); } };
+  const device = (zh) => (end) => { try { const u = new SpeechSynthesisUtterance(zh), v = window.BJFx && window.BJFx.voice(["xiaoming", "li"].includes(voice())); u.lang = "zh-CN"; if (v) { u.voice = v; u.lang = v.lang; } u.rate = .85; u.onend = u.onerror = () => end(); speechSynthesis.speak(u); } catch (e) { end(); } };
   /* a word, in the voice chosen in the Word Driller. Words with no recording yet use the device's own Chinese voice */
   const unrecorded = new Set();
   function say(x, asked) {
@@ -59,7 +62,7 @@
   const clip = (kind) => { const c = CLIPS[kind][Math.floor(Math.random() * CLIPS[kind].length)]; return { words: c[1], play: () => vol() ? sound("drill/audio/correct/" + c[0] + ".mp3") : Promise.resolve() }; };
   const hush = () => { saying++; try { if (player) player.pause(); speechSynthesis.cancel(); } catch (e) {} };
   const SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>', OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6"/></svg>';
-  const hear = (x) => { const b = btn("icon-btn hear", null, () => say(x, true)); b.innerHTML = SPEAKER; b.setAttribute("aria-label", "Hear " + x.zh); return b; };
+  const hear = (x) => { const b = btn("icon-btn hear", null, () => say(x, true)); b.innerHTML = SPEAKER; b.setAttribute("aria-label", "Hear " + shown(x)); return b; };
 
   /* ================= pinyin ================= */
   /* pinyin cut into one piece for each character. null if it won't go */
@@ -75,6 +78,6 @@
     return go(0, 0, []);
   }
   /* no logins, chats or word lists in here: just what the two games need */
-  window.BJKit = { el, btn, zhEl, zhPy, plural, cap, sleep, two, dayKey, dayNo, seeded, shuffle, PROG, readAll, isO, sum, gameOf, todo, answer, save, setting, vol, unlock, say, sound, clip, hush, hear, SPEAKER, OFF, syllables, HAN,
+  window.BJKit = { el, btn, zhEl, setTo, trad, shown, fixed, langOf, zhPy, plural, cap, sleep, two, dayKey, dayNo, seeded, shuffle, PROG, readAll, isO, sum, gameOf, todo, answer, save, setting, vol, unlock, say, sound, clip, hush, hear, SPEAKER, OFF, syllables, HAN,
     muted: () => mute, mute: (yes) => { mute = !!yes; try { mute ? localStorage.setItem(MUTE, "1") : localStorage.removeItem(MUTE); } catch (e) {} if (mute) hush(); } };
 })();
