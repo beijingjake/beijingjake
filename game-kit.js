@@ -2,7 +2,8 @@
    BJKit.answer(word, right, secs, remember)   counts towards the day's flower. remember: it comes back in Today's ten
    BJKit.save(fn)       writes the answers, and lets the game change its own part of the saved progress: fn(progress)
    BJKit.say(word)      out loud, in the voice chosen in the Word Driller. word: { zh, v }, v 1 recorded, 0 not yet, -1 leave it to the device
-   BJKit.syllables(zh, py)   pinyin cut into one piece for each character */
+   BJKit.syllables(zh, py)   pinyin cut into one piece for each character
+   BJKit.ask(fn, body, { secs, goes, last })   asks the database → { ok, d, none, st, off }. last: it still goes if the page is closing */
 (function () {
   "use strict";
   const HOME = window.BJ_HOME || "", ACCOUNT = window.BJ_ACCOUNT || HOME + "account";   /* doorrun.io is the game on its own: the rest of the site, and the recordings, are at beijingjake.co.uk */
@@ -79,7 +80,24 @@
     };
     return go(0, 0, []);
   }
+  /* ================= asking the database =================
+     On patchy wifi an answer can get lost on its way back, and a phone will sit waiting for it for a minute or more. So: seven seconds, then one more go.
+     Everything the games ask is safe to ask twice. off: nothing came back. none: it worked, and there was nothing to say */
+  async function ask(fn, body, o) {
+    const A = window.BJ_API || {}, { secs = 7, goes = 2, last = false } = o || {}, text = JSON.stringify(body); let out = { ok: false, off: true };
+    for (let i = 0; i < goes; i++) {
+      if (!A.url || navigator.onLine === false) return { ok: false, off: true };
+      if (i) await sleep(300);
+      const c = new AbortController(), t = setTimeout(() => c.abort(), secs * 1000);
+      try {
+        const r = await fetch(A.url + "/rest/v1/rpc/" + fn, { method: "POST", keepalive: last, signal: c.signal, headers: { "content-type": "application/json", apikey: A.key, authorization: "Bearer " + A.key }, body: text });
+        if (r.ok) { const x = await r.text(); return { ok: true, st: r.status, d: x ? JSON.parse(x) : null, none: !x }; }
+        out = { ok: false, st: r.status }; if (r.status < 500) return out;
+      } catch (e) { out = { ok: false, off: true }; } finally { clearTimeout(t); }
+    }
+    return out;
+  }
   /* no logins, chats or word lists in here: just what the two games need */
-  window.BJKit = { HOME, ACCOUNT, el, btn, zhEl, setTo, trad, shown, fixed, langOf, zhPy, plural, cap, sleep, two, dayKey, dayNo, seeded, shuffle, PROG, readAll, isO, sum, gameOf, todo, answer, save, setting, vol, unlock, say, sound, clip, hush, hear, SPEAKER, OFF, syllables, HAN,
+  window.BJKit = { HOME, ACCOUNT, el, btn, zhEl, setTo, trad, shown, fixed, langOf, zhPy, plural, cap, sleep, two, dayKey, dayNo, seeded, shuffle, PROG, readAll, isO, sum, gameOf, todo, answer, save, setting, vol, unlock, say, sound, clip, hush, hear, SPEAKER, OFF, syllables, HAN, ask,
     muted: () => mute, mute: (yes) => { mute = !!yes; try { mute ? localStorage.setItem(MUTE, "1") : localStorage.removeItem(MUTE); } catch (e) {} if (mute) hush(); } };
 })();

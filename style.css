@@ -93,6 +93,8 @@ a:hover { text-decoration-thickness: 3px; }
 .top-menu nav a { padding: 13px 18px; border-top: 1px solid var(--grid-2); font-size: 20px; } .top-menu nav a:first-child { border-top: 0; }
 .top-tools { order: 2; display: none; gap: 8px; } .top-menu nav button { font: 500 20px/1.5 var(--font-ui); text-align: left; padding: 13px 18px; border: 0; border-top: 1px solid var(--grid-2); background: none; color: var(--ink); cursor: pointer; } .top-menu nav button:first-child { border-top: 0; } .top-menu nav button:hover { text-decoration: underline; }
 .login-pill { order: 2; white-space: nowrap; }
+/* nobody has to log in, so asking is quiet: the same plain box as Menu */
+html:not(.in) .top .btn.login-pill { --b: transparent; --t: var(--ink); box-shadow: none; border: 1.5px solid var(--grid); border-radius: 3px; padding-block: 9.5px 8.5px; } html:not(.in) .top .btn.login-pill:is(:hover, :active) { --b: var(--sheet); box-shadow: none; transform: none; }
 @media (min-width: 640px) { .top-tools { display: flex; } }
 @media (min-width: 1000px) { #appbar .top-nav a:is([href$="services"], [href$="resources"]) { display: none; } .top-nav { display: flex; gap: 6px 19px; font-size: 18px; white-space: nowrap; } .top-menu { display: none; } .logo { margin-right: 14px; } .top-nav { margin-right: auto; } }
 @media (max-width: 480px) { .logo { font-size: 21px; gap: 9px; } .logo .tzg { width: 38px; font-size: 26px; } .top { gap: 8px; } .beta { display: none; }

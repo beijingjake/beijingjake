@@ -11,7 +11,7 @@
 (function () {
   "use strict";
   if (window.BJFriends) return;
-  const API = window.BJ_API || { url: "", key: "" }, NAME = "bj-duel-name", WHO = "bj-duel-me", UNSENT = "bj-door-unsent", CAST = window.BJCast.ORDER, SETS = "bj-run-settings";
+  const NAME = "bj-duel-name", WHO = "bj-duel-me", UNSENT = "bj-door-unsent", CAST = window.BJCast.ORDER, SETS = "bj-run-settings";
   const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const code = (n) => { const a = new Uint8Array(n); (window.crypto || { getRandomValues: (x) => x.forEach((_, i) => { x[i] = Math.random() * 256; }) }).getRandomValues(a); return [...a].map(b => "23456789abcdefghjkmnpqrstuvwxyz"[b % 31]).join(""); };
   const RUDE = /(fuck|shit|cunt|nigg|fagg|rape|nazi|hitler|wank|bitch|penis|vagina|porn|slut|whore|paedo|pedo|kike|chink|spic|retard|twat|tosser|bastard|cock$|dick$|tits|jizz|cum$|傻逼|操你|妈的|他妈|鸡巴|屄|婊)/i;
@@ -30,10 +30,7 @@
   const label = (r) => r.name && !clean() ? r.name : CAST.find(c => c[0] === known(r.animal))[3] + " " + (r.tag || "");
 
   /* ================= the database ================= */
-  async function call(fn, body, last) {
-    if (!API.url || navigator.onLine === false) return null;
-    try { const r = await fetch(API.url + "/rest/v1/rpc/" + fn, { method: "POST", keepalive: !!last, headers: { "content-type": "application/json", apikey: API.key, authorization: "Bearer " + API.key }, body: JSON.stringify(body) }); if (!r.ok) return null; if (r.status === 204) return true; const t = await r.text(); return t ? JSON.parse(t) : true; } catch (e) { return null; }
-  }
+  const call = async (fn, body, last) => { const r = await window.BJKit.ask(fn, body, { last: !!last }); return !r.ok ? null : r.none ? true : r.d; };   // null: it didn't get through
   const listed = () => !clean() && (get(SETS, {}) || {}).board !== false;
   async function add(board, r) {
     if (/^d/.test(board) && !listed()) return true;

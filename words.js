@@ -22,7 +22,7 @@
   const script = (src) => new Promise((ok, no) => { const s = el("script"); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error("offline")); }; document.head.appendChild(s); });
   let lists = null; const load = () => lists || (lists = (window.BJ_MODULES ? Promise.resolve() : script("drill/modules.js" + V)).then(() => window.BJStats ? null : script("stats.js" + V))).catch(e => { lists = null; throw e; });
   const mine = () => { try { return ((JSON.parse(localStorage.getItem("bj-my-lists") || "{}")).lists || []).filter(l => l && l.id && !l.deleted && Array.isArray(l.words)).map(l => ({ id: l.id, title: l.title || "My words", mine: true, words: l.words.filter(w => Array.isArray(w) && w[0] && w[1] && w[2]) })).filter(l => l.words.length > 3); } catch (e) { return []; } };
-  const free = (m) => m.mine || m.free || m.id === "hsk-1" || m.id === "hsk-1-3" || m.group === "holy-night", title = (m) => (m.prefix && !m.title.startsWith(m.prefix) ? m.prefix + ", " : "") + m.title;
+  const free = (m) => window.BJ_OPEN !== false || m.mine || m.free || m.id === "hsk-1" || m.id === "hsk-1-3" || m.group === "holy-night", title = (m) => (m.prefix && !m.title.startsWith(m.prefix) ? m.prefix + ", " : "") + m.title;
   const pyKey = (p) => String(p).normalize("NFD").toLowerCase().replace(/[^a-z]/g, ""), toneKey = (p) => { const t = { "\u0304": 1, "\u0301": 2, "\u030c": 3, "\u0300": 4 }; return [...String(p).normalize("NFD")].map(c => t[c] || "").join("") + "5"; };
   /* child-friendly: the same words left out as in the Word Driller */
   const words = (m) => kid() && Array.isArray(m.adult) ? m.words.filter(w => !m.adult.includes(w[0])) : m.words, allowed = (m) => !(m.adult === true && kid());

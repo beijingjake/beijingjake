@@ -7,6 +7,9 @@
 
    The choice is kept on this device only, because a phone and a laptop may want different things.
    With no choice made: High, or Medium for anyone whose device asks for less motion or less data. */
+/* Everything's open, on both sites: every list, the Scribe and uploading your own words, with no log-in. Jake's choice, 23 December 2026, to grow as fast as possible.
+   false puts the log-in walls back. Homework and classes need an account either way, because a tutor has to know who's who */
+if (window.BJ_OPEN === undefined) window.BJ_OPEN = true;
 (function () {
   "use strict";
   if (window.BJFx) return;

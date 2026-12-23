@@ -24,10 +24,10 @@
 <meta name="apple-mobile-web-app-title" content="Word Driller">
 <link rel="preload" href="../fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts.css?v=84">
-<link rel="stylesheet" href="../style.css?v=84">
-<script src="../fx.js?v=84"></script>
-<link rel="stylesheet" href="drill.css?v=84">
+<link rel="stylesheet" href="../fonts.css?v=85">
+<link rel="stylesheet" href="../style.css?v=85">
+<script src="../fx.js?v=85"></script>
+<link rel="stylesheet" href="drill.css?v=85">
 </head>
 <body>
 
@@ -94,9 +94,9 @@
     <a class="back" href="#modules">Modules</a>
     <div class="card locked-card">
       <h1 id="lk-title">This module</h1>
-      <p class="sub">Log in or create a free account to open this module. Your progress will follow you to any device</p>
+      <p class="sub" id="lk-sub">Log in or create a free account to open this module. Your progress will follow you to any device</p>
       <a class="btn go" href="../account.html" id="lk-login">Log in / Sign up</a>
-      <p class="sub small">Free without an account: <a href="#hsk-1-3">HSK 1–3 trial</a>, <a href="#hsk-1">HSK 1</a> and <a href="#holy-night">O Holy Night</a></p>
+      <p class="sub small" id="lk-free">Free without an account: <a href="#hsk-1-3">HSK 1–3 trial</a>, <a href="#hsk-1">HSK 1</a> and <a href="#holy-night">O Holy Night</a></p>
     </div>
   </section>
 
@@ -707,13 +707,13 @@
     <details class="set-row" name="help"><summary><span>Words that trip you up</span><span></span></summary><div class="set-body" style="gap:10px"><p>Every word you get wrong goes on one list, from every module, up to 100. The ones you get wrong most are at the top. Get a word right on three different days and it leaves the list. It's in Modules, on your dashboard and in the Scribe</p></div></details>
     <details class="set-row" name="help"><summary><span>Ranks</span><span></span></summary><div class="set-body" style="gap:10px"><p>The more words you know, the higher you climb. They're the old imperial exams, <span class="zh" lang="zh-CN">科举</span> kējǔ. You start as a <span class="zh" lang="zh-CN">童生</span> tóngshēng. <span class="zh" lang="zh-CN">秀才</span> xiùcai at 50 words, <span class="zh" lang="zh-CN">举人</span> jǔrén at 150, <span class="zh" lang="zh-CN">贡士</span> gòngshì at 300, <span class="zh" lang="zh-CN">进士</span> jìnshì at 600, <span class="zh" lang="zh-CN">探花</span> tànhuā at 1,000, <span class="zh" lang="zh-CN">榜眼</span> bǎngyǎn at 1,600, and at 2,500 you're the <span class="zh" lang="zh-CN">状元</span> zhuàngyuán, first in the whole empire</p></div></details>
     <details class="set-row" name="help"><summary><span>Door Run</span><span></span></summary><div class="set-body" style="gap:10px"><p>A game. You see an English word and four doors with Chinese on them, and there's a tiger behind you. Tap the right door. Five wrong answers per level and you're a goner</p><p>There are new doors every day, and you can put any of these lists on them, or your own words. You can race your friends as well</p><p><a href="../run">Play Door Run</a></p></div></details>
-    <details class="set-row" name="help"><summary><span>Upload your own words</span><span></span></summary><div class="set-body" style="gap:10px"><p>Any word list, song, PDF or spreadsheet becomes your own module. Drop in a file or paste some text. I split it into words and fill in the pinyin and English, from my own lists and the CC-CEDICT dictionary, and you check them or add your own translations. Each list works just like HSK 1, and in the Scribe</p><p>Your file is read on your device and never uploaded. Only the words you keep are saved. Up to 500 words a list and 60 lists. You'll need to log in, and it's free</p></div></details>
+    <details class="set-row" name="help"><summary><span>Upload your own words</span><span></span></summary><div class="set-body" style="gap:10px"><p>Any word list, song, PDF or spreadsheet becomes your own module. Drop in a file or paste some text. I split it into words and fill in the pinyin and English, from my own lists and the CC-CEDICT dictionary, and you check them or add your own translations. Each list works just like HSK 1, and in the Scribe</p><p>Your file is read on your device and never uploaded. Only the words you keep are saved. Up to 500 words a list and 60 lists. They're kept on this device. Log in if you want them on your phone and your laptop</p></div></details>
     <details class="set-row" name="help"><summary><span>The Scribe</span><span></span></summary><div class="set-body" style="gap:10px"><p>Make your own writing practice sheets. Pick a module, a layout and a chunk. Default scatters every word to trace. Learning is a six-box path, from reading the words aloud to writing them from memory. Just once shows each word once, as big as the page allows. Five words a page works best</p><p>Then pick a style: Classic, The Comrade or The Calligraphist. Download A4 sheets, an A3 poster for the wall, or a phone background so the words stay in front of you. I recommend printing double-sided. Paper conscious? Save the PDF and write on it on your iPad</p></div></details>
     <details class="set-row" name="help"><summary><span>Learn or test yourself in the Scribe</span><span></span></summary><div class="set-body" style="gap:10px"><p>Trace them on screen shows you every stroke in order, and you copy it with your finger. Turn on From memory when you're ready</p><p>Type them in goes through the six boxes one at a time, and you fill in every gap: the English, the pinyin and the characters. For tones, type a number after each syllable or tap one. No Chinese keyboard? Tap the characters instead. You get a score, and you can send the sheet to anyone. They don't need to log in</p></div></details>
     <details class="set-row" name="help"><summary><span>Multiple choice</span><span></span></summary><div class="set-body" style="gap:10px"><p>The one for learning. Pick the right answer from six. The hint rules out three wrong ones. Switch to typing when you want a proper test</p></div></details>
     <details class="set-row" name="help"><summary><span>Typing answers</span><span></span></summary><div class="set-body" style="gap:10px"><p>Close answers count and small typos are fine. If the marking gets it wrong, press I actually knew it. For English to Chinese type the characters, or the pinyin with tone marks or numbers, like ni3 hao3</p><p>Other meanings of the word from the dictionary count as right too, and a good synonym counts as Close enough. Either way you'll see the exact meaning the module teaches</p></div></details>
     <details class="set-row" name="help"><summary><span>Saving, pausing and restarting</span><span></span></summary><div class="set-body" style="gap:10px"><p>Your progress saves by itself as you go, so you can stop any time. Press Save to keep this exact point in Saves and come back to it later. Restarting keeps where you were in Saves too</p><p>A paused take can't complete the module. Finish it to see which words to retry</p></div></details>
-    <details class="set-row" name="help"><summary><span>Your phone and your laptop</span><span></span></summary><div class="set-body" style="gap:10px"><p>Log in on both and everything follows you: words, flowers, ranks, homework, the lot. Do half a round on the bus and finish it at your desk. Without an account you can use the HSK 1–3 trial, HSK 1 and O Holy Night</p></div></details>
+    <details class="set-row" name="help"><summary><span>Your phone and your laptop</span><span></span></summary><div class="set-body" style="gap:10px"><p>Log in on both and everything follows you: words, flowers, ranks, homework, the lot. Do half a round on the bus and finish it at your desk. It's free, and you don't need an account for anything else on here</p></div></details>
     <details class="set-row" name="help"><summary><span>Codes</span><span></span></summary><div class="set-body" style="gap:10px"><p>Rather stay anonymous? Press Get code at any point, then paste it into Got a code on any device, to pick up exactly where you were. No login needed</p></div></details>
     <details class="set-row" name="help"><summary><span>Your dashboard and your tutor</span><span></span></summary><div class="set-body" style="gap:10px"><p>Your words, your scores and the days you practised. If you have a tutor on here, join their class with their code, and their homework shows up on the first screen. <a href="../dashboard">Open your dashboard</a></p><p>Teaching? Set word lists as homework, mine or your own, and see each student's scores and the words they got wrong. <a href="../teach">See how it works for tutors</a></p></div></details>
     <details class="set-row" name="help"><summary><span>Study first</span><span></span></summary><div class="set-body" style="gap:10px"><p>Write things down by hand. Print the list from More options, read it through, then cover one side and test yourself on paper. Then start the test</p></div></details>
@@ -727,20 +727,20 @@
   </form>
 </dialog>
 
-<script src="../count.js?v=84"></script>
-<script src="../ink.js?v=84"></script>
-<script src="../carp.js?v=84"></script>
-<script src="../sound.js?v=84"></script>
-<script src="../dragon.js?v=84"></script>
-<script src="../account.js?v=84"></script>
-<script src="../class.js?v=84"></script>
-<script src="../stats.js?v=84"></script>
-<script src="../habit.js?v=84"></script>
-<script src="modules.js?v=84"></script>
-<script src="today.js?v=84"></script>
-<script src="tree.js?v=84"></script>
-<script src="write.js?v=84"></script>
-<script src="sheet.js?v=84"></script>
+<script src="../count.js?v=85"></script>
+<script src="../ink.js?v=85"></script>
+<script src="../carp.js?v=85"></script>
+<script src="../sound.js?v=85"></script>
+<script src="../dragon.js?v=85"></script>
+<script src="../account.js?v=85"></script>
+<script src="../class.js?v=85"></script>
+<script src="../stats.js?v=85"></script>
+<script src="../habit.js?v=85"></script>
+<script src="modules.js?v=85"></script>
+<script src="today.js?v=85"></script>
+<script src="tree.js?v=85"></script>
+<script src="write.js?v=85"></script>
+<script src="sheet.js?v=85"></script>
 <script>
 "use strict";
 /* ================= basics ================= */
@@ -1751,12 +1751,13 @@ function testsUnder(id) {   /* every test inside a group and its subgroups, leav
   return GROUPS.filter(g => g.id === id || g.id.startsWith(id + "/")).flatMap(g => groupModules(g.id)).filter(m => !m.all);
 }
 const href = (id) => "#" + id.split("/").map(encodeURIComponent).join("/");
-/* Free for everyone; everything else opens once you're logged in */
+/* Everything's open to everyone while window.BJ_OPEN is true (../fx.js). When it isn't, these are free and everything else opens once you're logged in */
+const OPEN = window.BJ_OPEN !== false;
 const FREE_MODULES = new Set(["hsk-1-3", "hsk-1"]);
 const FREE_GROUPS = new Set(["holy-night"]);   /* every module in these groups is free, so new verses are too */
 const AUTH_KEY = "sb-cimcloobozftzyxacfjh-auth-token";
 const loggedIn = () => { try { return !!localStorage.getItem(AUTH_KEY); } catch (e) { return false; } };
-const isLocked = (m) => !!m && !m.mine && !m.hw && !m.free && !FREE_MODULES.has(m.id) && !FREE_GROUPS.has(m.group) && !loggedIn();
+const isLocked = (m) => !OPEN && !!m && !m.mine && !m.hw && !m.free && !FREE_MODULES.has(m.id) && !FREE_GROUPS.has(m.group) && !loggedIn();
 const LOCK_TEXT = "Log in to unlock";
 /* one piece of homework in a list: what it is, who set it, when it's due and how it's going */
 const HW_STATE = { todo: "Not started", doing: "In progress", done: "Done", extra: "For whenever" }, HW_RANK = { extra: 1, done: 2 };
@@ -1796,7 +1797,7 @@ function showModules(at) {   /* at: a group or a module to open the drop-downs a
 function renderModulesGrid(at) {
   if (at) BJTree.openAt(at, $("module-list")); else BJTree.render($("module-list"));
   renderHwStrip();
-  $("no-modules").hidden = MODULES.length > 0; $("free-note").hidden = loggedIn();
+  $("no-modules").hidden = MODULES.length > 0; $("free-note").hidden = OPEN || loggedIn();
   renderSavesCount();
 }
 /* The module you were in most recently, if a test or its retries are still waiting */
@@ -1863,7 +1864,9 @@ function showGroup(g) {
 }
 function showLocked(m) {
   leaveForList();
-  $("lk-title").textContent = fullTitle(m);
+  const hw = /^(homework|hw-)/.test(m.id);   /* homework comes from a tutor, so it needs an account whatever happens */
+  $("lk-title").textContent = hw ? m.title : fullTitle(m); $("lk-free").hidden = OPEN;
+  $("lk-sub").textContent = hw ? "Homework comes from your tutor, so you need an account to see it. It's free" : "Log in or create a free account to open this module. Your progress will follow you to any device";
   document.title = fullTitle(m) + " | Beijing Jake's Word Driller";
   show("scr-locked");
   window.scrollTo(0, 0);
@@ -4430,6 +4433,7 @@ function scSyncAll() {
 const GATE_KEY = "bj-scribe-gate";
 let gateFocus = null;
 function scGate() {
+  if (OPEN) { if (!loggedIn()) { visitMark(ASK_KEY); askUpdate(); } return; }   /* nothing to sign up for, and no asking for donations in its place */
   if (loggedIn() || (navigator.webdriver && !window.BJ_TEST_VEIL) || veilSeenThisVisit(GATE_KEY) || !$("veil").hidden) return;
   visitMark(GATE_KEY);
   visitMark(ASK_KEY); askUpdate();   /* one ask at a time: for a newcomer, signing up comes before donating */
@@ -5059,7 +5063,7 @@ function lsRenderHome() {
 function showLists(sub) {
   leaveForList();
   show("scr-lists");
-  const locked = !loggedIn();   /* a login wall, not a paywall */
+  const locked = !OPEN && !loggedIn();   /* a login wall, not a paywall */
   $("ls-lock").hidden = !locked;
   if (locked) { $("ls-home").hidden = true; $("ls-edit").hidden = true; $("ls-back").href = "#modules"; $("ls-back").textContent = "Modules"; document.title = "Log in to upload your own words | Beijing Jake's Word Driller"; window.scrollTo(0, 0); return; }
   const parts = (sub || "").split("/");
@@ -5420,7 +5424,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   const inn = !!localStorage.getItem("sb-cimcloobozftzyxacfjh-auth-token");
   if (inn) document.querySelectorAll(".login-pill").forEach(a => a.textContent = "My account");
   document.querySelectorAll(".signed-in-only").forEach(e => e.hidden = !inn);
-  document.querySelectorAll(".signed-out-only").forEach(e => e.hidden = inn);
+  document.querySelectorAll(".signed-out-only").forEach(e => e.hidden = inn || window.BJ_OPEN !== false);   /* only there when some lists need a log-in */
 } catch (e) {} })();
 </script>
 <!-- Analytics: Cloudflare Web Analytics and Metricool, no cookies. Open any page with ?notrack once on a device to stop it being counted (?track undoes it) -->
