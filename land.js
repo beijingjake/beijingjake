@@ -1,5 +1,5 @@
 /* The hills behind both games, in the blue-and-green landscape style, 青绿山水 qīnglǜ shānshuǐ: mountains, pines and lucky clouds.
-   BJLand.view(context, width, height, foot, look, mist) paints a whole horizon: "day", "dusk", "snow" or "night" */
+   BJLand.view(context, width, height, foot, look, mist) paints a whole horizon: "day", "dusk", "snow", "night", "bamboo", "spring" or "desert" */
 (function () {
   "use strict";
   if (window.BJLand) return;
@@ -7,6 +7,9 @@
   const NIGHT = { sky: ["#123a33", "#14414a", "#1b3a68", "#263a80"], blue: ["#2d559c", "#1d3d68"], green: ["#1e7259", "#17503f"], foot: "#27564c", foot2: "#2f6457", line: "#081a33", water: "#b9cdf3", streak: ["#e6eeff", "#7e97d6", "#5a74b8"], wave: ["#3f5fae", "#c9d8f8", "#7089cc"], cloud: "#2b5a63", cloudLine: "#48808a", disc: "#f8eec2", far: ["#1d4a5a", "#1a4c47"], pine: ["#145440", "#1b6a51"], trunk: "#4d3527", red: "#c9402f", red2: "#872318", roof: "#d9a036", roof2: "#94651a", board: "#0c1838", stone: "#5b6f88", ink: "#06112a" };
   const DUSK = Object.assign({}, DAY, { sky: ["#6d7fd0", "#c9a3cf", "#ffc79a", "#ffd9a0"], blue: ["#4a5fae", "#9a8fc9"], green: ["#3a7d78", "#a9b58e"], foot: "#ffcf9d", foot2: "#ffe0ba", line: "#2a1f45", far: ["#a59ad0", "#e0b3b4"], cloud: "#fff0dd", cloudLine: "#e8b2a0", disc: "#f0634a", pine: ["#2b6a60", "#3a7d6c"] });
   const SNOW = Object.assign({}, DAY, { sky: ["#c6d6f2", "#dfe8f8", "#eef3fc", "#f6f8fd"], blue: ["#8fb0e4", "#d5e2f6"], green: ["#9cc4d2", "#e2edf4"], foot: "#eef3fc", foot2: "#f8fafe", line: "#36528a", far: ["#cfdcf2", "#dde9f0"], cloudLine: "#b9c9ea", disc: "#fbd07a", pine: ["#dfe9f7", "#f4f8ff"] });
+  const BAMBOO = Object.assign({}, DAY, { sky: ["#b4dccb", "#d2ecd6", "#eaf5d2", "#f4f3c0"], blue: ["#3b8f80", "#94cfb6"], green: ["#2f8a5c", "#9ad49b"], foot: "#dcebb8", foot2: "#e2f1cf", line: "#14463c", far: ["#a3d0bd", "#c7e4c4"], cloudLine: "#a5cfb4", disc: "#ffd873", pine: ["#2f8a5c", "#4aa869"] });
+  const SPRING = Object.assign({}, DAY, { sky: ["#c9dcfb", "#e8e4fb", "#ffe1e8", "#ffd9cc"], blue: ["#6a90d6", "#b9c9f1"], green: ["#58ab8b", "#b8e2c4"], foot: "#fde2d2", foot2: "#fdeae4", line: "#2b2450", far: ["#bcc6f1", "#cfe5da"], cloudLine: "#e6b9c9", disc: "#ff9d86", pine: ["#f29bb3", "#f9bccb"], trunk: "#6d4437" });
+  const DESERT = Object.assign({}, DAY, { sky: ["#8fc3ee", "#cde2ee", "#ffe4b0", "#ffcd82"], blue: ["#c9602f", "#f0a463"], green: ["#d98438", "#f6bf73"], foot: "#f7cd8b", foot2: "#ffe3b3", line: "#5b2413", far: ["#e7b48a", "#f2cf9f"], cloudLine: "#e8c48f", disc: "#fff0b8", pine: ["#8d9a45", "#a9b257"], trunk: "#7a4a30" });   /* 火焰山 Huǒyàn Shān, the Flaming Mountains */
   /* one fold of a mountain: mineral blue or green at the crest, running down to ochre at the foot, with a few brush lines inside */
   function fold(c, C, x, base, w, h, tone, lean, o) {
     o = o || {}; const px = x + lean, top = base - h, d = new Path2D();
@@ -26,7 +29,7 @@
     const h = w * .2; c.save(); c.globalAlpha = a == null ? 1 : a; c.beginPath(); c.moveTo(x - w * .5, y); c.quadraticCurveTo(x - w * .5, y - h * .5, x - w * .36, y - h * .46); c.bezierCurveTo(x - w * .36, y - h * 1.2, x - w * .14, y - h * 1.35, x - w * .1, y - h * .8); c.bezierCurveTo(x - w * .02, y - h * 1.7, x + w * .2, y - h * 1.5, x + w * .17, y - h * .7); c.bezierCurveTo(x + w * .27, y - h * 1.05, x + w * .4, y - h * .8, x + w * .35, y - h * .4); c.quadraticCurveTo(x + w * .5, y - h * .45, x + w * .52, y); c.closePath(); c.fillStyle = C.cloud; c.fill(); c.strokeStyle = C.cloudLine; c.lineWidth = 2; c.lineCap = "round"; c.stroke();
     c.beginPath(); c.arc(x - w * .23, y - h * .62, h * .3, Math.PI * .9, Math.PI * 2.3); c.moveTo(x + w * .16, y - h * .82); c.arc(x + w * .06, y - h * .82, h * .36, 0, Math.PI * 1.5); c.stroke(); c.restore();
   }
-  const LOOK = { day: DAY, dusk: DUSK, snow: SNOW, night: NIGHT };
+  const LOOK = { day: DAY, dusk: DUSK, snow: SNOW, night: NIGHT, bamboo: BAMBOO, spring: SPRING, desert: DESERT };
   const seeded = (n) => { let a = (n * 2654435761) >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
   function view(c, w, h, y, look, mist) {
     const C = Object.assign({}, LOOK[look] || DAY, { foot2: mist }), r = seeded(look === "snow" ? 12 : 5), u = Math.max(.8, Math.min(2.1, y / 330)), g = c.createLinearGradient(0, 0, 0, y); g.addColorStop(0, C.sky[0]); g.addColorStop(.5, C.sky[1]); g.addColorStop(.86, C.sky[2]); g.addColorStop(1, mist); c.fillStyle = g; c.fillRect(0, 0, w, h);
@@ -37,5 +40,5 @@
     for (let i = 0; i < n + 3; i++) pine(c, C, (i + r()) * w / (n + 3), y - (12 + r() * 20) * u, (.42 + r() * .22) * u, r() < .5 ? 1 : -1);
     const m = c.createLinearGradient(0, y - 34 * u, 0, y + 2); m.addColorStop(0, mist + "00"); m.addColorStop(1, mist); c.fillStyle = m; c.fillRect(0, y - 34 * u, w, 36 * u); c.fillStyle = mist; c.fillRect(0, y, w, h - y);
   }
-  window.BJLand = { DAY, NIGHT, DUSK, SNOW, fold, pine, cloud, view };
+  window.BJLand = { DAY, NIGHT, DUSK, SNOW, BAMBOO, SPRING, DESERT, fold, pine, cloud, view };
 })();

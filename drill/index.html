@@ -24,10 +24,10 @@
 <meta name="apple-mobile-web-app-title" content="Word Driller">
 <link rel="preload" href="../fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts.css?v=78">
-<link rel="stylesheet" href="../style.css?v=78">
-<script src="../fx.js?v=78"></script>
-<link rel="stylesheet" href="drill.css?v=78">
+<link rel="stylesheet" href="../fonts.css?v=80">
+<link rel="stylesheet" href="../style.css?v=80">
+<script src="../fx.js?v=80"></script>
+<link rel="stylesheet" href="drill.css?v=80">
 </head>
 <body>
 
@@ -37,7 +37,7 @@
     <nav class="top-nav" aria-label="Site"><a href="../drill/" aria-current="page">Word Driller</a><a href="../run">Games</a><a href="../drill/#scribe">Scribe</a><a href="../about">About</a><a href="../services">Work with me</a><a href="../resources">Useful links</a><a href="../contact">Contact</a></nav>
     <a class="btn small login-pill" href="../account">Log in / Sign up</a>
     <span class="top-tools"><button class="icon-btn" id="help-open" type="button" aria-label="How it works">?</button><button class="icon-btn" id="settings-open" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span>
-    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><button type="button" data-open="settings">Settings</button><button type="button" data-open="help">How it works</button><a href="../drill/" aria-current="page">Word Driller</a><a href="../run">Wrong Door</a><a href="../play">Dragon Gate</a><a href="../drill/#scribe">Scribe</a><a href="../about">About</a><a href="../services">Work with me</a><a href="../resources">Useful links</a><a href="../contact">Contact</a></nav></details>
+    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><button type="button" data-open="settings">Settings</button><button type="button" data-open="help">How it works</button><a href="../drill/" aria-current="page">Word Driller</a><a href="../run">Door Run</a><a href="../drill/#scribe">Scribe</a><a href="../about">About</a><a href="../services">Work with me</a><a href="../resources">Useful links</a><a href="../contact">Contact</a></nav></details>
   </header>
   <aside class="ask-bar" id="ask-bar" aria-label="Support Beijing Jake" hidden>
     <p class="ask-text"><strong>Free, made by one person.</strong> If it helps you, a few pounds keeps it going</p>
@@ -61,8 +61,7 @@
     <nav class="ways-in" aria-label="More to do">
       <a id="scribe-btn" href="#scribe"><b>Scribe</b><small>Practise writing here</small><span class="spine" style="--c:var(--c-red);--c2:var(--c-red-2)" aria-hidden="true"></span></a>
       <a id="upload-strip" href="#lists/new"><b>Upload your own words</b><small>Any word list, song, PDF or spreadsheet becomes your own module</small><span class="spine" style="--c:var(--c-yolk);--c2:var(--c-yolk-2)" aria-hidden="true"></span></a>
-      <a id="run-btn" href="../run"><b>Wrong Door</b><small>A game. Four doors, and he's already running</small><span class="spine" style="--c:var(--c-red);--c2:var(--c-red-2)" aria-hidden="true"></span></a>
-      <a id="game-btn" href="../play"><b>Dragon Gate</b><small>A game. Get the carp up the waterfall</small><span class="spine" style="--c:var(--c-sky);--c2:var(--c-sky-2)" aria-hidden="true"></span></a>
+      <a id="run-btn" href="../run"><b>Door Run</b><small>A game. Four doors and a hungry tiger</small><span class="spine" style="--c:var(--c-red);--c2:var(--c-red-2)" aria-hidden="true"></span></a>
     </nav>
     <div class="row" style="gap:12px 28px"><button class="btn ghost" id="how-btn" data-open="help" type="button">How it works</button><a class="progress-link" id="myprogress-btn" href="../dashboard">Your progress and stats</a></div>
     <div class="intro-duo">
@@ -153,8 +152,7 @@
     <a class="mine-edit" id="m-edit" href="#lists" hidden>Edit this list</a>
     <a class="saves-link" id="m-saves" href="#saves" hidden></a>
     <a class="scribe-link" id="m-scribe" href="#scribe">Practise writing these words in Beijing Jake's Scribe Tool</a>
-    <a class="scribe-link" id="m-run" href="../run">Play Wrong Door with these words</a>
-    <a class="scribe-link" id="m-play" href="../play">Play Dragon Gate with these words</a>
+    <a class="scribe-link" id="m-run" href="../run">Play Door Run with these words</a>
     <a class="scribe-link tutor-only" id="m-sethw" href="../teach" hidden>Set this as homework for your students</a>
     <div class="support-nudge" id="m-support" hidden>
       <p>Enjoying Beijing Jake's Word Driller? It's free, and a coffee on Ko-fi helps keep it that way</p>
@@ -708,8 +706,7 @@
     <details class="set-row" name="help"><summary><span>Rounds and takes</span><span></span></summary><div class="set-body" style="gap:10px"><p>Go through the words, then retry only the ones you got wrong, round after round, until none are left. Then try the entire module in one go. Every word right with no pause and the module is complete</p><p>Each run through the entire module is a take. Passing in one take is the dream</p></div></details>
     <details class="set-row" name="help"><summary><span>Words that trip you up</span><span></span></summary><div class="set-body" style="gap:10px"><p>Every word you get wrong goes on one list, from every module, up to 100. The ones you get wrong most are at the top. Get a word right on three different days and it leaves the list. It's in Modules, on your dashboard and in the Scribe</p></div></details>
     <details class="set-row" name="help"><summary><span>Ranks</span><span></span></summary><div class="set-body" style="gap:10px"><p>The more words you know, the higher you climb. They're the old imperial exams, <span class="zh" lang="zh-CN">科举</span> kējǔ. You start as a <span class="zh" lang="zh-CN">童生</span> tóngshēng. <span class="zh" lang="zh-CN">秀才</span> xiùcai at 50 words, <span class="zh" lang="zh-CN">举人</span> jǔrén at 150, <span class="zh" lang="zh-CN">贡士</span> gòngshì at 300, <span class="zh" lang="zh-CN">进士</span> jìnshì at 600, <span class="zh" lang="zh-CN">探花</span> tànhuā at 1,000, <span class="zh" lang="zh-CN">榜眼</span> bǎngyǎn at 1,600, and at 2,500 you're the <span class="zh" lang="zh-CN">状元</span> zhuàngyuán, first in the whole empire</p></div></details>
-    <details class="set-row" name="help"><summary><span>Wrong Door</span><span></span></summary><div class="set-body" style="gap:10px"><p>A game. You see an English word, and he runs at four doors with Chinese on them. Get him through the right one. Tap a door, or use the arrow keys, and tap it again to make him sprint</p><p>There are eight short runs to start with, a new one every day, and you can put any of these lists on the doors, or your own words. At the end you can send it to a friend. They get the same doors, with you running next to them</p><p><a href="../run">Play Wrong Door</a></p></div></details>
-    <details class="set-row" name="help"><summary><span>Dragon Gate</span><span></span></summary><div class="set-body" style="gap:10px"><p>A game. The carp has to get up the waterfall, <span class="zh" lang="zh-CN">鲤鱼跃龙门</span> lǐyú yuè lóngmén, and he only jumps when you're right. If he gets through the gate at the top he turns into a dragon. No Chinese needed to start, and the words you meet come back in Today's ten</p><p>There are eight climbs, one that's new every day, and one that never ends. <a href="../play">Play Dragon Gate</a></p></div></details>
+    <details class="set-row" name="help"><summary><span>Door Run</span><span></span></summary><div class="set-body" style="gap:10px"><p>A game. You see an English word and four doors with Chinese on them, and there's a tiger behind you. Tap the right door. Five wrong answers per level and you're a goner</p><p>There are new doors every day, and you can put any of these lists on them, or your own words. You can race your friends as well</p><p><a href="../run">Play Door Run</a></p></div></details>
     <details class="set-row" name="help"><summary><span>Upload your own words</span><span></span></summary><div class="set-body" style="gap:10px"><p>Any word list, song, PDF or spreadsheet becomes your own module. Drop in a file or paste some text. I split it into words and fill in the pinyin and English, from my own lists and the CC-CEDICT dictionary, and you check them or add your own translations. Each list works just like HSK 1, and in the Scribe</p><p>Your file is read on your device and never uploaded. Only the words you keep are saved. Up to 500 words a list and 60 lists. You'll need to log in, and it's free</p></div></details>
     <details class="set-row" name="help"><summary><span>The Scribe</span><span></span></summary><div class="set-body" style="gap:10px"><p>Make your own writing practice sheets. Pick a module, a layout and a chunk. Default scatters every word to trace. Learning is a six-box path, from reading the words aloud to writing them from memory. Just once shows each word once, as big as the page allows. Five words a page works best</p><p>Then pick a style: Classic, The Comrade or The Calligraphist. Download A4 sheets, an A3 poster for the wall, or a phone background so the words stay in front of you. I recommend printing double-sided. Paper conscious? Save the PDF and write on it on your iPad</p></div></details>
     <details class="set-row" name="help"><summary><span>Learn or test yourself in the Scribe</span><span></span></summary><div class="set-body" style="gap:10px"><p>Trace them on screen shows you every stroke in order, and you copy it with your finger. Turn on From memory when you're ready</p><p>Type them in goes through the six boxes one at a time, and you fill in every gap: the English, the pinyin and the characters. For tones, type a number after each syllable or tap one. No Chinese keyboard? Tap the characters instead. You get a score, and you can send the sheet to anyone. They don't need to log in</p></div></details>
@@ -730,20 +727,20 @@
   </form>
 </dialog>
 
-<script src="../count.js?v=78"></script>
-<script src="../ink.js?v=78"></script>
-<script src="../carp.js?v=78"></script>
-<script src="../sound.js?v=78"></script>
-<script src="../dragon.js?v=78"></script>
-<script src="../account.js?v=78"></script>
-<script src="../class.js?v=78"></script>
-<script src="../stats.js?v=78"></script>
-<script src="../habit.js?v=78"></script>
-<script src="modules.js?v=78"></script>
-<script src="today.js?v=78"></script>
-<script src="tree.js?v=78"></script>
-<script src="write.js?v=78"></script>
-<script src="sheet.js?v=78"></script>
+<script src="../count.js?v=80"></script>
+<script src="../ink.js?v=80"></script>
+<script src="../carp.js?v=80"></script>
+<script src="../sound.js?v=80"></script>
+<script src="../dragon.js?v=80"></script>
+<script src="../account.js?v=80"></script>
+<script src="../class.js?v=80"></script>
+<script src="../stats.js?v=80"></script>
+<script src="../habit.js?v=80"></script>
+<script src="modules.js?v=80"></script>
+<script src="today.js?v=80"></script>
+<script src="tree.js?v=80"></script>
+<script src="write.js?v=80"></script>
+<script src="sheet.js?v=80"></script>
 <script>
 "use strict";
 /* ================= basics ================= */
@@ -1767,7 +1764,7 @@ const scoreText = (b) => b ? b.right + " of " + b.total + (b.right === b.total ?
 function hwCard(m) {
   const C = window.BJClass, h = m.hw, p = C.progressOf(h, progress), a = el("a", "module-card compact hw-card " + p.s); a.href = h.kind === "run" ? "../run#hw=" + h.id : href(m.id);
   const left = el("div"); left.append(el("h3", "mc-title", m.title));
-  left.append(el("p", "mc-status", [h.tutor ? "From " + h.tutor : "", h.kind === "sheet" ? "Scribe sheet, typed" : h.kind === "run" ? "Wrong Door" : DIR_NAME[(h.options || {}).dir] || "", plural(m.words.length, "word")].filter(Boolean).join(", ")));
+  left.append(el("p", "mc-status", [h.tutor ? "From " + h.tutor : "", h.kind === "sheet" ? "Scribe sheet, typed" : h.kind === "run" ? "Door Run" : DIR_NAME[(h.options || {}).dir] || "", plural(m.words.length, "word")].filter(Boolean).join(", ")));
   const side = el("div", "mc-side"), due = C.dueText(h);
   side.append(el("div", "hw-state " + p.s, HW_STATE[p.s]));
   if (p.s === "done" && p.best) side.append(el("div", "mc-count", p.best.right + " of " + p.best.total));
@@ -1934,7 +1931,6 @@ function showModuleScreen() {
   const wl = $("m-words"), sig = m.id + "|" + m.words.length + "|" + settings.script; if (wl.dataset.sig !== sig) { wl.dataset.sig = sig; wl.textContent = ""; wl.append(BJTree.seeWords(m)); } wl.hidden = m.id === "today" || m.id === "tricky" && !m.words.length;
   $("m-edit").hidden = !m.mine;
   $("m-run").href = "../run#" + (m.id === "tricky" ? "tricky" : "m=" + encodeURIComponent(m.id)); $("m-run").hidden = m.id === "today" || !!m.hw || m.words.length < 4;
-  $("m-play").href = $("m-run").href.replace(/run(?=#)/, "play"); $("m-play").hidden = $("m-run").hidden;
   $("m-sethw").hidden = !isTutor() || !!m.hw || !!m.free || !!m.dyn; $("m-sethw").href = "../teach#set/" + href(m.id).slice(1);
   if (m.mine) { $("m-edit").href = "#lists/edit/" + encodeURIComponent(m.id); $("m-back").href = "#lists"; $("m-back").textContent = "Your own words"; }
   $("m-desc").textContent = m.blurb || ""; $("m-desc").hidden = !m.blurb;

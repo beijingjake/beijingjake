@@ -15,11 +15,11 @@
 <meta name="apple-mobile-web-app-title" content="Beijing Jake">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=78">
-<link rel="stylesheet" href="style.css?v=78">
-<script src="fx.js?v=78"></script>
+<link rel="stylesheet" href="fonts.css?v=80">
+<link rel="stylesheet" href="style.css?v=80">
+<script src="fx.js?v=80"></script>
 <meta name="referrer" content="same-origin">
-<link rel="stylesheet" href="dash.css?v=78">
+<link rel="stylesheet" href="dash.css?v=80">
 <style id="framed">body { display: none !important; }</style>
 <script>
 /* Only show this page in its own window, so no other site can trick you into pressing its buttons */
@@ -31,8 +31,8 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
 <main class="wrap">
   <header class="top">
     <a class="logo" href="./" aria-label="Beijing Jake, home"><span class="tzg" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake<span class="beta">beta</span></a>
-    <nav class="top-nav" aria-label="Site"><a href="dashboard" aria-current="page">Dashboard</a><a href="drill/">Word Driller</a><a href="run">Games</a><a href="drill/#scribe">Scribe</a><a href="teach" class="nav-teach" hidden>Teaching</a><a href="account">My account</a></nav>
-    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="dashboard" aria-current="page">Dashboard</a><a href="drill/">Word Driller</a><a href="run">Wrong Door</a><a href="play">Dragon Gate</a><a href="drill/#scribe">Scribe</a><a href="teach" class="nav-teach" hidden>Teaching</a><a href="account">My account</a></nav></details>
+    <nav class="top-nav" aria-label="Site"><a href="dashboard" aria-current="page">Dashboard</a><a href="drill/">Word Driller</a><a href="run">Door Run</a><a href="drill/#scribe">Scribe</a><a href="teach" class="nav-teach" hidden>Teaching</a><a href="account">My account</a></nav>
+    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="dashboard" aria-current="page">Dashboard</a><a href="drill/">Word Driller</a><a href="run">Door Run</a><a href="drill/#scribe">Scribe</a><a href="teach" class="nav-teach" hidden>Teaching</a><a href="account">My account</a></nav></details>
   </header>
 
   <header class="dash-head">
@@ -50,17 +50,16 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
   </footer>
 </main>
 
-<script src="ink.js?v=78"></script>
-<script src="carp.js?v=78"></script>
-<script src="drill/modules.js?v=78"></script>
-<script src="dragon.js?v=78"></script>
-<script src="count.js?v=78"></script>
-<script src="account.js?v=78"></script>
-<script src="class.js?v=78"></script>
-<script src="stats.js?v=78"></script>
-<script src="habit.js?v=78"></script>
-<script src="match.js?v=78"></script>
-<script src="dash.js?v=78"></script>
+<script src="ink.js?v=80"></script>
+<script src="drill/modules.js?v=80"></script>
+<script src="dragon.js?v=80"></script>
+<script src="count.js?v=80"></script>
+<script src="account.js?v=80"></script>
+<script src="class.js?v=80"></script>
+<script src="stats.js?v=80"></script>
+<script src="habit.js?v=80"></script>
+<script src="match.js?v=80"></script>
+<script src="dash.js?v=80"></script>
 <script>
 (function () {
   "use strict";
@@ -102,7 +101,7 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
     document.querySelectorAll(".nav-teach").forEach(a => { a.hidden = !c.tutor; });
     hello(days, todo, any);
     body.textContent = "";
-    c.classes.filter(k => k.notice || (k.links || []).length).forEach(k => body.appendChild(pinCard(k))); body.appendChild(tenRow(progress, cleared)); const pr = el("div", "two-games"); pr.append(runRow(progress), gateRow(progress)); body.appendChild(pr); const live = carryOn(progress); if (live) body.appendChild(live);
+    c.classes.filter(k => k.notice || (k.links || []).length).forEach(k => body.appendChild(pinCard(k))); body.appendChild(tenRow(progress, cleared)); const pr = el("div", "two-games one"); pr.append(runRow(progress)); body.appendChild(pr); const live = carryOn(progress); if (live) body.appendChild(live);
     MATCHES.filter(m => m.side && !m.waiting).slice(0, 3).forEach(m => body.appendChild(matchCard(m)));
     if (c.homework.length) body.appendChild(homeworkCard(c.homework, progress));
     if (C.pending()) body.appendChild(tutorCard(c, keep));
@@ -130,16 +129,10 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
   let MATCHES = get("bj-matches", { uid: "", l: [] }); MATCHES = inn() && S.storedUser() && MATCHES.uid === S.storedUser().id && Array.isArray(MATCHES.l) ? MATCHES.l : [];
   async function matches() { if (!inn() || !C.inClass()) { if (MATCHES.length) { MATCHES = []; render(); } return; } try { const l = await window.BJMatch.mine(), u = S.storedUser(); if (JSON.stringify(l) === JSON.stringify(MATCHES)) return; MATCHES = l; put("bj-matches", { uid: u && u.id, l }); render(); } catch (e) {} }
   function matchCard(m) { const V = window.BJMatch, x = el("article", "match"), h = el("p", "match-h"); h.append(el("b", "", m.title), el("span", "", m.over ? V.result(m) : V.left(m))); x.append(h, V.versus(m)); if (!m.over) { if (m.mine) x.append(el("p", "sub", "Your best is " + m.mine.good + " of " + m.mine.total)); x.append(link(m.mine ? "Beat it" : "Run for your class", "run#match=" + m.code, "btn go")); } return x; }
-  /* ---------- Wrong Door: today's run, and how far you've got ---------- */
+  /* ---------- Door Run: today's doors, and how many days in a row ---------- */
   function runRow(progress) {
-    const g = progress.run && progress.run.stage === "game" ? progress.run : {}, d = new Date(), k = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0"), done = !!((g.d || {})[k]), runs = Object.values(g.l || {}).filter(x => x && x[0] > 0).length, a = el("a", "carry gate run"), got = [runs ? runs + " of 8 runs" : "", g.best ? "best " + plural(g.best, "door") : ""].filter(Boolean).join(", "), pic = el("span", "door-pic"); pic.append(zh("门", "")); pic.setAttribute("aria-hidden", "true");
-    a.href = done || !runs ? "run" : "run#today"; a.append(pic, el("b", "", done || !runs ? "Wrong Door" : "Today's run"), el("small", "", (done ? "Today's run is done. " : runs ? "Wrong Door. " : "") + (got ? got.charAt(0).toUpperCase() + got.slice(1) : "Four doors, and he's already running"))); return a;
-  }
-  /* ---------- Dragon Gate: today's climb, and how far you've got ---------- */
-  function gateRow(progress) {
-    const g = progress.game && progress.game.stage === "game" ? progress.game : {}, d = new Date(), k = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0"), done = !!((g.d || {})[k]), climbs = Object.values(g.l || {}).filter(x => x && x[0] > 0).length, seals = Object.keys(g.s || {}).length, a = el("a", "carry gate");
-    a.href = done ? "play" : "play#today"; const got = [climbs ? climbs + " of 8 climbs" : "", seals ? plural(seals, "seal") : "", g.best ? "best " + plural(g.best, "fall") : ""].filter(Boolean).join(", ");
-    a.append(window.BJCarp.svg(), el("b", "", done ? "Dragon Gate" : "Today's climb"), el("small", "", (done ? "Today's climb is done. " : "Dragon Gate. ") + (got ? got.charAt(0).toUpperCase() + got.slice(1) : "Get the carp up the waterfall"))); return a;
+    const g = progress.run && progress.run.stage === "game" ? progress.run : {}, d = new Date(), num = (k) => Math.round(Date.UTC(+k.slice(0, 4), +k.slice(4, 6) - 1, +k.slice(6, 8)) / 864e5), k = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0"), l = Object.keys(g.d || {}).filter(x => /^\d{8}$/.test(x)).map(num).sort((a, b) => a - b), done = l[l.length - 1] === num(k); let row = 0; for (let i = l.length - 1; i >= 0 && (i === l.length - 1 ? num(k) - l[i] < 2 : l[i + 1] - l[i] === 1); i--) row++;
+    const a = el("a", "carry gate run"), pic = el("span", "door-pic"); pic.append(zh("门", "")); pic.setAttribute("aria-hidden", "true"); a.href = "run" + (done ? "" : "#today"); a.append(pic, el("b", "", done ? "Door Run" : "Daily doors"), el("small", "", (done ? "Today's doors are done" : "Eight doors and one tiger") + (row ? ". " + plural(row, "day") + " in a row" : ""))); return a;
   }
   /* ---------- today's ten ---------- */
   function tenRow(progress, cleared) {
@@ -158,7 +151,7 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
   }
   function firstSteps() {
     const s = section("Start with ten words", "See the Chinese with its pinyin and pick the meaning. Every answer counts towards your stats"), r = el("div", "btns");
-    r.append(link("Pick a list", "drill/#modules", "btn"), link("Play Wrong Door", "run", "btn ghost")); s.appendChild(r); return s;
+    r.append(link("Pick a list", "drill/#modules", "btn"), link("Play Door Run", "run", "btn ghost")); s.appendChild(r); return s;
   }
   function saveIt() {
     const s = section("Keep it on all your devices", "Your progress is on this device only. A free account keeps it safe and unlocks every list"), r = el("div", "btns");
@@ -170,7 +163,7 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
     const s = section("Homework"), ul = el("ul", "rows"), rows = list.map(h => ({ h, p: C.progressOf(h, progress) })), more = rows.filter(r => r.p.s === "extra"), todo = rows.filter(r => !/^(done|extra)$/.test(r.p.s)).sort((a, b) => (C.dueTime(a.h) || 9e15) - (C.dueTime(b.h) || 9e15)), done = rows.filter(r => r.p.s === "done");
     const row = ({ h, p }) => {
       const li = el("li"), a = el("a", "go-row"), l = el("span"), due = C.dueText(h), side = el("span", "side"); a.href = h.kind === "run" ? "run#hw=" + h.id : drill("hw-" + h.id);
-      l.append(el("b", "", h.title), el("small", "", [h.tutor ? "From " + h.tutor : "", plural((h.words || []).length, "word"), h.kind === "sheet" ? "Scribe sheet" : h.kind === "run" ? "Wrong Door" : "", p.s === "doing" ? "In progress" : ""].filter(Boolean).join(", ")));
+      l.append(el("b", "", h.title), el("small", "", [h.tutor ? "From " + h.tutor : "", plural((h.words || []).length, "word"), h.kind === "sheet" ? "Scribe sheet" : h.kind === "run" ? "Door Run" : "", p.s === "doing" ? "In progress" : ""].filter(Boolean).join(", ")));
       if (p.s === "done") { side.className = "side good"; side.textContent = (p.best ? p.best.right + " of " + p.best.total : "Done"); } else { side.textContent = p.s === "extra" ? "" : due || "No date"; if (C.late(h)) side.className = "side bad"; }
       a.append(l, side); li.appendChild(a); return li;
     };

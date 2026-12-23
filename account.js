@@ -135,7 +135,7 @@
     });
     return entry(Math.max((A && A.t) || 0, (D && D.t) || 0), 0, { v: 1, stage: "mem", pos, w }, []);
   }
-  /* Dragon Gate: the best of both, level by level, day by day and seal by seal */
+  /* The games: the best of both, level by level, day by day and seal by seal */
   function mergeGame(A, D) {
     const a = isKind(A, "game") ? A.p : {}, b = isKind(D, "game") ? D.p : {}, out = { v: 1, stage: "game", pos: 0, best: Math.max(+a.best || 0, +b.best || 0), l: {}, d: {}, s: {} };
     const top = (x, y) => { x = Array.isArray(x) ? x : []; y = Array.isArray(y) ? y : []; return Array.from({ length: Math.max(x.length, y.length) }, (_, i) => Math.max(+x[i] || 0, +y[i] || 0)); };

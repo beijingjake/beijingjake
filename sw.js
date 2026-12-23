@@ -1,6 +1,6 @@
 // Keeps the site working offline. Network first, so updates show straight away.
 // Bump CACHE when you change what's in ASSETS.
-const CACHE = "bj-v78";
+const CACHE = "bj-v80";
 // Fonts and character strokes are big and never change, so they stay from one update to the next and come straight
 // from the device. If one of those files ever does change, change this number too.
 const KEEP = "bj-keep-1";
@@ -19,20 +19,25 @@ const ASSETS = [
   "./run.css",
   "./run.js",
   "./run-scene.js",
+  "./run-cast.js",
+  "./friends.js",
+  "./img/who/pig.webp",
+  "./img/who/rooster.webp",
+  "./img/who/goat.webp",
+  "./img/who/rabbit.webp",
+  "./img/who/ox.webp",
+  "./img/who/rat.webp",
+  "./img/who/dog.webp",
+  "./img/who/monkey.webp",
+  "./img/who/horse.webp",
+  "./img/who/snake.webp",
+  "./img/who/tiger.webp",
   "./run-data.js",
   "./game-kit.js",
   "./words.js",
   "./land.js",
-  "./duel.js",
   "./count.js",
   "./match.js",
-  "./play.html",
-  "./play",
-  "./play.css",
-  "./play.js",
-  "./play-data.js",
-  "./play-scene.js",
-  "./play-ink.json",
   "./drill/drill.css",
   "./drill/today.js",
   "./drill/tree.js",

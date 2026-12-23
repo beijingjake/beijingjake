@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Beijing Jake: Chinese idioms, culture and language</title>
-<meta name="description" content="Chinese four-character idioms, explained simply, with the stories behind them. Play Dragon Gate, drill HSK words and print writing sheets.">
+<meta name="description" content="Chinese four-character idioms, explained simply, with the stories behind them. Outrun the tiger in Door Run, drill HSK words and print writing sheets.">
 <link rel="canonical" href="https://beijingjake.co.uk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Beijing Jake">
 <meta property="og:title" content="Beijing Jake: Chinese idioms, culture and language">
-<meta property="og:description" content="Chinese four-character idioms, explained simply, with the stories behind them. Play Dragon Gate, drill HSK words and print writing sheets.">
+<meta property="og:description" content="Chinese four-character idioms, explained simply, with the stories behind them. Outrun the tiger in Door Run, drill HSK words and print writing sheets.">
 <meta property="og:url" content="https://beijingjake.co.uk/">
 <meta property="og:image" content="https://beijingjake.co.uk/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,9 +24,9 @@
 <meta name="apple-mobile-web-app-title" content="Beijing Jake">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=78">
-<link rel="stylesheet" href="style.css?v=78">
-<script src="fx.js?v=78"></script>
+<link rel="stylesheet" href="fonts.css?v=80">
+<link rel="stylesheet" href="style.css?v=80">
+<script src="fx.js?v=80"></script>
 <script>
 /* Show the 成 chéng intro whenever someone arrives from outside (typed address, bookmark, link from TikTok etc.).
    Skip it when they come from another page of this site or press Back, and unless graphics are on High */
@@ -73,9 +73,9 @@ try { var bjInside = false; try { bjInside = !!document.referrer && new URL(docu
 <main class="wrap">
   <header class="top">
     <a class="logo" href="./" aria-current="page"><span class="tzg" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake<span class="beta">beta</span></a>
-    <nav class="top-nav" aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Games</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav>
+    <nav class="top-nav" aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Door Run</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav>
     <a class="btn small login-pill" href="account">Log in / Sign up</a>
-    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Wrong Door</a><a href="play">Dragon Gate</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav></details>
+    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Door Run</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav></details>
   </header>
 
   <a class="today-strip" id="home-dash" href="dashboard" hidden><b>Your dashboard</b><small id="home-dash-t">Your scores, your words and your homework</small><span class="btn small" aria-hidden="true">Open</span></a>
@@ -99,13 +99,13 @@ try { var bjInside = false; try { bjInside = !!document.referrer && new URL(docu
   </section>
 
   <a class="poster" href="run">
-    <picture><source media="(min-width: 700px) and (prefers-color-scheme: dark)" srcset="img/run-wide-night.webp"><source media="(min-width: 700px)" srcset="img/run-wide.webp"><source media="(prefers-color-scheme: dark)" srcset="img/run-tall-night.webp"><img src="img/run-tall.webp" width="900" height="820" alt="Somebody in a Chinese school tracksuit, running at a red wall with four paper doors in it" loading="lazy" decoding="async"></picture>
-    <span class="poster-t"><b>Wrong Door</b><span><span class="zh" lang="zh-CN">闯关</span> chuǎng guān, to charge at the gate</span></span>
-    <span class="poster-b"><span>One English word, four doors with Chinese on them, and he's already running</span><span class="btn go">Run !</span></span>
+    <picture><source media="(min-width: 700px) and (prefers-color-scheme: dark)" srcset="img/run-wide-night.webp"><source media="(min-width: 700px)" srcset="img/run-wide.webp"><source media="(prefers-color-scheme: dark)" srcset="img/run-tall-night.webp"><img src="img/run-tall.webp" width="900" height="820" alt="A pig in a Chinese school tracksuit, running at four paper doors with a tiger right behind" loading="lazy" decoding="async"></picture>
+    <span class="poster-t"><b>Door Run</b></span>
+    <span class="poster-b"><span>Escape the tiger</span><span class="btn go">Run !</span></span>
   </a>
 
   <nav class="covers" aria-label="What you can do here">
-    <a class="cover sky" href="play"><span class="cover-in"><span class="label"><b>Dragon Gate</b><span class="zh" lang="zh-CN">小人书</span><small>xiǎorénshū<span>, picture book</span></small></span><span class="cover-art" id="art-carp"></span><span class="cover-line">A game. No Chinese needed</span></span></a>
+    <a class="cover sky" href="run#today"><span class="cover-in"><span class="label"><b>Daily doors</b><span class="zh" lang="zh-CN">日历</span><small>rìlì<span>, calendar</span></small></span><span class="cover-art"><span class="tzg" id="art-day" aria-hidden="true" style="font-family:var(--font-head)">1</span></span><span class="cover-line">Eight new ones today</span></span></a>
     <a class="cover" href="drill/"><span class="cover-in"><span class="label"><b>Word Driller</b><span class="zh" lang="zh-CN">生词本</span><small>shēngcíběn<span>, word book</span></small></span><span class="cover-art"><span class="word" id="art-word"><span class="zh" lang="zh-CN">苹果</span><span class="py">píngguǒ</span><span class="en"> apple</span></span></span><span class="cover-line">Drill those words bb</span></span></a>
     <a class="cover red" href="drill/#scribe"><span class="cover-in"><span class="label"><b>Scribe</b><span class="zh" lang="zh-CN">习字本</span><small>xízìběn<span>, writing book</span></small></span><span class="cover-art"><span class="copy" aria-hidden="true"><span class="tzg" lang="zh-CN">永</span><span class="tzg" lang="zh-CN">永</span><span class="tzg" lang="zh-CN">永</span></span></span><span class="cover-line">Practise writing here</span></span></a>
     <a class="cover yolk" href="drill/#lists/new"><span class="cover-in"><span class="label"><b>Your own words</b><span class="zh" lang="zh-CN">笔记本</span><small>bǐjìběn<span>, notebook</span></small></span><span class="cover-art"><span class="tzg" aria-hidden="true" style="font-family:var(--font-head)">+</span></span><span class="cover-line">Any word list, song or PDF</span></span></a>
@@ -128,10 +128,9 @@ try { var bjInside = false; try { bjInside = !!document.referrer && new URL(docu
   </footer>
 </main>
 
-<script src="count.js?v=78"></script>
-<script src="ink.js?v=78"></script>
-<script src="carp.js?v=78"></script>
-<script src="dragon.js?v=78"></script>
+<script src="count.js?v=80"></script>
+<script src="ink.js?v=80"></script>
+<script src="dragon.js?v=80"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
 </script>
@@ -151,7 +150,7 @@ document.addEventListener("click", (e) => { document.querySelectorAll(".top-menu
   const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000), packs = new Map();
   const pack = (n) => { if (!packs.has(n)) packs.set(n, fetch("idioms/" + n + ".json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(p => { BJInk.learn(p.ink); return p; }).catch(e => { packs.delete(n); throw e; })); return packs.get(n); };
   let turn = 0, at = ((day * 5) % COUNT + COUNT) % COUNT, seen = 0;   /* 5 apart, so neighbours in the list aren't neighbours in the week */
-  $("art-carp").appendChild(BJCarp.svg()); X.mark($("art-word"), "tick", { delay: 900 });
+  $("art-day").textContent = new Date().getDate(); X.mark($("art-word"), "tick", { delay: 900 });
 
   async function show(i, asked) {
     const mine = ++turn, p = await pack(Math.floor(i / PER)), w = p.rows[i % PER], box = $("four"); if (mine !== turn) return;
@@ -176,7 +175,7 @@ document.addEventListener("click", (e) => { document.querySelectorAll(".top-menu
       X.mark(b, ok ? "tick" : "cross"); if (!ok) X.mark(box.children[list.indexOf(w)], "tick", { delay: 350 }); if (ok) X.petals(b, 22);
       try { BJDragon.react(document.querySelector(".hero-dragon .bjd"), ok ? "correct" : "incorrect"); } catch (e) {}
       BJDragon.say(w.zh); seen++;
-      const a = $("after"), r1 = el("div", "btns"), play = el("a", "btn go", "Play Dragon Gate"), more = el("button", "btn ghost", "Another one"); play.href = "play"; more.type = "button"; more.addEventListener("click", another);
+      const a = $("after"), r1 = el("div", "btns"), play = el("a", "btn go", "Play Door Run"), more = el("button", "btn ghost", "Another one"); play.href = "run"; more.type = "button"; more.addEventListener("click", another);
       a.append(el("p", "pen-note", ok ? (seen > 1 ? "Very good ! Again !" : "Very good !") : "Not quite"), r1); r1.append(play, more);
     }); box.appendChild(b); });
   }

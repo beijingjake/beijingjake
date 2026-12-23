@@ -24,11 +24,11 @@
 <meta name="apple-mobile-web-app-title" content="Beijing Jake">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=78">
-<link rel="stylesheet" href="style.css?v=78">
-<script src="fx.js?v=78"></script>
+<link rel="stylesheet" href="fonts.css?v=80">
+<link rel="stylesheet" href="style.css?v=80">
+<script src="fx.js?v=80"></script>
 <meta name="referrer" content="same-origin">
-<link rel="stylesheet" href="dash.css?v=78">
+<link rel="stylesheet" href="dash.css?v=80">
 <style id="framed">body { display: none !important; }</style>
 <script>
 /* Only show this page in its own window, so no other site can trick you into pressing its buttons */
@@ -40,8 +40,8 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
 <main class="wrap">
   <header class="top">
     <a class="logo" href="./" aria-label="Beijing Jake, home"><span class="tzg" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake<span class="beta">beta</span></a>
-    <nav class="top-nav" aria-label="Site"><a href="dashboard">Dashboard</a><a href="drill/">Word Driller</a><a href="run">Games</a><a href="drill/#scribe">Scribe</a><a href="teach" aria-current="page">Teaching</a><a href="account">My account</a></nav>
-    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="dashboard">Dashboard</a><a href="drill/">Word Driller</a><a href="run">Wrong Door</a><a href="play">Dragon Gate</a><a href="drill/#scribe">Scribe</a><a href="teach" aria-current="page">Teaching</a><a href="account">My account</a></nav></details>
+    <nav class="top-nav" aria-label="Site"><a href="dashboard">Dashboard</a><a href="drill/">Word Driller</a><a href="run">Door Run</a><a href="drill/#scribe">Scribe</a><a href="teach" aria-current="page">Teaching</a><a href="account">My account</a></nav>
+    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="dashboard">Dashboard</a><a href="drill/">Word Driller</a><a href="run">Door Run</a><a href="drill/#scribe">Scribe</a><a href="teach" aria-current="page">Teaching</a><a href="account">My account</a></nav></details>
   </header>
 
   <p class="demo-note" id="t-demo" hidden>This is an example. The students are made up and nothing is saved. <a href="teach">Start teaching for real</a></p>
@@ -60,14 +60,14 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
   </footer>
 </main>
 
-<script src="drill/modules.js?v=78"></script>
-<script src="dragon.js?v=78"></script>
-<script src="count.js?v=78"></script>
-<script src="account.js?v=78"></script>
-<script src="class.js?v=78"></script>
-<script src="stats.js?v=78"></script>
-<script src="match.js?v=78"></script>
-<script src="dash.js?v=78"></script>
+<script src="drill/modules.js?v=80"></script>
+<script src="dragon.js?v=80"></script>
+<script src="count.js?v=80"></script>
+<script src="account.js?v=80"></script>
+<script src="class.js?v=80"></script>
+<script src="stats.js?v=80"></script>
+<script src="match.js?v=80"></script>
+<script src="dash.js?v=80"></script>
 <script>
 (function () {
   "use strict";
@@ -142,7 +142,7 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
     const l = DATA.results.filter(r => r.user_id === sid && r.homework_id === h.id), done = l.filter(r => r.done), best = l.slice().sort((a, b) => b.first_right / (b.total || 1) - a.first_right / (a.total || 1))[0];
     return { s: done.length ? "done" : l.length ? "doing" : "todo", best, tries: l.length, at: done.length ? Math.min(...done.map(r => ms(r.finished_at))) : 0 };
   }
-  const NAME = { learn: "Learn", practise: "Practise", test: "Test", listen: "Listen", run: "Wrong Door", sheet: "Scribe sheet" }, DIR = { ce: "Chinese to English", ec: "English to Chinese", listen: "Listening", sheet: "Scribe sheet", run: "Wrong Door" };
+  const NAME = { learn: "Learn", practise: "Practise", test: "Test", listen: "Listen", run: "Door Run", sheet: "Scribe sheet" }, DIR = { ce: "Chinese to English", ec: "English to Chinese", listen: "Listening", sheet: "Scribe sheet", run: "Door Run" };
   const WAYS = [["learn", "See the Chinese and pinyin, pick the meaning", { dir: "ce", answer: "choice", pinyin: "show" }], ["practise", "Pick the pinyin, then type the English", { dir: "ce", answer: "type", pinyin: "quiz" }], ["test", "See the English, type the Chinese", { dir: "ec", answer: "type" }], ["listen", "Hear it, then type the meaning", { dir: "listen", answer: "type" }], ["run", "The game: see the English, run through the right Chinese", { dir: "run" }], ["sheet", "Type every gap on a Scribe sheet", { per: 5 }]];
   const wayOf = (h) => h.kind === "sheet" || h.kind === "run" ? h.kind : ((WAYS.find(([, , o]) => Object.keys(o).every(k => o[k] === (h.options || {})[k])) || ["test"])[0]);
   /* wrong answers added up by word → [{ w: [zh, py, en], times, who: Set, typed: Map(answer → how often) }] */
@@ -267,7 +267,7 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
   /* ---------- class against class ---------- */
   const V = window.BJMatch, sideOf = (m, c) => [m.a, m.b].some(x => x && x.name === c.name);
   function matchesCard(c) {
-    const s = section("Class against class", "Everybody runs at the same doors in Wrong Door. The class with the best average wins, and somebody who doesn't run counts as nothing"), l = (DATA.matches || []).slice(0, 6); s.head.appendChild(link("Start a match", "#match", "btn small"));
+    const s = section("Class against class", "Everybody runs at the same doors in Door Run. The class with the best average wins, and somebody who doesn't run counts as nothing"), l = (DATA.matches || []).slice(0, 6); s.head.appendChild(link("Start a match", "#match", "btn small"));
     if (!l.length) s.appendChild(el("p", "sub", "None yet. Two of your own classes, or yours against another tutor's")); l.forEach(m => { const x = el("article", "match"), h = el("p", "match-h"); h.append(link(m.title, "#m=" + m.code), el("span", "", m.over ? V.result(m) : m.waiting ? "Waiting for the other class" : V.left(m))); x.append(h, V.versus(m)); s.appendChild(x); }); return s;
   }
   function newMatch(b) {
@@ -417,7 +417,7 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
 
     f.addEventListener("submit", async (e) => {
       e.preventDefault(); const words = P.words(), max = way === "sheet" ? 50 : 500, some = f.querySelector("#who-some");
-      if (!words.length) return say(m, "Pick some words first", "bad"); if (way === "run" && words.length < 4) return say(m, "Wrong Door needs at least four words, one for each door", "bad"); if (words.length > max) return say(m, "That's " + words.length + " words. " + (way === "sheet" ? "A Scribe sheet takes up to 50" : "Homework takes up to 500"), "bad"); if (!ti.value.trim()) return say(m, "Give it a title", "bad"); if (some && some.checked && !only.size) return say(m, "Choose at least one student", "bad");
+      if (!words.length) return say(m, "Pick some words first", "bad"); if (way === "run" && words.length < 4) return say(m, "Door Run needs at least four words, one for each door", "bad"); if (words.length > max) return say(m, "That's " + words.length + " words. " + (way === "sheet" ? "A Scribe sheet takes up to 50" : "Homework takes up to 500"), "bad"); if (!ti.value.trim()) return say(m, "Give it a title", "bad"); if (some && some.checked && !only.size) return say(m, "Choose at least one student", "bad");
       const o = Object.assign({ n: words.length }, WAYS.find(x => x[0] === way)[2]); if (way === "sheet" && draft && draft.per) o.per = draft.per; if (ex.checked) o.extra = true;
       go.disabled = true; say(m, "Setting…");
       try { const made = await api.set({ class_id: c.id, title: ti.value.trim(), note: no.value.trim(), kind: way === "sheet" || way === "run" ? way : "drill", module: P.module(), words, options: o, due_on: ex.checked ? null : due.value || null, for_students: only.size ? [...only] : null }); DATA.homework.unshift(made); done(b, c, made); }

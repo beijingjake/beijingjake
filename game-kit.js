@@ -1,4 +1,4 @@
-/* What both games share: small helpers, the day's answers, the voices and clips.
+/* What the games share: small helpers, the day's answers, the voices and clips.
    BJKit.answer(word, right, secs, remember)   counts towards the day's flower. remember: it comes back in Today's ten
    BJKit.save(fn)       writes the answers, and lets the game change its own part of the saved progress: fn(progress)
    BJKit.say(word)      out loud, in the voice chosen in the Word Driller. word: { zh, v }, v 1 recorded, 0 not yet, -1 leave it to the device
@@ -21,7 +21,7 @@
   const gameOf = (p, id) => { const g = isO(p[id]) && p[id].stage === "game" ? p[id] : {}; return { v: 1, stage: "game", pos: +g.pos || 0, best: +g.best || 0, l: isO(g.l) ? g.l : {}, d: isO(g.d) ? g.d : {}, s: isO(g.s) ? g.s : {} }; };
   const todo = { n: 0, right: 0, secs: 0, mem: [] };
   const answer = (zh, ok, secs, remember) => { todo.n++; if (ok) todo.right++; todo.secs += Math.min(60, secs || 0); if (remember) todo.mem.push([zh, ok]); };
-  /* id: which game's record to change ("game" for Dragon Gate, "run" for Wrong Door) */
+  /* id: which game's record to change ("game" for Dragon Gate, "run" for Door Run) */
   function save(id, change) {
     const p = readAll(), G = gameOf(p, id); if (change) change(G); G.pos = G.best + sum(G.l) + sum(G.d) + Object.keys(G.s).length; if (G.pos) p[id] = G;
     if (todo.n) {

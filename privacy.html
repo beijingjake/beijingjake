@@ -24,9 +24,9 @@
 <meta name="apple-mobile-web-app-title" content="Beijing Jake">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=78">
-<link rel="stylesheet" href="style.css?v=78">
-<script src="fx.js?v=78"></script>
+<link rel="stylesheet" href="fonts.css?v=80">
+<link rel="stylesheet" href="style.css?v=80">
+<script src="fx.js?v=80"></script>
 <style>
 .card h3 { margin: 6px 0 0; font-size: 17px; color: var(--ink); }
 .updated { font-size: 15px; color: var(--muted); margin: 0; }
@@ -37,9 +37,9 @@
 <main class="wrap">
   <header class="top">
     <a class="logo" href="./" aria-label="Beijing Jake, home"><span class="tzg" lang="zh-CN" aria-hidden="true">京</span>Beijing Jake<span class="beta">beta</span></a>
-    <nav class="top-nav" aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Games</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav>
+    <nav class="top-nav" aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Door Run</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav>
     <a class="btn small login-pill" href="account">Log in / Sign up</a>
-    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Wrong Door</a><a href="play">Dragon Gate</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav></details>
+    <details class="top-menu"><summary>Menu</summary><nav aria-label="Site"><a href="drill/">Word Driller</a><a href="run">Door Run</a><a href="drill/#scribe">Scribe</a><a href="about">About</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="contact">Contact</a></nav></details>
   </header>
 
   <div class="page-head"><h1>Privacy</h1>
@@ -51,9 +51,10 @@
     <h2 id="short-h">The short version</h2>
     <ul>
       <li>You can use the whole site without telling us anything about yourself.</li>
-      <li>The Word Driller, Wrong Door and Dragon Gate save your progress on your own device. It's only sent to us if you sign in.</li>
+      <li>The Word Driller and Door Run save your progress on your own device. It's only sent to us if you sign in.</li>
       <li>Accounts are optional. If you make one, we keep your email address, your password (scrambled so nobody can read it) and your progress. Nothing else.</li>
       <li>If you join a tutor's class, your tutor sees how you're doing. Joining is your choice, and you can leave at any time.</li>
+      <li>Door Run's leaderboard shows your score with a nickname you choose, or just your runner and a number. You can take yourself off it in the game's settings.</li>
       <li>We count how many people use the site, never who. You can <a href="#counting">switch that off</a>.</li>
       <li>We don't use cookies, we don't show ads and we never sell your information.</li>
     </ul>
@@ -67,7 +68,7 @@
 
   <section class="card" aria-labelledby="device-h">
     <h2 id="device-h">Your progress on your device</h2>
-    <p>The Word Driller, the Scribe, Wrong Door, Dragon Gate and your dashboard keep your progress, scores and settings in your browser's storage, so you can pick up where you left off. It stays on your device.</p>
+    <p>The Word Driller, the Scribe, Door Run and your dashboard keep your progress, scores and settings in your browser's storage, so you can pick up where you left off. It stays on your device.</p>
     <p>A Scribe sheet you send to someone travels inside the link itself. We don't keep a copy.</p>
     <p>A progress code holds your progress inside the code itself. We don't keep a copy.</p>
     <p>To clear it, reset a module in the Word Driller's settings, or clear this site's data in your browser.</p>
@@ -88,17 +89,26 @@
   </section>
 
   <section class="card" id="friends" aria-labelledby="friends-h">
-    <h2 id="friends-h">Sending a game to a friend (optional)</h2>
-    <p>When you send somebody a run in Wrong Door or a climb in Dragon Gate, the words, your score and the first name you typed travel inside the link itself. Anyone you give the link to can see them.</p>
-    <p>So you can both see who won, we keep a scoreboard for that link: the first name, score and time of each person who plays it. There's no account, no surname and no email address. A random code made on each device stops your second go counting twice, and nobody is shown it. Only people with the link can see the scoreboard.</p>
-    <p>We delete it after 60 days. Our legal basis is legitimate interests: giving you the feature you chose to use. Supabase keeps it for us, on servers in London.</p>
+    <h2 id="friends-h">Leaderboards, challenges and races in Door Run</h2>
+    <h3>The leaderboard</h3>
+    <p>When you finish the daily doors, your score goes on that day's leaderboard, which anybody can see: your score, how many you got right, your time, your runner, and either the nickname you chose or your runner and a number, such as Pig 482. Please choose a nickname, never your full name.</p>
+    <p>You can switch this off under Settings in the game. In child-friendly mode, and for anybody in a class for under-18s, nothing goes on it and nobody's nickname is shown.</p>
+    <h3>Challenges</h3>
+    <p>When you challenge somebody, we keep the eight words, the name of the list and your nickname, so that the link works, and the score of each person who runs it. Anybody with the link or its code can see them. If the words come from a list of your own, those eight words and the list's name are part of it.</p>
+    <h3>Live races</h3>
+    <p>While you're racing, your nickname, your runner and how far you've got are passed between the phones in the race. We don't keep any of that.</p>
+    <h3>How it works</h3>
+    <p>There's no account, no surname and no email address. A random code made on your device stops your second go counting twice, and nobody is shown it. We delete scores after 60 days and challenges after 30. Supabase keeps them for us on servers in London and passes the messages in a race. Our legal basis is legitimate interests: giving you the feature you chose to use.</p>
+    <p>If you'd like a score or a challenge taken down sooner, email us and we'll do it.</p>
+    <h3>Dragon Gate</h3>
+    <p>Our older game works differently. The words, your score and the first name you typed travel inside the link itself, and we keep a scoreboard for that link for 60 days.</p>
   </section>
 
   <section class="card" id="tutors" aria-labelledby="tutors-h">
     <h2 id="tutors-h">Tutors and their students (optional)</h2>
     <p>No tutor sees anything about you unless you join their class with their code.</p>
     <h3>What your tutor sees</h3>
-    <p>The name you give them. The tests, typed Scribe sheets and Wrong Door homework you do from the day you join: what it was, when you did it, how long it took, your score, the words you missed and what you typed for them. They don't see your email address. If you practise one of your own word lists they see that you did and your score, not the list or its words.</p>
+    <p>The name you give them. The tests, typed Scribe sheets and Door Run homework you do from the day you join: what it was, when you did it, how long it took, your score, the words you missed and what you typed for them. They don't see your email address. If you practise one of your own word lists they see that you did and your score, not the list or its words.</p>
     <p>If your tutor asks for emails, we send them one when you finish, with your name, your score and when you did it. Zoho Mail sends it, from its UK data centre.</p>
     <h3>Why</h3>
     <p>So your tutor can help you between lessons, because you chose to join. Our legal basis is legitimate interests: giving you the feature you chose to use. Your tutor is responsible for what they do with what they see.</p>
@@ -182,7 +192,7 @@
   </footer>
 </main>
 
-<script src="count.js?v=78"></script>
+<script src="count.js?v=80"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
 </script>

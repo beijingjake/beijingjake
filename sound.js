@@ -2,7 +2,8 @@
    pluck(step)   a plucked string, like a guzheng (古筝 gǔzhēng), on the five-note scale. Steps climb, so a run of right answers climbs too
    gong()        moving up a rank     flower()  a little red flower     drum()  a wrong answer in the game
    leap() splash() tap() river(vol)   the carp in Dragon Gate, and the water behind him (river(0) turns it off)
-   rip() thud() boing() splat() step(n) crowd(big) whistle()   Wrong Door: through the paper, into the wall, off the panda, in the mud
+   rip() thud() boing() splat() step(n) crowd(big) whistle()   Door Run: through the paper, into the wall, off the panda, in the mud
+   growl() roar() swipe() beat()   the tiger, and a heart going faster than it should      count(last) unlock()   3, 2, 1, and somebody new to run as
    tune(vol, speed)   the music while he runs, played on the same strings (tune(0) stops it)
    BJSound.use(fn) lets the Word Driller lend its own sound output: fn() → [context, node] */
 (function () {
@@ -41,7 +42,7 @@
   const leap = (vol) => { const o = out(), v = curve(vol); if (o && v) noise(o, o.c.currentTime, .34, v * .22, 380, 1900, 1.1); };
   const splash = (vol, big) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime; noise(o, t, big ? .8 : .4, v * (big ? .5 : .26), 2600, 420, .5); [0, .05, .11, .19].forEach((d, i) => { const s = o.c.createOscillator(), g = o.c.createGain(), f = 520 + Math.random() * 700; s.frequency.setValueAtTime(f, t + d); s.frequency.exponentialRampToValueAtTime(f * 1.9, t + d + .06); g.gain.setValueAtTime(v * .07, t + d); g.gain.exponentialRampToValueAtTime(.0008, t + d + .08); s.connect(g); g.connect(o.to); s.start(t + d); s.stop(t + d + .1); }); };
   const tap = (vol) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime, s = o.c.createOscillator(), g = o.c.createGain(); s.type = "triangle"; s.frequency.setValueAtTime(980, t); s.frequency.exponentialRampToValueAtTime(610, t + .05); g.gain.setValueAtTime(v * .2, t); g.gain.exponentialRampToValueAtTime(.0008, t + .08); s.connect(g); g.connect(o.to); s.start(t); s.stop(t + .1); };
-  /* ---------- Wrong Door ---------- */
+  /* ---------- Door Run ---------- */
   function sweep(o, type, t, d, v, points) { const s = o.c.createOscillator(), g = o.c.createGain(); s.type = type; points.forEach(([k, f], i) => i ? s.frequency.exponentialRampToValueAtTime(f, t + d * k) : s.frequency.setValueAtTime(f, t)); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0008, t + d); s.connect(g); g.connect(o.to); s.start(t); s.stop(t + d + .03); }
   const rip = (vol) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime; noise(o, t, .13, v * .55, 6200, 2600, .5, "highpass"); noise(o, t + .04, .3, v * .42, 3800, 900, .7); for (let i = 0; i < 5; i++) noise(o, t + .09 + Math.random() * .34, .04, v * .2, 5200, 3400, 1.4); };
   const thud = (vol) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime; sweep(o, "sine", t, .34, v * .95, [[0, 150], [.4, 52], [1, 38]]); noise(o, t, .1, v * .5, 900, 180, .6, "lowpass"); sweep(o, "triangle", t + .02, .5, v * .1, [[0, 312], [1, 296]]); };
@@ -69,5 +70,15 @@
     const sr = o.c.sampleRate, n = sr * 4, b = o.c.createBuffer(1, n, sr), d = b.getChannelData(0); let a = 0, q = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; a = a * .985 + w * .12; q = q * .7 + w * .3; d[i] = a * .7 + q * .3; } for (let i = 0; i < 4000; i++) { const k = i / 4000; d[i] = d[i] * k + d[n - 4000 + i] * (1 - k); }
     const s = o.c.createBufferSource(), f = o.c.createBiquadFilter(), g = o.c.createGain(), l = o.c.createOscillator(), lg = o.c.createGain(); s.buffer = b; s.loop = true; s.loopEnd = (n - 4000) / sr; f.type = "lowpass"; f.frequency.value = 1300; g.gain.value = 0; g.gain.setTargetAtTime(v, o.c.currentTime, .8); l.frequency.value = .13; lg.gain.value = 420; l.connect(lg); lg.connect(f.frequency); s.connect(f); f.connect(g); g.connect(o.to); s.start(); l.start(); flow = { c: o.c, s, g, l };
   }
-  window.BJSound = { use: (fn) => { lend = fn; }, wake, pluck, flower, gong, drum, leap, splash, tap, river, rip, thud, boing, splat, step, whistle, crowd, tune, context: () => own };
+  /* ---------- the tiger ---------- */
+  /* a voice made of a rough low note and breath. from, to: how high it starts and ends */
+  function throat(o, t, d, v, from, to, rough) { const s = o.c.createOscillator(), s2 = o.c.createOscillator(), m = o.c.createOscillator(), mg = o.c.createGain(), f = o.c.createBiquadFilter(), g = o.c.createGain(); s.type = "sawtooth"; s2.type = "square"; m.frequency.value = rough || 27; mg.gain.value = from * .42; m.connect(mg); [s, s2].forEach((x, i) => { x.frequency.setValueAtTime(from * (i ? .5 : 1), t); x.frequency.linearRampToValueAtTime(from * (i ? .56 : 1.16), t + d * .25); x.frequency.exponentialRampToValueAtTime(to * (i ? .5 : 1), t + d); mg.connect(x.frequency); x.connect(f); x.start(t); x.stop(t + d + .05); }); m.start(t); m.stop(t + d + .05); f.type = "lowpass"; f.Q.value = 3; f.frequency.setValueAtTime(420, t); f.frequency.linearRampToValueAtTime(1500, t + d * .3); f.frequency.exponentialRampToValueAtTime(260, t + d); f.connect(g); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + d * .16); g.gain.setValueAtTime(v, t + d * .5); g.gain.exponentialRampToValueAtTime(.0001, t + d); g.connect(o.to); noise(o, t, d * .9, v * .7, 900, 300, .6, "lowpass"); }
+  const growl = (vol) => { const o = out(), v = curve(vol); if (o && v) throat(o, o.c.currentTime, .55, v * .22, 78, 58, 24); };
+  const roar = (vol) => { const o = out(), v = curve(vol); if (o && v) { throat(o, o.c.currentTime, 1.15, v * .55, 122, 62, 31); noise(o, o.c.currentTime + .05, .9, v * .3, 1700, 420, .5); } };
+  const swipe = (vol) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime; [0, .045, .09].forEach(d => noise(o, t + d, .1, v * .5, 5200, 1100, .9, "bandpass")); throat(o, t, .34, v * .34, 150, 92, 38); sweep(o, "sine", t + .06, .2, v * .6, [[0, 120], [1, 46]]); };
+  const beat = (vol) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime; sweep(o, "sine", t, .13, v * .5, [[0, 74], [1, 42]]); sweep(o, "sine", t + .17, .12, v * .34, [[0, 66], [1, 40]]); };
+  const count = (vol, last) => { const o = out(), v = curve(vol); if (!o || !v) return; note(o, freq(last ? 10 : 5), o.c.currentTime, v * .6); if (last) { note(o, freq(12), o.c.currentTime, v * .4); drum(vol); } };
+  function unlock(vol) { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime + .02; [0, 2, 4, 5, 7, 9, 10, 12].forEach((n, i) => note(o, freq(n), t + i * .07, v * (.3 + i * .02))); gong(vol * .7); }
+
+  window.BJSound = { growl, roar, swipe, beat, count, unlock, use: (fn) => { lend = fn; }, wake, pluck, flower, gong, drum, leap, splash, tap, river, rip, thud, boing, splat, step, whistle, crowd, tune, context: () => own };
 })();
