@@ -5,6 +5,7 @@
    BJKit.syllables(zh, py)   pinyin cut into one piece for each character */
 (function () {
   "use strict";
+  const HOME = window.BJ_HOME || "", ACCOUNT = window.BJ_ACCOUNT || HOME + "account";   /* doorrun.io is the game on its own: the rest of the site, and the recordings, are at beijingjake.co.uk */
   if (window.BJKit) return;
   const X = window.BJFx, S = window.BJSound, PROG = "bj-tester-progress", SETS = "bj-tester-settings", MUTE = "bj-play-mute";
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -18,12 +19,13 @@
   /* ================= what's saved ================= */
   const readAll = () => { try { const p = JSON.parse(localStorage.getItem(PROG) || "{}"); return p && typeof p === "object" && !Array.isArray(p) ? p : {}; } catch (e) { return {}; } };
   const isO = (o) => !!o && typeof o === "object" && !Array.isArray(o), sum = (o) => Object.values(o).reduce((n, a) => n + (Array.isArray(a) ? a.reduce((x, y) => x + (+y || 0), 0) : 0), 0);
-  const gameOf = (p, id) => { const g = isO(p[id]) && p[id].stage === "game" ? p[id] : {}; return { v: 1, stage: "game", pos: +g.pos || 0, best: +g.best || 0, l: isO(g.l) ? g.l : {}, d: isO(g.d) ? g.d : {}, s: isO(g.s) ? g.s : {} }; };
+  const gameOf = (p, id) => { const g = isO(p[id]) && p[id].stage === "game" ? p[id] : {}; return { v: 1, stage: "game", pos: +g.pos || 0, best: +g.best || 0, l: isO(g.l) ? g.l : {}, d: isO(g.d) ? g.d : {}, s: isO(g.s) ? g.s : {}, h: isO(g.h) ? g.h : {} }; };
+  const races = (h) => Object.values(h || {}).reduce((n, r) => n + 1 + (Array.isArray(r) && Array.isArray(r[5]) ? r[5].length : 0), 0);   /* races with friends: how many, and how many people in them */
   const todo = { n: 0, right: 0, secs: 0, mem: [] };
   const answer = (zh, ok, secs, remember) => { todo.n++; if (ok) todo.right++; todo.secs += Math.min(60, secs || 0); if (remember) todo.mem.push([zh, ok]); };
   /* id: which game's record to change ("game" for Dragon Gate, "run" for Door Run) */
   function save(id, change) {
-    const p = readAll(), G = gameOf(p, id); if (change) change(G); G.pos = G.best + sum(G.l) + sum(G.d) + Object.keys(G.s).length; if (G.pos) p[id] = G;
+    const p = readAll(), G = gameOf(p, id); if (change) change(G); G.pos = G.best + sum(G.l) + sum(G.d) + Object.keys(G.s).length + races(G.h); if (G.pos) p[id] = G;
     if (todo.n) {
       if (!isO(p.days) || p.days.stage !== "days") p.days = { v: 1, stage: "days", pos: 0, d: {} }; let dev = "here"; try { dev = localStorage.getItem("bj-dev"); if (!dev) { dev = Math.random().toString(36).slice(2, 7); localStorage.setItem("bj-dev", dev); } } catch (e) {}
       const k = dayKey(), day = p.days.d[k] || (p.days.d[k] = {}), o = day[dev] || (day[dev] = [0, 0, 0]); o[0] += todo.n; o[1] += todo.right; o[2] += Math.round(todo.secs); p.days.pos += todo.n;
@@ -55,11 +57,11 @@
   const unrecorded = new Set();
   function say(x, asked) {
     if (!asked && (mute || setting("audio", true) === false)) return Promise.resolve(); const own = device(x.zh);
-    if (x.v >= 0 && !unrecorded.has(x.zh)) return sound("drill/voice/" + voice() + "/" + voiceFile(x.zh) + ".mp3", (end) => { if (!x.v) unrecorded.add(x.zh); own(end); });
+    if (x.v >= 0 && !unrecorded.has(x.zh)) return sound(HOME + "drill/voice/" + voice() + "/" + voiceFile(x.zh) + ".mp3", (end) => { if (!x.v) unrecorded.add(x.zh); own(end); });
     const mine = ++saying; try { if (player) player.pause(); speechSynthesis.cancel(); } catch (e) {} return new Promise(done => { own(() => done(mine === saying)); setTimeout(done, 2600); });
   }
   const CLIPS = { good: [["very-good", "Very good !"], ["you-got-dis", "You got dis !"], ["perfect", "Perfect !"], ["tai-hao-le", "太好了 tài hǎo le !"]], gate: [["linguistic-superstar", "Linguistic superstar !"], ["you-genius", "You genius !"], ["chinese-vocab-king-or-queen", "Chinese vocab king or queen !"]] };
-  const clip = (kind) => { const c = CLIPS[kind][Math.floor(Math.random() * CLIPS[kind].length)]; return { words: c[1], play: () => vol() ? sound("drill/audio/correct/" + c[0] + ".mp3") : Promise.resolve() }; };
+  const clip = (kind) => { const c = CLIPS[kind][Math.floor(Math.random() * CLIPS[kind].length)]; return { words: c[1], play: () => vol() ? sound(HOME + "drill/audio/correct/" + c[0] + ".mp3") : Promise.resolve() }; };
   const hush = () => { saying++; try { if (player) player.pause(); speechSynthesis.cancel(); } catch (e) {} };
   const SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>', OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6"/></svg>';
   const hear = (x) => { const b = btn("icon-btn hear", null, () => say(x, true)); b.innerHTML = SPEAKER; b.setAttribute("aria-label", "Hear " + shown(x)); return b; };
@@ -78,6 +80,6 @@
     return go(0, 0, []);
   }
   /* no logins, chats or word lists in here: just what the two games need */
-  window.BJKit = { el, btn, zhEl, setTo, trad, shown, fixed, langOf, zhPy, plural, cap, sleep, two, dayKey, dayNo, seeded, shuffle, PROG, readAll, isO, sum, gameOf, todo, answer, save, setting, vol, unlock, say, sound, clip, hush, hear, SPEAKER, OFF, syllables, HAN,
+  window.BJKit = { HOME, ACCOUNT, el, btn, zhEl, setTo, trad, shown, fixed, langOf, zhPy, plural, cap, sleep, two, dayKey, dayNo, seeded, shuffle, PROG, readAll, isO, sum, gameOf, todo, answer, save, setting, vol, unlock, say, sound, clip, hush, hear, SPEAKER, OFF, syllables, HAN,
     muted: () => mute, mute: (yes) => { mute = !!yes; try { mute ? localStorage.setItem(MUTE, "1") : localStorage.removeItem(MUTE); } catch (e) {} if (mute) hush(); } };
 })();

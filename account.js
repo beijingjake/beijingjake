@@ -137,12 +137,13 @@
   }
   /* The games: the best of both, level by level, day by day and seal by seal */
   function mergeGame(A, D) {
-    const a = isKind(A, "game") ? A.p : {}, b = isKind(D, "game") ? D.p : {}, out = { v: 1, stage: "game", pos: 0, best: Math.max(+a.best || 0, +b.best || 0), l: {}, d: {}, s: {} };
+    const a = isKind(A, "game") ? A.p : {}, b = isKind(D, "game") ? D.p : {}, out = { v: 1, stage: "game", pos: 0, best: Math.max(+a.best || 0, +b.best || 0), l: {}, d: {}, s: {}, h: {} };
     const top = (x, y) => { x = Array.isArray(x) ? x : []; y = Array.isArray(y) ? y : []; return Array.from({ length: Math.max(x.length, y.length) }, (_, i) => Math.max(+x[i] || 0, +y[i] || 0)); };
     ids(a.l, b.l).forEach(k => { out.l[k] = top((a.l || {})[k], (b.l || {})[k]); });
     ids(a.d, b.d).sort().slice(-400).forEach(k => { out.d[k] = top((a.d || {})[k], (b.d || {})[k]); });
     ids(a.s, b.s).forEach(k => { const x = +(a.s || {})[k] || 0, y = +(b.s || {})[k] || 0; out.s[k] = x && y ? Math.min(x, y) : x || y; });
-    const sum = (o) => Object.values(o).reduce((n, x) => n + x.reduce((p, q) => p + q, 0), 0); out.pos = out.best + sum(out.l) + sum(out.d) + count(out.s);   /* the same sum the game uses, so any improvement counts as a change */
+    const many = (r) => Array.isArray(r) && Array.isArray(r[5]) ? r[5].length : 0; ids(a.h, b.h).forEach(k => { const x = (a.h || {})[k], y = (b.h || {})[k]; const r = many(x) >= many(y) ? x : y; if (Array.isArray(r)) out.h[k] = r; });   /* races with friends: whichever copy knows about more of them */
+    const sum = (o) => Object.values(o).reduce((n, x) => n + x.reduce((p, q) => p + q, 0), 0); out.pos = out.best + sum(out.l) + sum(out.d) + count(out.s) + Object.values(out.h).reduce((n, r) => n + 1 + many(r), 0);   /* the same sum the game uses, so any improvement counts as a change */
     return entry(Math.max((A && A.t) || 0, (D && D.t) || 0), 0, out, []);
   }
   /* The history of attempts: finished tests from the side that isn't kept are history too, so they're added in.
@@ -551,17 +552,15 @@
   /* Tell Jake about each new sign-up: one email to nihao@beijingjake.uk through Web3Forms, the contact form's service.
      Fire and forget: if it fails, the sign-up still works */
   const NOTIFY_KEY = "d6d3d8b0-dfff-477b-abdd-59b58eaf6c07";
-  function notifyNewSignup(email, kind) {
+  function tellJake(subject, about) {   /* also used when somebody reports a quiz (quiz.js) */
     try {
-      const now = new Date();
-      const london = now.toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "full", timeStyle: "short" });
       fetch("https://api.web3forms.com/submit", {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, keepalive: true,
-        body: JSON.stringify({ access_key: NOTIFY_KEY, subject: "New Beijing Jake sign-up", from_name: "Beijing Jake website",
-          "New user": email, "Type": kind === "tutor" ? "Tutor" : "Learner", "Signed up": london + " (London)", "Page": location.pathname })
+        body: JSON.stringify(Object.assign({ access_key: NOTIFY_KEY, subject, from_name: "Beijing Jake website" }, about, { "When": new Date().toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "full", timeStyle: "short" }) + " (London)" }))
       }).catch(() => {});
     } catch (e) {}
   }
+  const notifyNewSignup = (email, kind) => tellJake("New Beijing Jake sign-up", { "New user": email, "Type": kind === "tutor" ? "Tutor" : "Learner", "Page": location.pathname });
   async function signUp(email, password, kind) {
     await loadClient();
     /* came from a tutor's invitation? Keep the class code with the account: the email's button often opens in a different browser */
@@ -744,7 +743,7 @@
 
   touch();   // learn what's already saved on this device before the driller starts
   window.BJSync = {
-    touch, reset, start, on, init, sync, push,
+    touch, reset, start, on, init, sync, push, tellJake,
     status: () => status, hasSession, storedUser, db: loadClient, uid: uidNow, pendingEmail, clearPending: () => store.del(PENDING_KEY),
     pullLists, pushLists, signUp, signIn, resendWelcome, sendReset, verifyLink, setPassword, afterSignIn, signOut, deleteAccount, exportData, describeError,
     _test: { mergeModule, mergeDays, mergeMem, mergeGame, localEntries, canon, meta: () => meta, readLocal }

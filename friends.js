@@ -15,6 +15,8 @@
   const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const code = (n) => { const a = new Uint8Array(n); (window.crypto || { getRandomValues: (x) => x.forEach((_, i) => { x[i] = Math.random() * 256; }) }).getRandomValues(a); return [...a].map(b => "23456789abcdefghjkmnpqrstuvwxyz"[b % 31]).join(""); };
   const RUDE = /(fuck|shit|cunt|nigg|fagg|rape|nazi|hitler|wank|bitch|penis|vagina|porn|slut|whore|paedo|pedo|kike|chink|spic|retard|twat|tosser|bastard|cock$|dick$|tits|jizz|cum$|傻逼|操你|妈的|他妈|鸡巴|屄|婊)/i;
+  /* a web address, or something trying to be one. Nothing anybody writes here can send people somewhere else. The database has the same rule (door_link) */
+  const LINK = /https?:|hxxps?:|www\.|[\p{L}\p{N}-]{2,}\.(?!(?:js|css|html?|txt|docx?|xlsx?|pptx?|pdf|jpe?g|png|gif|mp[34]|csv|json|xml|exe)(?:$|[^\p{L}\p{N}]))[a-z]{2,24}(?:$|[^\p{L}\p{N}])|(?:^|[^\p{L}\p{N}])[\p{L}\p{N}]\.(?:com|co|me|ly|gg|io|org|net|mp|to)(?:$|[^\p{L}\p{N}])|(?:[0-9]{1,3}\.){3}[0-9]{1,3}|[[(]\s*(?:\.|dot)\s*[\])]|\sdot\s+(?:com|net|org|onion|io|co)(?:$|[^\p{L}\p{N}])/iu, linky = (s) => LINK.test(String(s || ""));
   const tidy = (s) => { s = String(s || "").normalize("NFC").replace(/[^\p{L}\p{M} '’-]/gu, "").replace(/\s+/g, " ").trim(); s = [...s].slice(0, 14).join("").trim(); return RUDE.test(s.replace(/[ '’-]/g, "")) ? "" : s; };
   const clean = () => document.documentElement.classList.contains("clean"), known = (a) => CAST.some(c => c[0] === a) ? a : "pig", num = (x, a, b) => Math.max(a, Math.min(b, Math.round(+x) || 0));
   function who() { let w = get(WHO, ""); if (typeof w !== "string" || !/^[a-z0-9]{8,24}$/.test(w)) { w = code(12); put(WHO, w); } return w; }
@@ -60,5 +62,5 @@
     return { id, people: () => people, busy: (b) => { card.busy = !!b; track(); }, send: (e, d) => { try { const p = ch.send({ type: "broadcast", event: e, payload: Object.assign({ id }, d) }); if (p && p.catch) p.catch(() => {}); } catch (x) {} }, leave: () => { if (gone) return; gone = true; try { ch.untrack(); db.removeChannel(ch); } catch (x) {} } };
   }
 
-  window.BJFriends = { me, listed, label, rename, add, resend, see, create, open, room, tidy, clean };
+  window.BJFriends = { linky, me, listed, label, rename, add, resend, see, create, open, room, tidy, clean };
 })();

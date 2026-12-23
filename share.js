@@ -25,4 +25,5 @@
     if (navigator.share) way("more", "More", () => { navigator.share(text ? { text, url } : { url }).catch(() => {}); });
     line.append(at, cp); box.append(line, to, msg, pic); return box;
   };
+  window.BJShare.qr = qr;
 })();

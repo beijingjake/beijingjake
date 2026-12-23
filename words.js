@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   if (window.BJWords) return;
-  const K = window.BJKit, { el, btn, plural, readAll, syllables, HAN } = K, KEY = "bj-game-words", V = (/\?v=\d+$/.exec((document.currentScript || {}).src || "") || [""])[0];
+  const K = window.BJKit, HOME = K.HOME, { el, btn, plural, readAll, syllables, HAN } = K, KEY = "bj-game-words", V = (/\?v=\d+$/.exec((document.currentScript || {}).src || "") || [""])[0];
   const loggedIn = () => !!(window.BJSync && window.BJSync.hasSession && window.BJSync.hasSession()), kid = () => { try { if (localStorage.getItem("bj-clean") === "1") return true; } catch (e) {} return !!(window.BJClass && window.BJClass.under18 && window.BJClass.under18()); };
 
   /* ================= one word ================= */
@@ -50,11 +50,11 @@
   function choose(from, go) {
     if (box) box.remove(); const d = box = el("dialog", "wc"); d.setAttribute("aria-labelledby", "wc-h"); const top = el("div", "wc-top"), h = el("h2", "", "Choose my own words"), x = btn("btn small ghost", "Close", () => d.close()), body = el("div", "wc-body"); h.id = "wc-h"; top.append(h, x); d.append(top, body); document.body.appendChild(d);
     d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); d.addEventListener("close", () => { d.remove(); if (box === d) box = null; if (from && from.isConnected) from.focus({ preventScroll: true }); });
-    const pick = (s, t) => { set(s, t); d.close(); go(route(s), from); }, row = (t, small, s, locked) => { const b = locked ? el("a", "wc-row") : btn("wc-row", null, () => pick(s, t)); if (locked) b.href = "account"; b.append(el("b", "", t), el("span", "", locked ? "Log in, it's free" : small)); return b; };
+    const pick = (s, t) => { set(s, t); d.close(); go(route(s), from); }, row = (t, small, s, locked) => { const b = locked ? el("a", "wc-row") : btn("wc-row", null, () => pick(s, t)); if (locked) b.href = K.ACCOUNT; b.append(el("b", "", t), el("span", "", locked ? "Log in, it's free" : small)); return b; };
     const c = last(); if (c.src && c.title) { const b = btn("btn go", "Carry on with " + c.title, () => pick(c.src, c.title)); body.appendChild(b); }
     const part = (t) => { const s = el("section", "wc-part"); s.appendChild(el("h3", "", t)); body.appendChild(s); return s; };
-    const own = part("My own words"); mine().forEach(m => own.appendChild(row(m.title, plural(m.words.length, "word"), "mod:" + m.id))); const up = el("a", "btn ghost", "Upload your own words"); up.href = "drill/#lists/new"; own.append(up);
-    if (!loggedIn()) { const p = el("p", "fine"), a = el("a", "", "Log in"); a.href = "account"; p.append(a, " to have your lists on your phone and your laptop"); own.appendChild(p); }
+    const own = part("My own words"); mine().forEach(m => own.appendChild(row(m.title, plural(m.words.length, "word"), "mod:" + m.id))); const up = el("a", "btn ghost", "Upload your own words"); up.href = HOME + "drill/#lists/new"; own.append(up);
+    if (!loggedIn()) { const p = el("p", "fine"), a = el("a", "", "Log in"); a.href = K.ACCOUNT; p.append(a, " to have your lists on your phone and your laptop"); own.appendChild(p); }
     const mods = part("Words from the Word Driller"); mods.appendChild(row("Words that trip you up", "The ones you get wrong most", "tricky")); const wait = el("p", "fine", "Getting the lists"); mods.appendChild(wait);
     load().then(() => { wait.remove(); (window.BJ_GROUPS || []).forEach(g => { const ms = window.BJ_MODULES.filter(m => m.group === g.id && usable(m)); if (!ms.length) return; const mk = (m) => row(title(m), plural(words(m).length, "word"), "mod:" + m.id, !free(m) && !loggedIn()); if (ms.length === 1) { mods.appendChild(mk(ms[0])); return; } const f = el("details", "wc-fold"), s = el("summary"); s.append(el("b", "", g.title || g.name || g.id), el("span", "", plural(ms.length, "list"))); f.appendChild(s); ms.forEach(m => f.appendChild(mk(m))); mods.appendChild(f); }); }).catch(() => { wait.textContent = "The lists didn't load. Check your connection and try again"; });
     d.showModal(); return d;
