@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Beijing Jake's Word Driller</title>
-<meta name="description" content="Drill those words bb. Learn Chinese words ten a day: HSK, GCSE, chengyu, Everyday Chinese or your own words. Free">
+<meta name="description" content="Drill those words bb. Learn Chinese words ten a day: HSK, chengyu, Everyday Chinese or your own words. Free">
 <link rel="canonical" href="https://beijingjake.co.uk/drill/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Beijing Jake">
 <meta property="og:title" content="Beijing Jake's Word Driller">
-<meta property="og:description" content="Drill those words bb. Learn Chinese words ten a day: HSK, GCSE, chengyu, Everyday Chinese or your own words. Free">
+<meta property="og:description" content="Drill those words bb. Learn Chinese words ten a day: HSK, chengyu, Everyday Chinese or your own words. Free">
 <meta property="og:url" content="https://beijingjake.co.uk/drill/">
 <meta property="og:image" content="https://beijingjake.co.uk/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -4890,7 +4890,7 @@ let BUILTIN = null;   /* every word our modules teach: characters (either script
 function builtinMap() {
   if (BUILTIN) return BUILTIN;
   BUILTIN = new Map();
-  /* lowest level first, so a word with two readings starts with the one learners meet first: HSK 1 to 6, then GCSE, chengyu, and the mixed trial last */
+  /* lowest level first, so a word with two readings starts with the one learners meet first: HSK 1 to 6, then chengyu, and the mixed trial last */
   const rank = (m) => /^hsk-\d$/.test(m.id) ? +m.id.slice(4) : m.id === "hsk-1-3" ? 99 : 30;
   MODULES.filter(m => !m.mine).slice().sort((a, b) => rank(a) - rank(b)).forEach(m => m.words.forEach(w => {
     [w[0], w[7]].filter(Boolean).forEach(k => {
