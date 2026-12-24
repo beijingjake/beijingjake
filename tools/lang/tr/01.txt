@@ -1,322 +1,322 @@
-0|Un cochon en survêtement d'école chinoise court vers quatre portes en papier, un tigre juste derrière lui|Un cerdo con ropa deportiva de colegio chino corre hacia cuatro puertas de papel con un tigre pisándole los talones|Ein Schwein im chinesischen Schul-Trainingsanzug rennt auf vier Papiertüren zu, der Tiger dicht dahinter|중국 학교 체육복을 입은 돼지가 바로 뒤에 호랑이를 달고 종이 문 네 개를 향해 달려요
-2|Menu|Menú|Menü|메뉴
-3|Classement|Clasificación|Bestenliste|순위표
-4|Portes du jour|Puertas del día|Türen des Tages|오늘의 문
-5|Cet appareil n'est plus compté dans les statistiques du site|Este dispositivo ya no cuenta en las estadísticas de la web|Dieses Gerät wird in der Statistik der Seite nicht mehr gezählt|이 기기는 이제 사이트 통계에 포함되지 않아요
-6|Cet appareil est de nouveau compté dans les statistiques du site|Este dispositivo vuelve a contar en las estadísticas de la web|Dieses Gerät wird in der Statistik der Seite wieder gezählt|이 기기가 다시 사이트 통계에 포함돼요
-7|Quatre portes, un mot français et un tigre affamé. Fonce à travers le bon mot chinois. De nouvelles portes chaque jour, et tu peux défier tes amis.|Cuatro puertas, una palabra en español y un tigre hambriento. Atraviesa la palabra china correcta. Puertas nuevas cada día, y puedes retar a tus amigos.|Vier Türen, ein deutsches Wort und ein hungriger Tiger. Renn durch das richtige chinesische Wort. Jeden Tag neue Türen, und du kannst gegen deine Freunde antreten.|문 네 개, 한국어 단어 하나, 그리고 배고픈 호랑이. 맞는 중국어 단어로 뛰어드세요. 문은 매일 바뀌고 친구와 겨룰 수도 있어요.
-8|Door Run : sème le tigre en chinois|Door Run: escapa del tigre en chino|Door Run: Lauf dem Tiger auf Chinesisch davon|Door Run: 중국어로 호랑이 따돌리기
-9|Comment jouer|Cómo se juega|So geht's|게임 방법
-10|Le son est activé. Le couper|El sonido está activado. Quitarlo|Der Ton ist an. Ausschalten|소리가 켜져 있어요. 끄기
-11|Réglages|Ajustes|Einstellungen|설정
-12|Choisis ton animal|Elige tu animal|Wähl dein Tier|캐릭터 고르기
-13|Jouer|Jugar|Spielen|시작하기
-14|Arrêter de courir|Dejar de correr|Aufhören zu laufen|그만 달리기
-15|5 cœurs|5 corazones|5 Herzen|하트 5개
-16|Encore huit portes|Quedan ocho puertas|Noch acht Türen|문 여덟 개 남음
-17|word driller|word driller|word driller|word driller
-18|Le tigre te poursuit : sème-le avec ce que tu sais|El tigre te persigue: esquívalo con lo que sabes|Der Tiger jagt dich. Häng ihn mit deinen Sprachkenntnissen ab|호랑이가 쫓아와요. 어휘력으로 따돌리세요
-19|Fonce à travers la bonne porte|Atraviesa la puerta correcta|Renn durch die richtige Tür|맞는 문으로 뛰어드세요
-20|Plus tu sais de mots, moins le tigre dîne|Cuantas más palabras sepas, menos cena el tigre|Je mehr Wörter du kannst, desto hungriger bleibt der Tiger|단어를 많이 알수록 호랑이는 저녁을 굶어요
-21|Je débute|Empiezo de cero|Ich bin neu|처음이에요
-22|Choisir mes portes|Elegir mis puertas|Türen wählen|문 직접 고르기
-23|nouveau|nuevo|neu|새 게임
-24|Géographie|Geografía|Geografie|지리
-25|Tu as un code ?|¿Tienes un código?|Hast du einen Code?|코드가 있나요?
-28|Ton tableau de bord|Tu panel|Dein Dashboard|내 대시보드
-29|Cours !|¡Corre!|Lauf!|달려요!
-30|Personne aujourd'hui pour l'instant. À toi d'ouvrir le bal|Hoy todavía nadie. Podrías abrir tú la lista|Heute noch niemand. Du könntest den Anfang machen|오늘은 아직 아무도 없어요. 첫 번째가 되어 보세요
-31|Créer un quiz|Crear un quiz|Ein Quiz erstellen|퀴즈 만들기
-35|Graphismes|Gráficos|Grafik|그래픽
-36|♥ Soutenir Beijing Jake|♥ Apoyar a Beijing Jake|♥ Beijing Jake unterstützen|♥ Beijing Jake 후원하기
-37|Confidentialité|Privacidad|Datenschutz|개인정보
-38|Mon compte|Mi cuenta|Mein Konto|내 계정
-39|Toi|Tú|Du|나
-40|Chinois du quotidien|Chino cotidiano|Alltagschinesisch|생활 중국어
-41|Fermer|Cerrar|Schließen|닫기
-42|Partager|Compartir|Teilen|공유하기
-43|Mélanger|Mezclar|Mischen|섞기
-44|Enregistrer|Guardar|Speichern|저장
-45|Se connecter|Iniciar sesión|Anmelden|로그인
-46|Les mots qui te font trébucher|Las palabras que se te atragantan|Wörter, über die du stolperst|자꾸 틀리는 단어
-47|{n} mots|{n} palabras|{n} Wörter|단어 {n}개
-48|1 mot|1 palabra|1 Wort|단어 1개
-49|C'est parti|Empezar|Los|시작
-50|Fini pour aujourd'hui|Hecho por hoy|Für heute geschafft|오늘은 끝
-51|{x} à {y}|{x} a {y}|{x} bis {y}|{x} 대 {y}
-52|sur {x}|de {x}|von {x}|/ {x}
-53|Réessayer|Intentar de nuevo|Noch mal versuchen|다시 해 보기
-54|Cette semaine|Esta semana|Diese Woche|이번 주
-55|Aujourd'hui|Hoy|Heute|오늘
-56|Se connecter ou s'inscrire|Iniciar sesión o registrarse|Anmelden oder registrieren|로그인 또는 가입
-57|Partir|Salir|Verlassen|나가기
-58|Rejoindre|Entrar|Mitmachen|참가하기
-59|Pinyin sur les portes|Pinyin en las puertas|Pinyin auf den Türen|문에 병음 표시
-60|Ajouter une liste|Subir una lista|Eine Liste hochladen|목록 올리기
-61|Règles du jeu|Normas de la casa|Hausregeln|이용 규칙
-62|Quel est ce pays ?|¿Qué país es este?|Welches Land ist das?|어느 나라일까요?
-63|À qui est ce drapeau ?|¿De quién es esta bandera?|Wessen Flagge ist das?|어느 나라 국기일까요?
-65|{x} cœurs et demi|{x} corazones y medio|{x}½ Herzen|하트 {x}개 반
-66|{n} cœurs|{n} corazones|{n} Herzen|하트 {n}개
-67|1 cœur|1 corazón|1 Herz|하트 1개
-68|encore {n} portes|quedan {n} puertas|noch {n} Türen|문 {n}개 남음
-69|encore 1 porte|queda 1 puerta|noch 1 Tür|문 1개 남음
-70|Porte {n} : {x}|Puerta {n}: {x}|Tür {n}: {x}|{n}번 문: {x}
-71|Porte {n} : {x}, {y}|Puerta {n}: {x}, {y}|Tür {n}: {x}, {y}|{n}번 문: {x}, {y}
-72|Touche la bonne porte|Toca la puerta correcta|Tipp auf die richtige Tür|맞는 문을 누르세요
-73|Juste. {x} {y}{z}|Correcto. {x} {y}{z}|Richtig. {x} {y}{z}|맞았어요. {x} {y}{z}
-74|Juste. {x}{y}|Correcto. {x}{y}|Richtig. {x}{y}|맞았어요. {x}{y}
-75|{x} d'affilée !|¡{x} seguidas!|{x} in Folge!|{x}번 연속!
-76|Trop lent. C'était {x}{y}|Demasiado lento. Era {x}{y}|Zu langsam. Es war {x}{y}|늦었어요. 정답은 {x}{y}
-77|Trop lent. {x} {y} veut dire {z}{w}|Demasiado lento. {x} {y} es {z}{w}|Zu langsam. {x} {y} heißt {z}{w}|늦었어요. {x} {y}: {z}{w}
-78|Mauvaise porte. C'était {x}{y}|Puerta equivocada. Era {x}{y}|Falsche Tür. Es war {x}{y}|틀린 문이에요. 정답은 {x}{y}
-79|Mauvaise porte. {x} {y} veut dire {z}{w}|Puerta equivocada. {x} {y} es {z}{w}|Falsche Tür. {x} {y} heißt {z}{w}|틀린 문이에요. {x} {y}: {z}{w}
-80|Niveau {x}|Nivel {x}|Level {x}|레벨 {x}
-81|{x}, {y}, {z}. Écouter|{x}, {y}, {z}. Escuchar|{x}, {y}, {z}. Anhören|{x}, {y}, {z}. 들어 보기
-82|Maîtrise ça et tu parleras pour de vrai|Domina esto y hablarás como si nada|Hast du die drauf, läuft's bei dir|이것만 익히면 말문이 트여요, 진짜로
-83|{x} secondes|{x} segundos|{x} Sekunden|{x}초
-84|{x} min {y} s|{x} min {y} s|{x} Min. {y} Sek.|{x}분 {y}초
-85|juste, mais lent|bien, pero lento|richtig, aber langsam|맞았지만 느림
-86|Pas de dîner pour lui !|¡Hoy no cena!|Abendessen fällt aus!|오늘 저녁은 없다!
-87|Hors de danger, pour l'instant|A salvo, por ahora|In Sicherheit, vorerst|일단은 무사해요
-88|C'est la fin des haricots|Se acabó lo que se daba|Du bist geliefert|끝장났어요
-89|sur 1 000, en {x}|de 1000, en {x}|von 1.000, in {x}|1,000점 만점, {x}
-90|Les affronter en direct|Correr en directo|Live gegeneinander laufen|실시간으로 겨루기
-91|sur {x} du premier coup|de {x} a la primera|von {x} auf Anhieb richtig|/ {x} 한 번에 정답
-92|Retenter ta chance|Volver a intentarlo|Noch ein Versuch|한 번 더 하기
-93|sur 1 000|de 1000|von 1.000|1,000점 만점
-94|Encore|Otra vez|Noch mal|다시
-95|Défier un ami|Correr contra un amigo|Gegen Freunde laufen|친구와 겨루기
-96|sur 1 000. Ton record !|de 1000. ¡Tu mejor marca!|von 1.000. Dein neuer Rekord!|1,000점 만점. 최고 기록!
-97|sur 1 000. Ton record : {x}|de 1000. Tu mejor marca: {x}|von 1.000. Dein Rekord: {x}|1,000점 만점. 최고 기록은 {x}
-98|Les cinq niveaux|Los cinco niveles|Alle fünf Level|다섯 레벨 모두
-99|{n} niveaux. Ton record !|{n} niveles. ¡Tu mejor marca!|{n} Level. Dein neuer Rekord!|레벨 {n}개. 최고 기록!
-100|{n} niveaux. Ton record : {x}|{n} niveles. Tu mejor marca: {x}|{n} Level. Dein Rekord: {x}|레벨 {n}개. 최고 기록은 {x}
-101|{n} niveaux|{n} niveles|{n} Level|레벨 {n}개
-102|1 niveau. Ton record !|1 nivel. ¡Tu mejor marca!|1 Level. Dein neuer Rekord!|레벨 1개. 최고 기록!
-103|1 niveau. Ton record : {x}|1 nivel. Tu mejor marca: {x}|1 Level. Dein Rekord: {x}|레벨 1개. 최고 기록은 {x}
-104|1 niveau|1 nivel|1 Level|레벨 1개
-105|Les mots|Las palabras|Die Wörter|단어
-106|{x}, {y}|{x}, {y}|{x} ({y})|{x}, {y}
-107|Courir avec {x}|Correr con {x}|Als {x} laufen|{x}(으)로 달리기
-108|C'est prêt !|¡Listo!|Fertig!|준비됐어요!
-109|{n} jours d'affilée|{n} días seguidos|{n} Tage in Folge|{n}일 연속
-110|1 jour d'affilée|1 día seguido|1 Tag in Folge|1일 연속
-111|. Encore {n} jours pour débloquer {x}|. {n} días más y desbloqueas {x}|. Noch {n} Tage bis zur Belohnung: {x}|. {n}일만 더 하면 {x}을(를) 만나요
-112|. Encore 1 jour pour débloquer {x}|. 1 día más y desbloqueas {x}|. Noch 1 Tag bis zur Belohnung: {x}|. 하루만 더 하면 {x}을(를) 만나요
-113|Lancer un défi à un ami|Retar a un amigo|Freunde herausfordern|친구에게 도전하기
-114|Toi, {x}|Tú, {x}|Du, {x}|나, {x}
-115|Je vais chercher les scores|Buscando las puntuaciones|Ich hole die Punkte|점수 불러오는 중
-116|Tu es hors ligne. Ton score sera envoyé à ton retour|Estás sin conexión. Tu puntuación se subirá cuando vuelvas|Du bist offline. Deine Punkte werden eingetragen, sobald du wieder da bist|오프라인이에요. 다시 연결되면 점수가 올라가요
-117|Le classement fait une pause. Réessaie dans une minute|La clasificación está descansando. Prueba en un minuto|Die Bestenliste macht Pause. Versuch's in einer Minute noch mal|순위표가 잠시 쉬는 중이에요. 1분 뒤에 다시 해 보세요
-118|Personne pour l'instant. À toi d'ouvrir le bal|Todavía nadie. Podrías abrir tú la lista|Noch niemand. Du könntest den Anfang machen|아직 아무도 없어요. 첫 번째가 되어 보세요
-119|Personne pour l'instant. Tes scores restent sur cet appareil|Todavía nadie. Tus puntuaciones se quedan en este dispositivo|Noch niemand. Deine eigenen Punkte bleiben auf diesem Gerät|아직 아무도 없어요. 내 점수는 이 기기에만 남아요
-120|{x} coureurs|{x} corredores|{x} Läufer|{x}명
-121|Tes scores restent sur cet appareil|Tus puntuaciones se quedan en este dispositivo|Deine eigenen Punkte bleiben auf diesem Gerät|내 점수는 이 기기에만 남아요
-122|Comment tes amis doivent-ils t'appeler ? Un surnom, pas ton nom complet|¿Cómo quieres que te llamen tus amigos? Un apodo, no tu nombre completo|Wie sollen deine Freunde dich nennen? Ein Spitzname, nicht dein voller Name|친구들에게 어떤 이름으로 보일까요? 실명 말고 별명으로 정하세요
-123|Quel nom mettre dans le classement ? Un surnom, pas ton nom complet|¿Qué nombre ponemos en la clasificación? Un apodo, no tu nombre completo|Wie sollst du in der Bestenliste heißen? Ein Spitzname, nicht dein voller Name|순위표에 어떤 이름으로 올릴까요? 실명 말고 별명으로 정하세요
-124|Rester {x}|Seguir siendo {x}|{x} bleiben|그대로 {x}
-125|Dans le classement, tu es {x}|En la clasificación eres {x}|In der Bestenliste bist du {x}|순위표에서 내 이름은 {x}
-126|Tu es {x}. Tu peux choisir un surnom sous les scores|Eres {x}. Puedes elegir un apodo debajo de las puntuaciones|Du bist {x}. Unter den Punkten kannst du dir einen Spitznamen aussuchen|지금 이름은 {x}. 점수 아래에서 별명을 정할 수 있어요
-127|Tu seras {x} dès ta prochaine course|Serás {x} desde tu próxima carrera|Ab deinem nächsten Lauf bist du {x}|다음 판부터 이름은 {x}
-128|Lettres uniquement|Solo letras|Nur Buchstaben|글자만 쓸 수 있어요
-129|Changer mon surnom|Cambiar mi apodo|Spitznamen ändern|별명 바꾸기
-130|Choisir un surnom|Elegir un apodo|Spitznamen aussuchen|별명 정하기
-131|Un surnom, pas ton nom complet|Un apodo, no tu nombre completo|Ein Spitzname, nicht dein voller Name|실명 말고 별명으로 정하세요
-132|Un instant|Un momento|Einen Moment|잠시만요
-133|Tu redeviens {x} dès ta prochaine course|Vuelves a ser {x} desde tu próxima carrera|Ab deinem nächsten Lauf bist du wieder {x}|다음 판부터 다시 {x}
-134|Door Run {x} : {y} sur 1 000|Door Run {x}: {y} de 1000|Door Run {x}: {y} von 1.000|Door Run {x}: 1,000점 만점에 {y}점
-135|{x} {n} jours d'affilée|{x} {n} días seguidos|{x} {n} Tage in Folge|{x} {n}일 연속
-136|{x} 1 jour d'affilée|{x} 1 día seguido|{x} 1 Tag in Folge|{x} 1일 연속
-137|Door Run : {x}|Door Run: {x}|Door Run: {x}|Door Run: {x}
-138|{x} sur 1 000|{x} de 1000|{x} von 1.000|1,000점 만점에 {x}점
-139|Door Run : {x} sur 1 000|Door Run: {x} de 1000|Door Run: {x} von 1.000|Door Run: 1,000점 만점에 {x}점
-140|Door Run, mes propres mots : {x}|Door Run, mis propias palabras: {x}|Door Run, meine eigenen Wörter: {x}|Door Run, 내 단어: {x}
-141|{x} {n} niveaux d'avance sur le tigre|{x} {n} niveles por delante del tigre|{x} Dem Tiger {n} Level voraus|{x} 호랑이보다 {n}레벨 앞서감
-142|{x} 1 niveau d'avance sur le tigre|{x} 1 nivel por delante del tigre|{x} Dem Tiger 1 Level voraus|{x} 호랑이보다 1레벨 앞서감
-143|Door Run, {x} : {y}|Door Run, {x}: {y}|Door Run, {x}: {y}|Door Run, {x}: {y}
-144|Ça n'a pas marché. Vérifie ta connexion et réessaie|No ha funcionado. Revisa tu conexión e inténtalo de nuevo|Das hat nicht geklappt. Prüf deine Verbindung und versuch es noch mal|잘 안 됐어요. 연결을 확인하고 다시 해 보세요
-145|Portes du jour {x}|Puertas del día {x}|Türen des Tages {x}|오늘의 문 {x}
-146|J'ai fait {x} au Door Run du jour. Tu peux faire mieux ?|He sacado {x} en el Door Run de hoy. ¿Me superas?|Ich habe heute {x} bei Door Run geholt. Schaffst du mehr?|오늘 Door Run에서 {x}점 받았어요. 이길 수 있어요?
-147|Bats-moi à Door Run|Gáname en Door Run|Schlag mich bei Door Run|Door Run에서 나를 이겨 봐요
-148|Réessaie dans une minute|Prueba de nuevo en un minuto|Versuch's in einer Minute noch mal|1분 뒤에 다시 해 보세요
-149|Huit mots|Ocho palabras|Acht Wörter|단어 여덟 개
-150|Changer {x}|Cambiar {x}|{x} tauschen|{x} 바꾸기
-151|Il y a une adresse web dedans, et ce n'est pas permis dans un défi|Hay una dirección web, y en los retos no se permiten|Da steht eine Webadresse drin, das geht bei Herausforderungen nicht|웹 주소가 들어 있어요. 도전장에는 넣을 수 없어요
-152|Tu es hors ligne. Il faut internet pour lancer un défi|Estás sin conexión. Los retos necesitan internet|Du bist offline. Für Herausforderungen brauchst du Internet|오프라인이에요. 도전장은 인터넷이 있어야 보낼 수 있어요
-153|Ce n'est pas passé. Réessaie dans une minute|No ha llegado. Prueba en un minuto|Das ist nicht durchgekommen. Versuch's in einer Minute noch mal|전송이 안 됐어요. 1분 뒤에 다시 해 보세요
-154|{x} et {y}|{x} y {y}|{x} und {y}|{x}, {y}
-155|Tu es hors ligne. Il faut internet pour jouer entre amis|Estás sin conexión. Para jugar con amigos hace falta internet|Du bist offline. Um mit Freunden zu spielen, brauchst du Internet|오프라인이에요. 친구와 하려면 인터넷이 필요해요
-156|Ça n'a pas chargé. Réessaie dans une minute|No se ha cargado. Prueba en un minuto|Das hat nicht geladen. Versuch's in einer Minute noch mal|불러오지 못했어요. 1분 뒤에 다시 해 보세요
-157|Cette course n'existe plus. Elles durent trente jours|Esa carrera ya no existe. Duran treinta días|Dieses Rennen gibt es nicht mehr. Sie halten dreißig Tage|이 경주는 사라졌어요. 30일 동안만 남아 있어요
-158|Cette course ne s'ouvre pas. Demande-leur d'en envoyer une autre|Esa carrera no se abre. Pide que te manden otra|Dieses Rennen lässt sich nicht öffnen. Lass dir ein neues schicken|이 경주가 열리지 않아요. 새로 보내 달라고 하세요
-159|Une course|Una carrera|Ein Rennen|경주
-160|{x} te court après|{x} te persigue|{x} ist dir auf den Fersen|{x}님이 쫓아와요
-161|La courir en solo|Correrla a solas|Allein laufen|혼자 달리기
-162|Tu as déjà couru celle-ci|Esta ya la has corrido|Das bist du schon gelaufen|이미 달린 경주예요
-163|Les huit mêmes portes, un seul essai chacun|Las mismas ocho puertas, un intento por persona|Dieselben acht Türen, jeder hat einen Versuch|같은 문 여덟 개, 기회는 한 번씩
-164|Cette course est finie.|Esta ya se ha corrido.|Das hier ist schon gelaufen.|이미 끝난 경주예요.
-165|Cette course est finie. Vois ce que tu aurais fait, ou défie-les en direct|Esta ya se ha corrido. Mira cómo te habría ido, o corre en directo|Das hier ist schon gelaufen. Schau, wie du abgeschnitten hättest, oder tritt live an|이미 끝난 경주예요. 나라면 어땠을지 달려 보거나 실시간으로 겨뤄 보세요
-166|{x} veut faire la course|{x} quiere correr contra ti|{x} will gegen dich laufen|{x}님이 겨루고 싶대요
-167|{x}. Sept portes, un tigre, et je t'attends|{x}. Siete puertas, un tigre, y yo esperándote|{x}. Sieben Türen, ein Tiger, und ich warte auf dich|{x}. 문 일곱 개, 호랑이 한 마리, 기다리고 있을게요
-168|{x}. Huit portes, un tigre, et je t'attends|{x}. Ocho puertas, un tigre, y yo esperándote|{x}. Acht Türen, ein Tiger, und ich warte auf dich|{x}. 문 여덟 개, 호랑이 한 마리, 기다리고 있을게요
-169|Sept portes, un tigre, et je t'attends|Siete puertas, un tigre, y yo esperándote|Sieben Türen, ein Tiger, und ich warte auf dich|문 일곱 개, 호랑이 한 마리, 기다리고 있을게요
-170|Huit portes, un tigre, et je t'attends|Ocho puertas, un tigre, y yo esperándote|Acht Türen, ein Tiger, und ich warte auf dich|문 여덟 개, 호랑이 한 마리, 기다리고 있을게요
-171|Je suis là. Viens faire la course|Ya estoy aquí. Ven a correr contra mí|Ich bin da. Komm, lauf gegen mich|나 여기 있어요. 와서 겨뤄요
-172|Fais la course avec moi sur Door Run|Corre contra mí en Door Run|Lauf gegen mich in Door Run|Door Run에서 나랑 겨뤄요
-173|{x}. On te donne un mot en français, et tu fonces vers le chinois|{x}. Te doy algo en español y corres hacia su chino|{x}. Du bekommst etwas auf Deutsch und rennst zum passenden Chinesisch|{x}. 한국어가 나오면 그에 맞는 중국어로 달려요
-174|On te donne un mot en français, et tu fonces vers le chinois|Te doy algo en español y corres hacia su chino|Du bekommst etwas auf Deutsch und rennst zum passenden Chinesisch|한국어가 나오면 그에 맞는 중국어로 달려요
-175|Comment {x} doit t'appeler ? Un surnom, pas ton nom complet|¿Cómo quieres que te llame {x}? Un apodo, no tu nombre completo|Wie soll {x} dich nennen? Ein Spitzname, nicht dein voller Name|{x}님에게 어떤 이름으로 보일까요? 실명 말고 별명으로 정하세요
-176|Ou bien ils tapent ceci sur {x}|O pueden escribir esto en {x}|Oder sie geben das hier auf {x} ein|또는 {x}에서 이 코드를 입력하면 돼요
-177|Je ne vois pas qui est là pour le moment. Tu peux courir en solo, et vos scores se retrouveront|Ahora mismo no veo quién está. Puedes correr a solas, y las puntuaciones se juntarán después|Ich kann gerade nicht sehen, wer da ist. Du kannst trotzdem allein laufen, eure Punkte finden zueinander|지금 누가 있는지 볼 수 없어요. 혼자 달려도 점수는 나중에 합쳐져요
-178|Courir maintenant|Correr ya|Jetzt laufen|지금 달리기
-179|Ils sont en pleine course|Están en mitad de una carrera|Sie sind mitten im Rennen|지금 한 판 하는 중이에요
-180|{x} sont là|{x} están aquí|{x} sind da|{x}님이 와 있어요
-181|{x} est là|{x} está aquí|{x} ist da|{x}님이 와 있어요
-182|Reste, et tu es dans la prochaine|Quédate y entras en la siguiente|Bleib da, dann bist du beim nächsten dabei|기다리면 다음 판에 들어가요
-183|Huit, c'est le maximum ici|Aquí caben ocho como mucho|Mehr als acht passen hier nicht rein|여기는 여덟 명까지예요
-184|Tu es dans la prochaine si quelqu'un part. Pour une foule, choisis Grand groupe dans Géographie|Entras en la siguiente si alguien se va. Para mucha gente, elige Grupo grande en Geografía|Du bist beim nächsten dabei, wenn jemand geht. Für viele Leute wähl Große Gruppe unter Geografie|누가 나가면 다음 판에 들어가요. 사람이 많으면 지리에서 단체전을 고르세요
-185|On attend ton adversaire|Esperando a tu rival|Warten auf deine Freunde|친구를 기다리는 중
-186|On attend {x}|Esperando a {x}|Warten auf {x}|{x}님을 기다리는 중
-187|Ça démarre quand vous êtes là tous les deux|Empieza cuando los dos estén aquí|Es geht los, sobald ihr zu zweit seid|둘 다 들어오면 시작해요
-188|Tu es dans la prochaine|Entras en la siguiente|Beim nächsten bist du dabei|다음 판에 들어가요
-189|On attend que {x} lance la course|Esperando a que {x} empiece|Warten, bis {x} startet|{x}님이 시작하기를 기다리는 중
-190|Lancer, {x} coureurs|Empezar, {x} corredores|Starten, {x} Läufer|시작하기, {x}명
-191|Première course|Primera carrera|Erstes Rennen|첫 경주
-192|{x} : victoire, {y} à {z}|{x}: ganaste tú, {y} a {z}|{x}: du hast gewonnen, {y} zu {z}|{x}: 내가 이김, {y} 대 {z}
-193|{x} : victoire de {y}, {z} à {w}|{x}: ganó {y}, {z} a {w}|{x}: {y} hat gewonnen, {z} zu {w}|{x}: {y}님이 이김, {z} 대 {w}
-194|{x} : égalité, {y} partout|{x}: empate, {y} cada uno|{x}: unentschieden, je {y}|{x}: 무승부, {y}점씩
-195|La dernière fois : victoire, {x} à {y}|La última vez: ganaste tú, {x} a {y}|Letztes Mal: du hast gewonnen, {x} zu {y}|지난번: 내가 이김, {x} 대 {y}
-196|La dernière fois : victoire de {x}, {y} à {z}|La última vez: ganó {x}, {y} a {z}|Letztes Mal: {x} hat gewonnen, {y} zu {z}|지난번: {x}님이 이김, {y} 대 {z}
-197|La dernière fois : égalité, {x} partout|La última vez: empate, {x} cada uno|Letztes Mal: unentschieden, je {x}|지난번: 무승부, {x}점씩
-198|Les drapeaux n'ont pas chargé. Vérifie ta connexion et réessaie|Las banderas no se han cargado. Revisa tu conexión e inténtalo de nuevo|Die Flaggen haben nicht geladen. Prüf deine Verbindung und versuch es noch mal|국기를 불러오지 못했어요. 연결을 확인하고 다시 해 보세요
-199|En voilà une autre|Ahí va otra|Und gleich noch eins|한 판 더 갑니다
-200|On attend que {x} finisse|Esperando a que {x} termine|Warten, bis {x} fertig ist|{x}님이 끝내기를 기다리는 중
-201|On attend que {x} relance|Esperando a que {x} repita|Warten, bis {x} noch mal startet|{x}님이 다시 시작하기를 기다리는 중
-202|On recommence|Otra vez|Noch mal|다시 하기
-203|Refaire la course|Volver a correr|Noch mal gegeneinander|다시 겨루기
-205|. Tu es {x}|. Vas {x}|. Du bist {x}|. 지금 {x}
-206|Parti|Se ha ido|Weg|나감
-207|Porte {x}|Puerta {x}|Tür {x}|문 {x}
-208|Victoire !|¡Ganas tú!|Du gewinnst!|이겼어요!
-209|{x} gagne|Gana {x}|{x} gewinnt|{x}님이 이겼어요
-210|{x}. Sept portes, un tigre|{x}. Siete puertas, un tigre|{x}. Sieben Türen, ein Tiger|{x}. 문 일곱 개, 호랑이 한 마리
-211|{x}. Huit portes, un tigre|{x}. Ocho puertas, un tigre|{x}. Acht Türen, ein Tiger|{x}. 문 여덟 개, 호랑이 한 마리
-212|{x}, Door Run|{x}, Door Run|{x}, Door Run|{x}, Door Run
-213|Lequel veux-tu partager ?|¿Cuál quieres compartir?|Was möchtest du teilen?|어떤 걸 공유할까요?
-214|En partager un|Compartir uno|Etwas davon teilen|이 중에서 공유하기
-215|La personne qui l'ouvre commence tout de suite, avec la même liste|Quien lo abra entra directo, con la misma lista|Wer den Link öffnet, legt sofort mit derselben Liste los|링크를 열면 같은 목록으로 바로 시작해요
-216|Retour|Atrás|Zurück|뒤로
-217|Amis|Amigos|Freunde|친구
-218|Animaux|Animales|Tiere|캐릭터
-219|Cinq erreurs dans un niveau et le tigre passe à table|Cinco fallos en un nivel y el tigre cena|Fünf Fehler in einem Level und der Tiger hat Abendessen|한 레벨에서 다섯 번 틀리면 호랑이 밥이에요
-220|Survis !|¡Sobrevive!|Überlebe!|살아남아요!
-221|Caractères traditionnels|Caracteres tradicionales|Traditionelle Schriftzeichen|번체자
-222|Tigre plus lent|Tigre más lento|Langsamerer Tiger|느린 호랑이
-223|M'afficher dans le classement|Mostrarme en la clasificación|Mich in der Bestenliste zeigen|순위표에 나를 표시
-224|Mots adaptés aux enfants|Palabras aptas para niños|Kindgerechte Wörter|어린이용 단어만
-225|{n} jours d'affilée. Ton record : {x}|{n} días seguidos. Tu récord: {x}|{n} Tage in Folge. Dein Rekord: {x}|{n}일 연속. 최고 기록은 {x}
-226|1 jour d'affilée. Ton record : {x}|1 día seguido. Tu récord: {x}|1 Tag in Folge. Dein Rekord: {x}|1일 연속. 최고 기록은 {x}
-227|Fais les portes du jour, jour après jour, pour tous les débloquer|Haz las puertas del día, un día tras otro, para desbloquearlos todos|Mach Tag für Tag die Türen des Tages, dann schaltest du alle frei|오늘의 문을 매일 하면 모두 열려요
-228|{x} jours d'affilée|Racha de {x} días|{x} Tage in Folge|{x}일 연속
-229|{x}. Verrouillé : {y} jours d'affilée|{x}. Bloqueado: racha de {y} días|{x}. Gesperrt: {y} Tage in Folge|{x}. 잠김: {y}일 연속
-230|En solo|Solo yo|Nur ich|혼자
-231|Avec des amis|Con amigos|Mit Freunden|친구와 함께
-232|Toutes les questions que tu veux, jusqu'à cent personnes|Las preguntas que quieras, hasta cien personas|Beliebige Fragen, bis zu hundert Leute|원하는 질문으로, 최대 백 명까지
-233|Capitales, contours et drapeaux, en français|Capitales, siluetas y banderas, en español|Hauptstädte, Umrisse und Flaggen, auf Deutsch|수도, 지도 모양, 국기. 한국어로 해요
-234|Se connecter, c'est gratuit|Iniciar sesión, es gratis|Anmelden, kostet nichts|로그인하기, 무료예요
-235|Je vais chercher les listes|Buscando las listas|Ich hole die Listen|목록 불러오는 중
-236|HSK {x}|HSK {x}|HSK {x}|HSK {x}
-237|Mes propres mots|Mis propias palabras|Meine eigenen Wörter|내 단어
-238|Devoirs, un chapitre, ce que tu veux|Tarea, un tema, lo que sea|Hausaufgaben, ein Kapitel, was du willst|숙제, 교과서 한 과, 뭐든지
-239|Les mots qui me font trébucher|Las palabras que se me atragantan|Wörter, über die ich stolpere|자꾸 틀리는 단어
-240|Ceux que je rate|Las que fallo|Die ich falsch mache|내가 틀린 단어들
-241|Capitales, contours et drapeaux. La personne qui l'ouvre choisit son niveau|Capitales, siluetas y banderas. Quien lo abra elige el nivel|Hauptstädte, Umrisse und Flaggen. Wer den Link öffnet, sucht sich ein Level aus|수도, 지도 모양, 국기. 링크를 열면 레벨을 고를 수 있어요
-242|Les listes n'ont pas chargé. Vérifie ta connexion et réessaie|Las listas no se han cargado. Revisa tu conexión e inténtalo de nuevo|Die Listen haben nicht geladen. Prüf deine Verbindung und versuch es noch mal|목록을 불러오지 못했어요. 연결을 확인하고 다시 해 보세요
-243|Rien pour l'instant. Les mots que tu rates arrivent ici, depuis tous les tests et tous les jeux|Todavía nada. Aquí caen las palabras que fallas, de todos los tests y todos los juegos|Hier ist noch nichts. Wörter, die du falsch machst, landen hier, aus jedem Test und jedem Spiel|아직 없어요. 시험과 게임에서 틀린 단어가 모두 여기에 모여요
-244|Il en faut quatre pour une course|Hacen falta cuatro para una carrera|Für einen Lauf brauchst du vier davon|네 개가 있어야 달릴 수 있어요
-245|Les pires d'abord. Réussis un mot trois jours différents et il quitte la liste. Si ce n'était qu'une étourderie, retire-le toi-même|Las peores primero. Acierta una en tres días distintos y sale de la lista. Si solo fue un despiste, quítala tú|Die schlimmsten zuerst. Hast du ein Wort an drei verschiedenen Tagen richtig, fliegt es von der Liste. War es nur ein Versehen, nimm es selbst runter|많이 틀린 순서예요. 서로 다른 날 세 번 맞히면 목록에서 빠져요. 실수로 틀린 거라면 직접 빼도 돼요
-246|Remettre {x}|Volver a poner {x}|{x} zurückholen|{x} 되돌리기
-247|Retirer {x}|Quitar {x}|{x} entfernen|{x} 빼기
-248|Capitales|Capitales|Hauptstädte|수도
-249|Contours|Siluetas|Umrisse|지도 모양
-250|Drapeaux|Banderas|Flaggen|국기
-251|Ça n'a pas chargé. Vérifie ta connexion et réessaie|No se ha cargado. Revisa tu conexión e inténtalo de nuevo|Das hat nicht geladen. Prüf deine Verbindung und versuch es noch mal|불러오지 못했어요. 연결을 확인하고 다시 해 보세요
-252|Sept pays par partie, et aucun ne revient avant que tu les aies tous vus|Siete países por partida, y ninguno se repite hasta que los hayas visto todos|Sieben Länder pro Runde, und keins kommt wieder, bevor du alle hattest|한 판에 일곱 나라. 모두 나올 때까지 겹치지 않아요
-253|En direct, de deux à huit. Ça démarre quand tout le monde est là|En directo, de dos a ocho personas. Empieza cuando esté todo el mundo|Live, für zwei bis acht. Es geht los, wenn alle da sind|실시간, 두 명에서 여덟 명까지. 다 모이면 시작해요
-254|Grand groupe|Grupo grande|Große Gruppe|단체전
-255|Jusqu'à cent personnes. Mets-le sur le grand écran, et chacun rejoint avec son téléphone|Hasta cien personas. Ponlo en la pantalla grande y cada uno entra con su teléfono|Bis zu hundert Leute. Bring es auf die große Leinwand, und alle machen mit dem Handy mit|최대 백 명. 큰 화면에 띄우고 각자 휴대폰으로 들어와요
-256|Je sors l'atlas|Sacando el atlas|Ich hole den Atlas raus|지도책 꺼내는 중
-257|La personne qui l'ouvre choisit son niveau|Quien lo abra elige el nivel|Wer den Link öffnet, sucht sich ein Level aus|링크를 열면 레벨을 고를 수 있어요
-258|Niveau {x}, {y}. Ton record : {z}|Nivel {x}, {y}. Tu mejor marca: {z}|Level {x}, {y}. Dein Rekord: {z}|레벨 {x}, {y}. 최고 기록은 {z}
-259|Niveau {x}, {y}|Nivel {x}, {y}|Level {x}, {y}|레벨 {x}, {y}
-260|La personne qui l'ouvre commence tout de suite, avec ses propres sept pays|Quien lo abra entra directo, con sus propios siete países|Wer den Link öffnet, legt sofort los, mit eigenen sieben Ländern|링크를 열면 바로 시작해요. 일곱 나라는 사람마다 달라요
-261|Tu as un code ? Tape-le ici|¿Tienes un código? Escríbelo aquí|Hast du einen Code? Gib ihn hier ein|코드가 있으면 여기에 입력하세요
-262|Fais la course avec quelqu'un, et toutes vos courses sont gardées ici|Corre contra alguien, y aquí se guardan todas las carreras entre los dos|Lauf gegen jemanden, dann stehen hier alle eure Rennen|누군가와 겨루면 둘 사이의 기록이 모두 여기에 남아요
-263|{x}. Tu en as gagné {y}, et l'autre {z}|{x}. Has ganado {y}, y la otra persona {z}|{x}. Du hast {y} gewonnen, die andere Seite {z}|{x}. 내가 {y}번, 상대가 {z}번 이겼어요
-264|Toi et {x}|Tú y {x}|Du und {x}|나와 {x}
-265|Un défi|Un reto|Eine Herausforderung|도전장
-266|Gagné|Ganada|Gewonnen|이김
-267|Perdu|Perdida|Verloren|짐
-268|Égalité|Empate|Unentschieden|무승부
-269|Revanche|Revancha|Revanche|재대결
-270|{x}, niveau {y}|{x}, nivel {y}|{x}, Level {y}|{x}, 레벨 {y}
-271|Ce lien était pour l'ancien jeu. Demande-leur d'en envoyer un autre|Ese enlace era del juego antiguo. Pide que te manden otro|Der Link war für das alte Spiel. Lass dir einen neuen schicken|예전 게임 링크예요. 새로 보내 달라고 하세요
-272|Pour celui-ci, il faut se connecter. C'est gratuit|Para esa hay que iniciar sesión. Es gratis|Dafür musst du dich anmelden. Kostet nichts|로그인이 필요해요. 무료예요
-273|Ce devoir n'est plus là. Demande à ton prof|Esa tarea ya no está. Pregunta a tu profe|Diese Hausaufgabe gibt es nicht mehr. Frag deine Lehrkraft|그 숙제는 이제 없어요. 선생님께 물어보세요
-274|Il faut au moins quatre mots dans la liste pour remplir quatre portes|La lista necesita al menos cuatro palabras para llenar cuatro puertas|Die Liste braucht mindestens vier Wörter für vier Türen|문 네 개를 채우려면 단어가 네 개는 있어야 해요
-275|Je ne trouve pas ce match. Demande à ton prof|No encuentro esa partida. Pregunta a tu profe|Ich finde dieses Duell nicht. Frag deine Lehrkraft|그 대결을 찾을 수 없어요. 선생님께 물어보세요
-276|{x} a fini. {y}|{x} ha terminado. {y}|{x} ist fertig. {y}|{x}님이 끝냈어요. {y}
-277|{x} a fini.|{x} ha terminado.|{x} ist fertig.|{x}님이 끝냈어요.
-278|Classement. Personne aujourd'hui pour l'instant|Clasificación. Hoy todavía nadie|Bestenliste. Heute noch niemand|순위표. 오늘은 아직 아무도 없어요
-279|Classement. Aujourd'hui : {x}|Clasificación. Hoy: {x}|Bestenliste. Heute: {x}|순위표. 오늘: {x}
-280|{x}, toi, {y}|{x}, tú, {y}|{x}, du, {y}|{x}, 나, {y}
-281|{x} t'a battu|{x} te ha ganado|{x} hat dich geschlagen|{x}님에게 졌어요
-282|Tu as battu {x}|Has ganado a {x}|Du hast {x} geschlagen|{x}님을 이겼어요
-283|Égalité avec {x}|Has empatado con {x}|Unentschieden mit {x}|{x}님과 비겼어요
-284|{x} contre tes {y}|{x} frente a tus {y}|{x} gegen deine {y}|상대 {x}, 나 {y}
-285|continuer|seguir|weitermachen|이어 하기
-286|Choisis ton animal. Tu es {x}|Elige tu animal. Eres {x}|Wähl dein Tier. Du läufst als {x}|캐릭터 고르기. 지금은 {x}
-287|Le son est coupé. L'activer|El sonido está quitado. Activarlo|Der Ton ist aus. Einschalten|소리가 꺼져 있어요. 켜기
-293|Les huit premiers|Las ocho primeras|Die ersten acht|첫 여덟 단어
-294|Décrire les gens|Describir a la gente|Leute beschreiben|사람 묘사하기
-295|Affection|Cariño|Zuneigung|애정 표현
-296|Payer|Pagar|Bezahlen|계산하기
-297|Les gens et les lieux|Gente y lugares|Menschen und Orte|사람과 장소
-298|Politesse|Cortesía|Höflichkeit|예의 바른 말
-299|Quand les mots te manquent|Cuando te quedas sin palabras|Wenn dir die Worte fehlen|말문이 막힐 때
-300|Oui, non, peut-être 1|Sí, no, quizás 1|Ja, nein, vielleicht 1|네, 아니요, 글쎄요 1
-301|Oui, non, peut-être 2|Sí, no, quizás 2|Ja, nein, vielleicht 2|네, 아니요, 글쎄요 2
-302|Au restaurant 1|Comer fuera 1|Essen gehen 1|외식하기 1
-303|Au restaurant 2|Comer fuera 2|Essen gehen 2|외식하기 2
-304|Les nombres 1|Los números 1|Zahlen 1|숫자 1
-305|Les nombres 2|Los números 2|Zahlen 2|숫자 2
-306|Se déplacer 1|Moverse por ahí 1|Unterwegs 1|길 다니기 1
-307|Se déplacer 2|Moverse por ahí 2|Unterwegs 2|길 다니기 2
-308|Se déplacer 3|Moverse por ahí 3|Unterwegs 3|길 다니기 3
-309|Trains et avions|Trenes y aviones|Züge und Flugzeuge|기차와 비행기
-310|Le temps 1|El tiempo 1|Zeit 1|시간 1
-311|Le temps 2|El tiempo 2|Zeit 2|시간 2
-312|Réactions|Reacciones|Reaktionen|반응하기
-313|Mort de rire|Morirse de risa|Totlachen|웃겨 죽겠네
-314|Papoter 1|Charlar 1|Plaudern 1|수다 떨기 1
-315|Papoter 2|Charlar 2|Plaudern 2|수다 떨기 2
-316|Papoter 3|Charlar 3|Plaudern 3|수다 떨기 3
-317|Papoter 4|Charlar 4|Plaudern 4|수다 떨기 4
-318|Qui est qui 1|Quién es quién 1|Wer ist wer 1|누가 누구 1
-319|Qui est qui 2|Quién es quién 2|Wer ist wer 2|누가 누구 2
-320|Monter et descendre|Subir y bajar|Rauf und runter|오르락내리락
-321|Quel âge, quelle taille|Cuántos años, qué altura|Wie alt, wie groß|몇 살, 키는 몇
-322|Un peu de tout 1|Un poco de todo 1|Dies und das 1|이것저것 1
-323|Un peu de tout 2|Un poco de todo 2|Dies und das 2|이것저것 2
-325|Cochon|Cerdo|Schwein|돼지
-326|Coq|Gallo|Hahn|닭
-328|Chèvre|Cabra|Ziege|염소
-329|Lapin|Conejo|Hase|토끼
-331|Bœuf|Buey|Ochse|소
-333|Rat|Rata|Ratte|쥐
-334|Chien|Perro|Hund|개
-335|Singe|Mono|Affe|원숭이
-336|Cheval|Caballo|Pferd|말
-338|Serpent|Serpiente|Schlange|뱀
-339|Tigre|Tigre|Tiger|호랑이
+0|Un cochon en survêtement d'école chinoise court vers quatre portes en papier, un tigre juste derrière lui|Un cerdo con ropa deportiva de colegio chino corre hacia cuatro puertas de papel con un tigre pisándole los talones|Ein Schwein im chinesischen Schul-Trainingsanzug rennt auf vier Papiertüren zu, der Tiger dicht dahinter
+2|Menu|Menú|Menü
+3|Classement|Clasificación|Bestenliste
+4|Portes du jour|Puertas del día|Türen des Tages
+5|Cet appareil n'est plus compté dans les statistiques du site|Este dispositivo ya no cuenta en las estadísticas de la web|Dieses Gerät wird in der Statistik der Seite nicht mehr gezählt
+6|Cet appareil est de nouveau compté dans les statistiques du site|Este dispositivo vuelve a contar en las estadísticas de la web|Dieses Gerät wird in der Statistik der Seite wieder gezählt
+7|Quatre portes, un mot français et un tigre affamé. Fonce à travers le bon mot chinois. De nouvelles portes chaque jour, et tu peux défier tes amis.|Cuatro puertas, una palabra en español y un tigre hambriento. Atraviesa la palabra china correcta. Puertas nuevas cada día, y puedes retar a tus amigos.|Vier Türen, ein deutsches Wort und ein hungriger Tiger. Renn durch das richtige chinesische Wort. Jeden Tag neue Türen, und du kannst gegen deine Freunde antreten.
+8|Door Run : sème le tigre en chinois|Door Run: escapa del tigre en chino|Door Run: Lauf dem Tiger auf Chinesisch davon
+9|Comment jouer|Cómo se juega|So geht's
+10|Le son est activé. Le couper|El sonido está activado. Quitarlo|Der Ton ist an. Ausschalten
+11|Réglages|Ajustes|Einstellungen
+12|Choisis ton animal|Elige tu animal|Wähl dein Tier
+13|Jouer|Jugar|Spielen
+14|Arrêter de courir|Dejar de correr|Aufhören zu laufen
+15|5 cœurs|5 corazones|5 Herzen
+16|Encore huit portes|Quedan ocho puertas|Noch acht Türen
+17|word driller|word driller|word driller
+18|Le tigre te poursuit : sème-le avec ce que tu sais|El tigre te persigue: esquívalo con lo que sabes|Der Tiger jagt dich. Häng ihn mit deinen Sprachkenntnissen ab
+19|Fonce à travers la bonne porte|Atraviesa la puerta correcta|Renn durch die richtige Tür
+20|Plus tu sais de mots, moins le tigre dîne|Cuantas más palabras sepas, menos cena el tigre|Je mehr Wörter du kannst, desto hungriger bleibt der Tiger
+21|Je débute|Empiezo de cero|Ich bin neu
+22|Choisir mes portes|Elegir mis puertas|Türen wählen
+23|nouveau|nuevo|neu
+24|Géographie|Geografía|Geografie
+25|Tu as un code ?|¿Tienes un código?|Hast du einen Code?
+28|Ton tableau de bord|Tu panel|Dein Dashboard
+29|Cours !|¡Corre!|Lauf!
+30|Personne aujourd'hui pour l'instant. À toi d'ouvrir le bal|Hoy todavía nadie. Podrías abrir tú la lista|Heute noch niemand. Du könntest den Anfang machen
+31|Créer un quiz|Crear un quiz|Ein Quiz erstellen
+35|Graphismes|Gráficos|Grafik
+36|♥ Soutenir Beijing Jake|♥ Apoyar a Beijing Jake|♥ Beijing Jake unterstützen
+37|Confidentialité|Privacidad|Datenschutz
+38|Mon compte|Mi cuenta|Mein Konto
+39|Toi|Tú|Du
+40|Chinois du quotidien|Chino cotidiano|Alltagschinesisch
+41|Fermer|Cerrar|Schließen
+42|Partager|Compartir|Teilen
+43|Mélanger|Mezclar|Mischen
+44|Enregistrer|Guardar|Speichern
+45|Se connecter|Iniciar sesión|Anmelden
+46|Les mots qui te font trébucher|Las palabras que se te atragantan|Wörter, über die du stolperst
+47|{n} mots|{n} palabras|{n} Wörter
+48|1 mot|1 palabra|1 Wort
+49|C'est parti|Empezar|Los
+50|Fini pour aujourd'hui|Hecho por hoy|Für heute geschafft
+51|{x} à {y}|{x} a {y}|{x} bis {y}
+52|sur {x}|de {x}|von {x}
+53|Réessayer|Intentar de nuevo|Noch mal versuchen
+54|Cette semaine|Esta semana|Diese Woche
+55|Aujourd'hui|Hoy|Heute
+56|Se connecter ou s'inscrire|Iniciar sesión o registrarse|Anmelden oder registrieren
+57|Partir|Salir|Verlassen
+58|Rejoindre|Entrar|Mitmachen
+59|Pinyin sur les portes|Pinyin en las puertas|Pinyin auf den Türen
+60|Ajouter une liste|Subir una lista|Eine Liste hochladen
+61|Règles du jeu|Normas de la casa|Hausregeln
+62|Quel est ce pays ?|¿Qué país es este?|Welches Land ist das?
+63|À qui est ce drapeau ?|¿De quién es esta bandera?|Wessen Flagge ist das?
+65|{x} cœurs et demi|{x} corazones y medio|{x}½ Herzen
+66|{n} cœurs|{n} corazones|{n} Herzen
+67|1 cœur|1 corazón|1 Herz
+68|encore {n} portes|quedan {n} puertas|noch {n} Türen
+69|encore 1 porte|queda 1 puerta|noch 1 Tür
+70|Porte {n} : {x}|Puerta {n}: {x}|Tür {n}: {x}
+71|Porte {n} : {x}, {y}|Puerta {n}: {x}, {y}|Tür {n}: {x}, {y}
+72|Touche la bonne porte|Toca la puerta correcta|Tipp auf die richtige Tür
+73|Juste. {x} {y}{z}|Correcto. {x} {y}{z}|Richtig. {x} {y}{z}
+74|Juste. {x}{y}|Correcto. {x}{y}|Richtig. {x}{y}
+75|{x} d'affilée !|¡{x} seguidas!|{x} in Folge!
+76|Trop lent. C'était {x}{y}|Demasiado lento. Era {x}{y}|Zu langsam. Es war {x}{y}
+77|Trop lent. {x} {y} veut dire {z}{w}|Demasiado lento. {x} {y} es {z}{w}|Zu langsam. {x} {y} heißt {z}{w}
+78|Mauvaise porte. C'était {x}{y}|Puerta equivocada. Era {x}{y}|Falsche Tür. Es war {x}{y}
+79|Mauvaise porte. {x} {y} veut dire {z}{w}|Puerta equivocada. {x} {y} es {z}{w}|Falsche Tür. {x} {y} heißt {z}{w}
+80|Niveau {x}|Nivel {x}|Level {x}
+81|{x}, {y}, {z}. Écouter|{x}, {y}, {z}. Escuchar|{x}, {y}, {z}. Anhören
+82|Maîtrise ça et tu parleras pour de vrai|Domina esto y hablarás como si nada|Hast du die drauf, läuft's bei dir
+83|{x} secondes|{x} segundos|{x} Sekunden
+84|{x} min {y} s|{x} min {y} s|{x} Min. {y} Sek.
+85|juste, mais lent|bien, pero lento|richtig, aber langsam
+86|Pas de dîner pour lui !|¡Hoy no cena!|Abendessen fällt aus!
+87|Hors de danger, pour l'instant|A salvo, por ahora|In Sicherheit, vorerst
+88|C'est la fin des haricots|Se acabó lo que se daba|Du bist geliefert
+89|sur 1 000, en {x}|de 1000, en {x}|von 1.000, in {x}
+90|Les affronter en direct|Correr en directo|Live gegeneinander laufen
+91|sur {x} du premier coup|de {x} a la primera|von {x} auf Anhieb richtig
+92|Retenter ta chance|Volver a intentarlo|Noch ein Versuch
+93|sur 1 000|de 1000|von 1.000
+94|Encore|Otra vez|Noch mal
+95|Défier un ami|Correr contra un amigo|Gegen Freunde laufen
+96|sur 1 000. Ton record !|de 1000. ¡Tu mejor marca!|von 1.000. Dein neuer Rekord!
+97|sur 1 000. Ton record : {x}|de 1000. Tu mejor marca: {x}|von 1.000. Dein Rekord: {x}
+98|Les cinq niveaux|Los cinco niveles|Alle fünf Level
+99|{n} niveaux. Ton record !|{n} niveles. ¡Tu mejor marca!|{n} Level. Dein neuer Rekord!
+100|{n} niveaux. Ton record : {x}|{n} niveles. Tu mejor marca: {x}|{n} Level. Dein Rekord: {x}
+101|{n} niveaux|{n} niveles|{n} Level
+102|1 niveau. Ton record !|1 nivel. ¡Tu mejor marca!|1 Level. Dein neuer Rekord!
+103|1 niveau. Ton record : {x}|1 nivel. Tu mejor marca: {x}|1 Level. Dein Rekord: {x}
+104|1 niveau|1 nivel|1 Level
+105|Les mots|Las palabras|Die Wörter
+106|{x}, {y}|{x}, {y}|{x} ({y})
+107|Courir avec {x}|Correr con {x}|Als {x} laufen
+108|C'est prêt !|¡Listo!|Fertig!
+109|{n} jours d'affilée|{n} días seguidos|{n} Tage in Folge
+110|1 jour d'affilée|1 día seguido|1 Tag in Folge
+111|. Encore {n} jours pour débloquer {x}|. {n} días más y desbloqueas {x}|. Noch {n} Tage bis zur Belohnung: {x}
+112|. Encore 1 jour pour débloquer {x}|. 1 día más y desbloqueas {x}|. Noch 1 Tag bis zur Belohnung: {x}
+113|Lancer un défi à un ami|Retar a un amigo|Freunde herausfordern
+114|Toi, {x}|Tú, {x}|Du, {x}
+115|Je vais chercher les scores|Buscando las puntuaciones|Ich hole die Punkte
+116|Tu es hors ligne. Ton score sera envoyé à ton retour|Estás sin conexión. Tu puntuación se subirá cuando vuelvas|Du bist offline. Deine Punkte werden eingetragen, sobald du wieder da bist
+117|Le classement fait une pause. Réessaie dans une minute|La clasificación está descansando. Prueba en un minuto|Die Bestenliste macht Pause. Versuch's in einer Minute noch mal
+118|Personne pour l'instant. À toi d'ouvrir le bal|Todavía nadie. Podrías abrir tú la lista|Noch niemand. Du könntest den Anfang machen
+119|Personne pour l'instant. Tes scores restent sur cet appareil|Todavía nadie. Tus puntuaciones se quedan en este dispositivo|Noch niemand. Deine eigenen Punkte bleiben auf diesem Gerät
+120|{x} coureurs|{x} corredores|{x} Läufer
+121|Tes scores restent sur cet appareil|Tus puntuaciones se quedan en este dispositivo|Deine eigenen Punkte bleiben auf diesem Gerät
+122|Comment tes amis doivent-ils t'appeler ? Un surnom, pas ton nom complet|¿Cómo quieres que te llamen tus amigos? Un apodo, no tu nombre completo|Wie sollen deine Freunde dich nennen? Ein Spitzname, nicht dein voller Name
+123|Quel nom mettre dans le classement ? Un surnom, pas ton nom complet|¿Qué nombre ponemos en la clasificación? Un apodo, no tu nombre completo|Wie sollst du in der Bestenliste heißen? Ein Spitzname, nicht dein voller Name
+124|Rester {x}|Seguir siendo {x}|{x} bleiben
+125|Dans le classement, tu es {x}|En la clasificación eres {x}|In der Bestenliste bist du {x}
+126|Tu es {x}. Tu peux choisir un surnom sous les scores|Eres {x}. Puedes elegir un apodo debajo de las puntuaciones|Du bist {x}. Unter den Punkten kannst du dir einen Spitznamen aussuchen
+127|Tu seras {x} dès ta prochaine course|Serás {x} desde tu próxima carrera|Ab deinem nächsten Lauf bist du {x}
+128|Lettres uniquement|Solo letras|Nur Buchstaben
+129|Changer mon surnom|Cambiar mi apodo|Spitznamen ändern
+130|Choisir un surnom|Elegir un apodo|Spitznamen aussuchen
+131|Un surnom, pas ton nom complet|Un apodo, no tu nombre completo|Ein Spitzname, nicht dein voller Name
+132|Un instant|Un momento|Einen Moment
+133|Tu redeviens {x} dès ta prochaine course|Vuelves a ser {x} desde tu próxima carrera|Ab deinem nächsten Lauf bist du wieder {x}
+134|Door Run {x} : {y} sur 1 000|Door Run {x}: {y} de 1000|Door Run {x}: {y} von 1.000
+135|{x} {n} jours d'affilée|{x} {n} días seguidos|{x} {n} Tage in Folge
+136|{x} 1 jour d'affilée|{x} 1 día seguido|{x} 1 Tag in Folge
+137|Door Run : {x}|Door Run: {x}|Door Run: {x}
+138|{x} sur 1 000|{x} de 1000|{x} von 1.000
+139|Door Run : {x} sur 1 000|Door Run: {x} de 1000|Door Run: {x} von 1.000
+140|Door Run, mes propres mots : {x}|Door Run, mis propias palabras: {x}|Door Run, meine eigenen Wörter: {x}
+141|{x} {n} niveaux d'avance sur le tigre|{x} {n} niveles por delante del tigre|{x} Dem Tiger {n} Level voraus
+142|{x} 1 niveau d'avance sur le tigre|{x} 1 nivel por delante del tigre|{x} Dem Tiger 1 Level voraus
+143|Door Run, {x} : {y}|Door Run, {x}: {y}|Door Run, {x}: {y}
+144|Ça n'a pas marché. Vérifie ta connexion et réessaie|No ha funcionado. Revisa tu conexión e inténtalo de nuevo|Das hat nicht geklappt. Prüf deine Verbindung und versuch es noch mal
+145|Portes du jour {x}|Puertas del día {x}|Türen des Tages {x}
+146|J'ai fait {x} au Door Run du jour. Tu peux faire mieux ?|He sacado {x} en el Door Run de hoy. ¿Me superas?|Ich habe heute {x} bei Door Run geholt. Schaffst du mehr?
+147|Bats-moi à Door Run|Gáname en Door Run|Schlag mich bei Door Run
+148|Réessaie dans une minute|Prueba de nuevo en un minuto|Versuch's in einer Minute noch mal
+149|Huit mots|Ocho palabras|Acht Wörter
+150|Changer {x}|Cambiar {x}|{x} tauschen
+151|Il y a une adresse web dedans, et ce n'est pas permis dans un défi|Hay una dirección web, y en los retos no se permiten|Da steht eine Webadresse drin, das geht bei Herausforderungen nicht
+152|Tu es hors ligne. Il faut internet pour lancer un défi|Estás sin conexión. Los retos necesitan internet|Du bist offline. Für Herausforderungen brauchst du Internet
+153|Ce n'est pas passé. Réessaie dans une minute|No ha llegado. Prueba en un minuto|Das ist nicht durchgekommen. Versuch's in einer Minute noch mal
+154|{x} et {y}|{x} y {y}|{x} und {y}
+155|Tu es hors ligne. Il faut internet pour jouer entre amis|Estás sin conexión. Para jugar con amigos hace falta internet|Du bist offline. Um mit Freunden zu spielen, brauchst du Internet
+156|Ça n'a pas chargé. Réessaie dans une minute|No se ha cargado. Prueba en un minuto|Das hat nicht geladen. Versuch's in einer Minute noch mal
+157|Cette course n'existe plus. Elles durent trente jours|Esa carrera ya no existe. Duran treinta días|Dieses Rennen gibt es nicht mehr. Sie halten dreißig Tage
+158|Cette course ne s'ouvre pas. Demande-leur d'en envoyer une autre|Esa carrera no se abre. Pide que te manden otra|Dieses Rennen lässt sich nicht öffnen. Lass dir ein neues schicken
+159|Une course|Una carrera|Ein Rennen
+160|{x} te court après|{x} te persigue|{x} ist dir auf den Fersen
+161|La courir en solo|Correrla a solas|Allein laufen
+162|Tu as déjà couru celle-ci|Esta ya la has corrido|Das bist du schon gelaufen
+163|Les huit mêmes portes, un seul essai chacun|Las mismas ocho puertas, un intento por persona|Dieselben acht Türen, jeder hat einen Versuch
+164|Cette course est finie.|Esta ya se ha corrido.|Das hier ist schon gelaufen.
+165|Cette course est finie. Vois ce que tu aurais fait, ou défie-les en direct|Esta ya se ha corrido. Mira cómo te habría ido, o corre en directo|Das hier ist schon gelaufen. Schau, wie du abgeschnitten hättest, oder tritt live an
+166|{x} veut faire la course|{x} quiere correr contra ti|{x} will gegen dich laufen
+167|{x}. Sept portes, un tigre, et je t'attends|{x}. Siete puertas, un tigre, y yo esperándote|{x}. Sieben Türen, ein Tiger, und ich warte auf dich
+168|{x}. Huit portes, un tigre, et je t'attends|{x}. Ocho puertas, un tigre, y yo esperándote|{x}. Acht Türen, ein Tiger, und ich warte auf dich
+169|Sept portes, un tigre, et je t'attends|Siete puertas, un tigre, y yo esperándote|Sieben Türen, ein Tiger, und ich warte auf dich
+170|Huit portes, un tigre, et je t'attends|Ocho puertas, un tigre, y yo esperándote|Acht Türen, ein Tiger, und ich warte auf dich
+171|Je suis là. Viens faire la course|Ya estoy aquí. Ven a correr contra mí|Ich bin da. Komm, lauf gegen mich
+172|Fais la course avec moi sur Door Run|Corre contra mí en Door Run|Lauf gegen mich in Door Run
+173|{x}. On te donne un mot en français, et tu fonces vers le chinois|{x}. Te doy algo en español y corres hacia su chino|{x}. Du bekommst etwas auf Deutsch und rennst zum passenden Chinesisch
+174|On te donne un mot en français, et tu fonces vers le chinois|Te doy algo en español y corres hacia su chino|Du bekommst etwas auf Deutsch und rennst zum passenden Chinesisch
+175|Comment {x} doit t'appeler ? Un surnom, pas ton nom complet|¿Cómo quieres que te llame {x}? Un apodo, no tu nombre completo|Wie soll {x} dich nennen? Ein Spitzname, nicht dein voller Name
+176|Ou bien ils tapent ceci sur {x}|O pueden escribir esto en {x}|Oder sie geben das hier auf {x} ein
+177|Je ne vois pas qui est là pour le moment. Tu peux courir en solo, et vos scores se retrouveront|Ahora mismo no veo quién está. Puedes correr a solas, y las puntuaciones se juntarán después|Ich kann gerade nicht sehen, wer da ist. Du kannst trotzdem allein laufen, eure Punkte finden zueinander
+178|Courir maintenant|Correr ya|Jetzt laufen
+179|Ils sont en pleine course|Están en mitad de una carrera|Sie sind mitten im Rennen
+180|{x} sont là|{x} están aquí|{x} sind da
+181|{x} est là|{x} está aquí|{x} ist da
+182|Reste, et tu es dans la prochaine|Quédate y entras en la siguiente|Bleib da, dann bist du beim nächsten dabei
+183|Huit, c'est le maximum ici|Aquí caben ocho como mucho|Mehr als acht passen hier nicht rein
+184|Tu es dans la prochaine si quelqu'un part. Pour une foule, choisis Grand groupe dans Géographie|Entras en la siguiente si alguien se va. Para mucha gente, elige Grupo grande en Geografía|Du bist beim nächsten dabei, wenn jemand geht. Für viele Leute wähl Große Gruppe unter Geografie
+185|On attend ton adversaire|Esperando a tu rival|Warten auf deine Freunde
+186|On attend {x}|Esperando a {x}|Warten auf {x}
+187|Ça démarre quand vous êtes là tous les deux|Empieza cuando los dos estén aquí|Es geht los, sobald ihr zu zweit seid
+188|Tu es dans la prochaine|Entras en la siguiente|Beim nächsten bist du dabei
+189|On attend que {x} lance la course|Esperando a que {x} empiece|Warten, bis {x} startet
+190|Lancer, {x} coureurs|Empezar, {x} corredores|Starten, {x} Läufer
+191|Première course|Primera carrera|Erstes Rennen
+192|{x} : victoire, {y} à {z}|{x}: ganaste tú, {y} a {z}|{x}: du hast gewonnen, {y} zu {z}
+193|{x} : victoire de {y}, {z} à {w}|{x}: ganó {y}, {z} a {w}|{x}: {y} hat gewonnen, {z} zu {w}
+194|{x} : égalité, {y} partout|{x}: empate, {y} cada uno|{x}: unentschieden, je {y}
+195|La dernière fois : victoire, {x} à {y}|La última vez: ganaste tú, {x} a {y}|Letztes Mal: du hast gewonnen, {x} zu {y}
+196|La dernière fois : victoire de {x}, {y} à {z}|La última vez: ganó {x}, {y} a {z}|Letztes Mal: {x} hat gewonnen, {y} zu {z}
+197|La dernière fois : égalité, {x} partout|La última vez: empate, {x} cada uno|Letztes Mal: unentschieden, je {x}
+198|Les drapeaux n'ont pas chargé. Vérifie ta connexion et réessaie|Las banderas no se han cargado. Revisa tu conexión e inténtalo de nuevo|Die Flaggen haben nicht geladen. Prüf deine Verbindung und versuch es noch mal
+199|En voilà une autre|Ahí va otra|Und gleich noch eins
+200|On attend que {x} finisse|Esperando a que {x} termine|Warten, bis {x} fertig ist
+201|On attend que {x} relance|Esperando a que {x} repita|Warten, bis {x} noch mal startet
+202|On recommence|Otra vez|Noch mal
+203|Refaire la course|Volver a correr|Noch mal gegeneinander
+205|. Tu es {x}|. Vas {x}|. Du bist {x}
+206|Parti|Se ha ido|Weg
+207|Porte {x}|Puerta {x}|Tür {x}
+208|Victoire !|¡Ganas tú!|Du gewinnst!
+209|{x} gagne|Gana {x}|{x} gewinnt
+210|{x}. Sept portes, un tigre|{x}. Siete puertas, un tigre|{x}. Sieben Türen, ein Tiger
+211|{x}. Huit portes, un tigre|{x}. Ocho puertas, un tigre|{x}. Acht Türen, ein Tiger
+212|{x}, Door Run|{x}, Door Run|{x}, Door Run
+213|Lequel veux-tu partager ?|¿Cuál quieres compartir?|Was möchtest du teilen?
+214|En partager un|Compartir uno|Etwas davon teilen
+215|La personne qui l'ouvre commence tout de suite, avec la même liste|Quien lo abra entra directo, con la misma lista|Wer den Link öffnet, legt sofort mit derselben Liste los
+216|Retour|Atrás|Zurück
+217|Amis|Amigos|Freunde
+218|Animaux|Animales|Tiere
+219|Cinq erreurs dans un niveau et le tigre passe à table|Cinco fallos en un nivel y el tigre cena|Fünf Fehler in einem Level und der Tiger hat Abendessen
+220|Survis !|¡Sobrevive!|Überlebe!
+221|Caractères traditionnels|Caracteres tradicionales|Traditionelle Schriftzeichen
+222|Tigre plus lent|Tigre más lento|Langsamerer Tiger
+223|M'afficher dans le classement|Mostrarme en la clasificación|Mich in der Bestenliste zeigen
+224|Mots adaptés aux enfants|Palabras aptas para niños|Kindgerechte Wörter
+225|{n} jours d'affilée. Ton record : {x}|{n} días seguidos. Tu récord: {x}|{n} Tage in Folge. Dein Rekord: {x}
+226|1 jour d'affilée. Ton record : {x}|1 día seguido. Tu récord: {x}|1 Tag in Folge. Dein Rekord: {x}
+227|Fais les portes du jour, jour après jour, pour tous les débloquer|Haz las puertas del día, un día tras otro, para desbloquearlos todos|Mach Tag für Tag die Türen des Tages, dann schaltest du alle frei
+228|{x} jours d'affilée|Racha de {x} días|{x} Tage in Folge
+229|{x}. Verrouillé : {y} jours d'affilée|{x}. Bloqueado: racha de {y} días|{x}. Gesperrt: {y} Tage in Folge
+230|En solo|Solo yo|Nur ich
+231|Avec des amis|Con amigos|Mit Freunden
+232|Toutes les questions que tu veux, jusqu'à cent personnes|Las preguntas que quieras, hasta cien personas|Beliebige Fragen, bis zu hundert Leute
+233|Capitales, contours et drapeaux, en français|Capitales, siluetas y banderas, en español|Hauptstädte, Umrisse und Flaggen, auf Deutsch
+234|Se connecter, c'est gratuit|Iniciar sesión, es gratis|Anmelden, kostet nichts
+235|Je vais chercher les listes|Buscando las listas|Ich hole die Listen
+236|HSK {x}|HSK {x}|HSK {x}
+237|Mes propres mots|Mis propias palabras|Meine eigenen Wörter
+238|Devoirs, un chapitre, ce que tu veux|Tarea, un tema, lo que sea|Hausaufgaben, ein Kapitel, was du willst
+239|Les mots qui me font trébucher|Las palabras que se me atragantan|Wörter, über die ich stolpere
+240|Ceux que je rate|Las que fallo|Die ich falsch mache
+241|Capitales, contours et drapeaux. La personne qui l'ouvre choisit son niveau|Capitales, siluetas y banderas. Quien lo abra elige el nivel|Hauptstädte, Umrisse und Flaggen. Wer den Link öffnet, sucht sich ein Level aus
+242|Les listes n'ont pas chargé. Vérifie ta connexion et réessaie|Las listas no se han cargado. Revisa tu conexión e inténtalo de nuevo|Die Listen haben nicht geladen. Prüf deine Verbindung und versuch es noch mal
+243|Rien pour l'instant. Les mots que tu rates arrivent ici, depuis tous les tests et tous les jeux|Todavía nada. Aquí caen las palabras que fallas, de todos los tests y todos los juegos|Hier ist noch nichts. Wörter, die du falsch machst, landen hier, aus jedem Test und jedem Spiel
+244|Il en faut quatre pour une course|Hacen falta cuatro para una carrera|Für einen Lauf brauchst du vier davon
+245|Les pires d'abord. Réussis un mot trois jours différents et il quitte la liste. Si ce n'était qu'une étourderie, retire-le toi-même|Las peores primero. Acierta una en tres días distintos y sale de la lista. Si solo fue un despiste, quítala tú|Die schlimmsten zuerst. Hast du ein Wort an drei verschiedenen Tagen richtig, fliegt es von der Liste. War es nur ein Versehen, nimm es selbst runter
+246|Remettre {x}|Volver a poner {x}|{x} zurückholen
+247|Retirer {x}|Quitar {x}|{x} entfernen
+248|Capitales|Capitales|Hauptstädte
+249|Contours|Siluetas|Umrisse
+250|Drapeaux|Banderas|Flaggen
+251|Ça n'a pas chargé. Vérifie ta connexion et réessaie|No se ha cargado. Revisa tu conexión e inténtalo de nuevo|Das hat nicht geladen. Prüf deine Verbindung und versuch es noch mal
+252|Sept pays par partie, et aucun ne revient avant que tu les aies tous vus|Siete países por partida, y ninguno se repite hasta que los hayas visto todos|Sieben Länder pro Runde, und keins kommt wieder, bevor du alle hattest
+253|En direct, de deux à huit. Ça démarre quand tout le monde est là|En directo, de dos a ocho personas. Empieza cuando esté todo el mundo|Live, für zwei bis acht. Es geht los, wenn alle da sind
+254|Grand groupe|Grupo grande|Große Gruppe
+255|Jusqu'à cent personnes. Mets-le sur le grand écran, et chacun rejoint avec son téléphone|Hasta cien personas. Ponlo en la pantalla grande y cada uno entra con su teléfono|Bis zu hundert Leute. Bring es auf die große Leinwand, und alle machen mit dem Handy mit
+256|Je sors l'atlas|Sacando el atlas|Ich hole den Atlas raus
+257|La personne qui l'ouvre choisit son niveau|Quien lo abra elige el nivel|Wer den Link öffnet, sucht sich ein Level aus
+258|Niveau {x}, {y}. Ton record : {z}|Nivel {x}, {y}. Tu mejor marca: {z}|Level {x}, {y}. Dein Rekord: {z}
+259|Niveau {x}, {y}|Nivel {x}, {y}|Level {x}, {y}
+260|La personne qui l'ouvre commence tout de suite, avec ses propres sept pays|Quien lo abra entra directo, con sus propios siete países|Wer den Link öffnet, legt sofort los, mit eigenen sieben Ländern
+261|Tu as un code ? Tape-le ici|¿Tienes un código? Escríbelo aquí|Hast du einen Code? Gib ihn hier ein
+262|Fais la course avec quelqu'un, et toutes vos courses sont gardées ici|Corre contra alguien, y aquí se guardan todas las carreras entre los dos|Lauf gegen jemanden, dann stehen hier alle eure Rennen
+263|{x}. Tu en as gagné {y}, et l'autre {z}|{x}. Has ganado {y}, y la otra persona {z}|{x}. Du hast {y} gewonnen, die andere Seite {z}
+264|Toi et {x}|Tú y {x}|Du und {x}
+265|Un défi|Un reto|Eine Herausforderung
+266|Gagné|Ganada|Gewonnen
+267|Perdu|Perdida|Verloren
+268|Égalité|Empate|Unentschieden
+269|Revanche|Revancha|Revanche
+270|{x}, niveau {y}|{x}, nivel {y}|{x}, Level {y}
+271|Ce lien était pour l'ancien jeu. Demande-leur d'en envoyer un autre|Ese enlace era del juego antiguo. Pide que te manden otro|Der Link war für das alte Spiel. Lass dir einen neuen schicken
+272|Pour celui-ci, il faut se connecter. C'est gratuit|Para esa hay que iniciar sesión. Es gratis|Dafür musst du dich anmelden. Kostet nichts
+273|Ce devoir n'est plus là. Demande à ton prof|Esa tarea ya no está. Pregunta a tu profe|Diese Hausaufgabe gibt es nicht mehr. Frag deine Lehrkraft
+274|Il faut au moins quatre mots dans la liste pour remplir quatre portes|La lista necesita al menos cuatro palabras para llenar cuatro puertas|Die Liste braucht mindestens vier Wörter für vier Türen
+275|Je ne trouve pas ce match. Demande à ton prof|No encuentro esa partida. Pregunta a tu profe|Ich finde dieses Duell nicht. Frag deine Lehrkraft
+276|{x} a fini. {y}|{x} ha terminado. {y}|{x} ist fertig. {y}
+277|{x} a fini.|{x} ha terminado.|{x} ist fertig.
+278|Classement. Personne aujourd'hui pour l'instant|Clasificación. Hoy todavía nadie|Bestenliste. Heute noch niemand
+279|Classement. Aujourd'hui : {x}|Clasificación. Hoy: {x}|Bestenliste. Heute: {x}
+280|{x}, toi, {y}|{x}, tú, {y}|{x}, du, {y}
+281|{x} t'a battu|{x} te ha ganado|{x} hat dich geschlagen
+282|Tu as battu {x}|Has ganado a {x}|Du hast {x} geschlagen
+283|Égalité avec {x}|Has empatado con {x}|Unentschieden mit {x}
+284|{x} contre tes {y}|{x} frente a tus {y}|{x} gegen deine {y}
+285|continuer|seguir|weitermachen
+286|Choisis ton animal. Tu es {x}|Elige tu animal. Eres {x}|Wähl dein Tier. Du läufst als {x}
+287|Le son est coupé. L'activer|El sonido está quitado. Activarlo|Der Ton ist aus. Einschalten
+293|Les huit premiers|Las ocho primeras|Die ersten acht
+294|Décrire les gens|Describir a la gente|Leute beschreiben
+295|Affection|Cariño|Zuneigung
+296|Payer|Pagar|Bezahlen
+297|Les gens et les lieux|Gente y lugares|Menschen und Orte
+298|Politesse|Cortesía|Höflichkeit
+299|Quand les mots te manquent|Cuando te quedas sin palabras|Wenn dir die Worte fehlen
+300|Oui, non, peut-être 1|Sí, no, quizás 1|Ja, nein, vielleicht 1
+301|Oui, non, peut-être 2|Sí, no, quizás 2|Ja, nein, vielleicht 2
+302|Au restaurant 1|Comer fuera 1|Essen gehen 1
+303|Au restaurant 2|Comer fuera 2|Essen gehen 2
+304|Les nombres 1|Los números 1|Zahlen 1
+305|Les nombres 2|Los números 2|Zahlen 2
+306|Se déplacer 1|Moverse por ahí 1|Unterwegs 1
+307|Se déplacer 2|Moverse por ahí 2|Unterwegs 2
+308|Se déplacer 3|Moverse por ahí 3|Unterwegs 3
+309|Trains et avions|Trenes y aviones|Züge und Flugzeuge
+310|Le temps 1|El tiempo 1|Zeit 1
+311|Le temps 2|El tiempo 2|Zeit 2
+312|Réactions|Reacciones|Reaktionen
+313|Mort de rire|Morirse de risa|Totlachen
+314|Papoter 1|Charlar 1|Plaudern 1
+315|Papoter 2|Charlar 2|Plaudern 2
+316|Papoter 3|Charlar 3|Plaudern 3
+317|Papoter 4|Charlar 4|Plaudern 4
+318|Qui est qui 1|Quién es quién 1|Wer ist wer 1
+319|Qui est qui 2|Quién es quién 2|Wer ist wer 2
+320|Monter et descendre|Subir y bajar|Rauf und runter
+321|Quel âge, quelle taille|Cuántos años, qué altura|Wie alt, wie groß
+322|Un peu de tout 1|Un poco de todo 1|Dies und das 1
+323|Un peu de tout 2|Un poco de todo 2|Dies und das 2
+325|Cochon|Cerdo|Schwein
+326|Coq|Gallo|Hahn
+328|Chèvre|Cabra|Ziege
+329|Lapin|Conejo|Hase
+331|Bœuf|Buey|Ochse
+333|Rat|Rata|Ratte
+334|Chien|Perro|Hund
+335|Singe|Mono|Affe
+336|Cheval|Caballo|Pferd
+338|Serpent|Serpiente|Schlange
+339|Tigre|Tigre|Tiger

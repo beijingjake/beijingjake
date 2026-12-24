@@ -2,7 +2,7 @@
    The site's written in English, and this turns it into whatever language somebody's chosen, as it goes onto the screen: the pages, the buttons, everything the games say.
    So nothing else has to know which language it is. To change the English, change it where it is, then put the new line in tools/lang and make the lists again (see tools/lang/README.txt).
 
-     BJLang.id                    "en", "fr", "es", "de" or "ko"
+     BJLang.id                    "en", "fr", "es", "de", "ko" …
      BJLang.ALL                   { en: "English", fr: "Français", … }
      BJLang.set(id)               changes it, remembers it and opens the page again
      BJLang.t(text)               one line in the chosen language, for anything that isn't put on the page: a message to share, a PDF, a title
@@ -17,22 +17,25 @@
 (function () {
   "use strict";
   if (window.BJLang) return;
-  const ALL = { en: "English", fr: "Français", es: "Español", de: "Deutsch" }, LOCALE = { en: "en-GB", fr: "fr-FR", es: "es-ES", de: "de-DE", ko: "ko-KR" }, KEY = "bj-lang", me = document.currentScript, SRC = (me && me.src) || "", ROOT = SRC.replace(/[^/]*$/, ""), VER = (/\?v=\d+$/.exec(SRC) || [""])[0];
+  const ALL = { en: "English", fr: "Français", es: "Español", de: "Deutsch", ko: "한국어" }, LOCALE = { en: "en-GB", fr: "fr-FR", es: "es-ES", de: "de-DE", ko: "ko-KR" }, KEY = "bj-lang", me = document.currentScript, SRC = (me && me.src) || "", ROOT = SRC.replace(/[^/]*$/, ""), VER = (/\?v=\d+$/.exec(SRC) || [""])[0];
   const keep = (id) => { try { localStorage.setItem(KEY, id); } catch (e) {} }, asked = /[?&]lang=([a-z]{2})\b/.exec(location.search); let id = "en", chose = false; try { const s = localStorage.getItem(KEY); if (ALL[s]) { id = s; chose = true; } } catch (e) {} if (asked && ALL[asked[1]]) { id = asked[1]; keep(id); chose = true; }
   const H = document.documentElement; H.lang = id === "en" ? "en-GB" : id; H.dataset.lang = id;
 
   /* ================= one line ================= */
   let exact = null, shapes = null; const told = new Map(), missed = new Set(), theirs = new Set(), dates = new Set(), lit = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), tidy = (s) => s.replace(/[\u00a0\s]+/g, " ").replace(/’/g, "'").trim();
   function load() {
-    const L = window.BJ_LINES || {}; exact = new Map(); shapes = []; Object.keys(L).forEach(k => { const key = tidy(k); if (!/\{\w\}/.test(key)) { exact.set(key, L[k]); return; } const names = [], re = new RegExp("^" + key.split(/(\{\w\})/).map(p => /^\{\w\}$/.test(p) ? (names.push(p[1]), /[nmkj]/.test(p[1]) ? "([\\d.,]+)" : "(.+?)") : lit(p)).join("") + "$"); const solid = key.replace(/\{\w\}/g, ""); shapes.push({ re, names, to: L[k], n: solid.replace(/[^A-Za-z]/g, "").length, bits: key.split(/\{\w\}/).map(s => s.trim()).filter(s => s.length > 1) }); });
-    const loose = (p) => p.names.filter(n => !/[nmkj]/.test(n)).length; shapes.sort((a, b) => b.n - a.n || loose(a) - loose(b) || a.names.length - b.names.length);
+    const L = window.BJ_LINES || {}; exact = new Map(); shapes = []; Object.keys(L).forEach(k => { const key = tidy(k); if (!/\{\w\}/.test(key)) { exact.set(key, L[k]); return; } const names = [], re = new RegExp("^" + key.split(/(\{\w\})/).map(p => /^\{\w\}$/.test(p) ? (names.push(p[1]), /[nmkj]/.test(p[1]) ? "([\\d.,]+)" : "(.+?)") : lit(p)).join("") + "$"); const solid = key.replace(/\{\w\}/g, ""); shapes.push({ re, names, to: L[k], n: solid.replace(/[^A-Za-z]/g, "").length, w: solid.replace(/[A-Za-z\s]/g, "").length, bits: key.split(/\{\w\}/).map(s => s.trim()).filter(s => s.length > 1) }); });
+    const loose = (p) => p.names.filter(n => !/[nmkj]/.test(n)).length; shapes.sort((a, b) => b.n - a.n || b.w - a.w || loose(a) - loose(b) || a.names.length - b.names.length);
   }
   const num = (s) => { const v = +String(s).replace(/,/g, ""); return /^\d{1,3}(,\d{3})+$/.test(s) && isFinite(v) ? v.toLocaleString(LOCALE[id]) : s; };
-  const known = (v) => !/[A-Za-z]{2}/.test(v) || dates.has(v) || /^(de|le|ma|ne|ba|zi|men|ge|zhe|me|la|ya)$/.test(v) || /[\u3400-\u9fff\u00c0-\u01dc]/.test(v) || told.has(v) && told.get(v) !== v || find(tidy(v), 3) != null || /^\p{Lu}[\p{L}'-]*( \p{Lu}[\p{L}'-]*)?$/u.test(v);
+  const known = (v) => !/[A-Za-z]{2}/.test(v) || dates.has(v) || /^(de|le|ma|ne|ba|zi|men|ge|zhe|me|la|ya)$/.test(v) || /[\u3400-\u9fff\u00c0-\u01dc\uac00-\ud7a3]/.test(v) || told.has(v) && told.get(v) !== v || find(tidy(v), 3) != null || /^\p{Lu}[\p{L}'-]*( \p{Lu}[\p{L}'-]*)?$/u.test(v);
+  /* Korean: the little word after a name or a number depends on whether it ends in a consonant (2 is an l, which counts as a vowel before 로). They're written both ways round in lang/ko.js, 은(는), and this picks one */
+  const tail = (c) => { if (c >= "\uac00" && c <= "\ud7a3") { const k = (c.charCodeAt(0) - 0xac00) % 28; return k === 8 ? 2 : k ? 1 : 0; } if (/\d/.test(c)) return "178".includes(c) ? 2 : "036".includes(c) ? 1 : 0; const l = c.normalize("NFD")[0].toLowerCase(); return l === "l" ? 2 : "mng".includes(l) ? 1 : 0; };
+  const josa = (s) => id !== "ko" || !s.includes("(") ? s : s.replace(/([\p{L}\p{N}])(["'”’)\]]*)(은\(는\)|이\(가\)|을\(를\)|과\(와\)|이에요\(예요\)|이랑\(랑\)|이라는\(라는\)|\(으\)로)/gu, (_, c, q, w) => { const n = tail(c); return c + q + (w === "(으)로" ? (n === 1 ? "으로" : "로") : n ? w.replace(/\(.*/, "") : /\((.+)\)/.exec(w)[1]); });
   /* one line, looked up. null if it isn't there */
   function find(s, deep) {
     if (exact.has(s)) return exact.get(s); if (deep > 4) return null;
-    for (const p of shapes) { if (!p.bits.every(b => s.includes(b))) continue; const m = p.re.exec(s); if (!m) continue; let dud = false; const got = {}; p.names.forEach((n, i) => { const v = m[i + 1]; if (/[nmkj]/.test(n)) got[n] = num(v); else if (n === "r") got[n] = v; else { got[n] = line(v, deep + 1); if (/^[\s.,;:!?]*$/.test(v) || p.n < 6 && !known(v) && !(/[\u3400-\u9fff]/.test(s) && /^[a-z' ]+$/.test(v))) dud = true; } }); if (!dud) return p.to.replace(/\{(\w)\}/g, (_, n) => got[n] == null ? "" : got[n]); }
+    for (const p of shapes) { if (!p.bits.every(b => s.includes(b))) continue; const m = p.re.exec(s); if (!m) continue; let dud = false; const got = {}; p.names.forEach((n, i) => { const v = m[i + 1]; if (/[nmkj]/.test(n)) got[n] = num(v); else if (n === "r") got[n] = v; else { got[n] = line(v, deep + 1); if (/^[\s.,;:!?]*$/.test(v) || p.n < 6 && !known(v) && !(/[\u3400-\u9fff]/.test(s) && /^[a-z' ]+$/.test(v))) dud = true; } }); if (!dud) return josa(p.to.replace(/\{(\w)\}/g, (_, n) => got[n] == null ? "" : got[n])); }
     return null;
   }
   /* the whole of it if it's known, otherwise sentence by sentence, as long as something in there is */
@@ -75,7 +78,7 @@
   /* a link to send: in the language it was sent from */
   const link = (u) => { if (id === "en") return u; const x = new URL(u, location.href); x.searchParams.set("lang", id); return x.href; };
   /* the first time, if the phone's in a language we've got: one line that offers it, in that language */
-  const OFFER = { fr: ["Ce site existe aussi en français", "Passer en français"], es: ["Esta web también está en español", "Verla en español"], de: ["Diese Seite gibt es auch auf Deutsch", "Auf Deutsch ansehen"] };
+  const OFFER = { fr: ["Ce site existe aussi en français", "Passer en français"], es: ["Esta web también está en español", "Verla en español"], de: ["Diese Seite gibt es auch auf Deutsch", "Auf Deutsch ansehen"], ko: ["이 사이트는 한국어로도 볼 수 있어요", "한국어로 보기"] };
   function offer() { if (chose || id !== "en") return; const l = (navigator.languages || [navigator.language || ""]).map(x => String(x).slice(0, 2).toLowerCase())[0]; if (!OFFER[l]) return; const b = document.createElement("div"), s = document.createElement("span"), y = document.createElement("button"), n = document.createElement("button"); b.className = "lang-offer"; b.lang = l; b.setAttribute("translate", "no"); s.textContent = OFFER[l][0]; y.type = n.type = "button"; y.textContent = OFFER[l][1]; n.textContent = "×"; n.className = "x"; n.setAttribute("aria-label", "English"); y.addEventListener("click", () => set(l)); n.addEventListener("click", () => { keep("en"); b.remove(); }); b.append(s, y, n); document.body.prepend(b); }
   function foot() { const f = document.querySelector("footer.foot, footer.dr-foot"); if (f && !f.querySelector(".lang-pick")) f.appendChild(picker()); offer(); }
 

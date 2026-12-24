@@ -37,8 +37,8 @@
   /* This week, Monday to Sunday */
   function week(ds, now) {
     const today = dayStart(now || Date.now()), back = (new Date(today).getDay() + 6) % 7, monday = addDays(today, -back);
-    return ["M", "T", "W", "T", "F", "S", "S"].map((label, i) => {
-      const t = addDays(monday, i), k = dayKey(t), o = ds.get(k);
+    return [0, 1, 2, 3, 4, 5, 6].map((i) => {
+      const t = addDays(monday, i), k = dayKey(t), o = ds.get(k), label = new Date(t).toLocaleDateString("en-GB", { weekday: "narrow" });   // M T W T F S S, or L M M J V S D in French
       return { key: k, t, label, n: o ? o.n : 0, on: !!(o && o.n), today: t === today, future: t > today };
     });
   }

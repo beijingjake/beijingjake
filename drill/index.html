@@ -24,11 +24,11 @@
 <meta name="apple-mobile-web-app-title" content="Word Driller">
 <link rel="preload" href="../fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts.css?v=90">
-<link rel="stylesheet" href="../style.css?v=90">
-<script src="../lang.js?v=90" data-words></script>
-<script src="../fx.js?v=90"></script>
-<link rel="stylesheet" href="drill.css?v=90">
+<link rel="stylesheet" href="../fonts.css?v=91">
+<link rel="stylesheet" href="../style.css?v=91">
+<script src="../lang.js?v=91" data-words></script>
+<script src="../fx.js?v=91"></script>
+<link rel="stylesheet" href="drill.css?v=91">
 </head>
 <body>
 
@@ -730,22 +730,22 @@
   </form>
 </dialog>
 
-<script src="../count.js?v=90"></script>
-<script src="../ink.js?v=90"></script>
-<script src="../carp.js?v=90"></script>
-<script src="../sound.js?v=90"></script>
-<script src="../dragon.js?v=90"></script>
-<script src="../account.js?v=90"></script>
-<script src="../class.js?v=90"></script>
-<script src="../stats.js?v=90"></script>
-<script src="../habit.js?v=90"></script>
-<script src="../share.js?v=90"></script>
-<script src="modules.js?v=90"></script>
+<script src="../count.js?v=91"></script>
+<script src="../ink.js?v=91"></script>
+<script src="../carp.js?v=91"></script>
+<script src="../sound.js?v=91"></script>
+<script src="../dragon.js?v=91"></script>
+<script src="../account.js?v=91"></script>
+<script src="../class.js?v=91"></script>
+<script src="../stats.js?v=91"></script>
+<script src="../habit.js?v=91"></script>
+<script src="../share.js?v=91"></script>
+<script src="modules.js?v=91"></script>
 <script>BJLang.words(window.BJ_MODULES);</script>
-<script src="today.js?v=90"></script>
-<script src="tree.js?v=90"></script>
-<script src="write.js?v=90"></script>
-<script src="sheet.js?v=90"></script>
+<script src="today.js?v=91"></script>
+<script src="tree.js?v=91"></script>
+<script src="write.js?v=91"></script>
+<script src="sheet.js?v=91"></script>
 <script>
 "use strict";
 /* ================= basics ================= */
@@ -2531,13 +2531,13 @@ const WAYS = {
   fr: { stop: "le la les l un une des du de d au aux a en se s etre est sont on qqn qqch quelqu quelque chose mon ma mes ton ta tes son sa ses ce cette", lead: /^(?:(?:le|la|les|un|une|des|du|se|etre) |(?:l|s|d)')/, end: /(?:ees|ee|es|er|e|s|x)$/ },
   es: { stop: "el la los las un una unos unas de del al a en se ser estar es algo alguien mi tu su lo", lead: /^(el|la|los|las|un|una|unos|unas|ser|estar) /, end: /(?:arse|erse|irse|os|as|es|o|a|s)$/ },
   de: { stop: "der die das den dem ein eine einen einem zu zum zur sich sein ist sind etw etwas jmd jemand jemanden mein dein von im in am an", lead: /^(der|die|das|den|dem|ein|eine|einen|sich|zu) /, end: /(?:en|er|es|em|e|n|s)$/ },
-  ko: { stop: "", lead: /^$/, end: /(?:하다|이다|다|요)$/ }
-}, WAY = WAYS[BJLang.id] || WAYS.en, FOREIGN = BJLang.id !== "en";
+  ko: { stop: "하다 것 좀", lead: /^$/, end: /(?:을|를|은|는|의|에)$/ }
+}, WAY = WAYS[BJLang.id] || WAYS.en, FOREIGN = BJLang.id !== "en", KO = BJLang.id === "ko";
 const STOP = new Set(WAY.stop.split(" ").filter(Boolean));
-const plainer = (s) => BJLang.id === "ko" ? s : s.replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const norm = (s) => FOREIGN ? plainer(s.toLowerCase().normalize("NFC").replace(/[’‘]/g, "'")).replace(/[^\p{L}\p{N}' ]+/gu, " ").replace(/\s+/g, BJLang.id === "ko" ? "" : " ").trim() : s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
+const plainer = (s) => KO ? s : s.replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const norm = (s) => FOREIGN ? plainer(s.toLowerCase().normalize("NFC").replace(/[’‘]/g, "'")).replace(/[^\p{L}\p{N}' ]+/gu, " ").replace(/\s+/g, " ").trim() : s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
 const stripLead = (s) => s.replace(WAY.lead, "");
-const stem = (w) => { const s = FOREIGN ? w.replace(WAY.end, "") : w.replace(/'s$/, "").replace(/(ing|ed|es|s)$/, ""); return s.length >= (BJLang.id === "ko" ? 1 : 3) ? s : w; };
+const stem = (w) => { const s = FOREIGN ? w.replace(WAY.end, "") : w.replace(/'s$/, "").replace(/(ing|ed|es|s)$/, ""); return s.length >= (KO ? 1 : 3) ? s : w; };
 function lev(a, b) {
   const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
   let prev = Array.from({ length: n + 1 }, (_, j) => j);
@@ -2548,8 +2548,29 @@ function lev(a, b) {
   }
   return prev[n];
 }
+/* Korean: spaces and the little words after a noun don't matter, and a verb counts with any everyday ending: 먹다, 먹기, 먹는, 먹어요, 먹습니다 */
+const HG = (c) => { const n = (c || "").charCodeAt(0) - 44032; return n >= 0 && n < 11172 ? [n / 588 | 0, (n % 588) / 28 | 0, n % 28] : null; }, GH = (l, v, t) => String.fromCharCode(44032 + (l * 21 + v) * 28 + t);
+function koForms(g) {
+  const F = new Set([g]); if (!/^[가-힣]+다$/.test(g)) return F;
+  const x = g.slice(-2, -1), a = g.slice(0, -2), [l, v, t] = HG(x), p = HG(a.slice(-1)), o = GH(l, v, 0), dark = [0, 2, 8].includes(v) ? "아" : "어", to = (...e) => e.forEach(s => F.add(a + s));
+  to(x + "기", x + "는", x + "고", x + "지");
+  if (x === "하") { if (a) F.add(a); to("해", "한", "함", "합니다"); return F; }
+  if (x === "이" && a.length > 1) { F.add(a); to("예", "이에"); }
+  if (!t) {
+    to(GH(l, v, 4), GH(l, v, 16), GH(l, v, 17) + "니다", x + dark); if ([0, 1, 4, 5, 6].includes(v)) to(x); const run = { 8: 9, 11: 10, 13: 14, 20: 6 }[v]; if (run) to(GH(l, run, 0));
+    if (v === 18) { const q = p && [0, 2, 8].includes(p[1]) ? 0 : 4; to(GH(l, q, 0)); if (x === "르" && p) F.add(a.slice(0, -1) + GH(p[0], p[1], 8) + GH(5, q, 0)); }
+  } else {
+    to(x + dark, x + "은", x + "음", x + "습니다");
+    if (t === 8) to(GH(l, v, 4), o + "는", GH(l, v, 17) + "니다", GH(l, v, 10)); if (t === 17) to(o + "워", o + "와", o + "운", o + "움"); if (t === 7) to(GH(l, v, 8) + dark, GH(l, v, 8) + "은"); if (t === 19) to(o + dark, o + "은"); if (t === 27) to(GH(l, v === 2 ? 3 : 1, 0), GH(l, v, 4));
+  }
+  return F;
+}
+const koFold = (s) => s.normalize("NFD").replace(/[\u1101\u1104\u1108\u110a\u110d\u1162\u1164\u116b\u1170\u11a9\u11bb]/g, c => ({ "\u1162": "\u1166", "\u1164": "\u1168", "\u116b": "\u116c", "\u1170": "\u116c" })[c] || String.fromCharCode(c.charCodeAt(0) - 1));   // 애 for 에, 까 for 가: easy slips in a longer word
+const koBits = (s) => { const w = s.split(" "); return [w.join(""), w.map((x, i) => i < w.length - 1 && x.length > 1 ? x.replace(/[을를이가은는의에]$/, "") : x).join("")]; };
+const koOne = (t, g) => { const F = koForms(g); return F.has(t) || t.length > 1 && F.has(t.replace(/요$/, "")) || g.length > 1 && koForms(t).has(g) || g.length > 2 && koFold(t) === koFold(g); };
 function close(a, b) {
   if (a === b) return true;
+  if (KO) return koBits(a).some(x => koBits(b).some(y => koOne(x, y)));
   const L = Math.max(a.length, b.length);
   return lev(a, b) <= (L <= 4 ? 0 : L <= 6 ? 1 : L <= 10 ? 2 : 3);
 }
@@ -2559,7 +2580,7 @@ function glosses(en) {
   const pieces = [];
   en.split(/;|\//).map(s => s.trim()).filter(Boolean).forEach(p => {
     pieces.push(p);
-    if (/measure word|particle|used (after|before|to|for|in|with)|indicating|prefix|suffix|unit of|classificateur|particule|préfixe|suffixe|clasificador|partícula|prefijo|sufijo|Zählwort|Partikel|Vorsilbe|Nachsilbe|양사|조사|접두사|접미사/i.test(p)) return;   // "measure word for paintings, photos" stays whole
+    if (/measure word|particle|used (after|before|to|for|in|with)|indicating|prefix|suffix|unit of|classificateur|particule|préfixe|suffixe|clasificador|partícula|prefijo|sufijo|Zählwort|Partikel|Vorsilbe|Nachsilbe|양사|조사\)|접두사|접미사/i.test(p)) return;   // "measure word for paintings, photos" stays whole
     const bits = p.split(/,(?![^(]*\))/).map(x => x.trim()).filter(Boolean);
     if (bits.length > 1) pieces.push(...bits);
   });
@@ -3974,7 +3995,7 @@ function scDrawPath(c, P) {
     c.fillStyle = ty.line === "#1d1d1d" ? "#1d1d1d" : ty.line; c.fillRect(b.x, b.y + 5 * k, badge, badge);
     c.fillStyle = "#ffffff"; c.font = ty.lab(8.5 * k); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(b.l, b.x + badge / 2, b.y + 5 * k + badge / 2 + 0.5 * k);
     c.textAlign = "left"; c.textBaseline = "alphabetic";
-    const title = b.show.map((f, i) => i && f === "py" ? "pinyin" : scT(SC_FIELD[f])).join(", "), hf = ty.lab(ty.labS * 1.35 * k);
+    const title = b.show.map((f, i) => i && f === "py" ? scT("Pinyin").toLowerCase() : scT(SC_FIELD[f])).join(", "), hf = ty.lab(ty.labS * 1.35 * k);
     c.fillStyle = ty.valC; c.font = hf; scSpaced(c, scFit(ty.up ? title.toUpperCase() : title, hf, ty.tr * k, b.w - badge - pad), b.x + badge + pad, b.y + 12 * k, ty.tr * k);
     const af = "italic " + (6.6 * k).toFixed(2) + "px " + SC_GARA;
     c.fillStyle = ty.labC; c.font = af; c.fillText(scFit(scT(b.ask), af, 0, b.w - badge - pad), b.x + badge + pad, b.y + 21 * k);
@@ -4005,7 +4026,7 @@ function scDrawPath(c, P) {
           c.fillStyle = f === "py" ? ty.pyC : ty.valC; c.font = font; c.fillText(scFit(t, font, 0, wdt), x, ly);
         } else {
           c.strokeStyle = "rgba(128, 128, 128, .7)"; scLine(c, x, ly + 1.5 * k, x + wdt, ly + 1.5 * k, 0.45 * k);
-          c.fillStyle = "rgba(128, 128, 128, .8)"; c.font = ty.lab(4.6 * k); c.fillText(f === "py" ? "PINYIN" : scT("English").toUpperCase(), x, ly + 6.5 * k);
+          c.fillStyle = "rgba(128, 128, 128, .8)"; c.font = ty.lab(4.6 * k); c.fillText(scT(f === "py" ? "Pinyin" : "English").toUpperCase(), x, ly + 6.5 * k);
         }
       });
     });

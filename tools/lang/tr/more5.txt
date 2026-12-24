@@ -1,0 +1,10 @@
+Your first try|Ton premier essai|Tu primer intento|Dein erster Versuch
+Your second try|Ton deuxième essai|Tu segundo intento|Dein zweiter Versuch
+Your third try|Ton troisième essai|Tu tercer intento|Dein dritter Versuch
+Your fourth try|Ton quatrième essai|Tu cuarto intento|Dein vierter Versuch
+Your fifth try|Ton cinquième essai|Tu quinto intento|Dein fünfter Versuch
+Your sixth try|Ton sixième essai|Tu sexto intento|Dein sechster Versuch
+Your seventh try|Ton septième essai|Tu séptimo intento|Dein siebter Versuch
+Your eighth try|Ton huitième essai|Tu octavo intento|Dein achter Versuch
+Your ninth try|Ton neuvième essai|Tu noveno intento|Dein neunter Versuch
+Your tenth try|Ton dixième essai|Tu décimo intento|Dein zehnter Versuch
