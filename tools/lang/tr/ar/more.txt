@@ -1,0 +1,145 @@
+pig|الخنزير
+rooster|الديك
+goat|الماعز
+rabbit|الأرنب
+ox|الثور
+rat|الفأر
+dog|الكلب
+monkey|القرد
+horse|الحصان
+snake|الأفعى
+tiger|النمر
+dragon|التنين
+Dragon|التنين
+Pig {n}|الخنزير {n}
+Rooster {n}|الديك {n}
+Goat {n}|الماعز {n}
+Rabbit {n}|الأرنب {n}
+Ox {n}|الثور {n}
+Rat {n}|الفأر {n}
+Dog {n}|الكلب {n}
+Monkey {n}|القرد {n}
+Horse {n}|الحصان {n}
+Snake {n}|الأفعى {n}
+Tiger {n}|النمر {n}
+Dragon {n}|التنين {n}
+you|أنت
+right|صحيح
+wrong|خطأ
+{n}st|{n}
+{n}nd|{n}
+{n}rd|{n}
+{n}th|{n}
+Hello, teacher|مرحبًا أيها المعلّم
+{n} characters|[n:رمز واحد/رمزان/# رموز/# رمزًا/# رمز]
+1 character|رمز واحد
+{n}, word {m}|{n}، الكلمة {m}
+Page {n}|الصفحة {n}
+Preview, page {n}|معاينة، الصفحة {n}
+SHEET|الورقة
+MODULE|الوحدة
+CHUNK (ALPHABETICAL)|دفعة (أبجديًا)
+LOVINGLY MADE BY|صنعه بحب
+THE PAINSTAKING STUDY OF|الدراسة الدؤوبة لـ
+Question {n}|السؤال {n}
+Dragon|التنين
+and|و
+optional|اختياري
+(optional)|(اختياري)
+slow|ببطء
+Child-friendly|وضع الأطفال
+Playing…|جارٍ التشغيل…
+Saving…|جارٍ الحفظ…
+Checking…|جارٍ التحقق…
+Looking…|جارٍ البحث…
+Joining…|جارٍ الانضمام…
+Deleting…|جارٍ الحذف…
+Right.|صحيح.
+instead|بدلًا من ذلك
+Code:|الرمز:
+Waiting for them to have their go|في انتظار أن يركض الطرف الآخر
+Their score turns up here. If you've gone by then, it's on the first screen next time you're in|ستظهر النتيجة الأخرى هنا. وإن غادرت قبل ذلك فستجدها في الشاشة الأولى عند عودتك
+You're {x} of {y}|ترتيبك {x} من {y}
+flags|أعلام
+capital cities|عواصم
+countries by their outline|بلدان من شكلها
+I challenge you to today's Door Run|أتحداك في Door Run اليوم
+I challenge you to a race in Chinese|أتحداك في سباق بالصينية
+I challenge you to a race about {x}, level {y}|أتحداك في سباق عن {x}، المستوى {y}
+I challenge you to a race about {x}|أتحداك في سباق عن {x}
+I challenge you to a race about Chinese: {x}{y}|أتحداك في سباق بالصينية: {x}{y}
+I challenge you to a race about Chinese: {x}|أتحداك في سباق بالصينية: {x}
+I challenge you to my quiz|أتحداك في مسابقتي
+I challenge you to beat it|أتحداك أن تتفوق عليها
+I got {x} in today's Door Run. I challenge you to beat it|حصلت على {x} في Door Run اليوم. أتحداك أن تتفوق عليّ
+{x} went first. Can you beat them?|ركض {x} أولًا. هل تتفوق عليه؟
+{x} went first. Can you beat it?|ركض {x} أولًا. هل تحقق نتيجة أفضل؟
+Go now|ابدأ الآن
+I'll show you how they did when they've had their go|سأريك نتيجة الطرف الآخر بعد أن يركض
+{x}. I'm waiting for you|{x}. أنا في انتظارك
+{x} has had a go|انتهى دور {x}
+{x}. Your turn|{x}. دورك
+Your turn|دورك
+{x}. It starts when we're all in|{x}. يبدأ عندما نجتمع كلنا
+I challenge you to my quiz: {x}|أتحداك في مسابقتي: {x}
+{x}: I got {y} out of 1,000 with a tiger behind me. I challenge you to beat it|{x}: حصلت على {y} من 1,000 والنمر خلفي. أتحداك أن تتفوق عليّ
+I got {x} out of {y} right first time on {z}. I challenge you to beat it|أصبت في {x} من {y} من أول مرة في {z}. أتحداك أن تتفوق عليّ
+I challenge you to a test on {x}|أتحداك في اختبار: {x}
+Enter your email and I'll send you a link to choose a new password|اكتب بريدك وسأرسل إليك رابطًا لاختيار كلمة مرور جديدة
+Escape the tiger|اهرب من النمر
+{x} trial|تجربة {x}
+1–3 trial|تجربة 1–3
+Hello, {r}|مرحبًا، {r}
+Everyday Chinese, {x}|الصينية اليومية، {x}
+Everyday Chinese: {x}|الصينية اليومية: {x}
+typing|كتابة
+{n} to {m}|من {n} إلى {m}
+{r}, blue-green landscape|{r}، منظر طبيعي بالأخضر والأزرق
+{r}, carp|{r}، سمكة الشبوط
+{r}, blue and white|{r}، أزرق وأبيض
+{r}, imperial yellow|{r}، الأصفر الإمبراطوري
+{r}, plain line drawing|{r}، رسم بالخطوط
+{r}, peacock blue|{r}، أزرق طاووسي
+{r}, changed in the kiln|{r}، تحوّل في الفرن
+{r}, cloisonné|{r}، مينا مقسّمة
+Chinese to English, {x}|من الصينية إلى العربية، {x}
+English to Chinese, {x}|من العربية إلى الصينية، {x}
+Chinese to English|من الصينية إلى العربية
+English to Chinese|من العربية إلى الصينية
+You're {x}|أنت {x}
+that|ذلك
+convenient|مريح
+tomorrow|غدًا
+cheap|رخيص
+dumplings|زلابية
+blind|أعمى
+often|غالبًا
+full|ممتلئ
+today|اليوم
+yesterday|أمس
+Your first try|محاولتك الأولى
+Your second try|محاولتك الثانية
+Your third try|محاولتك الثالثة
+Your fourth try|محاولتك الرابعة
+Your fifth try|محاولتك الخامسة
+Your sixth try|محاولتك السادسة
+Your seventh try|محاولتك السابعة
+Your eighth try|محاولتك الثامنة
+Your ninth try|محاولتك التاسعة
+Your tenth try|محاولتك العاشرة
+Remind me tomorrow|ذكّرني غدًا
+Remind me every day|ذكّرني كل يوم
+It goes in your own calendar, so there's nothing to log in to|يُضاف إلى تقويمك أنت، فلا حاجة إلى تسجيل الدخول
+This app can't open your calendar. Copy the link, then open it in Safari or Chrome|لا يستطيع هذا التطبيق فتح تقويمك. انسخ الرابط، ثم افتحه في Safari أو Chrome
+What time?|في أي ساعة؟
+Add to my calendar|إضافة إلى تقويمي
+A different calendar|تقويم آخر
+Add to Google Calendar|إضافة إلى تقويم Google
+Save it there and you're done. Delete it there when you've had enough|احفظه هناك وينتهي الأمر. واحذفه من هناك متى اكتفيت
+Today's Door Run|Door Run اليوم
+Spotted a mistake?|هل وجدت خطأ؟
+A wrong meaning, a wrong translation, a wrong sound|معنى خاطئ أو ترجمة خاطئة أو صوت خاطئ
+Set homework with your own words or mine: HSK, everyday Chinese and chengyu|كلّف بالواجبات بكلماتك أو بكلماتي: HSK والصينية اليومية والتشنغيو
+When somebody tells us about a mistake, it sends us what they typed, the word it was about and the language they were using, not who they are.|عندما يخبرنا أحدهم بخطأ ترسل إلينا ما كتبه والكلمة المقصودة واللغة التي كان يستخدمها، لا من هو.
+Drill those words bb. Learn Chinese words ten a day: HSK, chengyu, Everyday Chinese or your own words. Free|راجع كلماتك يا عسل. تعلّم عشر كلمات صينية كل يوم: HSK والتشنغيو والصينية اليومية أو كلماتك أنت. مجانًا
+Google Calendar|تقويم Google

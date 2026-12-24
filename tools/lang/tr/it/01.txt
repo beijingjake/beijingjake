@@ -1,0 +1,2579 @@
+0|Un maiale con la tuta di una scuola cinese corre verso quattro porte di carta, con una tigre alle calcagna
+2|Menu
+3|Classifica
+4|Porte del giorno
+5|Questo dispositivo non conta più nelle statistiche del sito
+6|Questo dispositivo conta di nuovo nelle statistiche del sito
+7|Quattro porte, una parola italiana e una tigre affamata. Corri attraverso la parola cinese giusta. Porte nuove ogni giorno, e puoi sfidare gli amici.
+8|Door Run: scappa dalla tigre in cinese
+9|Come si gioca
+10|L'audio è attivo. Disattivalo
+11|Impostazioni
+12|Scegli il tuo animale
+13|Gioca
+14|Smetti di correre
+15|5 cuori
+16|Mancano otto porte
+17|word driller
+18|La tigre ti insegue: seminala con quello che sai
+19|Corri attraverso la porta giusta
+20|Più parole sai, meno cena la tigre
+21|Parto da zero
+22|Scegli le porte
+23|nuovo
+24|Geografia
+25|Hai un codice?
+28|La tua area
+29|Corri!
+30|Oggi ancora nessuno. Il primo posto è libero
+31|Crea un quiz
+35|Grafica
+36|♥ Sostieni Beijing Jake
+37|Privacy
+38|Il mio account
+39|Tu
+40|Cinese di tutti i giorni
+41|Chiudi
+42|Condividi
+43|Mescola
+44|Salva
+45|Accedi
+46|Le parole che ti fanno inciampare
+47|{n} parole
+48|1 parola
+49|Inizia
+50|Per oggi è tutto
+51|{x}-{y}
+52|su {x}
+53|Riprova
+54|Questa settimana
+55|Oggi
+56|Accedi o registrati
+57|Esci
+58|Entra
+59|Pinyin sulle porte
+60|Carica una lista
+61|Regole della casa
+62|Che paese è?
+63|Di chi è questa bandiera?
+65|{x} cuori e mezzo
+66|{n} cuori
+67|1 cuore
+68|mancano {n} porte
+69|manca 1 porta
+70|Porta {n}: {x}
+71|Porta {n}: {x}, {y}
+72|Tocca la porta giusta
+73|Giusto. {x} {y}{z}
+74|Giusto. {x}{y}
+75|{x} di fila!
+76|Troppo tardi. Era {x}{y}
+77|Troppo tardi. {x} {y} vuol dire {z}{w}
+78|Porta sbagliata. Era {x}{y}
+79|Porta sbagliata. {x} {y} vuol dire {z}{w}
+80|Livello {x}
+81|{x}, {y}, {z}. Ascolta
+82|Impara queste e parlerai, altroché
+83|{x} secondi
+84|{x} min {y} s
+85|giusto, ma lento
+86|Niente cena!
+87|In salvo, per ora
+88|È finita
+89|su 1.000, in {x}
+90|Sfidali dal vivo
+91|su {x} al primo colpo
+92|Riprovaci
+93|su 1.000
+94|Di nuovo
+95|Sfida un amico
+96|su 1.000. È il tuo record!
+97|su 1.000. Il tuo record: {x}
+98|Tutti e cinque i livelli
+99|{n} livelli. È il tuo record!
+100|{n} livelli. Il tuo record: {x}
+101|{n} livelli
+102|1 livello. È il tuo record!
+103|1 livello. Il tuo record: {x}
+104|1 livello
+105|Le parole
+106|{x}, {y}
+107|Corri con {x}
+108|Pronti!
+109|{n} giorni di fila
+110|1 giorno di fila
+111|. Ancora {n} giorni per {x}
+112|. Ancora 1 giorno per {x}
+113|Sfida un amico
+114|Tu, {x}
+115|Recupero i punteggi
+116|Sei offline. Il tuo punteggio si aggiunge quando torni online
+117|La classifica si sta riposando. Riprova tra un minuto
+118|Ancora nessuno. Il primo posto è libero
+119|Ancora nessuno. I tuoi punteggi restano su questo dispositivo
+120|{x} in gara
+121|I tuoi punteggi restano su questo dispositivo
+122|Come devono chiamarti gli amici? Un soprannome, non nome e cognome
+123|Come deve chiamarti la classifica? Un soprannome, non nome e cognome
+124|Resta {x}
+125|Nella classifica sei {x}
+126|Sei {x}. Puoi scegliere un soprannome sotto i punteggi
+127|Dalla prossima corsa sarai {x}
+128|Solo lettere
+129|Cambia soprannome
+130|Scegli un soprannome
+131|Un soprannome, non nome e cognome
+132|Un attimo
+133|Dalla prossima corsa torni a essere {x}
+134|Door Run {x}: {y} su 1.000
+137|Door Run: {x}
+138|{x} su 1.000
+139|Door Run: {x} su 1.000
+140|Door Run, le mie parole: {x}
+143|Door Run, {x}: {y}
+144|Non ha funzionato. Controlla la connessione e riprova
+145|Porte del giorno {x}
+147|Battimi a Door Run
+148|Riprova tra un minuto
+149|Otto parole
+150|Cambia {x}
+151|C'è un indirizzo web qui dentro, e le sfide non possono averne
+152|Sei offline. Per le sfide serve internet
+153|Non è partito. Riprova tra un minuto
+154|{x} e {y}
+155|Sei offline. Per giocare con gli amici serve internet
+156|Non si è caricato. Riprova tra un minuto
+157|Questa sfida non c'è più. Durano trenta giorni
+158|Questa sfida non si apre. Fattene mandare un'altra
+159|Una sfida
+160|{x} ti insegue
+162|Questa l'hai già corsa
+163|Le stesse otto porte, un tentativo a testa
+166|{x} ti sfida
+171|Io ci sono. Vieni a sfidarmi
+172|Sfidami a Door Run
+173|{x}. Leggi una parola in italiano e corri verso quella cinese
+174|Leggi una parola in italiano e corri verso quella cinese
+175|Come deve chiamarti {x}? Un soprannome, non nome e cognome
+176|Oppure possono scrivere questo su {x}
+177|Non vedo chi c'è in questo momento. Puoi correre lo stesso per conto tuo, e i punteggi si incontreranno
+178|Corri adesso
+179|Sono nel mezzo di una corsa
+180|{x} sono qui
+181|{x} è qui
+182|Resta, e sei nella prossima
+183|Qui ci si sta al massimo in otto
+184|Se qualcuno esce, sei nella prossima. Se siete in tanti, scegli Gruppo grande in Geografia
+185|Aspettiamo la persona che hai invitato
+186|Aspettiamo {x}
+187|Si parte quando ci siete tutti e due
+188|Sei nella prossima
+189|Aspettiamo che {x} dia il via
+190|Via, {x} in gara
+191|Prima corsa
+192|{x}: vittoria tua, {y} a {z}
+193|{x}: vince {y}, {z} a {w}
+194|{x}: pareggio, {y} pari
+195|L'ultima volta: vittoria tua, {x} a {y}
+196|L'ultima volta: vince {x}, {y} a {z}
+197|L'ultima volta: pareggio, {x} pari
+198|Le bandiere non si sono caricate. Controlla la connessione e riprova
+199|Eccone un'altra
+200|Aspettiamo che {x} finisca
+201|Aspettiamo che {x} riparta
+202|Ancora una
+203|Rifai la sfida
+205|. Sei {x}
+206|Non c'è più
+207|Porta {x}
+208|Hai vinto!
+209|Vince {x}
+212|{x}, Door Run
+213|Quale vuoi condividere?
+214|Condividine uno
+215|Chi lo apre entra subito, con la stessa lista
+216|Indietro
+217|Amici
+218|Animali
+219|Cinque risposte sbagliate in un livello e per te è finita
+220|Sopravvivi!
+221|Caratteri tradizionali
+222|Tigre più lenta
+223|Mostrami in classifica
+224|Parole adatte ai bambini
+225|{n} giorni di fila. Il tuo record: {x}
+226|1 giorno di fila. Il tuo record: {x}
+227|Fai le porte del giorno, un giorno dopo l'altro, per sbloccarli tutti
+228|{x} giorni di fila
+229|{x}. Bloccato: {y} giorni di fila
+230|Per conto mio
+231|Con gli amici
+232|Le domande che vuoi, fino a cento persone
+233|Capitali, contorni e bandiere, in italiano
+234|Accedi, è gratis
+235|Recupero le liste
+236|HSK {x}
+237|Le mie parole
+238|Compiti, un capitolo, quello che vuoi
+239|Le parole che mi fanno inciampare
+240|Quelle che sbaglio
+241|Capitali, contorni e bandiere. Chi lo apre può scegliere il livello
+242|Le liste non si sono caricate. Controlla la connessione e riprova
+243|Ancora niente. Le parole che sbagli finiscono qui, da ogni test e da ogni gioco
+244|Ne servono quattro per una corsa
+245|Prima le peggiori. Se ne indovini una in tre giorni diversi, esce dalla lista. Se era solo una svista, toglila tu
+246|Rimetti {x}
+247|Togli {x}
+248|Capitali
+249|Contorni
+250|Bandiere
+251|Non si è caricato. Controlla la connessione e riprova
+252|Sette paesi alla volta, e nessuno due volte finché non li hai visti tutti
+253|Dal vivo, da due a otto persone. Si parte quando ci siete tutti
+254|Gruppo grande
+255|Fino a cento persone. Mettilo sullo schermo grande, e gli altri entrano dal telefono
+256|Tiro fuori l'atlante
+257|Chi lo apre sceglie il livello
+258|Livello {x}, {y}. Il tuo record: {z}
+259|Livello {x}, {y}
+260|Chi lo apre entra subito, con sette paesi suoi
+261|Hai un codice? Scrivilo qui
+262|Sfida qualcuno, e tutte le vostre corse restano qui
+263|{x}. Vittorie tue: {y}, sue: {z}
+264|Tu e {x}
+265|Una sfida
+266|Vittoria
+267|Sconfitta
+268|Pareggio
+269|Rivincita
+270|{x}, livello {y}
+271|Quel link era del vecchio gioco. Fattene mandare un altro
+272|Per questa serve l'accesso. È gratis
+273|Quei compiti non ci sono più. Chiedi al tuo insegnante
+274|A questa lista servono almeno quattro parole per riempire quattro porte
+275|Non trovo quella sfida. Chiedi al tuo insegnante
+276|{x} ha finito. {y}
+277|{x} ha finito.
+278|Classifica. Oggi ancora nessuno
+279|Classifica. Oggi: {x}
+280|{x}, tu, {y}
+281|{x} ti ha battuto
+282|Hai battuto {x}
+283|Pareggio con {x}
+284|{x} contro i tuoi {y}
+285|continua
+286|Scegli il tuo animale. Adesso: {x}
+287|L'audio è spento. Attivalo
+293|Le prime otto
+294|Descrivere le persone
+295|Affetto
+296|Pagare
+297|Persone e luoghi
+298|Buone maniere
+299|Quando ti mancano le parole
+300|Sì, no, forse 1
+301|Sì, no, forse 2
+302|Al ristorante 1
+303|Al ristorante 2
+304|Numeri 1
+305|Numeri 2
+306|Spostarsi 1
+307|Spostarsi 2
+308|Spostarsi 3
+309|Treni e aerei
+310|Il tempo 1
+311|Il tempo 2
+312|Reazioni
+313|Morire dal ridere
+314|Chiacchiere 1
+315|Chiacchiere 2
+316|Chiacchiere 3
+317|Chiacchiere 4
+318|Chi è chi 1
+319|Chi è chi 2
+320|Su e giù
+321|Età e altezza
+322|Un po' di tutto 1
+323|Un po' di tutto 2
+325|Maiale
+326|Gallo
+328|Capra
+329|Coniglio
+331|Bue
+333|Topo
+334|Cane
+335|Scimmia
+336|Cavallo
+338|Serpente
+339|Tigre
+342|Riscaldamento
+343|Si fa più dura
+344|Quiz da pub
+345|Prof di geografia
+346|Queste non le sa nessuno
+347|Un paese e quattro città
+348|Vedi un paese e corri verso la sua capitale
+349|Corri verso la sua capitale
+350|Le capitali
+351|sulle capitali del mondo
+352|La forma di un paese
+353|Vedi la forma di un paese e corri verso il suo nome
+354|Che paese è?
+355|I paesi
+356|sui paesi e i loro contorni
+357|Una bandiera e quattro paesi
+358|Vedi una bandiera e corri verso il suo paese
+359|Di chi è la bandiera?
+360|Le bandiere
+361|sulle bandiere del mondo
+368|La capitale: {x}
+369|Altro
+370|Come si chiama?
+371|Modifica
+372|regole della casa
+373|Il tuo quiz
+374|Carica un file Excel o Word
+375|L'addio al celibato di Max
+376|Leggo {x}
+377|Non riesco a leggere quel file. Prova a salvarlo di nuovo come .xlsx o .docx
+378|Lì dentro non ho trovato domande. In ogni riga servono una domanda, la risposta giusta e poi tre sbagliate
+379|{n} domande da {x}. Quaranta è il massimo, quindi mi sono fermato lì. Per {y} ho preso in prestito le porte sbagliate, quindi dai un'occhiata
+380|{n} domande da {x}. Quaranta è il massimo, quindi mi sono fermato lì
+381|{n} domande da {x}. Per {y} ho preso in prestito le porte sbagliate, quindi dai un'occhiata
+382|{n} domande da {x}
+383|{n} domande. Quaranta è il massimo, quindi mi sono fermato lì. Per {x} ho preso in prestito le porte sbagliate, quindi dai un'occhiata
+384|{n} domande. Quaranta è il massimo, quindi mi sono fermato lì
+385|{n} domande. Per {x} ho preso in prestito le porte sbagliate, quindi dai un'occhiata
+386|{n} domande
+387|1 domanda da {x}. Quaranta è il massimo, quindi mi sono fermato lì. Per {y} ho preso in prestito le porte sbagliate, quindi dai un'occhiata
+388|1 domanda da {x}. Quaranta è il massimo, quindi mi sono fermato lì
+389|1 domanda da {x}. Per {y} ho preso in prestito le porte sbagliate, quindi dai un'occhiata
+390|1 domanda da {x}
+391|1 domanda. Quaranta è il massimo, quindi mi sono fermato lì. Per {x} ho preso in prestito le porte sbagliate, quindi dai un'occhiata
+392|1 domanda. Quaranta è il massimo, quindi mi sono fermato lì
+393|1 domanda. Per {x} ho preso in prestito le porte sbagliate, quindi dai un'occhiata
+394|1 domanda
+395|Quaranta è il massimo
+396|Aggiungi una domanda
+397|Gioca con gli amici
+398|Provalo per conto tuo
+399|Sicuro? Tocca ancora
+400|Butta questo quiz
+401|Cinque errori e la tigre si siede a tavola
+402|Domande pronte: {n}. Il minimo è tre
+403|Domande pronte: {n}
+404|1 domanda pronta. Il minimo è tre
+405|1 domanda pronta
+406|Ancora nessuna domanda
+407|Domanda {n}: {x}. Modifica
+408|Domanda {n}: vuota. Modifica
+409|Togli la domanda {n}
+410|Domanda {n}
+411|La domanda
+412|La domanda dopo
+413|Dove ha perso il passaporto Max?
+414|La risposta giusta
+415|Porta sbagliata 1
+416|Porta sbagliata
+417|Porta sbagliata 2
+418|Porta sbagliata 3
+419|Un quiz
+420|Qui manca la domanda
+421|Qui manca la risposta giusta
+422|Qui servono tre porte sbagliate, tutte diverse
+423|Il minimo è tre domande
+424|Prima dagli un nome
+425|Nel nome c'è un indirizzo web, e i quiz non possono averne
+426|Qui dentro c'è un indirizzo web, e i quiz non possono averne. Se non lo è, metti uno spazio dopo il punto
+427|Non è partito
+428|Una riga per ogni domanda: la domanda, la risposta giusta, poi tre sbagliate.
+429|Excel da compilare
+430|Word da compilare
+431|Niente cattiverie. Ecco le
+432|I miei quiz
+433|Ancora senza nome
+434|Creane uno nuovo
+435|per averli su ogni dispositivo
+436|Non riesco a entrare nella stanza. Controlla la connessione
+437|Sei offline. Per i quiz serve internet
+438|Quel quiz non c'è più. Durano trenta giorni
+439|Qualcuno ha segnalato quel quiz, quindi è da parte finché non ci do un'occhiata
+440|Sette {x} alla volta, quattro porte ciascuno
+441|Corri per conto tuo
+442|Corro anch'io
+446|{x}, tutti insieme. Dà il via {y}
+447|Il quiz di {x}. Domande: {n}
+448|Il quiz di {x}. 1 domanda
+449|Si parte tra {x}
+450|Via, {n} in gara
+451|Via, 1 in gara
+452|Li aspettiamo. Si parte quando arrivano
+453|Manda il link, poi aspettali qui
+454|Siete già in cento. Se qualcuno esce, sei nella prossima
+455|Ci sei. Aspettiamo che {x} dia il via
+456|Aspettiamo {x}. Si parte quando arriva
+457|Rifalla
+458|Siete già in cento. Puoi sempre correre per conto tuo
+459|{x} adesso non c'è. Corri lo stesso, e vedi come te la cavi rispetto agli altri
+460|{n} in gara. Di più non ce ne stanno
+461|{n} in gara
+462|1 in gara. Di più non ce ne stanno
+463|1 in gara
+464|Quel quiz non c'è più
+465|La stanza è affollata. Riprovo
+466|Come devono chiamarti? Un soprannome, non nome e cognome
+467|Eccomi
+468|Ciao {x}
+469|Segnala questo quiz
+470|Che cosa non va?
+471|Parla di qualcuno a cui non piacerebbe
+472|È offensivo o spaventoso
+473|Qualcuno ha segnalato un quiz
+474|Grazie. Ci do un'occhiata
+475|Vince {x}!
+476|Torna nella stanza
+477|Ancora in corsa: {x}
+478|Aspettiamo che partano
+479|Ci sono tutti
+480|su 1.000. {x} giuste su {y}, in {z}
+481|Altra geografia
+482|Crea il tuo quiz
+483|Torna al mio quiz
+485|Di nuovo tra {x}
+486|Le risposte
+487|Troppo tardi
+488|E-mail
+489|Copia
+490|Copiato
+491|Copia il link
+492|Codice QR
+493|Un codice QR per {x}
+494|Tieni premuto sul link per copiarlo
+496|Link copiato. Incollalo in un messaggio su Instagram
+497|Messaggi
+498|Inquadralo con la fotocamera del telefono
+499|Per il codice QR serve internet. Per ora copia il link
+500|Altro
+501|Carica le tue parole
+502|Le mie parole
+503|Prima sbaglia qualche parola. Poi le troverai qui ad aspettarti
+504|Quella lista non è su questo dispositivo
+505|A quella lista servono almeno quattro parole
+506|{x}, parole {y}
+507|Quella lista non c'è più
+508|Scegli le mie parole
+509|Continua con {x}
+510|per avere le tue liste sul telefono e sul computer
+511|Parole dal Word Driller
+512|Quelle che sbagli di più
+513|Parto proprio da zero
+514|Non è la mia prima volta
+515|Scegli le mie parole. L'ultima volta: {x}
+516|Molto bene!
+517|Re o regina del vocabolario cinese!
+518|Superstar delle lingue!
+519|Perfetto!
+521|Che genio!
+522|Vai così!
+523|Muto
+527|Ascolta {x}
+528|Volume
+531|Non ha ancora superato niente. Si comincia tutti da qui
+533|Ha superato l'esame locale
+534|Ha superato l'esame provinciale. Cominciano a farsi vivi parenti mai sentiti
+536|Ha superato l'esame nella capitale
+538|Ha superato l'esame di palazzo, davanti all'imperatore
+540|Terzo in tutto l'impero
+542|Secondo in tutto l'impero. C'è mancato poco
+544|Primo in tutto l'impero
+545|Meno di un minuto
+547|{x} min
+548|{x} h {y} min
+549|Leggera
+550|Sgranata, come una fotocopia. Non si muove niente
+551|Media
+552|A colori, si muove solo quando serve
+553|Completa
+554|Si muove tutto
+561|I modi di dire cinesi di quattro caratteri, spiegati in modo semplice, con le storie che ci stanno dietro. Semina la tigre in Door Run, allena le parole dell'HSK e stampa fogli di scrittura.
+562|Beijing Jake: modi di dire, cultura e lingua cinese
+563|Sito
+564|I quattro caratteri di oggi
+565|Cinque stelle
+566|Che cosa puoi fare qui
+567|Salta
+568|beta
+570|Chi sono
+571|Lavora con me
+572|Link utili
+573|Contatti
+574|Accedi / Registrati
+575|I tuoi punteggi, le tue parole e i tuoi compiti
+576|Apri
+577|I modi di dire cinesi di quattro caratteri, spiegati in modo semplice, con le storie che ci stanno dietro
+578|Chiedimi una frase a caso
+579|E allora, che cosa vuol dire?
+580|画蛇添足 huà shé tiān zú. Disegnare un serpente e aggiungerci i piedi: rovinare qualcosa per strafare
+581|Come se Kahoot incontrasse Temple Run
+582|The Chengde Morning Post, un giornale che mi sono inventato
+583|I più veloci di oggi
+584|, calendario
+585|Otto nuove oggi
+587|, quaderno dei vocaboli
+589|mela
+590|Allena quelle parole, tesoro
+591|, quaderno di scrittura
+592|Esercitati a scrivere qui
+593|Le tue parole
+594|, taccuino
+595|Qualsiasi lista di parole, canzone o PDF
+596|Guarda i video
+597|Insegni cinese?
+598|Assegna i compiti e guarda come se la cavano i tuoi studenti
+599|Copyright © 2026 Beijing Jake. Tutti i diritti riservati
+600|Gioca a Door Run
+601|Un'altra
+602|Molto bene! Ancora!
+603|Non proprio
+604|{x} in {y} s
+605|1 compito da fare
+606|{x} compiti da fare
+607|{x} parola imparata
+608|{x} parole imparate
+609|1 giorno questa settimana
+610|{x} giorni questa settimana
+611|Beijing Jake ha insegnato e progettato corsi di lingua e cultura in un'università di Pechino. Oggi avvicina gli studenti occidentali alla lingua e alla cultura cinese.
+612|Chi sono ¦ Beijing Jake
+613|Beijing Jake, pagina iniziale
+614|Beijing Jake è nato come pagina TikTok che insegnava una parola cinese al giorno. Un post su un chengyu (le espressioni cinesi di quattro caratteri) ha suscitato molto interesse, sia nel pubblico sia in chi lo aveva creato. Da allora il canale ne ha esplorati sempre di più.
+615|Il suo creatore, Beijing Jake, ha insegnato e progettato corsi di lingua e cultura in un'università di Pechino. Dopo anni passati a esplorare la cultura occidentale con studenti cinesi, oggi si dedica a far conoscere agli occidentali la lingua e la cultura cinese. Laureato in lettere classiche, con anni di lingue e linguistica alle spalle, vuole rendere lo studio delle lingue e le culture del mondo accessibili a più persone.
+616|Sul sito puoi usare il
+617|di Beijing Jake, un allenatore di vocaboli con moduli per gli esami e per divertirsi. Nasce da anni passati ad aiutare gli studenti a comunicare con più sicurezza.
+618|Oltre al canale, Beijing Jake offre:
+619|eventi dal vivo
+620|servizi di doppiaggio e voce fuori campo
+621|collaborazioni con i marchi
+622|Laboratori interculturali, esibizioni musicali, voce fuori campo e collaborazioni con i marchi, con Beijing Jake.
+623|Lavora con me ¦ Beijing Jake
+624|Laboratori interculturali
+625|Dal vivo, sulla lingua e la cultura cinese
+626|Esibizioni musicali
+627|Eventi dal vivo con canzoni cinesi molto amate
+628|Voce fuori campo
+629|Collaborazioni con i marchi
+630|Per prenotare o saperne di più, scrivimi
+631|Commenti, collaborazioni o qualsiasi altra cosa. Scrivi a nihao@beijingjake.uk o manda un messaggio da qui.
+632|Contatti ¦ Beijing Jake
+633|Mi farebbe piacere leggerti
+634|Commenti
+635|Osservazioni, suggerimenti, critiche
+636|Collaborazioni
+637|O qualsiasi altra cosa
+639|Manda un messaggio da qui
+640|Nome
+641|Messaggio
+642|Invia
+643|Il tuo messaggio arriva direttamente a nihao@beijingjake.uk, e i tuoi dati servono solo per risponderti.
+644|Altre informazioni sulla privacy
+645|Invio…
+646|Grazie, il tuo messaggio è stato inviato.
+647|Mi dispiace, non è partito. Scrivi a nihao@beijingjake.uk.
+648|App, siti e programmi che Beijing Jake usa e consiglia per imparare il cinese.
+649|Link utili ¦ Beijing Jake
+650|App, siti e programmi che uso e consiglio per imparare il cinese
+651|Le 258 parole e frasi di Beijing Jake per il tuo primo giorno in Cina (PDF). Esercitati con il
+653|LA app di dizionario cinese-inglese
+654|HSK 1
+655|O Santa Notte
+656|I chengyu dei video
+658|Liste della comunità
+659|Il canto di Natale in cinese, 圣善夜 Shèng shàn yè. Impara la prima strofa e il ritornello verso per verso, poi parola per parola
+660|Liste create da chi studia e riviste da Beijing Jake: canzoni, modi di dire regionali, vocaboli dai film, parole per un'emozione. Creane una in Le tue parole e condividila
+666|Parole dell'HSK, l'esame ufficiale di cinese
+667|HSK 2
+668|HSK 3
+669|HSK 4
+670|HSK 5
+671|HSK 6
+672|HSK 7–9
+674|Le parole e le frasi che sentirai il primo giorno in Cina, molte delle quali non trovi nei libri. Fai tutta la lista, o un capitolo alla volta
+675|Prova HSK 1–3
+676|Parola per parola
+677|Il tempo
+678|Le parole che si dimenticano più spesso tra l'HSK 1 e il 3
+679|HSK 1–3
+723|La lista di parole dell'HSK 1
+724|La lista di parole dell'HSK 2
+725|La lista di parole dell'HSK 3
+726|La lista di parole dell'HSK 4
+727|Le prime 998 parole della lista HSK 5, da a a shěng. Il resto arriva presto
+728|Le prime 998 parole della lista HSK 6, da a a píngfán. Il resto arriva presto
+729|164 chengyu dai video di Beijing Jake, nell'ordine in cui sono usciti
+730|Dai video
+731|La mia patria, un grande fiume
+732|Parole da 我的祖国 Wǒ de zǔguó (La mia patria), la canzone del 1956 dal film 上甘岭 Shànggānlǐng. A cura di Beijing Jake
+733|Lista della comunità
+734|Tutto il cinese di tutti i giorni
+735|Tutte le 258 parole e frasi in un solo modulo
+736|Se non impari altro, impara queste
+737|Cinese di tutti i giorni · Capitolo 1
+738|Buone maniere e scuse
+739|9 parole e frasi
+740|Cinese di tutti i giorni · Capitolo 2
+741|Sì, no, d'accordo
+742|18 parole e frasi
+743|Cinese di tutti i giorni · Capitolo 3
+744|Quando non capisci
+745|8 parole e frasi
+746|Cinese di tutti i giorni · Capitolo 4
+747|Conversazioni di tutti i giorni
+748|30 parole e frasi
+749|Cinese di tutti i giorni · Capitolo 5
+750|Al telefono
+751|1 parola
+752|Cinese di tutti i giorni · Capitolo 6
+753|Reazioni ed esclamazioni
+754|Cinese di tutti i giorni · Capitolo 7
+755|Gergo, con cautela
+756|Utili da riconoscere. Pensaci prima di usarle
+757|Cinese di tutti i giorni · Capitolo 8
+758|La struttura 死了 sǐ le
+759|Mettici davanti qualsiasi aggettivo. Cambia 了 le con 我了 wǒ le per rafforzarla
+760|Cinese di tutti i giorni · Capitolo 9
+761|Cinese di tutti i giorni · Capitolo 10
+762|Rivolgersi alle persone
+763|In cinese si usano i nomi di famiglia anche con gli sconosciuti. A decidere quali sono l'età e il rispetto
+764|Cinese di tutti i giorni · Capitolo 11
+765|6 parole e frasi
+766|Cinese di tutti i giorni · Capitolo 12
+767|Corpo e bagno
+768|Cinese di tutti i giorni · Capitolo 13
+769|Mangiare e ordinare
+770|14 parole e frasi
+771|Cinese di tutti i giorni · Capitolo 14
+772|Bere
+773|5 parole e frasi
+774|Cinese di tutti i giorni · Capitolo 15
+775|10 parole e frasi
+776|Cinese di tutti i giorni · Capitolo 16
+777|Spostarsi
+778|21 parole e frasi
+779|Cinese di tutti i giorni · Capitolo 17
+780|Trasporti
+781|7 parole e frasi
+782|Cinese di tutti i giorni · Capitolo 18
+783|La struttura 上 shàng / 下 xià
+784|上 shàng è su o sopra. 下 xià è giù o sotto. Una coppia, sei parole utili
+785|Cinese di tutti i giorni · Capitolo 19
+786|11 parole e frasi
+787|Cinese di tutti i giorni · Capitolo 20
+788|Il collante sociale
+789|Le frasi che ti fanno entrare in simpatia
+790|Cinese di tutti i giorni · Capitolo 21
+791|Da dove vieni
+792|Cinese di tutti i giorni · Capitolo 22
+793|Età e altezza
+794|I cinesi ti chiederanno l'una e l'altra pochi minuti dopo averti conosciuto
+795|Cinese di tutti i giorni · Capitolo 23
+796|Cinese di tutti i giorni · Capitolo 24
+797|Numeri
+798|Il cinese conta per decine di migliaia, non per milioni. L'unità da imparare è 一万 yíwàn
+799|Cinese di tutti i giorni · Capitolo 25
+800|Un po' di tutto
+801|Cinese di tutti i giorni · Capitolo 26
+802|Detto con le mani
+803|2 parole e frasi
+804|Cinese di tutti i giorni · Capitolo 27
+805|Chengyu
+806|Espressioni di quattro caratteri. Usatissime, spesso di origine antica, e i cinesi ne vanno fieri
+807|Cinese di tutti i giorni · Capitolo 28
+808|Regionale
+809|3 parole e frasi
+810|Cinese di tutti i giorni · Capitolo 29
+811|Verso per verso
+812|I 9 versi della prima strofa e del ritornello, ognuno con il verso inglese su cui si canta. Il significato letterale compare con la risposta
+813|39 parole dalla prima strofa e dal ritornello, ognuna con il suo verso
+815|Il Word Driller di Beijing Jake
+816|Come funziona
+817|Sostieni Beijing Jake
+818|Le dieci di oggi
+819|Altro da fare
+820|Incolla qui
+821|Chiedi una frase a caso al drago
+822|Salvataggi
+823|Nascondi
+824|chāoxiě, ricopiare
+825|Impaginazione
+826|Mostra
+827|Spaziatura
+828|Colore dell'inchiostro
+829|Pinyin
+830|Parole per blocco
+831|Ordine delle parole
+832|Anteprima del foglio di scrittura
+833|Pagina precedente
+834|Pagina successiva
+835|Il percorso
+836|Gergo del Sichuan, Parole da In the Mood for Love, Nostalgia di casa…
+837|Una riga per ricordartelo, o per spiegarlo agli altri
+838|Una lista, una parola per riga. Vanno bene anche solo i caratteri:
+839|打酱油 dǎjiàngyóu
+840|内卷, nèijuǎn, corsa al successo
+841|Oppure un testo continuo, come una canzone o un articolo, e lo divido io in parole
+842|Caratteri
+843|Pinyin (facoltativo)
+844|Italiano (facoltativo)
+845|Italiano
+846|Ascolta la parola
+847|Ascolta piano
+848|Riproduci la parola
+849|Ascolta la frase
+850|Le tue risposte in questo giro
+851|Quali risposte mostrare
+852|Chiudi le impostazioni
+853|Velocità
+854|Il tuo nome o nickname
+856|Chiudi l'aiuto
+857|Giochi
+858|Gratis, fatto da una persona sola.
+859|Se ti è utile, qualche sterlina lo tiene in vita
+860|Ti serve una mano per usarlo?
+861|Tocca
+862|Clicca su
+863|e ti spiego tutto.
+865|Continua dall'ultima sessione
+866|Moduli
+867|Scegli una lista
+868|Qualsiasi lista di parole, canzone, PDF o foglio di calcolo diventa un modulo tuo
+869|Un gioco. Quattro porte e una tigre affamata
+870|I tuoi progressi e le tue statistiche
+871|Salva i tuoi progressi
+872|Preferisci l'anonimato? Ogni modulo ha un codice che ricorda i tuoi progressi e a che punto sei
+873|Vai
+874|Installa l'app
+875|Usa il Word Driller di Beijing Jake anche offline, direttamente dal Dock o dalla schermata Home
+876|Questo modulo
+877|Accedi o crea un account gratuito per aprire questo modulo. I tuoi progressi ti seguono su ogni dispositivo
+878|Gratis senza account:
+880|L'HSK 1, la prova HSK 1–3 e O Santa Notte sono aperti a tutti. Per il resto accedi, è gratis
+881|Le liste di parole non si sono caricate. Controlla la connessione e ricarica la pagina
+882|Modifica questa lista
+883|Esercitati a scrivere queste parole con lo Scribe di Beijing Jake
+884|Gioca a Door Run con queste parole
+885|Assegnalo come compito ai tuoi studenti
+886|Ti piace il Word Driller di Beijing Jake? È gratis, e un caffè su Ko-fi aiuta a tenerlo così
+887|“Esercitati a scrivere qui. Stampami e usami pure come poster! Oppure mettimi come sfondo del telefono e non mi dimenticherai più.”
+888|Le sagge parole di qualcuno, da qualche parte
+889|Modulo
+890|Accedi o crea un account gratuito per usare questo modulo. I tuoi progressi ti seguono su ogni dispositivo
+891|Gratis senza account: la prova HSK 1–3, l'HSK 1 e O Santa Notte
+892|Composizione
+893|Parole per pagina
+894|L'ideale è 5
+895|2, enorme
+896|300, minuscole
+897|Dimensione
+898|Più piccolo
+899|Il più grande possibile
+900|Distribuite in modo uniforme su una griglia. Più parole ci sono per pagina, più sono piccole. La dimensione le riduce ancora, lasciando più spazio intorno a ogni parola
+901|Quanto è piena la pagina
+902|Ariosa
+903|Fitta
+904|Le più piccole
+905|Le più grandi
+906|Ogni parola compare almeno una volta nella dimensione più grande, così vedi ogni tratto. Tutte le parole hanno la stessa parte di pagina
+907|Inchiostro
+908|Sotto ogni carattere è comodo per lo sfondo del telefono, dove la legenda è piccola
+909|Blocco
+910|Parole
+911|Prima di iniziare, fai conoscenza con i toni. Tocca l'altoparlante accanto a ogni parola
+912|Tutte
+913|Nessuna
+914|Stile
+915|Classico
+916|Caratteri puliti, segni di taglio e un cartiglio. L'originale
+917|Il Compagno
+918|Lettere da manifesto, stelle e inchiostro rosso da ricalcare
+919|Il Calligrafo
+920|Scrittura a pennello, una pennellata d'inchiostro e un sigillo
+921|Formato
+922|Griglia per esercitarsi
+923|Guarda il foglio
+924|Note
+925|Consiglio di stampare fronte e retro e di scrivere direttamente sui caratteri
+926|Vuoi risparmiare carta? Salvalo in PDF e scrivici sopra sull'iPad
+927|Sfondo per il telefono salva la pagina che stai guardando. Impostala come sfondo dalle tue foto
+928|Mescola per una nuova disposizione. Ognuna è diversa
+929|Scarica
+930|Impara o mettiti alla prova
+931|Imparale: ricalca ogni tratto col dito, oppure stampa il foglio e usa una penna
+932|Ricalcale sullo schermo
+933|Scrivile e ottieni un punteggio
+934|Manda questo foglio a qualcuno
+935|Assegnalo come compito
+936|Accedi per caricare le tue parole
+937|È gratis. Le tue parole restano nel tuo account e ti seguono su ogni dispositivo
+938|Hai aggiunto parole su un altro dispositivo? Accedi qui con lo stesso account e compariranno
+939|Che cosa vuoi imparare? Può essere una canzone, un film, un capitolo di un libro di testo, il gergo di una città. Funziona anche nello Scribe
+940|Ancora niente. Carica una lista di parole, incolla una canzone o trascina un PDF, e diventa un modulo
+941|Cerca le parole dai miei altri dispositivi
+942|Condividi una lista con la comunità
+943|Mandami una delle tue liste. Quando l'ho controllata, finisce tra le Liste della comunità in Moduli, a disposizione di tutti
+944|Una lista di parole, una canzone, un articolo o una pagina di un libro. Io trovo le parole e aggiungo pinyin e italiano, tu controlli
+945|Di che cosa parla
+947|Aggiungi le tue parole
+948|Trascina un file qui, o scegline uno
+949|PDF, Word, Excel, testo o CSV. Viene letto sul tuo dispositivo e mai caricato. Si salvano solo le parole che tieni
+950|Oppure incolla
+951|Leggilo come
+952|Capiscilo tu
+953|Una lista di parole
+954|Un testo continuo, come una canzone
+955|Trova le parole
+956|La vuoi parola per parola o la tieni come frase?
+957|Tieni la frase
+958|Ancora nessuna parola. Trovale qui sopra, o aggiungile una per una qui sotto
+959|Controlla pinyin e italiano: la tua lista la conosci meglio di tutti. Se una parola la insegno già, vale anche il mio significato. Le frasi di esempio sono facoltative: scrivi le tue nell'ultima colonna
+960|Aggiungi una parola a mano
+961|Aggiungi
+962|Lascia vuoti il pinyin o l'italiano e li prendo dal dizionario. Funzionano anche i numeri dei toni: ni3 hao3
+963|Cinese
+964|Frase di esempio
+966|Togli
+967|Salva la lista
+968|Annulla
+969|Salvato
+970|Esercitati
+971|Scrivila nello Scribe
+972|Condividila con la comunità
+973|Inviata a Beijing Jake per la revisione
+974|Elimina questa lista
+975|I tentativi che hai salvato. Aprine uno per riprendere esattamente da dove eri
+976|Opzioni
+977|Ricomincia
+978|Tutto il modulo
+979|Ricomincia tutto il modulo
+980|Questo tentativo
+981|Ricomincia questo tentativo
+982|Rivedi le risposte
+983|Ottieni il codice
+984|Pausa
+985|Giuste
+986|Sbagliate
+987|Pinyin giusti
+988|, sbagliate
+990|Tocca per riascoltarla
+991|Scegli il pinyin
+992|Ho toccato per sbaglio. Conta il pinyin come giusto
+993|Che cosa vuol dire?
+994|Controlla
+995|Non lo so
+996|Mostra la risposta
+997|Prima dilla a mente
+998|Aiuto
+999|Non senti niente? Mostra i caratteri
+1000|Definizione
+1001|Dizionario CC-CEDICT
+1002|Va bene anche
+1003|Alla lettera
+1004|In una frase
+1005|Trucco per ricordare
+1006|Questo trucco vale per i caratteri semplificati
+1007|La sapevo
+1008|Non la sapevo
+1009|Tasti Y o N
+1010|Parola successiva
+1011|Scrivila
+1012|Pinyin sbagliato
+1013|Hai scritto
+1014|Ancora niente
+1015|Questo servizio lo manda avanti una persona sola, gratis.
+1016|Le tue donazioni lo tengono in vita
+1017|Fai una donazione e sostieni Beijing Jake
+1018|(Sei un esempio sublime di essere umano)
+1019|Magari più tardi
+1020|Puoi usare l'HSK 1 e O Santa Notte senza accedere
+1021|Registrati per crearne di tuoi e usare altri moduli
+1022|Registrati, è gratis
+1023|Continua con l'HSK 1
+1024|Hai donato davvero? Il sostegno serve a tenerlo gratis per sempre
+1025|Se hai donato, sei incredibile
+1026|Come vieni interrogato
+1027|Puoi cambiarli anche prima di ogni test
+1028|Tipo di risposta
+1029|Da scrivere
+1030|A scelta multipla
+1031|Mi correggo io
+1032|La scelta multipla è quella per imparare. Passa alla scrittura quando vuoi un test vero
+1033|Con il pinyin sotto le opzioni in cinese (dall'italiano al cinese)
+1034|Prima scegli il pinyin
+1035|Mostralo dall'inizio
+1036|Nascondilo finché non rispondo
+1037|Le opzioni sul pinyin valgono dal cinese all'italiano. Nelle altre direzioni il pinyin compare con la risposta. La direzione la scegli prima di ogni test
+1038|Mostrami le parole nuove prima di interrogarmi
+1039|Mostra una frase di esempio e un trucco per ricordare dopo ogni parola
+1040|Leggera: sgranata, come una fotocopia. Non si muove niente
+1041|Media: a colori, si muove solo quando serve
+1042|Completa: si muove tutto
+1043|Vale per questo dispositivo, quindi telefono e computer possono essere diversi
+1044|Semplificati
+1046|Tradizionali
+1048|Voce
+1050|Donna giovane
+1052|Uomo giovane
+1053|Donna più grande
+1055|Uomo più grande
+1056|Mescolale
+1057|Ogni volta una voce diversa
+1058|Velocità normale
+1059|Lenta
+1060|Leggi ogni parola ad alta voce
+1061|Prova la voce
+1062|Musica e suoni
+1063|Togli la musica
+1064|Volume della musica
+1065|Togli gli effetti sonori
+1066|Volume degli effetti sonori
+1067|Riproduci un effetto sonoro
+1069|Nasconde le parolacce, il capitolo sul bere e le richieste di donazione su questo dispositivo
+1070|Account
+1071|Azzerare riporta il modulo al giro zero, con la lista completa
+1072|Azzera il modulo
+1073|Fatto
+1074|Azzerare questo modulo?
+1075|Sicuro? Perderai i progressi
+1076|Il punto in cui sei finisce nei Salvataggi, così puoi tornarci
+1077|Condividi con la comunità
+1078|Mandami
+1079|e la rivedo. Controllo ogni lista a mano. Se va bene, la aggiungo al Word Driller e allo Scribe per tutti, con il tuo nome
+1080|Il nome da citare
+1081|Che tipo di lista è?
+1082|Gergo regionale o dialetto
+1083|Da un film, una serie o una canzone
+1084|Un'emozione o uno stato d'animo
+1085|Un argomento o un hobby
+1086|C'è qualcosa che dovrei sapere?
+1087|La tua e-mail, così ti avviso
+1088|Ho creato io questa lista o ho il diritto di condividerla, e mi va bene che Beijing Jake la pubblichi citandomi
+1089|Invia per la revisione
+1090|Premi Inizia su Le dieci di oggi e fai le tue dieci parole. Tutto qui, davvero. Il resto c'è, se ti va
+1091|Dieci parole al giorno: alcune da ripassare, altre nuove. Le parole nuove te le mostro prima, poi te le chiedo. Scegli da quale lista arrivano, accanto al pulsante Inizia
+1092|Fanne dieci in un giorno e ricevi un piccolo fiore rosso,
+1093|xiǎo hóng huā, quello che un maestro cinese attacca sui compiti fatti bene. Cinque in una settimana ne fanno uno grande,
+1094|dà hóng huā. Sono cinque e non sette perché un giorno libero serve a tutti
+1095|Quando tornano le parole
+1096|Se indovini una parola, la lascio in pace per un po': un giorno, poi 3, 7, 16, 35 e 90 giorni. Se la sbagli, torna prima. Distanziare così le parole è uno dei trucchi più collaudati per farle restare in testa
+1097|Moduli e aree
+1098|Apri Moduli e scegli una lista. Ognuna si apre nelle sue aree, e resta aperta finché non la chiudi. Una spunta rossa vuol dire che tutte le parole di quell'area sono fatte
+1099|Impara, Esercitati, Test o Ascolta
+1100|Impara ti mostra il cinese e il pinyin, e tu scegli il significato. Esercitati chiede prima il pinyin, poi l'italiano. Test ti dà l'italiano e tu scrivi il cinese. Ascolta ti fa sentire la parola e tu scrivi che cosa vuol dire. Con Altre opzioni li puoi mescolare
+1101|Una volta iniziato un test, la direzione e l'impostazione del pinyin restano le stesse fino alla fine, su ogni dispositivo
+1102|L'obiettivo: in tutti i sensi
+1103|Punta al 100% in un colpo solo, su un modulo intero o su un'area. Poi fallo in tre modi: dall'italiano al cinese, dal cinese all'italiano, e scegliendo il pinyin dai caratteri cinesi. Se fai tutto giusto in un colpo solo in tutti e tre, l'hai fatto in tutti i sensi. Avrai un attestato, e quelle parole ti resteranno davvero
+1104|Giri e tentativi
+1105|Passa tutte le parole, poi riprova solo quelle sbagliate, giro dopo giro, finché non ne resta nessuna. Poi prova l'intero modulo tutto d'un fiato. Tutte le parole giuste senza pause, e il modulo è completato
+1106|Ogni passaggio sull'intero modulo è un tentativo. Superarlo al primo tentativo è il sogno
+1107|Ogni parola che sbagli finisce in un'unica lista, da tutti i moduli, fino a 100. In cima ci sono quelle che sbagli di più. Se indovini una parola in tre giorni diversi, esce dalla lista. La trovi in Moduli, nella tua area e nello Scribe
+1108|Gradi
+1109|Più parole sai, più sali. Sono gli antichi esami imperiali,
+1110|kējǔ. Si comincia da
+1112|xiùcai a 50 parole,
+1113|jǔrén a 150,
+1114|gòngshì a 300,
+1115|jìnshì a 600,
+1116|tànhuā a 1.000,
+1117|bǎngyǎn a 1.600, e a 2.500 diventi
+1118|zhuàngyuán, primo in tutto l'impero
+1119|Un gioco. Vedi una parola italiana e quattro porte con del cinese sopra, e c'è una tigre alle tue spalle. Tocca la porta giusta. Cinque risposte sbagliate in un livello e per te è finita
+1120|Ci sono porte nuove ogni giorno, e puoi metterci una qualsiasi di queste liste o le tue parole. Puoi anche sfidare gli amici
+1121|Qualsiasi lista di parole, canzone, PDF o foglio di calcolo diventa un modulo tuo. Trascina un file o incolla un testo. Io lo divido in parole e aggiungo pinyin e italiano, dalle mie liste e dal dizionario CC-CEDICT, e tu controlli o metti le tue traduzioni. Ogni lista funziona come l'HSK 1, anche nello Scribe
+1122|Il file viene letto sul tuo dispositivo e mai caricato. Si salvano solo le parole che tieni. Fino a 500 parole per lista e 60 liste. Restano su questo dispositivo. Accedi se le vuoi sul telefono e sul computer
+1123|Lo Scribe
+1124|Crea i tuoi fogli per esercitarti a scrivere. Scegli un modulo, un'impaginazione e un blocco. Predefinito sparge tutte le parole da ricalcare. Per imparare è un percorso in sei caselle, dal leggere le parole ad alta voce allo scriverle a memoria. Una volta sola mostra ogni parola una volta, grande quanto lo consente la pagina. L'ideale è cinque parole per pagina
+1125|Poi scegli uno stile: Classico, Il Compagno o Il Calligrafo. Scarica fogli A4, un poster A3 per il muro o uno sfondo per il telefono, così le parole ti restano davanti. Consiglio di stampare fronte e retro. Vuoi risparmiare carta? Salva il PDF e scrivici sopra sull'iPad
+1126|Impara o mettiti alla prova nello Scribe
+1127|Ricalcale sullo schermo ti mostra ogni tratto nell'ordine giusto, e tu lo copi col dito. Attiva A memoria quando te la senti
+1128|Scrivile percorre le sei caselle una alla volta, e tu riempi ogni spazio: l'italiano, il pinyin e i caratteri. Per i toni scrivi un numero dopo ogni sillaba, o toccane uno. Non hai la tastiera cinese? Tocca i caratteri. Ottieni un punteggio e puoi mandare il foglio a chi vuoi, anche a chi non ha un account
+1129|Quella per imparare. Scegli la risposta giusta tra sei. L'aiuto ne scarta tre sbagliate. Passa alla scrittura quando vuoi un test vero
+1130|Scrivere le risposte
+1131|Le risposte vicine valgono e i piccoli errori di battitura non contano. Se la correzione sbaglia, premi In realtà la sapevo. Dall'italiano al cinese scrivi i caratteri, oppure il pinyin con gli accenti o i numeri, come ni3 hao3
+1132|Valgono anche gli altri significati della parola nel dizionario, e un buon sinonimo conta come Quasi giusto. In ogni caso vedrai il significato esatto che insegna il modulo
+1133|Salvare, mettere in pausa e ricominciare
+1134|I progressi si salvano da soli man mano, quindi puoi smettere quando vuoi. Premi Salva per tenere questo punto esatto nei Salvataggi e tornarci più tardi. Anche se ricominci, il punto in cui eri resta nei Salvataggi
+1135|Un tentativo messo in pausa non può completare il modulo. Finiscilo per vedere quali parole riprovare
+1136|Il telefono e il computer
+1137|Accedi su tutti e due e tutto ti segue: parole, fiori, gradi, compiti, ogni cosa. Fai mezzo giro sull'autobus e finiscilo alla scrivania. È gratis, e per il resto qui non serve nessun account
+1138|Codici
+1139|Preferisci l'anonimato? Premi Ottieni il codice in qualsiasi momento, poi incollalo in Hai un codice su un altro dispositivo per riprendere esattamente da dove eri. Senza accedere
+1140|La tua area e il tuo insegnante
+1141|Le tue parole, i tuoi punteggi e i giorni in cui ti sei esercitato. Se qui hai un insegnante, entra nella sua classe con il suo codice, e i suoi compiti compaiono nella prima schermata.
+1142|Apri la tua area
+1143|Insegni? Assegna le liste come compito, le mie o le tue, e guarda i punteggi di ogni studente e le parole che ha sbagliato.
+1144|Guarda come funziona per chi insegna
+1145|Prima studia
+1146|Scrivi le cose a mano. Stampa la lista da Altre opzioni, leggila tutta, poi copri un lato e interrogati su carta. Poi inizia il test
+1147|Voci, musica e suoni
+1148|Scegli una voce nelle Impostazioni:
+1151|Hàorán, oppure mescolale. Tocca lento per sentire piano qualsiasi parola. Mentre ti alleni c'è la musica, e quando rispondi faccio il tifo per te. Puoi togliere l'una o l'altro nelle Impostazioni
+1152|Non senti niente? Controlla il volume e che il telefono non sia in silenzioso. Se una registrazione non si carica, sentirai la voce cinese del tuo dispositivo
+1153|Leggera è sgranata, come una fotocopia, e non si muove niente. Media si muove solo quando serve. Completa è tutto. La trovi nelle Impostazioni e in fondo a ogni pagina
+1154|Tasti
+1155|Da 1 a 6 scegli una risposta. Invio controlla e va avanti. Y o N per correggerti da te
+1156|Tienilo come app
+1157|Premi Installa l'app nella prima schermata. Sul Mac con Safari scegli File, poi Aggiungi al Dock. Su iPhone tocca Condividi, poi Aggiungi alla schermata Home. Una volta installato funziona anche offline
+1158|Riconoscimenti
+1159|Altri significati da
+1161|(CC BY-SA 4.0) e sinonimi da
+1163|(CC BY 4.0). Tratti da
+1166|), corretti da
+1169|Caratteri tipografici
+1170|Ho capito
+1171|un tentativo
+1172|{x} tentativi
+1175|Ciao, sono Xiǎo Yǔ. Ti aiuto io a imparare il cinese!
+1178|Ciao, sono Ā Jié. Impariamo il cinese insieme!
+1180|Ciao, sono Yùlán. Con calma, il cinese lo imparerai bene
+1183|Ciao, sono Hàorán. Con il cinese quello che conta è non mollare
+1184|Parole {n}–{x}{y}
+1185|Il codice sembra troppo corto. Controllalo e riprova
+1186|Nel codice c'è un carattere che non c'entra. Controllalo e riprova
+1187|Il codice non corrisponde più a questa lista. Può darsi che la lista sia cambiata da allora
+1188|Il codice non è giusto. Controllalo e riprova
+1189|Le tue parole
+1190|Modulo intero
+1191|Parole dal tuo codice
+1193|Ripreso dal tuo codice
+1194|Progressi ripresi dal tuo codice: {x} parole su {n}
+1195|Progressi ripresi dal tuo codice: {x} parole su 1
+1196|Una lista di parole sua
+1197|{x} parole a caso
+1198|Giro {x}, da riprovare, {y} su {z} fatte
+1199|{x}, {y} su {z} fatte
+1200|{x}: fatto, {n} parole da riprovare
+1201|{x}: fatto, 1 parola da riprovare
+1202|{x}: completato
+1203|Serie completata
+1204|Tutto completato, ora il modulo intero
+1205|Completato in {x}
+1206|Dov'eri rimasto
+1207|Scegli le opzioni, poi premi Inizia
+1208|Tentativo ricominciato. Il punto in cui eri è nei Salvataggi
+1209|Questo salvataggio non corrisponde più alla lista, quindi non si può aprire. Forse da allora la lista è cambiata
+1210|Salvataggio aperto: {x}
+1211|Tenuto quando hai ricominciato
+1212|Tenuto quando hai azzerato il modulo
+1213|Tenuto quando hai iniziato un nuovo test
+1214|Tenuto quando hai aperto un altro salvataggio
+1215|Oggi {x}
+1216|Ieri {x}
+1217|Salvataggi di {x}
+1218|Ancora nessun salvataggio. Premi Salva durante un test per tenere il segno, poi torna qui a riprenderlo. Anche se ricominci, il punto in cui eri resta qui
+1219|Apri il modulo
+1220|Dove sei adesso: {x}
+1221|Tentativo salvato
+1222|Il più recente
+1223|Elimina questo salvataggio
+1224|Eliminare questo salvataggio?
+1225|I salvataggi seguono il tuo account, quindi li trovi su ogni dispositivo in cui accedi
+1226|I salvataggi restano su questo dispositivo. Accedi per averli su tutti
+1227|Salvataggi ¦ Word Driller di Beijing Jake
+1228|Tentativo {x}
+1229|Serie di {x}
+1230|Giro {x}
+1231|Dal cinese all'italiano
+1232|Dall'italiano al cinese
+1233|A orecchio
+1234|Il tuo {x} tentativo
+1235|Il tuo tentativo numero {x}
+1236|La tua serie di {x}
+1237|Già completato in {x}
+1238|{x} è in corso, sei alla parola {n} di {y}. Continua così!
+1239|{n} parole da riprovare. Continua così!
+1240|1 parola da riprovare. Continua così!
+1241|Compito fatto
+1242|Serie di allenamento completata
+1243|Ora il modulo intero
+1244|Accedi per sbloccarlo
+1245|Da iniziare
+1246|In corso
+1247|Quando vuoi
+1248|{x} su {y} al primo colpo
+1249|Da {x}
+1250|Foglio dello Scribe, alla tastiera
+1251|{x} su {y}
+1252|Compiti: {x}
+1253|Compiti: {x} da fare
+1254|Poi: {x}
+1255|Assegnato dal tuo insegnante
+1256|Moduli ¦ Word Driller di Beijing Jake
+1257|{x}, parola {n} di {y}
+1258|{n} parole da riprovare
+1259|1 parola da riprovare
+1260|Cerco nel tuo account a che punto sei…
+1261|{x} ¦ Word Driller di Beijing Jake
+1262|I compiti arrivano dal tuo insegnante, quindi per vederli serve un account. È gratis
+1263|Il punto in cui eri prima è nei Salvataggi
+1264|Perfetto! Tutte quante
+1265|C'è mancato poco. Molto bene!
+1266|Molto bene
+1267|Più di metà. Continua così!
+1268|Continua così! Ce la fai
+1269|Tieni duro
+1270|{x} su {y}
+1271|{x}, parole da {y} a {z}
+1272|Condividi {x}
+1273|Parte con il tuo punteggio, e chi lo apre trova le stesse parole
+1274|Chi lo apre trova le stesse parole
+1277|I tuoi salvataggi di questo modulo ({x})
+1278|Scarica i risultati (PDF)
+1279|Condividi questo test
+1280|Inizia un nuovo test
+1281|Il tuo codice ha {n} parole da provare. Qui hai un test a metà: iniziane uno nuovo per usare il codice
+1282|Il tuo codice ha 1 parola da provare. Qui hai un test a metà: iniziane uno nuovo per usare il codice
+1283|Selezionato: premi copia
+1284|Codice per {x}. Incollalo in Hai un codice su qualsiasi dispositivo per riprovarle
+1285|Il codice del punto esatto in cui sei: impostazioni, risposte e giri. Incollalo in Hai un codice su qualsiasi dispositivo per continuare da qui
+1286|{x}: {n} parole
+1287|{x}: 1 parola
+1288|Assegnato da {x}
+1289|{x}. Indovina tutte le parole, anche se servono più giri. Il tuo insegnante vede il punteggio e le parole sbagliate
+1290|Il tuo record finora: {x}
+1291|Rifallo
+1292|Giro {x}, {n} parole da riprovare
+1293|Giro {x}, 1 parola da riprovare
+1294|In pausa alla parola {n} di {x}
+1295|Continua
+1296|{n} parole da indovinare
+1297|1 parola da indovinare
+1298|{x}: fatto. {n} parole da riprovare
+1299|{x}: fatto. 1 parola da riprovare
+1300|Prima di riprovare, scrivile a mano
+1301|Riprova le {x} che hai sbagliato
+1302|Esporta le parole sbagliate in PDF
+1303|File per Pleco
+1305|Ecco le tue dieci
+1306|Altre dieci
+1307|Tutte le {n} parole giuste
+1308|1 parola su 1 giusta
+1309|Indovinale in altri due giorni ed escono dalla lista. Ora ci sono {n} parole
+1310|Indovinale in altri due giorni ed escono dalla lista. Ora c'è 1 parola
+1311|Indovinale in altri due giorni ed escono dalla lista. Ora non è rimasto niente
+1312|Fanne ancora
+1313|Per ora basta
+1314|{x} su {y} al primo colpo, tutte giuste dopo {n} giri. Il tuo insegnante può vedere com'è andata
+1315|{x} su {y} al primo colpo, tutte giuste dopo 1 giro. Il tuo insegnante può vedere com'è andata
+1316|{x} su {y} al primo colpo. Il tuo insegnante può vedere com'è andata
+1317|Il tuo insegnante può vedere com'è andata
+1318|Il tuo record: {x}
+1319|Compito successivo
+1320|{x}: fatto
+1321|Serie finita
+1322|Tutte e {x} giuste dopo {n} giri
+1323|Tutte e {x} giuste dopo 1 giro
+1324|Scegli qualcos'altro
+1325|Hai fatto tutte le aree di {x}. Ora prova l'intero modulo tutto d'un fiato
+1326|Prova il modulo intero
+1327|Tutte le parole giuste
+1328|Tutto completato
+1329|In quel tentativo però c'è stata una pausa. Per completare il modulo fallo tutto d'un fiato
+1330|Ora prova l'intero modulo tutto d'un fiato. Per completarlo, indovina tutte le parole senza pause
+1331|chéng compiuto
+1332|Evviva, hai completato questo modulo
+1333|Superato in {x}, {y}
+1334|Il tuo record: {x}
+1335|Esercitati ancora
+1336|Impara
+1337|Vedi il cinese e il pinyin, scegli il significato
+1338|Esercitati
+1339|Scegli il pinyin, poi scrivi l'italiano
+1340|Test
+1341|Vedi l'italiano, scrivi il cinese
+1342|Ascolta
+1343|Ascolti, poi scrivi il significato
+1344|scelta multipla
+1345|ti correggi tu
+1346|pinyin visibile
+1347|prima scegli il pinyin
+1348|pinyin nascosto
+1349|Come ti vuoi esercitare?
+1350|Altre opzioni
+1351|Direzione
+1352|Con il pinyin sotto le opzioni in cinese
+1353|Mostralo
+1354|Prima sceglilo
+1355|Il tuo mix: {x}
+1356|Prima studia: stampa la lista, leggila tutta, poi copri un lato e interrogati su carta
+1357|Stampa la lista (PDF)
+1358|Riprendi da dove eri rimasto
+1359|{x}: ancora {n} parole da indovinare
+1360|{x}: ancora 1 parola da indovinare
+1361|Dal tuo codice: {n} parole
+1362|Dal tuo codice: 1 parola
+1363|Preferisco scegliere io le parole
+1364|Riprova quelle sbagliate finché non ne resta nessuna
+1365|Le {x} peggiori
+1366|Tutte e {x}
+1367|Solo quella
+1368|Quali parole
+1369|In ordine
+1370|A caso
+1371|{x} parole
+1372|Scegli l'obiettivo della settimana, per esempio 100 parole, poi dividilo in aree da 50 o 100 e falle una alla volta
+1373|{x} su {y} fatte
+1374|A modo mio
+1375|Quante parole
+1376|Cambia
+1377|{x}, in ordine alfabetico di pinyin. Riprova quelle sbagliate finché non ne resta nessuna, e l'area è spuntata
+1378|Prima studia: stampa quest'area, leggila tutta, poi copri un lato e interrogati su carta
+1379|Stampa quest'area (PDF)
+1380|Passa tutte le parole, riprova quelle sbagliate finché non ne resta nessuna, poi prova l'intero modulo tutto d'un fiato
+1381|Una serie di {n} parole a caso. Riprova quelle sbagliate finché non ne resta nessuna
+1382|Una serie di 1 parola a caso. Riprova quelle sbagliate finché non ne resta nessuna
+1383|Tutta la lista
+1384|Compiti
+1385|Una parola
+1386|Le tue {x} peggiori
+1387|Lista di parole
+1388|{x}, {y}, {n} parole
+1389|{x}, {y}, 1 parola
+1390|Lista di parole: {x}
+1391|queste parole
+1392|pinyin sbagliato
+1393|con l'aiuto
+1394|Recupero i tuoi compiti…
+1395|Per ora nessun compito
+1396|Questo l'hai assegnato tu. Per i tuoi studenti si apre qui
+1397|Quei compiti non ci sono più
+1398|In questo momento non riesco a raggiungere il tuo account
+1399|Hai scelto {x} {y}, {z}.
+1400|Scartata: {x}
+1406|La tua definizione
+1407|La definizione del tuo insegnante
+1408|Definizione dell'HSK
+1411|Definizione di Beijing Jake
+1412|Giusto anche così. Questa carta era {x} {y}.
+1413|Quello è {x} {y}, {z}.
+1414|Suoni giusti, toni sbagliati
+1415|Suoni giusti. Aggiungi i toni con gli accenti o i numeri, come ni3 hao3
+1416|Su questo dispositivo non trovo una voce cinese maschile, quindi sentirai quella predefinita
+1417|Su questo dispositivo non trovo una voce cinese femminile, quindi sentirai quella predefinita
+1418|Questo dispositivo non ha una voce cinese installata. Puoi aggiungerla nelle impostazioni vocali
+1419|Non senti niente? Controlla il volume
+1420|e che il telefono non sia in silenzioso
+1421|. Questo dispositivo non ha una voce cinese installata. Puoi aggiungerla nelle impostazioni vocali
+1422|Per questa non c'è una registrazione: la nota con la risposta spiega perché
+1423|Questo browser non sa leggere ad alta voce. Prova Chrome o Safari
+1424|la voce predefinita del tuo dispositivo
+1425|La voce non è partita ({x}). {y}
+1430|Ancora una volta, parola {n} di {x}
+1431|Le dieci di oggi, parola {n} di {x}
+1432|Giro {x}, da riprovare, parola {n} di {y}
+1433|Giusto
+1436|Sbagliato
+1437|No no no
+1438|Scegli il cinese
+1439|Scegli il significato
+1440|Come si dice in cinese?
+1441|Caratteri o pinyin
+1442|Scrivi il significato in italiano
+1443|La tua risposta in cinese
+1444|Significato in italiano
+1445|Prima dilla o scrivila
+1446|Aiuto: mostra il pinyin
+1447|Aiuto: che cosa dice alla lettera
+1448|Aiuto: guardala in una frase
+1449|Aiuto: quanti caratteri?
+1450|Aiuto: mostrala in una frase
+1451|Aiuto: scarta tre risposte sbagliate
+1452|Giusto anche così: è uno dei significati del dizionario CC-CEDICT
+1453|Giusto anche così
+1454|Quasi giusto: è un sinonimo del significato qui sotto
+1455|La sapevi?
+1456|Contata come giusta
+1457|Contata come sbagliata
+1458|Segnata come imparata
+1459|Segnata come da imparare
+1460|Quasi giusto
+1461|Ecco la risposta
+1462|Guarda i risultati
+1463|Anzi, contala come sbagliata
+1464|Ho toccato per sbaglio. Contala come giusta
+1465|In realtà la sapevo
+1466|{x} di fila
+1467|Sbagliate ({x})
+1468|Giuste ({x})
+1469|Pinyin sbagliati ({x})
+1470|corretta da te
+1471|non la sapevi
+1472|{x} da imparare
+1473|Salvato. Importalo in Pleco e le parole finiscono in una categoria chiamata {x}
+1475|Preparo il PDF…
+1476|Fatto. Guarda nei download
+1477|Mi dispiace, il PDF non ha funzionato in questo browser
+1478|Parole da imparare
+1479|{x}, {y}, {n} parole, {z}
+1480|{x}, {y}, 1 parola, {z}
+1481|Parole da imparare: {x}
+1482|parole da imparare
+1483|Ancora {n} parole da riprovare dopo {m} giri di ripasso
+1484|Ancora {n} parole da riprovare dopo 1 giro di ripasso
+1485|Ancora 1 parola da riprovare dopo {n} giri di ripasso
+1486|Ancora 1 parola da riprovare dopo 1 giro di ripasso
+1487|Tutto completato dopo {n} giri di ripasso
+1488|Tutto completato dopo 1 giro di ripasso
+1489|Modulo completato
+1490|I tuoi risultati
+1491|{x}% al primo colpo, {y}
+1492|{x}% al primo colpo
+1493|I tuoi risultati: {x}
+1494|Sbagliate: {x}
+1495|Nessuna. Tutte le parole giuste
+1496|Giuste: {x}
+1497|Stavolta nessuna
+1498|Risultati: {x}
+1499|le parole che hai sbagliato
+1500|risultati {x}
+1501|Il tuo codice per {x}
+1502|Incollalo in Hai un codice nella prima schermata del Word Driller, su qualsiasi dispositivo, o apri il link
+1504|Pagina {n} di {x}
+1526|Questo modulo: {x}
+1527|Azzera un modulo
+1528|Apri un modulo per azzerarlo
+1529|Questo test mantiene le impostazioni con cui è iniziato, su ogni dispositivo. Qui puoi cambiare il pinyin per il prossimo
+1530|Il tuo mix
+1531|{x} {y}, lenta
+1532|{x} {y}, lenta, disattivata
+1533|{x} {y}, disattivata
+1534|Un mix, lente
+1535|Un mix, lente, disattivate
+1536|Un mix
+1537|Un mix, disattivate
+1538|Attivo
+1539|Attivo, effetti spenti
+1540|Musica spenta
+1541|Musica spenta, effetti spenti
+1542|Attivo, perché sei in una classe per minori di 18 anni
+1543|Le sentirai tutte e quattro, ogni volta una diversa
+1545|In riproduzione: {x}. Se hai sentito 你好 nǐ hǎo, l'audio funziona
+1546|Iniziare un nuovo test?
+1547|Sicuro?
+1548|Sicuro? Si azzerano anche le parole già completate
+1549|Ricominciare tutto il modulo?
+1550|Sicuro? L'intero modulo ricomincia da capo
+1551|Ricomincia tutto il modulo
+1552|Ricominciare questo tentativo?
+1553|Ricomincia questo tentativo
+1554|Alla lettera: {x}
+1555|{x}. Il pinyin comincia con {y}
+1556|Pinyin contato come giusto
+1557|Tocca il pulsante Condividi, poi Aggiungi alla schermata Home
+1558|In Safari scegli File nella barra dei menu, poi Aggiungi al Dock
+1559|Firefox non può installare app. Apri beijingjake.co.uk/drill in Chrome, Edge o Safari e installala da lì
+1560|Clicca sull'icona di installazione a destra della barra degli indirizzi. Se non c'è, forse l'app è già installata: guarda nella cartella Applicazioni o nel Launchpad
+1561|Installata. Apri Word Driller dal Dock, dal Launchpad o dalla schermata Home
+1562|Nessun problema. Premi di nuovo il pulsante quando vuoi, o usa l'icona di installazione nella barra degli indirizzi
+1563|Ancora niente da salvare
+1564|Salvato: {x}. Lo trovi nei Salvataggi, alla pagina Moduli
+1566|Salvato su questo dispositivo
+1567|Siamo passati al punto in cui eri sull'altro dispositivo
+1568|Foglio A4
+1569|Poster A3
+1570|Sfondo per il telefono
+1580|Modulo intero, {x} parole
+1586|Fatto con amore da
+1587|Lo studio minuzioso di
+1588|Scrivere il cinese con i toni giusti
+1589|Foglio
+1590|Blocco (a caso)
+1591|Blocco (in ordine)
+1592|Blocco (alfabetico)
+1593|Leggile ad alta voce
+1594|Scrivi la traduzione
+1595|Scrivi il pinyin
+1596|Scrivi gli hanzi e il pinyin
+1597|Scrivi la traduzione e il pinyin
+1598|Scrivi gli hanzi e la traduzione
+1599|Hanzi
+1600|Segui il percorso per fare tue queste parole
+1605|Pagina {n} di {x}, {y}
+1606|Nessuna parola scelta
+1607|Scegli almeno una parola
+1608|Ce ne stanno {x} su {y}. Per farle stare tutte rimpicciolisci i caratteri, riduci la spaziatura o la densità
+1609|La dimensione massima è un po' più piccola, così ogni parola compare in grande almeno una volta
+1610|Portato a {x} per far comparire tutte le parole di questa pagina
+1611|A questa dimensione {x} viene stampato a {y} pt, difficile da leggere. Aiuta mettere meno parole per pagina, una Dimensione maggiore o meno righe (Solo caratteri è la più compatta)
+1612|Il tuo blocco è di {x} parole, quindi in una pagina non ce ne stanno di più. Per farcene stare {y} scegli un blocco più grande o Modulo intero
+1613|Scarica questa pagina
+1614|Scarica {n} fogli + griglie
+1615|Scarica 1 foglio + griglie
+1616|Scarica {x} pagine
+1617|{n} parole, {x} per pagina, {m} pagine
+1618|{n} parole, {x} per pagina, 1 pagina
+1619|1 parola, {x} per pagina, {n} pagine
+1620|1 parola, {x} per pagina, 1 pagina
+1622|Anteprima della pagina {n} di {x}: {y}
+1623|Anteprima della pagina {n} di {x}:
+1624|Foglio vuoto: nessuna parola scelta
+1625|- pagina {n}
+1626|Scribe di Beijing Jake - {x} - {y} - {z}{w}
+1627|Preparo il file…
+1628|Scegli Salva immagine, poi impostala come sfondo dalle tue foto
+1629|Salvato. Impostalo come sfondo dalle tue foto
+1630|Preparo il foglio {n} di {x}…
+1631|Scribe di Beijing Jake: {x}
+1632|Fatto. {n} pagine nei download, ogni foglio seguito dalla sua griglia. Stampa fronte e retro
+1633|Fatto. {n} pagine nei download
+1634|Fatto. 1 pagina nei download, ogni foglio seguito dalla sua griglia. Stampa fronte e retro
+1635|Fatto. 1 pagina nei download
+1636|Mi dispiace, in questo browser non ha funzionato
+1637|Scribe di Beijing Jake - {x}
+1638|Per imparare è un foglio di esercizi in A4 o A3. Come sfondo per il telefono mostra ogni parola una volta
+1639|Segui il percorso per fare tue queste parole: sei caselle, dal leggerle ad alta voce allo scriverle a memoria
+1640|Ogni parola una volta sola, tutte della stessa dimensione, a distanza uguale
+1641|Tutte le parole sparse in dimensioni diverse, da ricalcare e copiare
+1642|Le griglie sono incluse nei PDF A4 e A3
+1643|Aggiungi una pagina di caselle per scrivere dopo ogni foglio, 6 in orizzontale e 8 in verticale
+1644|田字格 tiánzìgé: ogni casella divisa in quattro. Ogni foglio ne ha una subito dopo: stampa fronte e retro e te la trovi dietro
+1645|米字格 mǐzìgé: ogni casella divisa in otto. Ogni foglio ne ha una subito dopo: stampa fronte e retro e te la trovi dietro
+1646|Si stampa in A4. Tutte le pagine in un solo PDF, pronto da stampare fronte e retro
+1647|Lo stesso foglio in formato poster. Tutte le pagine in un solo PDF A3
+1648|Su misura per la schermata di blocco, con lo spazio per l'orologio. Salva la pagina che stai guardando
+1649|Solo per te
+1650|Altre liste
+1651|{x}, {n} parole (accedi)
+1652|{x}, {n} parole
+1653|{x}, 1 parola (accedi)
+1654|{x}, 1 parola
+1655|{x}, mescolate
+1656|{x}, in ordine
+1657|{x}, dalla A alla Z
+1658|Blocco {n} di {x}: {y}…
+1659|Blocco {n} di {x}: {y}
+1660|{x}: da {y} a {z}
+1661|{x}: fino a {y}
+1662|Ascolta {x} {y}
+1664|Alfabetico
+1665|Stretta
+1666|Ampia
+1667|Spazio per gli appunti
+1668|Solo legenda
+1669|Sotto ogni carattere
+1670|Predefinito
+1671|Per imparare
+1672|Una volta sola
+1674|Quello dello stile
+1675|Grafite
+1676|Vermiglio
+1677|Cobalto
+1678|Mettiti alla prova
+1679|Lo Scribe di Beijing Jake
+1680|Assegnato dal tuo insegnante. Vede il punteggio, le parole sbagliate e quando l'hai fatto
+1682|Il file è troppo grande. Provane uno più piccolo, o copia e incolla le parole
+1683|Non so leggere i file .{x}. Salvalo come PDF, Word (.docx), Excel (.xlsx) o testo, o copia e incolla le parole
+1684|Questa è un'immagine, e dalle immagini non so ancora leggere. Copia e incolla il testo
+1685|Leggo il PDF…
+1686|Leggo il PDF: pagina {x} di {y}…
+1687|Non riesco a leggere quel PDF. Se è una scansione o una foto, il testo non c'è: copia e incolla le parole
+1688|Non riesco ad aprire quel file. Salvalo di nuovo come .docx o .xlsx, o copia e incolla le parole
+1689|Questo browser non riesce ad aprire quel file. Copia e incolla le parole, o prova un altro browser
+1690|Non so leggere questo tipo di file. Salvalo come PDF, Word, Excel o testo, o copia e incolla le parole
+1693|Salvato nel tuo account, su ogni dispositivo in cui accedi
+1694|Salvato su questo dispositivo. Le salvo nel tuo account quando torni online
+1695|Per ora salvato su questo dispositivo. Il tuo account non le ha accettate, quindi non sono ancora sugli altri
+1696|Salvato su questo dispositivo. Accedi per avere le tue parole su tutti
+1697|{n} parole, fatto
+1698|1 parola, fatto
+1699|Continua così!
+1700|Inviata per la revisione
+1701|Hai raggiunto le {x} liste. Eliminane una per fare spazio
+1702|Accedi per caricare le tue parole ¦ Word Driller di Beijing Jake
+1703|Le tue parole ¦ Word Driller di Beijing Jake
+1704|Modifica {x} ¦ Word Driller di Beijing Jake
+1705|Carica le tue parole ¦ Word Driller di Beijing Jake
+1706|Aggiungi altre parole
+1707|Questa parola è già nella tua lista
+1708|Facoltativo
+1709|Frase di esempio per {x}
+1710|Traduzione di {x}
+1711|Pinyin di {x}
+1712|Più di una lettura: scegline una
+1713|Dal dizionario
+1714|Come la insegno io
+1715|Messa insieme dal dizionario: controllala
+1716|Messa insieme carattere per carattere: controllala
+1717|Frase
+1718|Aggiungi la traduzione di questa frase
+1719|Non è nel dizionario: aggiungi pinyin e traduzione
+1720|Va bene anche:
+1721|Togli {x}
+1722|A {n} parole manca ancora il pinyin o la traduzione
+1723|A 1 parola manca ancora il pinyin o la traduzione
+1724|Sono più di {x}: si salveranno in {y} liste
+1725|Tutte le parole sono pronte
+1726|Lascia fuori le {n} parole dell'HSK 1
+1727|Lascia fuori la parola dell'HSK 1
+1728|Modifiche non salvate: premi Salva la lista
+1729|Nessun carattere cinese trovato. Incolla delle parole, una canzone o un articolo, o trascina un file
+1730|Cerco le parole…
+1731|Qualcosa è andato storto nella lettura. Riprova, o incolla un pezzo più corto
+1732|Nessuna parola trovata. Controlla che sia in caratteri cinesi
+1733|Letto come testo continuo e diviso in parole: {n} parole nuove
+1734|Letto come testo continuo e diviso in parole: 1 parola nuova
+1735|Letto come lista di parole: {n} parole nuove
+1736|Letto come lista di parole: 1 parola nuova
+1737|{n} frasi tenute intere
+1738|1 frase tenuta intera
+1739|{n} frasi divise parola per parola
+1740|1 frase divisa parola per parola
+1741|{n} parole già nella tua lista
+1742|1 parola già nella tua lista
+1743|{n} ripetizioni lasciate fuori
+1744|1 ripetizione lasciata fuori
+1745|{n} righe senza caratteri saltate
+1746|1 riga senza caratteri saltata
+1747|Era una lista di parole? Scegli Una lista di parole e premi di nuovo Trova le parole
+1748|Era un testo continuo? Scegli Un testo continuo e premi di nuovo Trova le parole
+1749|Nella tua lista ho trovato una frase:
+1750|Nella tua lista ho trovato {x} frasi, come questa:
+1751|Tieni le frasi
+1752|Leggo {x}…
+1753|Non trovo caratteri cinesi in {x}. Se è una scansione, copia e incolla le parole
+1754|Non riesco a leggere quel file. Copia e incolla le parole
+1755|Dai un nome alla tua lista
+1756|Prima aggiungi qualche parola
+1757|Aggiungi pinyin e traduzione per {x} e altre {y}. Sono segnate in rosso
+1758|Aggiungi pinyin e traduzione per {x}. Sono segnate in rosso
+1759|Così le liste sarebbero più di {x}. Eliminane una per fare spazio
+1760|{x} ({n} di {y})
+1761|Salvata in {x} liste, fino a {y} parole ciascuna. È in Le tue parole, pronta per esercitarti e da scrivere nello Scribe. {z}
+1762|{n} parole. È in Le tue parole, pronta per esercitarti e da scrivere nello Scribe. {x}
+1763|1 parola. È in Le tue parole, pronta per esercitarti e da scrivere nello Scribe. {x}
+1764|Salvata. Puoi continuare a modificarla: quando hai finito premi di nuovo Salva la lista
+1765|Eliminare questa lista? I progressi restano, ma la lista sparisce da ogni dispositivo
+1766|“{x}” ({n} parole)
+1767|“{x}” (1 parola)
+1768|Spunta la casella per dire che puoi condividerla
+1769|Quell'e-mail non sembra giusta
+1773|Inviata. Grazie! Jake controlla ogni lista a mano e ti scriverà
+1774|Inviata. Grazie! Jake controlla ogni lista a mano
+1775|Non è partita. Controlla la connessione e riprova
+1776|Prima scrivi i caratteri
+1777|{x} è già nella tua lista
+1778|Aggiunta {x} {y}, {z}. Metti pinyin e traduzione nella lista qui sotto. Quando hai finito premi Salva la lista
+1779|Aggiunta {x} {y}, {z}. Metti il pinyin nella lista qui sotto. Quando hai finito premi Salva la lista
+1780|Aggiunta {x} {y}, {z}. Metti la traduzione nella lista qui sotto. Quando hai finito premi Salva la lista
+1781|Aggiunta {x} {y}, {z}. Quando hai finito premi Salva la lista
+1782|Aggiunta {x} {y}. Metti pinyin e traduzione nella lista qui sotto. Quando hai finito premi Salva la lista
+1783|Aggiunta {x} {y}. Metti il pinyin nella lista qui sotto. Quando hai finito premi Salva la lista
+1784|Aggiunta {x} {y}. Metti la traduzione nella lista qui sotto. Quando hai finito premi Salva la lista
+1785|Aggiunta {x} {y}. Quando hai finito premi Salva la lista
+1786|Aggiunta {x}, {y}. Metti pinyin e traduzione nella lista qui sotto. Quando hai finito premi Salva la lista
+1787|Aggiunta {x}, {y}. Metti il pinyin nella lista qui sotto. Quando hai finito premi Salva la lista
+1788|Aggiunta {x}, {y}. Metti la traduzione nella lista qui sotto. Quando hai finito premi Salva la lista
+1789|Aggiunta {x}, {y}. Quando hai finito premi Salva la lista
+1790|Aggiunta {x}. Metti pinyin e traduzione nella lista qui sotto. Quando hai finito premi Salva la lista
+1791|Aggiunta {x}. Metti il pinyin nella lista qui sotto. Quando hai finito premi Salva la lista
+1792|Aggiunta {x}. Metti la traduzione nella lista qui sotto. Quando hai finito premi Salva la lista
+1793|Aggiunta {x}. Quando hai finito premi Salva la lista
+1795|In pari con il tuo account. {x}
+1796|Parola {n} di {x}
+1797|Tutto fatto
+1798|Allenala
+1799|{x} da riprovare
+1800|Accedi o crea un account gratuito per aprire {x}. I tuoi progressi ti seguono su ogni dispositivo
+1801|{n} aree
+1802|1 area
+1803|Tutte le parole tutte d'un fiato
+1804|Parole {x}–{y}
+1805|Presto disponibile
+1806|Condividi una tua lista
+1807|Ancora niente. Fai un'area qualsiasi, e le parole che sbagli finiscono qui, fino a {x}
+1808|Le parole che hai sbagliato, in tutti i test e in tutti i giochi, dalla peggiore in giù. Se ne indovini una in tre giorni diversi, esce dalla lista. Se era solo una svista, toglila tu
+1809|Allenale
+1810|Finché non le indovini tutte
+1811|{x} da fare
+1812|{n} liste
+1813|1 lista
+1814|Modificale o condividile
+1815|sbagliata una volta
+1816|sbagliata due volte
+1817|sbagliata {x} volte
+1818|Scrivi {x} {y}
+1819|Togli {x} {y} da questa lista
+1820|Toglila da questa lista
+1821|Mostrane altre {x}
+1822|Mostrane un'altra
+1823|Mostra le altre {x}
+1824|Rimettila
+1825|{x} non è più nella lista
+1826|Guarda la parola
+1827|Guarda le {x} parole
+1828|Continua
+1831|Le parole che hai sbagliato, da tutti i moduli, dalla peggiore in giù
+1832|Sei alla parola {n} di {x}
+1833|Qui hai fatto tutto. Scegli un'altra lista qui sotto
+1834|{x} da ripassare
+1835|{x} nuove da {y}
+1836|{x} su dieci fatte oggi
+1837|Parole nuove da
+1838|! Un piccolo fiore rosso per oggi
+1840|Il tuo nome è sulla lista d'oro
+1841|{x}. Sai {n} parole
+1842|{x}. Sai 1 parola
+1843|Cinque giorni questa settimana
+1844|È un grande fiore rosso, quello che si appunta ai lavoratori modello. Se vuoi, prenditi il fine settimana libero
+1845|Parola nuova, {n} di {x}
+1846|Parola nuova
+1847|Avanti
+1848|Interrogami
+1849|Salta, interrogami subito
+1853|I tratti non si sono caricati. Controlla la connessione e riprova
+1854|Di questo non ho ancora i tratti
+1855|Fammi vedere
+1856|A memoria
+1857|Scrivi {x}, {y} tratti
+1858|Stavolta senza traccia
+1859|Ricalca ogni tratto, in ordine
+1860|Guarda quello blu
+1861|Non proprio. Riprova il tratto {n}
+1862|Tratto {n} di {x}
+1863|Guarda, poi prova tu
+1864|Tutti i tratti giusti!
+1865|Una sola svista. Molto bene
+1866|Ce l'hai fatta
+1867|{n} parole scritte
+1868|1 parola scritta
+1869|Tutti i tratti giusti, al primo colpo!
+1870|{x} su {y} senza sviste
+1871|Foglio dello Scribe
+1872|Parola
+1873|Prima scegli qualche parola
+1874|Scrivi i caratteri e il pinyin
+1875|Scrivi i caratteri e la traduzione
+1877|Un foglio dello Scribe
+1878|Quasi giusto: {x}
+1879|Giusto anche così: {x}
+1880|Giusto anche così. Qui era {x}
+1881|In questo spazio vanno i caratteri
+1882|In questo spazio va il pinyin
+1883|{x} ¦ Scribe di Beijing Jake
+1884|Questo foglio non si apre
+1885|Crea il tuo foglio
+1886|Forse il link è stato tagliato. Chiedi a chi te l'ha mandato di rimandartelo
+1887|{n} spazi da riprovare
+1888|1 spazio da riprovare
+1889|{n} spazi da riempire
+1890|1 spazio da riempire
+1891|Il tuo record finora: {x} su {y}
+1892|Qualcuno ti ha mandato questo foglio
+1893|Impara le parole. Stampa il foglio se ti piace scrivere a mano
+1894|Riempi gli spazi sullo schermo, una casella alla volta
+1895|Ottieni il punteggio. Lo vede anche il tuo insegnante, con quelle che hai sbagliato
+1896|Ottieni il punteggio
+1897|Scarica il PDF
+1898|Scaricato. Segui il percorso dalla A alla F
+1899|Il tuo browser non è riuscito a creare il PDF. Prova Chrome o Safari su un computer
+1900|Quelle che hai sbagliato
+1901|Puoi vedere: {x}
+1902|Fai con calma. Poi si coprono, un po' alla volta. Pagina {n} di {x}
+1903|Fai con calma. Poi si coprono, un po' alla volta
+1904|Coprile
+1905|Correggi
+1906|Tutte e {x} giuste
+1907|{x} su {y} giuste
+1908|Toni: scrivi un numero dopo ogni sillaba, o toccane uno. ni3 hao3 diventa nǐ hǎo
+1909|Usa la mia tastiera
+1910|Tocca i caratteri
+1911|Tocca i caratteri nell'ordine giusto.
+1912|Non hai la tastiera cinese?
+1913|Ascolta la parola {n}
+1914|{x} della parola {n}
+1916|Sbagliato. La risposta è
+1917|Vuol dire la stessa cosa. Contala come giusta
+1918|Non hai ancora riempito niente. Premi di nuovo Correggi per correggere lo stesso
+1919|{n} spazi ancora vuoti. Premi di nuovo Correggi per correggere lo stesso
+1920|1 spazio ancora vuoto. Premi di nuovo Correggi per correggere lo stesso
+1921|Foglio dello Scribe, {x}
+1922|Un foglio ricevuto
+1923|Perfetto! Tutti gli spazi giusti
+1924|Ancora {n} spazi dopo {m} tentativi
+1925|Ancora {n} spazi dopo 1 tentativo
+1926|Ancora 1 spazio dopo {n} tentativi
+1927|Ancora 1 spazio dopo 1 tentativo
+1928|Tutti giusti dopo {n} tentativi
+1929|Tutti giusti dopo 1 tentativo
+1930|Compito fatto. {x} può vedere il punteggio e quelle che hai sbagliato
+1931|Compito fatto. Il tuo insegnante può vedere il punteggio e quelle che hai sbagliato
+1932|Il punteggio è salvato su questo dispositivo.
+1933|per averlo su tutti
+1934|Salvato nella tua area
+1935|Rifai tutto il foglio
+1936|Mandalo a qualcuno
+1937|Hai scritto
+1938|Risposta
+1939|Lasciato vuoto
+1940|Toni
+1941|Tono {x}
+1942|Caratteri da toccare
+1943|Annulla
+1944|Prima scegli al massimo 50 parole
+1945|Riempi gli spazi e ottieni un punteggio: {x}
+1946|Inviato
+1947|Link copiato. Mandalo a chi vuoi: può farlo senza accedere
+1948|Link a questo foglio
+1949|Copia questo link:
+1950|Continua a scrivere
+1951|Sono {x} parole. Per metterti alla prova scegline al massimo 50
+1952|L'hai già iniziato: tocca alla casella {x}
+1953|Mettiti alla prova: {n} parole, {x} spazi da riempire, in italiano, pinyin e caratteri. Il punteggio va nella tua area
+1954|Mettiti alla prova: {n} parole, {x} spazi da riempire, in italiano, pinyin e caratteri
+1955|Mettiti alla prova: 1 parola, {x} spazi da riempire, in italiano, pinyin e caratteri. Il punteggio va nella tua area
+1956|Mettiti alla prova: 1 parola, {x} spazi da riempire, in italiano, pinyin e caratteri
+1967|Lunedì
+1968|Martedì
+1969|Mercoledì
+1970|Giovedì
+1971|Venerdì
+1972|Sabato
+1973|Domenica
+1974|{x}: un fiore
+1975|{x}: {n} risposte
+1976|{x}: 1 risposta
+1977|{x}: deve ancora arrivare
+1978|{x}: niente
+1979|Un grande fiore rosso questa settimana,
+1980|{n} fiori questa settimana.
+1981|1 fiore questa settimana.
+1982|Dieci risposte al giorno fanno un fiore,
+1983|Ancora {x} per quello grande
+1984|. Cinque in una settimana ne fanno uno grande
+1985|{n} parole imparate. Ancora {x} per diventare
+1986|{n} parole imparate.
+1987|1 parola imparata. Ancora {x} per diventare
+1988|1 parola imparata.
+1989|L'inizio
+1991|Un chengyu a caso
+1992|A caso, un
+1994|Ascoltalo
+1995|Significato
+1996|Esercitati su tutti e {x} nel Word Driller
+1997|Ti cerco una frase…
+1998|Non sono riuscito a prendere una frase. Controlla la connessione e riprova
+1999|Il file è troppo grande. Provane uno più piccolo, o copia e incolla il testo
+2000|Non so leggere i file .{x}. Salvalo come PDF, Word (.docx), Excel (.xlsx) o testo, o copia e incolla il testo
+2001|Questa è un'immagine, e le immagini non so ancora leggerle. Copia e incolla il testo
+2002|Non riesco a leggere quel PDF. Se è una scansione o una foto, il testo non c'è: copia e incolla il testo
+2003|Non riesco ad aprire quel file. Salvalo di nuovo come .docx o .xlsx, o copia e incolla il testo
+2004|Questo browser non riesce ad aprire quel file. Copia e incolla il testo, o prova un altro browser
+2005|Non so leggere questo tipo di file. Salvalo come PDF, Word, Excel o testo, o copia e incolla il testo
+2010|il link di un amico
+2011|il link di un insegnante
+2012|altri social
+2013|un altro sito
+2014|Contami di nuovo
+2015|Non contarmi
+2016|Non vieni contato
+2017|Conto quante persone usano il sito, mai chi sono
+2018|Il tuo account ¦ Beijing Jake
+2019|La tua area
+2020|Insegnare
+2021|Il tuo account
+2022|Accedi e i tuoi progressi ti seguono su ogni dispositivo. È gratis
+2023|Un attimo…
+2024|Conferma la tua e-mail
+2025|Premi il pulsante per confermare la tua e-mail e accedere su questo dispositivo
+2026|Conferma e accedi
+2027|La tua e-mail
+2028|Mandami un nuovo link
+2029|Vai all'accesso
+2030|Password
+2031|Password dimenticata?
+2032|Rimanda l'e-mail di benvenuto
+2033|È la prima volta qui?
+2034|Crea un account
+2035|Sono qui per
+2036|Esercitarmi, vedere le statistiche, fare i compiti
+2037|Insegnare
+2038|Assegnare i compiti e vedere come se la cavano gli studenti
+2039|Per chi insegna a studenti dai 18 anni in su. Insegni a bambini o in una scuola?
+2040|Scrivi a nihao@beijingjake.uk
+2041|e ti avviso quando apre
+2042|Scegli una password
+2043|Almeno 8 caratteri, con lettere e numeri
+2044|Crea l'account
+2045|Conservo il tuo indirizzo e-mail, la password (cifrata, così nessuno può leggerla) e i tuoi progressi. Hai meno di 13 anni? Chiedi prima a un genitore o a un insegnante.
+2046|Come proteggo i tuoi dati
+2047|Hai già un account?
+2048|Controlla la tua e-mail
+2049|Ho mandato un'e-mail di benvenuto a
+2050|. Premi il pulsante che contiene per confermare l'indirizzo, poi accedi con la tua password su qualsiasi dispositivo
+2051|L'ho confermata, accedi
+2052|Dopo qualche minuto non è arrivato niente? Guarda nello spam, oppure
+2053|rimandala
+2054|. Hai già un account con questa e-mail?
+2056|Reimposta la password
+2057|Manda il link
+2058|Torna all'accesso
+2059|Scegli una nuova password
+2060|Nuova password
+2061|Salva la password
+2062|Progressi su questo dispositivo
+2063|Su questo dispositivo ci sono progressi del Word Driller di prima dell'accesso. Li aggiungo al tuo account?
+2064|Sì, aggiungili
+2065|No, usa solo il mio account
+2066|Se scegli No, vengono tolti da questo dispositivo
+2067|Accesso effettuato
+2068|Account:
+2069|. I tuoi progressi si salvano nel tuo account e ti seguono su ogni dispositivo in cui accedi
+2070|La mia area
+2071|Esci
+2072|Se esci, i tuoi progressi vengono tolti da questo dispositivo. Restano al sicuro nel tuo account per la prossima volta
+2073|Cambia la tua password
+2074|Cambia password
+2075|I tuoi dati
+2076|Scarica una copia di tutto quello che conservo su di te, o elimina il tuo account
+2077|Scarica i miei dati
+2078|Elimina il mio account
+2079|Eliminare il tuo account?
+2080|Così elimini per sempre l'indirizzo e-mail, la password e i progressi salvati, dai miei server e da questo dispositivo. Se insegni, spariscono anche le tue classi e i compiti. Non si può annullare
+2081|Sì, eliminalo
+2082|Tieni il mio account
+2083|La pagina di accesso non si è caricata. Controlla internet e ricarica la pagina
+2084|Nascondi
+2085|Controllo il tuo account…
+2086|I tuoi progressi sono salvati
+2087|Sei offline. I progressi di questo dispositivo si sincronizzano quando torni online
+2088|In questo momento non riesco a raggiungere il tuo account. Continuo a provare
+2089|Il tuo account non ha accettato il salvataggio, quindi gli altri dispositivi non lo vedono ancora. I progressi sono al sicuro su questo dispositivo
+2090|Accesso in corso…
+2091|Ci sei. Apro la tua area…
+2092|Assegna i compiti, guarda i punteggi e scopri che cosa ripassare
+2093|Il tuo insegnante ti ha invitato. Registrati o accedi, ed entri subito nella sua classe
+2094|Quell'indirizzo e-mail non sembra giusto. Controllalo e riprova
+2095|Scrivi la password
+2096|Accesso in corso…
+2097|Scegli una password più sicura: almeno 8 caratteri, con lettere e numeri
+2098|Creo il tuo account…
+2099|Inviata di nuovo. Può volerci un minuto o due
+2100|Se c'è un account con questa e-mail, il link è in arrivo. Usa l'e-mail più recente: ogni nuova richiesta annulla i link precedenti. Guarda anche nello spam
+2101|Chiedilo di nuovo tra {x} s
+2102|Premi il pulsante per scegliere una nuova password
+2103|Questo link è già stato usato, o ne è stato mandato uno più recente. Funziona solo l'ultima e-mail, quindi chiedi qui un nuovo link
+2104|Questo link è già stato usato, o ne è stato mandato uno più recente. Chiedine qui uno nuovo
+2105|Mandami un nuovo link
+2106|Inviata. Apri l'e-mail più recente e premi il pulsante. Guarda anche nello spam
+2107|Password cambiata. Hai effettuato l'accesso
+2108|Password cambiata
+2109|Uscita in corso…
+2110|Uscita effettuata. I tuoi progressi sono al sicuro nel tuo account
+2111|Raccolgo i tuoi dati…
+2113|Il tuo account e i progressi salvati sono stati eliminati
+2116|Un controllo veloce per vedere che sei una persona
+2117|Il controllo non si è caricato. Forse lo blocca un ad blocker, una VPN o una connessione debole. Prova un'altra rete, o disattiva il blocco per questo sito
+2118|Il controllo non è ancora attivo per questo indirizzo ({x}). Avvisa Beijing Jake (errore {y})
+2119|Il controllo non è riuscito (errore {x}). Ricarica la pagina e riprova, o prova un altro browser
+2120|Il controllo è scaduto. Controlla la connessione e riprova
+2121|Il controllo non è andato a buon fine. Ricarica la pagina e riprova. Se succede ancora nell'app sulla schermata Home, apri il sito in Safari o Chrome
+2122|Sito di Beijing Jake
+2124|{x} (Londra)
+2126|Insegnante
+2127|Studente
+2128|Aspetta {x} secondi, poi chiedi un'altra e-mail
+2129|L'e-mail e la password non corrispondono. Controllale, o reimposta la password
+2130|Prima conferma la tua e-mail. Usa il pulsante nell'e-mail di benvenuto, o fattela rimandare
+2131|È già la tua password. Scegline una nuova
+2132|Aspetta un minuto, poi chiedi di nuovo
+2133|Questo link è già stato usato, o ne è stato mandato uno più recente. Funziona solo l'ultima e-mail
+2134|Le e-mail di accesso non sono ancora attive. Riprova tra un po'
+2135|Per ora non si possono creare nuovi account
+2136|Non riesco a raggiungere il tuo account per salvare gli ultimi progressi. Connettiti a internet e riprova
+2137|Non riesco a connettermi. Controlla internet e riprova
+2138|Qualcosa è andato storto. Riprova
+2139|Salvo nel tuo account…
+2140|Progressi salvati nel tuo account
+2141|Offline. I tuoi progressi sono al sicuro su questo dispositivo e si sincronizzano quando torni online
+2142|In questo momento non riesco a raggiungere il tuo account. I progressi sono al sicuro su questo dispositivo
+2143|Account: {x}
+2144|Con il tuo account
+2145|Crea un account gratuito o accedi per avere i tuoi progressi su tutti i dispositivi
+2146|Il tuo nome, come vuoi che appaia sull'attestato
+2147|Il tuo nome
+2148|I tuoi progressi ¦ Beijing Jake
+2149|I tuoi progressi
+2150|I tuoi moduli, i tuoi tentativi e le parole che ti fanno inciampare
+2151|Il tuo attestato
+2152|jiǎngzhuàng, un attestato di merito da Beijing Jake
+2153|In tutti i sensi
+2154|Si attesta che
+2155|Dall'italiano al cinese, dal cinese all'italiano e scegliendo il pinyin
+2156|Stampa o salva in PDF
+2157|Il tuo nome resta su questo dispositivo. Non viene salvato né inviato da nessuna parte
+2158|I tuoi numeri
+2159|modulo iniziato
+2160|moduli iniziati
+2161|modulo completato
+2162|moduli completati
+2163|parola imparata
+2164|parole imparate
+2165|giro fatto
+2166|giri fatti
+2167|Su questo dispositivo non ci sono ancora progressi del Word Driller
+2168|Inizia un modulo e i tuoi tentativi compariranno qui. Hai già fatto l'accesso su un altro dispositivo? Accedi qui e i progressi arrivano con te
+2169|Apri il Word Driller di Beijing Jake
+2170|I moduli che hai iniziato
+2171|Completato al primo tentativo
+2172|Tutte le parole imparate
+2173|{x} area fatta
+2174|{x} aree fatte
+2175|{x} badge
+2176|{x} badge
+2177|{n} tentativi, {x} parole imparate su {m}
+2178|{n} tentativi, {x} parole imparate su 1
+2179|1 tentativo, {x} parole imparate su {n}
+2180|1 tentativo, {x} parole imparate su 1
+2181|{x} parole imparate su {n}
+2182|{x} parole imparate su 1
+2183|Guarda
+2184|Il pinyin dai caratteri
+2185|un tentativo
+2186|{x} tentativi
+2187|Completato
+2188|Al massimo 5 tentativi
+2189|Al massimo 3 tentativi
+2190|Tutto d'un fiato
+2191|Completato, tutte le parole giuste al primo colpo
+2192|al primo tentativo
+2193|in {x}
+2194|Ancora da provare
+2195|Finora {x}. Continua così
+2196|Continua così
+2197|Questo tentativo ha superato {x}. Ricomincia per riprovarci
+2198|Tutte le parole giuste al primo giro
+2199|Tutte le parole giuste in {x} tentativi al massimo
+2200|Finora {x}, resta un tentativo
+2201|Finora {x}, restano {y} tentativi
+2202|Indovina tutte le parole in un tentativo sull'intero modulo
+2203|fatti tutti e 3 i modi
+2204|{x} modi su 3
+2205|In tutti i sensi, tutto d'un fiato
+2206|tutti e 3, ognuno al primo tentativo
+2207|Tutti e 3 i modi, ognuno al primo tentativo
+2208|È un po' vuoto qui dentro
+2209|Wow, il tuo primo badge! Continua così
+2210|Ci stai arrivando
+2211|Un tris di badge, che bellezza
+2212|Eccellente
+2213|Più di metà! Maestria in arrivo!!
+2214|Ci sei quasi!!!!
+2215|L'hai completato. Lo sai davvero. Tanto di cappello
+2216|Badge, {x} su {y}
+2217|Ogni modo di fare l'intero modulo vale quattro badge: Completato, Al massimo 5 tentativi, Al massimo 3 tentativi e Tutto d'un fiato. Un tentativo è un giro: se indovini tutte le parole al primo giro, è tutto d'un fiato. Fai tutti e tre i modi per In tutti i sensi. Te n'è sfuggito uno? Inizia da capo e superalo
+2218|Quelli grandi
+2219|I tuoi badge, {x} su {y}
+2220|15 badge da vincere in ogni modulo che inizi. Apri un modulo qui sotto per vederli tutti
+2221|L'hai fatto in tutti i sensi. Congratulazioni!
+2222|100% tutto d'un fiato, dopo {x}
+2223|Finora {x}, uno in corso
+2224|Finora {x}
+2225|, alla parola {n} di {x}
+2226|Da finire
+2227|Ancora in corso{x}
+2228|{x} spazi giusti su {y} al primo colpo, poi {z}
+2229|{x} spazi giusti su {y}
+2230|Tutte le parole giuste al primo colpo. Fantastico!
+2231|Tutte le parole giuste dopo {n} giri
+2232|Tutte le parole giuste dopo 1 giro
+2233|Ancora in corso: {n} parole da indovinare{x}
+2234|Ancora in corso: 1 parola da indovinare{x}
+2235|{x}, i tuoi progressi ¦ Beijing Jake
+2236|Tutte le parole imparate, area per area (per completarlo fai un tentativo sull'intero modulo)
+2237|{x}, {y} parole imparate su {n}
+2238|{x}, {y} parole imparate su 1
+2239|Tutti i moduli
+2240|Apri nel Word Driller
+2241|100% in un colpo solo sull'intero modulo, in 3 modi. Falli tutti e 3 per avere l'attestato
+2242|Prendi il tuo attestato
+2243|Aree
+2244|Ogni area fatta al 100% in un colpo solo, in tre modi, si guadagna la spunta
+2245|{x}, in tutti i sensi
+2246|{x}, {y} modi su 3
+2247|{n} tentativi
+2248|1 tentativo
+2249|Tentativi
+2250|Che cosa conta come tentativo?
+2251|Un tentativo è ogni volta che fai un intero modulo o un'intera area. I giri si aggiungono man mano che li finisci
+2252|Ancora nessun tentativo registrato. Si registrano dal 30 novembre 2026, quindi tutto quello che viene prima compare solo come progressi attuali
+2253|Tentativo {n}, {x}
+2254|Giro {n}: {x} giuste su {y}, {z} sbagliate, con una pausa
+2255|Giro {n}: {x} giuste su {y}, {z} sbagliate
+2256|Giro {n}: {x} giuste su {y}, tutte giuste, con una pausa
+2257|Giro {n}: {x} giuste su {y}, tutte giuste
+2258|+{x} altri
+2259|Iniziato, ancora nessun giro finito
+2260|Le parole che hai sbagliato più spesso
+2261|Finora nessuna. Tutte le parole giuste
+2262|Compaiono quando hai finito un giro
+2263|Consiglio: comincia da queste parole, o stampa la lista e interrogati su carta
+2264|ha completato {x} in tutti i sensi: 100% in un colpo solo, in tre modi
+2265|Rilasciato il {x}, beijingjake.co.uk
+2266|Cerco gli ultimi progressi nel tuo account…
+2267|In questo momento non riesco a raggiungere il tuo account. Mostro i progressi di questo dispositivo
+2269|Il tuo insegnante usa Beijing Jake per assegnare i compiti e vedere come te la cavi. Apri il link per entrare.
+2270|Entra nella tua classe di cinese
+2271|Entra nella tua classe di cinese ¦ Beijing Jake
+2273|Non è ancora attivo
+2274|Non si è caricato
+2275|Riprova tra un giorno o due
+2276|Controlla la connessione e riapri il link
+2277|Non trovo questo insegnante
+2278|Controlla il link con lui o lei. Dovrebbe essere tipo beijingjake.co.uk/join#ms-li
+2279|Impara il cinese con {x} ¦ Beijing Jake
+2280|lǎoshī, insegnante
+2281|Entra nella classe di {x}
+2282|È gratis. Crei un account, e {x} può vedere come te la cavi e assegnarti i compiti
+2283|{x} al momento non accetta nuovi studenti
+2284|Vai alla tua area
+2285|La tua area ¦ Beijing Jake
+2287|Buongiorno
+2289|Buon pomeriggio
+2291|Buonasera
+2292|Hai un compito da fare. {x}
+2293|Hai un compito da fare. Senza fretta: non ha una data
+2294|Hai {x} compiti da fare. {y}
+2295|Hai {x} compiti da fare. Senza fretta: non hanno una data
+2296|Qui troverai i tuoi punteggi, le tue parole e i tuoi compiti
+2297|Oggi {n} risposte finora. Ottimo lavoro
+2298|Oggi 1 risposta finora. Ottimo lavoro
+2299|Questa settimana ti sei allenato {n} giorni
+2300|Questa settimana ti sei allenato 1 giorno
+2301|Una nuova settimana. Dieci parole sono un buon inizio
+2302|Il tuo record: {x} su {y}
+2303|Superalo
+2304|Corri per la tua classe
+2306|Porte del giorno fatte. {n} giorni di fila
+2307|Porte del giorno fatte. 1 giorno di fila
+2308|Porte del giorno fatte
+2309|Otto porte e una tigre. {n} giorni di fila
+2310|Otto porte e una tigre. 1 giorno di fila
+2311|Otto porte e una tigre
+2312|Fatto. Ecco il tuo fiore di oggi
+2313|{x} su {y} finora
+2314|Dieci parole, alcune da ripassare e altre nuove
+2315|Continua: {x}
+2316|Comincia con dieci parole
+2317|Vedi il cinese con il pinyin e scegli il significato. Ogni risposta conta per le tue statistiche
+2318|Tienilo su tutti i tuoi dispositivi
+2319|I tuoi progressi sono solo su questo dispositivo. Un account gratuito li tiene al sicuro, sul telefono e sul computer
+2320|Registrati gratis
+2322|Senza data
+2323|Per ora niente da fare
+2324|Quando vuoi
+2325|Fatti ({x})
+2326|Guarda tutti i gradi
+2327|Il tuo grado
+2328|Parole che sai
+2329|Indovinate in un test
+2330|Giuste al primo colpo
+2331|Ultimi 30 giorni
+2332|Da sempre
+2333|Finisci un giro per vederlo
+2334|Giorni di allenamento
+2335|Giorni di fila
+2336|Il tuo record
+2337|Torna domani
+2338|Tempo questa settimana
+2339|Risposte questa settimana
+2340|In {n} giorni
+2341|In 1 giorno
+2342|Ancora niente
+2343|Risposte al giorno
+2344|{n} risposte negli ultimi {x} giorni
+2345|1 risposta negli ultimi {x} giorni
+2346|Niente negli ultimi {x} giorni
+2347|{n} risposte, {x} giuste
+2348|1 risposta, {x} giuste
+2349|Nessun allenamento
+2350|Risposte al giorno, ultimi {x} giorni
+2351|Giorno
+2352|Risposte
+2353|Scegli Esercitati
+2354|Scegli Test
+2355|Scegli Ascolta
+2356|Scrivere i caratteri
+2357|Compila un foglio dello Scribe alla tastiera
+2358|Giuste al primo colpo, in ogni direzione
+2359|Finisci un giro e qui si riempie
+2360|{x} è dove sbagli di più. La prossima volta {y}
+2361|Non hai ancora provato {x}. {y} quando inizi una lista
+2362|Quelle che hai sbagliato, da tutti i moduli, dalla peggiore in giù. Se ne indovini una in tre giorni diversi, esce dalla lista
+2363|{x} volte
+2365|Errori
+2366|Allena le 10 peggiori
+2367|Allenale tutte e {x}
+2368|Mostrane 10
+2369|Mostrale tutte e {x}
+2370|A che punto sei
+2371|su {x} parole
+2372|Di recente
+2373|I giri che finisci compaiono qui
+2374|{n} giri
+2375|1 giro
+2376|da finire
+2377|Tutti i tentativi, e i tuoi badge
+2378|I test che fai da ora in poi: quali, quando, quanto durano e il punteggio
+2379|Le parole che sbagli e quello che hai scritto
+2380|Non le tue liste personali. Vede solo che ti sei allenato su una di quelle
+2381|Il tuo insegnante
+2382|Il tuo insegnante ti ha invitato nella sua classe. Prima accedi o registrati, e torni subito qui
+2383|Studi con un insegnante? Accedi per entrare nella sua classe. Può assegnarti i compiti e vedere come te la cavi
+2384|, {x}, dal {y}
+2385|Lascia la classe di {x}
+2386|Lasciare la classe di {x}? Non vedrà più come te la cavi, e i risultati conservati lì vengono eliminati. I tuoi progressi restano
+2387|Lasciare la classe di {x}? Non vedrà più come te la cavi. I tuoi progressi restano
+2388|Lascia la classe
+2389|Resta
+2390|Che cosa può vedere il tuo insegnante
+2391|Studi con un insegnante? Entra nella sua classe con il codice che ti ha dato. Può assegnarti i compiti e vedere come te la cavi
+2392|Entra in un'altra classe
+2393|Codice della classe
+2394|Trova la classe
+2396|I codici hanno 6 lettere e numeri
+2397|Sei già in questa classe
+2398|Il tuo nome, come ti conosce il tuo insegnante
+2399|La tua età
+2400|18 anni o più
+2401|Meno di 18 anni
+2402|Un genitore, un tutore o la scuola mi ha dato il permesso
+2403|{x} vedrà
+2404|Puoi uscire quando vuoi, e quello che conserva viene eliminato
+2405|Entra nella classe
+2406|Prima scrivi il tuo nome
+2407|Prima scegli la tua età
+2408|Prima chiedi a un genitore, a un tutore o alla scuola, poi spunta la casella
+2410|Non adesso
+2411|Cerco le novità nel tuo account…
+2412|In questo momento non riesco a raggiungere il tuo account. Questo è quello che c'è su questo dispositivo
+2414|Ieri
+2415|Guarda i numeri
+2416|Quella sfida è già iniziata, o è finita
+2417|Non trovo una classe con questo codice. Controllalo con il tuo insegnante
+2418|Questa classe al momento non accetta nuovi studenti. Chiedi al tuo insegnante
+2419|È la tua classe
+2420|Questo insegnante qui non è ancora abilitato a lavorare con i minori di 18 anni. Chiedigli di scrivere a nihao@beijingjake.uk
+2421|Questa classe è al completo
+2422|È il numero massimo di classi per un account
+2423|Qui serve un account da insegnante
+2424|Quello è già preso. Provane un altro
+2425|Usa lettere minuscole, numeri e trattini, da 3 a 24
+2426|I link hanno bisogno di un nome e di un indirizzo che inizi con https://
+2427|È il numero massimo di sfide per un insegnante. Eliminane qualcuna vecchia
+2428|Gli account da insegnante non sono ancora attivi. Riprova tra un po'
+2429|Per oggi
+2430|Per domani
+2431|Era per ieri
+2432|Per il {x}
+2433|Era per il {x}
+2434|Finita il {x}
+2435|Ultimo giorno
+2436|Finisce domani
+2437|Finisce il {x}
+2438|Pareggio, {x} pari
+2439|Vince {x}, {y} a {z}
+2440|Aspettiamo un'altra classe
+2441|In questa classe non è ancora entrato nessuno
+2442|Non ha ancora corso nessuno. {n} studenti
+2443|Non ha ancora corso nessuno. 1 studente
+2444|Ha già corso {x} su {y}
+2445|Hanno già corso {x} su {y}
+2446|Il tuo record: {x} su {y}, in {n} tentativi. {z}
+2447|Il tuo record: {x} su {y}, in 1 tentativo. {z}
+2448|Il tentativo non è arrivato alla tua classe. Controlla la connessione e corri di nuovo
+2449|Insegna il cinese con Beijing Jake: assegna liste di parole come compiti, guarda i punteggi di ogni studente e le parole che sbaglia
+2450|Insegnare ¦ Beijing Jake
+2451|Questo è un esempio. Gli studenti sono inventati e non si salva niente.
+2452|Inizia a insegnare sul serio
+2453|il {x}
+2454|La sessione è scaduta. Accedi di nuovo
+2455|Vedono cinese e pinyin e scelgono il significato
+2456|Il gioco: vedono l'italiano e corrono attraverso il cinese giusto
+2457|Riempiono tutti gli spazi di un foglio dello Scribe
+2458|Il tuo account da insegnante è in pausa
+2459|Scrivi a nihao@beijingjake.uk e lo sistemo
+2460|lǎoshī hǎo. Buongiorno, prof
+2461|Assegna i compiti, guarda com'è andata e scopri che cosa ripassare la prossima volta
+2462|Che cosa puoi fare
+2463|Avere un link tutto tuo per gli studenti, con un codice QR. Lo aprono, si registrano gratis e sono nella tua classe
+2465|Fissare in cima alle loro aree una nota, il link per la lezione e liste di parole
+2466|Vedere i punteggi di ogni studente, le parole che ha sbagliato e che cosa ha scritto al loro posto
+2467|Giocare classe contro classe, contro un'altra tua classe o quella di un altro insegnante
+2468|Registrati come insegnante
+2471|Guarda un esempio
+2474|Minori di 18 anni e scuole
+2475|Per ora gli account da insegnante sono per studenti dai 18 anni in su. Insegni a bambini o in una scuola?
+2476|Due cose veloci e puoi iniziare a insegnare
+2477|Inizia a insegnare
+2479|I miei studenti qui hanno 18 anni o più, e userò i loro risultati solo per aiutarli a imparare.
+2480|Come proteggo i dati
+2481|Che nome devono vedere i tuoi studenti?
+2482|Scrivi il nome con cui ti conoscono i tuoi studenti
+2483|Prima spunta la casella per accettare
+2484|Prima guarda un esempio
+2485|Principianti del martedì
+2486|Crea la classe
+2487|Nome della classe
+2488|Uno studente o tanti. Questo nome lo vedono loro
+2489|Dai un nome alla classe
+2490|lǎoshī hǎo. Buongiorno, {x}
+2491|Crea una classe, poi invita i tuoi studenti
+2492|La tua prima classe
+2493|{x} studenti su {n} si sono allenati negli ultimi 7 giorni
+2494|{x} studenti su 1 si sono allenati negli ultimi 7 giorni
+2495|Invita i tuoi studenti e qui vedrai i loro allenamenti
+2496|Classi
+2499|Studente
+2500|Ultimo allenamento
+2501|Ultimi 7 giorni
+2502|Non ancora
+2503|Fermo da {n} giorni
+2504|Fermo da 1 giorno
+2505|{n} risposte, {x}
+2506|{n} risposte
+2507|1 risposta, {x}
+2508|1 risposta
+2509|Premi un nome per vedere punteggi e risposte sbagliate
+2510|Assegna compiti
+2512|Ancora niente di assegnato. Usa una delle mie liste, o una tua
+2513|Ancora niente di assegnato. Usa una delle mie liste, o caricane una tua
+2514|Assegnato il {x}
+2515|Per {x}
+2516|Nessuno studente
+2517|Quello che sbagliano di più
+2518|Ancora niente. Le risposte sbagliate compaiono qui dopo il loro primo giro
+2519|Chi
+2520|Volte
+2521|Assegnale come compito
+2522|Parole da ripassare
+2523|In questo momento non riesco a caricarle
+2524|Invita i tuoi studenti in {x}
+2525|Invita un altro studente
+2526|Manda il link, o leggi il codice ad alta voce. Si registrano gratis, scelgono Entra e compaiono qui
+2528|Link copiato. Incollalo in un messaggio al tuo studente
+2529|Entra nella mia classe di cinese
+2530|Entra in {x} su Beijing Jake
+2531|Questa classe è chiusa ai nuovi studenti. Puoi aprirla qui sotto
+2532|Prenota una lezione
+2533|Come si chiama il link
+2534|Il suo indirizzo
+2535|Aggiungi un link
+2536|Il tuo link
+2537|Mettilo nella bio, su un biglietto o in un messaggio. Chi lo apre vede chi sei, si registra gratis e arriva nella tua classe
+2538|Copialo
+2539|Impara il cinese con {x}
+2540|Il codice QR non si è caricato. Controlla la connessione
+2541|Aperto una volta. Finora {n} studenti
+2542|Aperto una volta. Finora 1 studente
+2543|Aperto {x} volte. Finora {n} studenti
+2544|Aperto {x} volte. Finora 1 studente
+2545|A chi insegni, da quanto tempo, quello che diresti a qualcuno nel primo minuto
+2546|Il tuo nome nel link
+2547|Su di te
+2548|Link nella tua pagina
+2549|Una pagina per prenotare, il tuo sito, un video
+2550|In quale classe arrivano le persone
+2551|Cambia il tuo link e la tua pagina
+2552|Salvato. Apri il tuo link per vederlo
+2554|Salvalo come immagine
+2556|Fissato per {x}
+2557|Sta in cima alle aree dei tuoi studenti. Il link per la lezione, la pagina di questa settimana, tutto quello che continuano a chiederti
+2558|Che cosa dire alla classe
+2559|Fissato
+2560|Tolto
+2561|Classe contro classe
+2562|Tutti corrono verso le stesse porte in Door Run. Vince la classe con la media migliore, e chi non corre vale zero
+2563|Inizia una sfida
+2564|Ancora nessuna. Due delle tue classi, o la tua contro quella di un altro insegnante
+2565|Aspettiamo l'altra classe
+2566|Stesse parole, stesse porte, e contano tutti
+2567|1. Le parole
+2568|2. Chi gioca
+2569|La classe di un altro insegnante
+2570|Ti do un link da mandargli. Sceglie una delle sue classi, e si comincia
+2571|La tua classe
+2572|Contro
+2573|3. Come funziona
+2574|Quanto dura?
+2575|3 giorni
+2576|Una settimana
+2577|2 settimane
+2578|Quante porte?
+2579|Nascondilo
+2580|Inizia la sfida
+2581|Scegli almeno quattro parole, una per porta
+2582|Sono {x} parole. L'ideale è fino a 200
+2583|Dalle un nome
+2584|Si parte…
+2585|Quella sfida non c'è più
+2587|Manda questo all'altro insegnante
+2588|Lo apre, sceglie una delle sue classi, e si comincia
+2589|La mia classe contro la tua?
+2591|Copia il link per i tuoi studenti
+2592|Copiato. È anche nelle loro aree
+2593|I tuoi studenti
+2594|Conta il tentativo migliore
+2595|Classe
+2596|Tentativo migliore
+2597|Tentativi
+2598|Elimina questa sfida
+2599|Eliminare {x}? Spariscono anche i punteggi
+2600|Eliminala
+2601|Tienila
+2602|Torna a insegnare
+2603|{x}, con {y}, vuole sfidare una delle tue classi
+2604|Accetta la sfida
+2605|{n} parole. Finisce il {x}
+2606|1 parola. Finisce il {x}
+2607|Quale classe?
+2608|E-mail
+2609|Ricevi un'e-mail quando uno studente finisce, con il nome, il punteggio e quando l'ha fatto
+2610|Ogni test che finiscono
+2611|Le e-mail non sono ancora attive sul sito. Ho salvato la tua scelta per quando lo saranno
+2612|Impostazioni della classe
+2613|Rinomina
+2614|I nuovi studenti possono entrare con il codice
+2615|Aperta ai nuovi studenti
+2616|Chiusa ai nuovi studenti
+2617|Crea un'altra classe
+2618|Elimina questa classe
+2619|Eliminare {x}? Spariscono anche i compiti, e non vedrai più questi studenti. I loro progressi restano a loro. Non si può annullare
+2620|Elimina la classe
+2621|{x}, dal {y}
+2622|Alle {x}
+2623|Test finiti
+2624|Assegna un compito a {x}
+2625|Ancora niente di assegnato
+2626|Fatto {x} alle {y}, {n} tentativi
+2627|Fatto {x} alle {y}, 1 tentativo
+2628|Fatto {x} alle {y}
+2629|Iniziato
+2630|Che cosa sbaglia {x}
+2631|Ultimi 60 giorni, prima quelle sbagliate di più
+2632|Tutti i test
+2633|Nessun errore di recente
+2634|Ancora niente
+2635|Ha scritto
+2636|Niente
+2637|I giri finiti compaiono qui
+2638|Impostazioni dello studente
+2639|Cambia nome
+2640|Nome dello studente
+2641|Togli da questa classe
+2642|Togliere {x}? Non vedrai più i suoi risultati. I progressi restano suoi e può rientrare con il codice
+2643|Tieni
+2644|Un test
+2645|, {x} {y}, {z} su {w} al primo colpo
+2646|corretto dallo studente
+2647|{n} risposte che lo studente ha contato come giuste
+2648|1 risposta che lo studente ha contato come giusta
+2649|Ha più di 60 giorni, quindi le parole non si vedono
+2650|Le sue parole personali restano private
+2651|Tutte le parole giuste al primo colpo
+2652|Come sta andando
+2653|Ancora nessuno che lo possa fare. Invita i tuoi studenti e li aspetterà
+2654|Stato
+2655|Primo tentativo
+2656|Quando
+2657|La tua nota: {x}
+2658|Le più sbagliate in questo
+2660|Link copiato. Si apre per gli studenti di questa classe
+2661|Elimina questo compito
+2662|Eliminare {x}? Sparisce dalle liste dei tuoi studenti. I risultati che ti hanno già mandato restano
+2663|Scadenza
+2664|Scegli una lista…
+2666|Guarda le parole e togline qualcuna
+2667|{n} parole scelte
+2668|1 parola scelta
+2669|{x}, parole {n}–{y}{z}
+2670|Parole {n}–{x}{y}, {z} → {w}
+2671|Parole tue?
+2672|. Incollale, scrivile, o carica un PDF o un foglio di calcolo. Poi le trovi qui, tra Le tue liste
+2673|Scegli le parole, scegli come, e compare nelle aree dei tuoi studenti
+2674|2. Come
+2675|Fino a 40 porte, una per parola. Vedi quante ne hanno indovinate
+2676|Fino a 50 parole. Ogni parola si scrive otto volte: italiano, pinyin e caratteri
+2677|Vanno avanti finché tutte le parole sono giuste. Vedi quante al primo colpo
+2678|3. Chi e quando
+2679|Non è ancora entrato nessuno. Quando entrano lo trovano lì
+2680|Per {x}, e chiunque entri dopo
+2681|Tutti
+2682|Scegli gli studenti
+2683|Scadenza, se c'è
+2684|Non è un compito. Lascialo lì perché si allenino quando vogliono
+2685|4. Che cosa vedranno
+2686|Titolo
+2687|Una nota, se vuoi
+2688|A Door Run servono almeno quattro parole, una per porta
+2689|Sono {x} parole. Un foglio dello Scribe ne contiene al massimo 50
+2690|Sono {x} parole. Un compito ne contiene al massimo 500
+2691|Dagli un titolo
+2692|Scegli almeno uno studente
+2693|Assegno…
+2694|Questa classe è arrivata a 500 compiti. Prima eliminane qualcuno vecchio
+2695|Compito assegnato
+2696|Ora è nell'area di {x}. Se vuoi manda anche il link: si apre direttamente sul compito
+2697|Ora è nella sua area. Se vuoi manda anche il link: si apre direttamente sul compito
+2698|Sarà lì ad aspettare i tuoi studenti quando entrano
+2699|Link copiato
+2700|Assegnane un altro
+2701|Torna a {x}
+2702|comprare
+2703|vendere
+2705|conoscere, riconoscere
+2706|capire
+2711|lato destro
+2712|lato sinistro
+2718|dormire
+2728|HSK 1, parole 21–30
+2729|Parole per la spesa
+2730|HSK 1, parole 1–20
+2731|Martedì le usiamo, quindi ditele anche ad alta voce
+2732|HSK 1, {x} parole a caso
+2733|HSK 2, {x} parole a caso
+2734|Cinese di tutti i giorni, le prime otto
+2735|Insegno ai principianti il martedì e il giovedì sera
+2736|Stesso link della settimana scorsa. Portate qualcosa di rosso
+2737|La nostra stanza Zoom
+2738|Principianti del giovedì
+2742|Parole per ordinare da mangiare
+2743|Mangiare e bere
+2745|Gli account da insegnante sono quasi pronti
+2746|Non riesco a raggiungere il tuo account
+2747|Non sono ancora attivi. Torna presto
+2748|Le regole per i quiz, i soprannomi e tutto quello che scrivi e che altri possono vedere
+2749|Regole della casa ¦ Beijing Jake
+2750|Per i quiz, i soprannomi e tutto quello che scrivi qui e che altri possono vedere
+2751|Ultimo aggiornamento: 23 dicembre 2026
+2752|Che cosa non puoi metterci
+2753|Qualsiasi cosa contraria alla legge
+2754|Cattiverie su una persona reale, o cose private che la riguardano: un indirizzo, un numero di telefono, un segreto
+2755|Minacce, odio, sesso, violenza esplicita, o qualsiasi cosa che dica a qualcuno di farsi del male
+2756|Pubblicità, truffe e indirizzi web
+2757|Ne fai uno per una classe? Scrivilo come se il preside leggesse da sopra la tua spalla
+2758|Se vedi qualcosa che qui non dovrebbe esserci
+2759|Premi Segnala questo quiz, nella stanza dove si aspetta tutti insieme. Non serve un account, e a nessuno viene detto che sei stato tu. Dopo tre segnalazioni un quiz resta nascosto finché non l'ho guardato
+2760|Per tutto il resto, come un soprannome in classifica o la pagina di un insegnante, scrivi a
+2761|. Se qualcuno è in pericolo, chiama prima i soccorsi (999 nel Regno Unito, 112 in Italia)
+2762|Che cosa faccio
+2763|Guardo ogni segnalazione. Quando so che qualcosa è contro la legge, lo tolgo subito. Vale per il terrorismo, per qualsiasi cosa sessuale che coinvolga bambini e per tutto il resto che è illegale. Se sembra un reato, avviso la polizia. Se viola solo queste regole, tolgo anche quello
+2764|Il sito non accetta un soprannome volgare, né un indirizzo web in un quiz o in una sfida. A parte questo, nessun programma legge quello che scrivi, e io non vado a guardare i quiz che nessuno ha segnalato. Un quiz si apre solo con il suo link o il suo codice, e viene eliminato 30 giorni dopo l'ultima corsa
+2765|Se pensi che mi sia sbagliato
+2766|Ho tolto qualcosa di tuo e pensi che non dovevo? Ho lasciato qualcosa che avevi segnalato?
+2767|Scrivimi
+2768|e dimmi perché. Lo riguardo e ti dico che cosa ho deciso. Se era un errore, lo rimetto
+2769|Se tolgo qualcosa che queste regole permettono, o ti impedisco di usare il sito quando non le hai violate, hai il diritto di fare causa per inadempimento contrattuale
+2770|Chi è il responsabile
+2771|Io, Jake. Ho creato questo sito, mi occupo delle segnalazioni e rivedo queste regole almeno una volta l'anno. Come proteggo le tue informazioni è spiegato nella
+2772|pagina sulla privacy
+2773|Come Beijing Jake protegge i tuoi dati.
+2774|Privacy ¦ Beijing Jake
+2775|Che cosa raccogliamo, perché, chi lo gestisce e come farlo eliminare.
+2776|In breve
+2777|Puoi usare tutto il sito senza dirci niente di te.
+2778|Il Word Driller e Door Run salvano i tuoi progressi sul tuo dispositivo. Ci arrivano solo se accedi.
+2779|Gli account sono facoltativi. Se ne crei uno, conserviamo il tuo indirizzo e-mail, la password (cifrata, così nessuno può leggerla) e i tuoi progressi. Nient'altro.
+2780|Se entri nella classe di un insegnante, lui vede come te la cavi. Entrare è una tua scelta, e puoi uscire in qualsiasi momento.
+2781|La classifica di Door Run mostra il tuo punteggio con un soprannome che scegli tu, o solo con il tuo animale e un numero. Puoi toglierti dalle impostazioni del gioco.
+2782|Contiamo quante persone usano il sito, mai chi sono. Puoi
+2783|disattivarlo
+2784|Non usiamo cookie, non mostriamo pubblicità e non vendiamo mai le tue informazioni.
+2785|Chi siamo
+2786|Beijing Jake gestisce questo sito, beijingjake.co.uk, e Door Run su doorrun.io, da Londra. Decidiamo noi come vengono usate le tue informazioni, quindi ne siamo responsabili secondo la legge britannica sulla protezione dei dati.
+2787|Domande o richieste: scrivi a
+2788|o usa la
+2789|pagina dei contatti
+2790|I progressi sul tuo dispositivo
+2791|Il Word Driller, lo Scribe, Door Run e la tua area tengono progressi, punteggi e impostazioni nella memoria del browser, così puoi riprendere da dove eri rimasto. Restano sul tuo dispositivo.
+2792|Un foglio dello Scribe che mandi a qualcuno viaggia dentro il link stesso. Non ne teniamo una copia.
+2793|Un codice dei progressi contiene i progressi nel codice stesso. Non ne teniamo una copia.
+2794|Per cancellarli, azzera un modulo nelle impostazioni del Word Driller, o cancella i dati di questo sito nel browser.
+2795|Il tuo account (facoltativo)
+2796|Che cosa conserviamo
+2797|Il tuo indirizzo e-mail. La tua password, conservata cifrata (con hash), così nessuno può leggerla, noi compresi. I progressi salvati: quali liste e parole hai fatto, com'è andata, quante risposte hai dato ogni giorno e per quanto tempo. Quando il tuo account è stato creato e usato l'ultima volta.
+2798|Il nostro fornitore di account tiene anche brevi registri tecnici degli accessi, compresi il tuo indirizzo IP e il tipo di browser, per proteggere gli account.
+2799|Perché
+2800|Per salvare i tuoi progressi e farti continuare da qualsiasi dispositivo, perché ce l'hai chiesto tu. Sommiamo anche gli account in totali, per esempio quante persone si sono registrate questa settimana. La nostra base giuridica è il legittimo interesse: darti la funzione che hai scelto di usare.
+2801|Chi se ne occupa
+2802|Supabase gestisce gli account su server a Londra. Alcuni dei suoi registri tecnici sono trattati nell'UE, e il suo personale può accedere ai dati da altri paesi per risolvere problemi, con le garanzie richieste dalla legge britannica. Le e-mail dell'account (benvenuto e reimpostazione della password) partono da Zoho Mail, il nostro fornitore di posta, dal suo centro dati nel Regno Unito.
+2803|Per quanto tempo
+2804|Finché non elimini il tuo account. Se un account non viene usato per 2 anni, lo eliminiamo. Se qualcuno crea un account ma non conferma mai l'indirizzo e-mail, lo eliminiamo entro una settimana.
+2805|Puoi scaricare i tuoi dati o eliminare il tuo account in qualsiasi momento dalla
+2806|pagina Account
+2807|Classifiche, sfide, corse e quiz in Door Run
+2808|La classifica
+2809|Quando finisci le porte del giorno, il tuo punteggio va nella classifica di quel giorno, che chiunque può vedere: punteggio, quante ne hai indovinate, il tempo, il tuo animale, e il soprannome che hai scelto oppure l'animale con un numero, come Maiale 482. Scegli un soprannome, mai nome e cognome.
+2810|Puoi disattivarla nelle Impostazioni del gioco. In modalità bambini, e per chi è in una classe per minori di 18 anni, non ci finisce niente e non si vede il soprannome di nessuno.
+2811|Sfide
+2812|Quando sfidi qualcuno, conserviamo le otto parole, il nome della lista e il tuo soprannome, perché il link funzioni, e il punteggio di chi la corre. Può vederli chiunque abbia il link o il suo codice. Se le parole vengono da una tua lista, ne fanno parte quelle otto parole e il nome della lista.
+2813|Corse dal vivo
+2814|Mentre corri, il tuo soprannome, il tuo animale e a che punto sei passano tra i telefoni in gara. Non ne conserviamo niente.
+2815|I quiz che crei
+2816|Quando mandi a qualcuno un quiz creato da te, conserviamo il titolo, le domande, le risposte e il tuo soprannome, perché il link funzioni. Può vederli chiunque abbia il link o il suo codice, quindi non metterci niente di privato su nessuno. Di chi gioca conserviamo soprannome, animale, punteggio e tempo, e li vedono tutti gli altri in gara. Se crei un quiz da un file Excel, Word o PDF, il file viene letto nel tuo browser e non ci viene mai inviato.
+2817|Chiunque può segnalare un quiz, e ci sono le
+2818|. Se lo fanno in tre, resta nascosto finché non l'abbiamo guardato. Conserviamo il motivo scelto e un codice casuale del dispositivo, così nessuno può segnalarlo due volte.
+2819|La tua storia con gli amici
+2820|Contro chi hai corso, e chi ha vinto, resta sul tuo dispositivo e, se hai fatto l'accesso, nel tuo account.
+2821|Non c'è nessun account, nessun cognome e nessun indirizzo e-mail. Un codice casuale creato sul tuo dispositivo evita che il tuo secondo tentativo conti due volte, e non viene mostrato a nessuno. Eliminiamo i punteggi dopo 60 giorni, le sfide dopo 30 e i quiz 30 giorni dopo l'ultima corsa. Supabase li conserva per noi su server a Londra e fa passare i messaggi durante una corsa. La nostra base giuridica è il legittimo interesse: darti la funzione che hai scelto di usare.
+2822|Se vuoi far togliere prima un punteggio, una sfida o un quiz, scrivici e lo facciamo.
+2823|Dragon Gate
+2824|Il nostro gioco più vecchio funziona in modo diverso. Le parole, il tuo punteggio e il nome che hai scritto viaggiano dentro il link stesso, e per quel link teniamo una classifica per 60 giorni.
+2825|Insegnanti e studenti (facoltativo)
+2826|Nessun insegnante vede niente di te se non entri nella sua classe con il suo codice.
+2827|Che cosa vede il tuo insegnante
+2828|Il nome che gli dai. I test, i fogli dello Scribe scritti e i compiti in Door Run che fai dal giorno in cui entri: che cos'era, quando l'hai fatto, quanto ci hai messo, il punteggio, le parole sbagliate e che cosa hai scritto al loro posto. Non vede il tuo indirizzo e-mail. Se ti alleni su una tua lista vede che l'hai fatto e il punteggio, non la lista né le parole.
+2829|Se il tuo insegnante chiede di ricevere e-mail, gliene mandiamo una quando finisci, con il tuo nome, il punteggio e quando l'hai fatto. La invia Zoho Mail, dal suo centro dati nel Regno Unito.
+2830|Perché il tuo insegnante possa aiutarti tra una lezione e l'altra, dato che hai scelto di entrare. La nostra base giuridica è il legittimo interesse: darti la funzione che hai scelto di usare. Il tuo insegnante è responsabile di quello che fa con ciò che vede.
+2831|Fino a 400 giorni. Se lasci la tua ultima classe, o elimini il tuo account, i risultati conservati per gli insegnanti vengono eliminati subito. Puoi uscire dalla
+2832|tua area
+2833|. I tuoi progressi restano con te.
+2834|Se il tuo insegnante mette la classe contro un'altra, lui vede com'è andato ognuno di voi. L'altra classe e il suo insegnante vedono solo il nome della vostra classe, quanti di voi hanno giocato e il punteggio della classe.
+2835|Se insegni
+2836|Chiunque abbia il tuo link può vedere la tua pagina: il nome, quello che scrivi di te e i link che aggiungi. Conserviamo questi, il nome che vedono i tuoi studenti, le tue classi, i compiti che assegni, le note che fissi e se vuoi ricevere e-mail, finché non li elimini o elimini l'account. Usa i risultati dei tuoi studenti solo per aiutarli a imparare, non passarli ad altri, e togli chi te lo chiede.
+2837|Quando ci contatti
+2838|Se ci mandi una tua lista di parole da rivedere, la lista, il nome da citare, la tua nota e, se lo dai, il tuo indirizzo e-mail arrivano nella nostra casella allo stesso modo, tramite Web3Forms. Le liste che tieni private restano sul tuo dispositivo e, se hai fatto l'accesso, nel tuo account. Quando carichi le tue parole, il file che scegli (PDF, Word, Excel o testo) viene letto nel tuo browser e non ci viene mai inviato: si conservano solo le parole che salvi nella lista.
+2839|Il modulo di contatto manda nome, indirizzo e-mail e messaggio alla nostra casella. Lo inoltra Web3Forms, un servizio di moduli con sede in India, che ne tiene una copia fino a 30 giorni. La nostra casella è su Zoho Mail, nel suo centro dati nel Regno Unito.
+2840|Quando crei un account, lo stesso servizio ci manda un'e-mail con il tuo indirizzo, l'ora in cui ti sei registrato e se sei qui per imparare o insegnare, così sappiamo che è arrivata una persona nuova. Quando qualcuno segnala un quiz, ci manda il nome del quiz, il codice e il motivo, non chi l'ha segnalato.
+2841|Usiamo i tuoi dati solo per risponderti. Eliminiamo i messaggi quando non ci servono più e rivediamo la casella almeno una volta l'anno.
+2842|La nostra base giuridica è il legittimo interesse: risponderti.
+2843|Newsletter (non ancora iniziata)
+2844|Quando partirà, iscriversi vorrà dire che Kit, il nostro servizio di newsletter con sede negli Stati Uniti, conserva il tuo indirizzo e-mail per inviartela. In ogni e-mail c'è un link per disiscriversi.
+2845|La nostra base giuridica è il tuo consenso. Puoi ritirarlo in qualsiasi momento disiscrivendoti.
+2846|Quando visiti il sito
+2847|Il sito è ospitato su GitHub Pages. GitHub registra gli indirizzi IP dei visitatori per motivi di sicurezza.
+2848|Contiamo le visite con Cloudflare Web Analytics e Metricool. Nessuno dei due usa cookie, ti segue sul web o crea un tuo profilo. Metricool vede il tuo indirizzo IP per caricare il contatore, ma dichiara di non conservarlo.
+2849|Quando ti registri, accedi o reimposti la password, Cloudflare Turnstile controlla che tu sia una persona e non un bot. Quasi nessuno lo vede mai. Guarda segnali di base del tuo browser solo per quel controllo, e non serve alla pubblicità.
+2850|I fogli stampati dello Scribe usano caratteri di Google Fonts. Per inviarli Google riceve il tuo indirizzo IP. Google dice che non ci sono cookie. Tutti gli altri caratteri arrivano da questo sito.
+2851|La nostra base giuridica è il legittimo interesse: avere un sito che funziona e vedere più o meno quante persone lo visitano.
+2852|Il nostro conteggio
+2853|Teniamo il conto di come viene usato il sito, per capire che cosa vale la pena creare. Non fa altro che aggiungere uno a un totale: una visita in più, una persona in più che ha finito una corsa, una volta in più che qualcuno ha sbagliato una parola delle nostre liste.
+2854|Che cosa contiamo: le visite, quali pagine, più o meno da dove arrivano le persone (TikTok, per esempio), se è un telefono o un computer, il fuso orario, i giochi e i giri iniziati e finiti, e quali delle nostre parole vengono indovinate. Le parole delle tue liste non vengono mai contate.
+2855|Non invia mai il tuo nome, il tuo indirizzo e-mail né un codice per te o per il tuo dispositivo. Per distinguere chi è nuovo da chi ritorna, il tuo browser ricorda qualche data. Il massimo che invia è qualcosa come "una persona arrivata la prima volta nella settimana del 21 dicembre è tornata una settimana dopo".
+2856|I totali li conserva Supabase a Londra. Come qualsiasi sito vede il tuo indirizzo IP quando arriva il conteggio, e tiene brevi registri tecnici per sicurezza. Noi non li usiamo per questo.
+2857|La legge britannica ci permette di contare così senza chiedere prima, perché serve solo alle nostre statistiche e puoi dire di no, con il pulsante qui sotto. Se il tuo browser chiede ai siti di non seguirti, è già disattivato.
+2858|Cookie
+2859|Non usiamo cookie. Il sito però salva alcune cose nella memoria del browser: progressi, punteggi e impostazioni e, se accedi, il tuo accesso. Servono alle funzioni che usi, quindi non chiediamo prima. Salva anche qualche data per
+2860|il nostro conteggio
+2861|, che puoi disattivare.
+2862|Bambini e ragazzi
+2863|Molti dei nostri studenti vanno a scuola. Raccogliamo il meno possibile, non mostriamo mai pubblicità e non condividiamo mai le informazioni di nessuno per il marketing.
+2864|Se hai meno di 13 anni, chiedi a un genitore o a un insegnante prima di accedere.
+2865|Per ora entrare nella classe di un insegnante è riservato agli adulti. Lo apriremo ai minori di 18 anni e alle scuole quando avremo finito i controlli in più richiesti dalla legge britannica.
+2866|Nelle impostazioni del Word Driller c'è una modalità bambini. Nasconde le parolacce, il capitolo sul bere e le richieste di donazione.
+2867|I tuoi diritti
+2868|Puoi chiederci una copia delle tue informazioni, chiederci di correggerle o eliminarle, o di smettere di usarle. Puoi scaricare o eliminare da te i dati del tuo account dalla
+2869|. Per tutto il resto scrivi a
+2870|e ti rispondiamo entro un mese.
+2871|Reclami
+2872|Se non sei d'accordo con come abbiamo gestito le tue informazioni, diccelo a
+2873|. Ti confermiamo di averlo ricevuto entro 30 giorni e ti diciamo che cosa stiamo facendo.
+2874|Puoi anche fare reclamo all'Information Commissioner's Office su
+2876|Modifiche
+2877|Se qui cambia qualcosa, aggiorniamo questa pagina e la data in alto.

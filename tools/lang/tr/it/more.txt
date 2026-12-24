@@ -1,0 +1,145 @@
+pig|il maiale
+rooster|il gallo
+goat|la capra
+rabbit|il coniglio
+ox|il bue
+rat|il topo
+dog|il cane
+monkey|la scimmia
+horse|il cavallo
+snake|il serpente
+tiger|la tigre
+dragon|il drago
+Dragon|Drago
+Pig {n}|Maiale {n}
+Rooster {n}|Gallo {n}
+Goat {n}|Capra {n}
+Rabbit {n}|Coniglio {n}
+Ox {n}|Bue {n}
+Rat {n}|Topo {n}
+Dog {n}|Cane {n}
+Monkey {n}|Scimmia {n}
+Horse {n}|Cavallo {n}
+Snake {n}|Serpente {n}
+Tiger {n}|Tigre {n}
+Dragon {n}|Drago {n}
+you|tu
+right|giusto
+wrong|sbagliato
+{n}st|{n}º
+{n}nd|{n}º
+{n}rd|{n}º
+{n}th|{n}º
+Hello, teacher|Buongiorno, prof
+{n} characters|{n} caratteri
+1 character|1 carattere
+{n}, word {m}|{n}, parola {m}
+Page {n}|Pagina {n}
+Preview, page {n}|Anteprima, pagina {n}
+SHEET|FOGLIO
+MODULE|MODULO
+CHUNK (ALPHABETICAL)|BLOCCO (ALFABETICO)
+LOVINGLY MADE BY|FATTO CON AMORE DA
+THE PAINSTAKING STUDY OF|LO STUDIO MINUZIOSO DI
+Question {n}|Domanda {n}
+Dragon|Drago
+and|e
+optional|facoltativo
+(optional)|(facoltativo)
+slow|lenta
+Child-friendly|Modalità bambini
+Playing…|In riproduzione…
+Saving…|Salvo…
+Checking…|Controllo…
+Looking…|Cerco…
+Joining…|Un attimo…
+Deleting…|Elimino…
+Right.|Giusto.
+instead|al suo posto
+Code:|Codice:
+Waiting for them to have their go|Aspettiamo che facciano la loro corsa
+Their score turns up here. If you've gone by then, it's on the first screen next time you're in|Il loro punteggio compare qui. Se intanto te ne vai, lo trovi nella prima schermata quando torni
+You're {x} of {y}|Sei {x} su {y}
+flags|bandiere
+capital cities|capitali
+countries by their outline|paesi dal loro contorno
+I challenge you to today's Door Run|Ti sfido al Door Run di oggi
+I challenge you to a race in Chinese|Ti sfido a una corsa in cinese
+I challenge you to a race about {x}, level {y}|Ti sfido a una corsa su {x}, livello {y}
+I challenge you to a race about {x}|Ti sfido a una corsa su {x}
+I challenge you to a race about Chinese: {x}{y}|Ti sfido a una corsa in cinese: {x}{y}
+I challenge you to a race about Chinese: {x}|Ti sfido a una corsa in cinese: {x}
+I challenge you to my quiz|Ti sfido al mio quiz
+I challenge you to beat it|Ti sfido a fare di meglio
+I got {x} in today's Door Run. I challenge you to beat it|Ho fatto {x} nel Door Run di oggi. Ti sfido a fare di meglio
+{x} went first. Can you beat them?|{x} ha corso per primo. Riesci a batterlo?
+{x} went first. Can you beat it?|{x} ha corso per primo. Riesci a fare di meglio?
+Go now|Vai adesso
+I'll show you how they did when they've had their go|Ti faccio vedere com'è andata quando hanno corso anche loro
+{x}. I'm waiting for you|{x}. Ti aspetto
+{x} has had a go|{x} ha fatto la sua corsa
+{x}. Your turn|{x}. Tocca a te
+Your turn|Tocca a te
+{x}. It starts when we're all in|{x}. Si parte quando ci siamo tutti
+I challenge you to my quiz: {x}|Ti sfido al mio quiz: {x}
+{x}: I got {y} out of 1,000 with a tiger behind me. I challenge you to beat it|{x}: ho fatto {y} su 1.000 con una tigre alle calcagna. Ti sfido a fare di meglio
+I got {x} out of {y} right first time on {z}. I challenge you to beat it|Ne ho indovinate {x} su {y} al primo colpo in {z}. Ti sfido a fare di meglio
+I challenge you to a test on {x}|Ti sfido a un test: {x}
+Enter your email and I'll send you a link to choose a new password|Scrivi la tua e-mail e ti mando un link per scegliere una nuova password
+Escape the tiger|Scappa dalla tigre
+{x} trial|Prova {x}
+1–3 trial|Prova 1–3
+Hello, {r}|Ciao, {r}
+Everyday Chinese, {x}|Cinese di tutti i giorni, {x}
+Everyday Chinese: {x}|Cinese di tutti i giorni: {x}
+typing|da scrivere
+{n} to {m}|{n}-{m}
+{r}, blue-green landscape|{r}, paesaggio verde-azzurro
+{r}, carp|{r}, carpa
+{r}, blue and white|{r}, bianco e blu
+{r}, imperial yellow|{r}, giallo imperiale
+{r}, plain line drawing|{r}, disegno al tratto
+{r}, peacock blue|{r}, blu pavone
+{r}, changed in the kiln|{r}, trasformata nel forno
+{r}, cloisonné|{r}, cloisonné
+Chinese to English, {x}|Dal cinese all'italiano, {x}
+English to Chinese, {x}|Dall'italiano al cinese, {x}
+Chinese to English|Dal cinese all'italiano
+English to Chinese|Dall'italiano al cinese
+You're {x}|Sei {x}
+that|quello
+convenient|comodo
+tomorrow|domani
+cheap|economico
+dumplings|ravioli
+blind|cieco
+often|spesso
+full|pieno
+today|oggi
+yesterday|ieri
+Your first try|Il tuo primo tentativo
+Your second try|Il tuo secondo tentativo
+Your third try|Il tuo terzo tentativo
+Your fourth try|Il tuo quarto tentativo
+Your fifth try|Il tuo quinto tentativo
+Your sixth try|Il tuo sesto tentativo
+Your seventh try|Il tuo settimo tentativo
+Your eighth try|Il tuo ottavo tentativo
+Your ninth try|Il tuo nono tentativo
+Your tenth try|Il tuo decimo tentativo
+Remind me tomorrow|Ricordamelo domani
+Remind me every day|Un promemoria ogni giorno
+It goes in your own calendar, so there's nothing to log in to|Va nel tuo calendario, quindi non serve accedere a niente
+This app can't open your calendar. Copy the link, then open it in Safari or Chrome|Questa app non può aprire il tuo calendario. Copia il link, poi aprilo in Safari o Chrome
+What time?|A che ora?
+Add to my calendar|Aggiungi al mio calendario
+A different calendar|Un altro calendario
+Add to Google Calendar|Aggiungi a Google Calendar
+Save it there and you're done. Delete it there when you've had enough|Salvalo lì e hai finito. Quando ti stufi, eliminalo da lì
+Today's Door Run|Il Door Run di oggi
+Spotted a mistake?|Hai trovato un errore?
+A wrong meaning, a wrong translation, a wrong sound|Un significato, una traduzione o un suono sbagliato
+Set homework with your own words or mine: HSK, everyday Chinese and chengyu|Assegna compiti con le tue parole o con le mie: HSK, cinese di tutti i giorni e chengyu
+When somebody tells us about a mistake, it sends us what they typed, the word it was about and the language they were using, not who they are.|Quando qualcuno ci segnala un errore, ci manda quello che ha scritto, la parola di cui parla e la lingua che stava usando, non chi è.
+Drill those words bb. Learn Chinese words ten a day: HSK, chengyu, Everyday Chinese or your own words. Free|Allena quelle parole, tesoro. Impara dieci parole cinesi al giorno: HSK, chengyu, cinese di tutti i giorni o le tue parole. Gratis
+Google Calendar|Google Calendar

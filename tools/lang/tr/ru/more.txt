@@ -1,0 +1,145 @@
+pig|свинья
+rooster|петух
+goat|коза
+rabbit|кролик
+ox|бык
+rat|крыса
+dog|собака
+monkey|обезьяна
+horse|лошадь
+snake|змея
+tiger|тигр
+dragon|дракон
+Dragon|Дракон
+Pig {n}|Свинья {n}
+Rooster {n}|Петух {n}
+Goat {n}|Коза {n}
+Rabbit {n}|Кролик {n}
+Ox {n}|Бык {n}
+Rat {n}|Крыса {n}
+Dog {n}|Собака {n}
+Monkey {n}|Обезьяна {n}
+Horse {n}|Лошадь {n}
+Snake {n}|Змея {n}
+Tiger {n}|Тигр {n}
+Dragon {n}|Дракон {n}
+you|ты
+right|верно
+wrong|неверно
+{n}st|{n}-е
+{n}nd|{n}-е
+{n}rd|{n}-е
+{n}th|{n}-е
+Hello, teacher|Здравствуйте, учитель
+{n} characters|{n} [n:иероглиф/иероглифа/иероглифов]
+1 character|1 иероглиф
+{n}, word {m}|{n}, слово {m}
+Page {n}|Страница {n}
+Preview, page {n}|Просмотр, страница {n}
+SHEET|ЛИСТ
+MODULE|МОДУЛЬ
+CHUNK (ALPHABETICAL)|ПОРЦИЯ (ПО АЛФАВИТУ)
+LOVINGLY MADE BY|С ЛЮБОВЬЮ СДЕЛАЛ
+THE PAINSTAKING STUDY OF|КРОПОТЛИВОЕ ИЗУЧЕНИЕ:
+Question {n}|Вопрос {n}
+Dragon|Дракон
+and|и
+optional|необязательно
+(optional)|(необязательно)
+slow|медленно
+Child-friendly|Детский режим
+Playing…|Воспроизвожу…
+Saving…|Сохраняю…
+Checking…|Проверяю…
+Looking…|Ищу…
+Joining…|Вхожу…
+Deleting…|Удаляю…
+Right.|Верно.
+instead|вместо этого
+Code:|Код:
+Waiting for them to have their go|Ждём, когда соперник пробежит
+Their score turns up here. If you've gone by then, it's on the first screen next time you're in|Его результат появится здесь. Если уйдёшь раньше, увидишь его на первом экране в следующий раз
+You're {x} of {y}|У тебя {x} место из {y}
+flags|флаги
+capital cities|столицы
+countries by their outline|страны по контуру
+I challenge you to today's Door Run|Вызываю тебя на сегодняшний Door Run
+I challenge you to a race in Chinese|Вызываю тебя на забег по-китайски
+I challenge you to a race about {x}, level {y}|Вызываю тебя на забег: {x}, уровень {y}
+I challenge you to a race about {x}|Вызываю тебя на забег: {x}
+I challenge you to a race about Chinese: {x}{y}|Вызываю тебя на забег по-китайски: {x}{y}
+I challenge you to a race about Chinese: {x}|Вызываю тебя на забег по-китайски: {x}
+I challenge you to my quiz|Вызываю тебя на мой квиз
+I challenge you to beat it|Попробуй обойти меня
+I got {x} in today's Door Run. I challenge you to beat it|У меня {x} в сегодняшнем Door Run. Попробуй обойти
+{x} went first. Can you beat them?|Первым бежал {x}. Обгонишь?
+{x} went first. Can you beat it?|Первым бежал {x}. Сможешь лучше?
+Go now|Бежать сейчас
+I'll show you how they did when they've had their go|Покажу, как получилось у соперника, когда он пробежит
+{x}. I'm waiting for you|{x}. Жду тебя
+{x} has had a go|{x}: забег завершён
+{x}. Your turn|{x}. Твоя очередь
+Your turn|Твоя очередь
+{x}. It starts when we're all in|{x}. Начнём, когда все соберутся
+I challenge you to my quiz: {x}|Вызываю тебя на мой квиз: {x}
+{x}: I got {y} out of 1,000 with a tiger behind me. I challenge you to beat it|{x}: у меня {y} из 1 000, и это с тигром за спиной. Попробуй обойти
+I got {x} out of {y} right first time on {z}. I challenge you to beat it|У меня {x} из {y} с первого раза, список {z}. Попробуй обойти
+I challenge you to a test on {x}|Вызываю тебя на тест: {x}
+Enter your email and I'll send you a link to choose a new password|Введи почту, и я пришлю ссылку, чтобы придумать новый пароль
+Escape the tiger|Убеги от тигра
+{x} trial|Пробный {x}
+1–3 trial|Пробный 1–3
+Hello, {r}|Привет, {r}
+Everyday Chinese, {x}|Повседневный китайский, {x}
+Everyday Chinese: {x}|Повседневный китайский: {x}
+typing|ввод с клавиатуры
+{n} to {m}|{n}–{m}
+{r}, blue-green landscape|{r}, сине-зелёный пейзаж
+{r}, carp|{r}, карп
+{r}, blue and white|{r}, синий с белым
+{r}, imperial yellow|{r}, императорский жёлтый
+{r}, plain line drawing|{r}, рисунок тушью в линию
+{r}, peacock blue|{r}, павлиний синий
+{r}, changed in the kiln|{r}, превращение в печи
+{r}, cloisonné|{r}, перегородчатая эмаль
+Chinese to English, {x}|С китайского на русский, {x}
+English to Chinese, {x}|С русского на китайский, {x}
+Chinese to English|С китайского на русский
+English to Chinese|С русского на китайский
+You're {x}|Ты {x}
+that|то
+convenient|удобный
+tomorrow|завтра
+cheap|дешёвый
+dumplings|пельмени
+blind|слепой
+often|часто
+full|полный
+today|сегодня
+yesterday|вчера
+Your first try|Твоя первая попытка
+Your second try|Твоя вторая попытка
+Your third try|Твоя третья попытка
+Your fourth try|Твоя четвёртая попытка
+Your fifth try|Твоя пятая попытка
+Your sixth try|Твоя шестая попытка
+Your seventh try|Твоя седьмая попытка
+Your eighth try|Твоя восьмая попытка
+Your ninth try|Твоя девятая попытка
+Your tenth try|Твоя десятая попытка
+Remind me tomorrow|Напомнить завтра
+Remind me every day|Напоминать каждый день
+It goes in your own calendar, so there's nothing to log in to|Напоминание будет в твоём календаре, входить никуда не нужно
+This app can't open your calendar. Copy the link, then open it in Safari or Chrome|Это приложение не может открыть календарь. Скопируй ссылку и открой её в Safari или Chrome
+What time?|Во сколько?
+Add to my calendar|Добавить в мой календарь
+A different calendar|Другой календарь
+Add to Google Calendar|Добавить в Google Календарь
+Save it there and you're done. Delete it there when you've had enough|Сохрани его там, и готово. Надоест, удали там же
+Today's Door Run|Сегодняшний Door Run
+Spotted a mistake?|Нашлась ошибка?
+A wrong meaning, a wrong translation, a wrong sound|Неверное значение, перевод или звук
+Set homework with your own words or mine: HSK, everyday Chinese and chengyu|Задавай задания со своими словами или с моими: HSK, повседневный китайский и чэнъюй
+When somebody tells us about a mistake, it sends us what they typed, the word it was about and the language they were using, not who they are.|Когда кто-то сообщает нам об ошибке, сервис присылает, что он написал, о каком слове речь и какой был язык, но не кто это.
+Drill those words bb. Learn Chinese words ten a day: HSK, chengyu, Everyday Chinese or your own words. Free|Учи слова, детка. Десять китайских слов в день: HSK, чэнъюй, повседневный китайский или свои слова. Бесплатно
+Google Calendar|Google Календарь
