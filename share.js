@@ -1,6 +1,7 @@
 /* A link, and ways to send it.
    BJShare({ url, text, clean })   → a box to put on the page: the whole address with a Copy button, then WhatsApp, Instagram, Messages, email, a QR code
                                      and, on a phone, its own list. clean: for children, so only Copy, the QR code and the phone's list.
+   BJShare.open({ url, text, title, head })   the same in a window of its own
    Instagram won't take a link from a website, so the link's copied first and Instagram's messages open. */
 (function () {
   "use strict";
@@ -25,5 +26,9 @@
     if (navigator.share) way("more", "More", () => { navigator.share(text ? { text, url } : { url }).catch(() => {}); });
     line.append(at, cp); box.append(line, to, msg, pic); return box;
   };
-  window.BJShare.qr = qr;
+  window.BJShare.qr = qr; window.BJShare.ICON = ICON.more;
+  window.BJShare.open = function (o) {
+    const d = el("dialog", "send-dlg"), top = el("div", "send-top"), h = el("h2", "", o.head || "Share"), x = el("button", "icon-btn"), from = document.activeElement; x.type = "button"; x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'; x.setAttribute("aria-label", "Close"); h.id = "send-h"; h.tabIndex = -1; d.setAttribute("aria-labelledby", "send-h"); top.append(h, x); d.append(top); if (o.note) d.append(el("p", "", o.note)); d.append(window.BJShare(o)); document.body.appendChild(d);
+    x.addEventListener("click", () => d.close()); d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); d.addEventListener("close", () => { d.remove(); if (from && from.isConnected) from.focus({ preventScroll: true }); }); d.showModal(); h.focus({ preventScroll: true }); return d;
+  };
 })();

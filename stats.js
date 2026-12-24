@@ -3,7 +3,8 @@
 
    progress[module].log   the last 25 attempts at a module, each with its rounds: { right, total, missed, date, dir, py… }
    progress.days          answers, right answers and seconds for each day: d["20261222"][device] = [answers, right, seconds]
-   progress.mem           what you remember, word by word (see GAP below) */
+   progress.mem           what you remember, word by word (see GAP below)
+   progress.mem.x         words you've taken off the list of ones that trip you up: x[word] = [when, how many times it had been missed by then, 1 if you changed your mind] */
 (function () {
   "use strict";
   const DAY = 86400000;
@@ -72,17 +73,25 @@
     }));
     return w;
   }
+  /* Words taken off the list. Whatever was missed before that doesn't count any more. Get one wrong again and it's back */
+  const offOf = (progress) => { const x = isObj(progress.mem) && isObj(progress.mem.x) ? progress.mem.x : {}; return (k) => Array.isArray(x[k]) && !x[k][2] ? x[k] : null; };
+  function forget(progress, k, undo) {
+    if (!isObj(progress.mem) || progress.mem.stage !== "mem") progress.mem = { v: 1, stage: "mem", pos: 0, w: {} }; const P = progress.mem, e = isObj(P.w) && P.w[k] || []; if (!isObj(P.x)) P.x = {};
+    P.x[k] = undo ? [Math.floor(Date.now() / 60000), 0, 1] : [Math.floor(Date.now() / 60000), +e[3] || 0]; P.pos = (+P.pos || 0) + 1;
+  }
   /* Every miss of every word, from every module: older ones count for less (half as much after so many weeks) */
   function misses(progress, t0, weeks) {
-    const m = new Map();
+    const m = new Map(), off = offOf(progress);
     Object.keys(progress).forEach(id => {
       const s = progress[id], dated = new Map();
       logOf(s).forEach(a => a.rounds.forEach(r => (r.missed || []).forEach(k => {
+        const gone = off(k); if (gone && (r.date || 0) < (gone[0] + 1) * 60000) return;
         const o = m.get(k) || { zh: k, times: 0, score: 0, last: 0 };
         o.times++; o.score += Math.pow(.5, Math.max(0, t0 - (r.date || t0)) / (weeks * 7 * DAY)); o.last = Math.max(o.last, r.date || 0);
         m.set(k, o); dated.set(k, (dated.get(k) || 0) + 1);
       })));
       if (isObj(s) && isObj(s.misses)) Object.keys(s.misses).forEach(k => {   // misses from attempts too old to be in the log
+        if (off(k)) return;
         const more = (+s.misses[k] || 0) - (dated.get(k) || 0); if (more <= 0) return;
         const o = m.get(k) || { zh: k, times: 0, score: 0, last: 0 }; o.times += more; o.score += more * .1; m.set(k, o);
       });
@@ -100,9 +109,9 @@
      wrong most often: each miss counts for half as much after ten weeks. Get a word right on three different days and it leaves the list.
      has(word) says whether we still teach it. The same on every device, because it's worked out from what syncs */
   function stuck(progress, n, has, now) {
-    const t0 = now || Date.now(), m = misses(progress, t0, 10), w = memOf(progress);
+    const t0 = now || Date.now(), m = misses(progress, t0, 10), w = memOf(progress), off = offOf(progress);
     Object.keys(w).forEach(k => {   /* a test that isn't finished yet: its misses aren't in the log, but they're here */
-      const e = w[k], times = +e[3] || 0; if (!times) return; const o = m.get(k);
+      const e = w[k], times = (+e[3] || 0) - (off(k) ? off(k)[1] : 0); if (times <= 0) return; const o = m.get(k);
       if (!o) m.set(k, { zh: k, times, score: times * Math.pow(.5, Math.max(0, t0 - e[1] * 60000) / (70 * DAY)), last: 0 });
       else if (times > o.times) { o.score += (times - o.times) * .8; o.times = times; }
     });
@@ -134,5 +143,5 @@
   }
   const minutes = (secs) => { const m = Math.round(secs / 60); return m < 1 ? (secs ? "Under a minute" : "0 min") : m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : ""); };
   const pct = (p) => p[1] ? Math.round(100 * p[0] / p[1]) : null;
-  window.BJStats = { read, dayKey, dayStart, addDays, dateOf, days, week, lastDays, runs, known, ways, tricky, stuck, GAP, DAILY, FLOWERS, RANKS, rankAt, recent, logOf, minutes, pct };
+  window.BJStats = { read, dayKey, dayStart, addDays, dateOf, days, week, lastDays, runs, known, ways, tricky, stuck, forget, GAP, DAILY, FLOWERS, RANKS, rankAt, recent, logOf, minutes, pct };
 })();

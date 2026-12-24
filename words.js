@@ -32,10 +32,12 @@
   function fromModule(m, part) { let ws = alpha(m); const all = words(m), r = /^(\d+)-(\d+)$/.exec(part || ""); if (r) ws = ws.slice(+r[1] - 1, +r[2]); const mk = (w) => W(w[0], w[1], w[2], m.novoice && m.novoice.includes(w[0]) ? -1 : m.mine ? 0 : 1, m.mine, tradOf(w)), fit = (w) => [...w.zh].length <= 8 && w.zh && w.py; return { words: ws.map(mk).filter(fit), pool: (all.length < 400 ? all : ws.length > 11 ? ws : all).map(mk).filter(fit) }; }
   const find = (id) => window.BJ_MODULES.find(y => y.id === id && allowed(y)) || mine().find(y => y.id === id);
 
+  /* the words you get wrong, in every test and every game, worst first */
+  function tripping() { const book = new Map(); window.BJ_MODULES.filter(x => !x.all && allowed(x)).forEach(x => words(x).forEach(w => { if (!book.has(w[0])) book.set(w[0], [w, 1]); })); mine().forEach(x => words(x).forEach(w => { if (!book.has(w[0])) book.set(w[0], [w, 0]); })); return window.BJStats.stuck(readAll(), 100, k => book.has(k)).map(o => { const [w, v] = book.get(o.zh); return Object.assign(W(w[0], w[1], w[2], v, !v, tradOf(w)), { times: o.times }); }); }
   async function get(src) {
     await load(); let m;
     if (src === "everyday") { const seen = new Set(), ws = []; window.BJ_MODULES.filter(x => x.group === "everyday" && usable2(x)).forEach(x => fromModule(x).words.forEach(w => { if (!seen.has(w.zh)) { seen.add(w.zh); ws.push(w); } })); return { title: "Everyday Chinese", words: ws, pool: ws }; }
-    if (src === "tricky") { const book = new Map(); window.BJ_MODULES.filter(x => !x.all && allowed(x)).forEach(x => words(x).forEach(w => { if (!book.has(w[0])) book.set(w[0], w); })); const t = window.BJStats.stuck(readAll(), 100, k => book.has(k)).map(o => book.get(o.zh)).map(w => W(w[0], w[1], w[2], 1, false, tradOf(w))); if (t.length < 4) throw { say: "Get a few words wrong first. Then they'll be waiting for you here" }; return { title: "Words that trip you up", words: t, pool: t }; }
+    if (src === "tricky") { const t = tripping(); if (t.length < 4) throw { say: "Get a few words wrong first. Then they'll be waiting for you here" }; return { title: "Words that trip you up", words: t, pool: t }; }
     if ((m = /^mod:([^/]+)(?:\/(\d+-\d+))?$/.exec(src))) { const x = find(m[1]); if (!x) throw { say: "That list isn't on this device" }; const w = fromModule(x, m[2]); if (w.words.length < 4) throw { say: "That list needs at least four words" }; return { title: title(x) + (m[2] ? ", words " + m[2].replace("-", " to ") : ""), words: w.words, pool: w.pool, locked: !free(x), mine: x.mine }; }
     throw { say: "That list isn't here any more" };
   }
@@ -61,5 +63,5 @@
   }
   /* the two ways in, at the top of each game. How far a beginner's got goes in small letters underneath */
   function doors(a, b, where) { const two = (n, t, s) => { n.textContent = ""; n.append(el("b", "", t), el("small", "", s)); }; two(a, "I'm a complete beginner", where); const c = last(); two(b, "Not my first rodeo", c.src && c.title ? "Choose my own words. Last time: " + c.title : "Choose my own words"); }
-  window.BJWords = { tradOf, W, load, get, src, last, set, route, choose, doors, usable, loggedIn, mine, free, title, count: (m) => words(m).length };
+  window.BJWords = { tradOf, W, load, get, tripping, src, last, set, route, choose, doors, usable, loggedIn, mine, free, title, count: (m) => words(m).length };
 })();

@@ -27,6 +27,9 @@
     const all = Object.keys(P.w); if (all.length > 6000) all.sort((a, b) => P.w[b][0] - P.w[a][0] || P.w[a][1] - P.w[b][1]).slice(0, 300).forEach(x => delete P.w[x]);   /* the best known, least recent go first */
   }
 
+  /* off the list of words that trip you up, or back on it */
+  function forget(k, undo) { St.forget(progress, k, undo); build(); saveProgress(); }
+
   /* ================= the two lists that change every day ================= */
   const home = new Map();   /* word → the module it's from (its examples, tips and exceptions come along) */
   const fixed = (m) => !m.dyn && !m.hw;
@@ -180,5 +183,5 @@
   }
   function endMeet() { $("phase-meet").hidden = true; queue = []; saveProgress(); const f = afterMeet; afterMeet = null; if (f) f(); }
 
-  window.BJDaily = { DAILY, STUCK, remember, build, homeOf, info: (k) => stuckInfo.get(k), pick, start, render, numbers, weekRow, weekNote, rankBox, mark, answered, finished, notice, meet, RANKS, dateText, due, known };
+  window.BJDaily = { DAILY, STUCK, remember, forget, build, homeOf, info: (k) => stuckInfo.get(k), pick, start, render, numbers, weekRow, weekNote, rankBox, mark, answered, finished, notice, meet, RANKS, dateText, due, known };
 })();

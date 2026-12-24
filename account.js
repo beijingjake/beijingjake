@@ -124,7 +124,8 @@
     });
     return entry(Math.max((A && A.t) || 0, (D && D.t) || 0), 0, { v: 1, stage: "days", pos, d }, []);
   }
-  /* What you remember, word by word: the newest answer to each word wins. An answer is [box, when, times seen, times missed] */
+  /* What you remember, word by word: the newest answer to each word wins. An answer is [box, when, times seen, times missed].
+     x is the words taken off the list of ones that trip you up. There too, the latest change wins */
   const isKind = (x, k) => !!(x && x.p && x.p.stage === k);
   function mergeMem(A, D) {
     const a = isKind(A, "mem") && isObj(A.p.w) ? A.p.w : {}, b = isKind(D, "mem") && isObj(D.p.w) ? D.p.w : {}, w = {}; let pos = 0;
@@ -133,7 +134,8 @@
       const n = (+x[1] || 0) !== (+y[1] || 0) ? ((+x[1] || 0) > (+y[1] || 0) ? x : y) : (+x[2] || 0) !== (+y[2] || 0) ? ((+x[2] || 0) > (+y[2] || 0) ? x : y) : (+x[0] || 0) <= (+y[0] || 0) ? x : y;
       w[k] = [+n[0] || 0, +n[1] || 0, Math.max(+x[2] || 0, +y[2] || 0), Math.max(+x[3] || 0, +y[3] || 0)]; pos += w[k][2];
     });
-    return entry(Math.max((A && A.t) || 0, (D && D.t) || 0), 0, { v: 1, stage: "mem", pos, w }, []);
+    const xa = isKind(A, "mem") && isObj(A.p.x) ? A.p.x : {}, xb = isKind(D, "mem") && isObj(D.p.x) ? D.p.x : {}, x = {}; ids(xa, xb).forEach(k => { const p = Array.isArray(xa[k]) ? xa[k] : null, q = Array.isArray(xb[k]) ? xb[k] : null; if (p || q) x[k] = !q || p && (+p[0] || 0) >= (+q[0] || 0) ? p : q; }); pos += Object.keys(x).length;
+    return entry(Math.max((A && A.t) || 0, (D && D.t) || 0), 0, Object.assign({ v: 1, stage: "mem", pos, w }, Object.keys(x).length ? { x } : {}), []);
   }
   /* The games: the best of both, level by level, day by day and seal by seal */
   function mergeGame(A, D) {

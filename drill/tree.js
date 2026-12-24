@@ -88,8 +88,8 @@
     const m = modById("tricky"), list = m ? m.words.filter(w => BJDaily.info(w[0])) : [], n = list.length;
     const d = fold("tricky", "Words that trip you up", "", n ? plural(n, "word") : "", (b) => {
       if (!n) { b.append(el("p", "d", "Nothing here yet. Do any area, and the words you get wrong land here, up to " + BJDaily.STUCK + " of them")); return; }
-      b.append(el("p", "d", "The words you've got wrong, from every module, worst first. Get one right on three different days and it leaves the list"));
-      const box = el("div", "areas"); box.append(area("#tricky", n > 10 ? "All " + n : "Drill " + (n === 1 ? "it" : "them"), "Until you get every one right", "", true)); [10, 25, 50].forEach(k => { if (n > k + (k === 10 ? 0 : 5)) box.append(area("#tricky/" + k, "The worst " + k, "", "")); }); b.append(box, words(m, { keys: list.map(w => w[0]), first: 10 }));
+      b.append(el("p", "d", "The words you've got wrong, in every test and every game, worst first. Get one right on three different days and it leaves the list. If one was only a slip, take it off yourself"));
+      const box = el("div", "areas"); box.append(area("#tricky", n > 10 ? "All " + n : "Drill " + (n === 1 ? "it" : "them"), "Until you get every one right", "", true)); [10, 25, 50].forEach(k => { if (n > k + (k === 10 ? 0 : 5)) box.append(area("#tricky/" + k, "The worst " + k, "", "")); }); b.append(box, words(m, { keys: list.map(w => w[0]), first: 10, off: true }));
     });
     return d;
   }
@@ -124,7 +124,7 @@
   }
 
   /* ---------- a list of words to read, hear and watch being written ---------- */
-  const SAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>', PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.6L16.6 4a1.9 1.9 0 0 1 2.7 0l.7.7a1.9 1.9 0 0 1 0 2.7L8.6 18.8z"/><path d="M14.4 6.2l3.4 3.4"/></svg>';
+  const SAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>', CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>', PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.6L16.6 4a1.9 1.9 0 0 1 2.7 0l.7.7a1.9 1.9 0 0 1 0 2.7L8.6 18.8z"/><path d="M14.4 6.2l3.4 3.4"/></svg>';
   function words(m, o) {
     o = o || {}; const keys = o.keys || m.words.map(w => w[0]), box = el("div"), ul = el("ul", "words"), step = 60; let n = 0; box.append(ul);
     const more = el("button", "btn quiet small words-more"); more.type = "button"; more.style.margin = "8px 0 16px";
@@ -134,15 +134,22 @@
         t.append(el("b", "", w[1]), el("span", "", w[2])); if (o.first && i) t.append(el("span", "miss", i.times === 1 ? "missed once" : i.times === 2 ? "missed twice" : "missed " + i.times + " times"));
         if (!noVoice(m, key)) { const s = el("button", "icon-btn"); s.type = "button"; s.innerHTML = SAY; s.setAttribute("aria-label", "Hear " + z + " " + w[1]); s.addEventListener("click", () => speak(w[0])); bt.append(s); }
         if (window.BJWrite && /[\u3400-\u9fff]/.test(z)) { const p = el("button", "icon-btn"); p.type = "button"; p.innerHTML = PEN; p.setAttribute("aria-label", "Write " + z + " " + w[1]); p.addEventListener("click", () => BJWrite.open([w])); bt.append(p); }
+        if (o.off && i) { const x = el("button", "icon-btn off"); x.type = "button"; x.innerHTML = CROSS; x.setAttribute("aria-label", "Take " + z + " " + w[1] + " off this list"); x.title = "Take it off this list"; x.addEventListener("click", () => takeOff(li, key, z, w[1])); bt.append(x); }
         li.append(c, t, bt); ul.append(li);
       });
       n += k; const left = keys.length - n; more.hidden = left <= 0; more.textContent = left > step ? "Show " + step + " more" : left === 1 ? "Show 1 more" : "Show the other " + left;
     };
     more.addEventListener("click", () => { const at = ul.children.length; add(step); const f = ul.children[at]; if (f) { f.tabIndex = -1; f.focus({ preventScroll: true }); } }); add(o.first || step); box.append(more); return box;
   }
+  /* off the list, with a way back for as long as the page is open */
+  function takeOff(li, key, z, py) {
+    const was = [...li.childNodes], s = el("span", "gone"), b = el("button", "btn quiet small", "Put it back"); b.type = "button"; const zh = el("span", "zh", z); zh.lang = LANG(); s.append(zh, " " + py + " is off the list"); li.textContent = ""; li.classList.add("off"); li.append(s, b); BJDaily.forget(key); count();
+    b.addEventListener("click", () => { li.textContent = ""; li.classList.remove("off"); li.append(...was); BJDaily.forget(key, true); count(); const x = li.querySelector(".off"); if (x) x.focus(); }); b.focus({ preventScroll: true });
+    function count() { const d = li.closest("[data-id]"), c = d && d.querySelector("summary .n > span:not(.ok)"), m = modById("tricky"), n = m ? m.words.filter(w => BJDaily.info(w[0])).length : 0; if (c) c.textContent = n ? plural(n, "word") : ""; }
+  }
   function seeWords(m) {
     const d = el("details", "see-words fold"), s = el("summary"), c = el("i", "chev"), b = el("div", "fold-body"); c.setAttribute("aria-hidden", "true"); s.append("See the " + (m.words.length === 1 ? "word" : m.words.length + " words"), c); d.append(s, b);
-    d.bjFill = () => { d.bjFill = null; b.append(words(m)); }; X.fold(d); d.addEventListener("toggle", () => { if (d.open && d.bjFill) d.bjFill(); }); return d;
+    d.bjFill = () => { d.bjFill = null; b.append(words(m, m.id === "tricky" ? { off: true } : null)); }; X.fold(d); d.addEventListener("toggle", () => { if (d.open && d.bjFill) d.bjFill(); }); return d;
   }
 
   /* ---------- characters in writing boxes ---------- */
