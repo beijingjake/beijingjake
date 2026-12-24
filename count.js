@@ -25,9 +25,9 @@
   }
 
   /* one of these for each visit. "Somebody new" and "somebody back" are worked out here, from dates this device keeps to itself */
-  const PAGE = () => { const p = location.pathname.replace(/\/index\.html$|\.html$|\/$/g, "").split("/").pop() || "home"; return /^(home|run|play|drill|dashboard|account|progress|teach|join|about|contact|members|privacy|resources|services)$/.test(p) ? p === "drill" && /^#(scribe|sheet)/.test(location.hash) ? "scribe" : p : "other"; };
+  const PAGE = () => { const p = window.BJ_HOME && !/account/.test(location.pathname) ? "run" : location.pathname.replace(/\/index\.html$|\.html$|\/$/g, "").split("/").pop() || "home"; return /^(home|run|play|drill|dashboard|account|progress|teach|join|about|contact|members|privacy|resources|services)$/.test(p) ? p === "drill" && /^#(scribe|sheet)/.test(location.hash) ? "scribe" : p : "other"; };
   function from() {
-    const via = get("bj-via", "").split("|"); if (/^(tiktok|instagram|youtube|linktree)$/.test(via[0]) && Date.now() - via[1] < 60000) return via[0]; let h = ""; try { h = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {} if (/#vs=/.test(location.hash)) return "a friend's link"; if (/^#[A-Za-z0-9]/.test(location.hash) && PAGE() === "join") return "a tutor's link";
+    const via = get("bj-via", "").split("|"); if (/^(tiktok|instagram|youtube|linktree)$/.test(via[0]) && Date.now() - via[1] < 60000) return via[0]; let h = ""; try { h = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {} if (window.BJ_AT || /^#(vs|c|q)=/.test(location.hash) || /^\/test\//.test((() => { try { return new URL(document.referrer).pathname; } catch (e) { return ""; } })())) return "a friend's link"; if (/^#[A-Za-z0-9]/.test(location.hash) && PAGE() === "join") return "a tutor's link";
     if (!h || h === location.hostname) return /tiktok|musical_ly|BytedanceWebview/i.test(navigator.userAgent) ? "tiktok" : /Instagram/i.test(navigator.userAgent) ? "instagram" : "direct"; return /tiktok/.test(h) ? "tiktok" : /instagram/.test(h) ? "instagram" : /youtu/.test(h) ? "youtube" : /linktr|lnk\.bio/.test(h) ? "linktree" : /google|bing|duckduckgo|yahoo|ecosia|baidu/.test(h) ? "search" : /facebook|threads|twitter|^t\.co|x\.com|reddit|whatsapp/.test(h) ? "other social" : "another site";
   }
   function arrive() {

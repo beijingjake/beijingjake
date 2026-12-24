@@ -24,10 +24,10 @@
 <meta name="apple-mobile-web-app-title" content="Word Driller">
 <link rel="preload" href="../fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts.css?v=88">
-<link rel="stylesheet" href="../style.css?v=88">
-<script src="../fx.js?v=88"></script>
-<link rel="stylesheet" href="drill.css?v=88">
+<link rel="stylesheet" href="../fonts.css?v=89">
+<link rel="stylesheet" href="../style.css?v=89">
+<script src="../fx.js?v=89"></script>
+<link rel="stylesheet" href="drill.css?v=89">
 </head>
 <body>
 
@@ -728,21 +728,21 @@
   </form>
 </dialog>
 
-<script src="../count.js?v=88"></script>
-<script src="../ink.js?v=88"></script>
-<script src="../carp.js?v=88"></script>
-<script src="../sound.js?v=88"></script>
-<script src="../dragon.js?v=88"></script>
-<script src="../account.js?v=88"></script>
-<script src="../class.js?v=88"></script>
-<script src="../stats.js?v=88"></script>
-<script src="../habit.js?v=88"></script>
-<script src="../share.js?v=88"></script>
-<script src="modules.js?v=88"></script>
-<script src="today.js?v=88"></script>
-<script src="tree.js?v=88"></script>
-<script src="write.js?v=88"></script>
-<script src="sheet.js?v=88"></script>
+<script src="../count.js?v=89"></script>
+<script src="../ink.js?v=89"></script>
+<script src="../carp.js?v=89"></script>
+<script src="../sound.js?v=89"></script>
+<script src="../dragon.js?v=89"></script>
+<script src="../account.js?v=89"></script>
+<script src="../class.js?v=89"></script>
+<script src="../stats.js?v=89"></script>
+<script src="../habit.js?v=89"></script>
+<script src="../share.js?v=89"></script>
+<script src="modules.js?v=89"></script>
+<script src="today.js?v=89"></script>
+<script src="tree.js?v=89"></script>
+<script src="write.js?v=89"></script>
+<script src="sheet.js?v=89"></script>
 <script>
 "use strict";
 /* ================= basics ================= */
@@ -1920,10 +1920,12 @@ function paperTop(L, title, note) {
   if (L.right === L.total && Date.now() - (L.date || 0) < 4000) setTimeout(() => BJFx.petals(b, 40), 420); return d;
 }
 /* every module, and every fifty words in one, has its own address. After a test it goes with the score */
+/* What a message shows under a link comes from the page it points at, and nothing after a # gets there, so each of the site's lists has a page of its own that says "I challenge you to a test on HSK 2 Chinese" and goes straight on to the test: beijingjake.co.uk/test/hsk-2#hsk-2/51-100. tools/cards makes them. Your own lists and homework haven't got one */
+const testLink = (hash) => { const root = location.origin + location.pathname.replace(/drill\/(index\.html)?$/, ""), ours = !M.mine && !M.hw && !M.dyn && /^[a-z0-9-]+$/.test(M.id) && window.BJ_MODULES.some(m => m.id === M.id && !m.mine && !m.hidden); return ours && root !== location.origin + location.pathname ? root + "test/" + M.id + (hash === "#" + M.id ? "" : hash) : location.origin + location.pathname.replace(/index\.html$/, "") + hash; };
 function shareTest(s) {
   const o = s && s.origin && s.origin.type === "chunk" ? s.origin : null, from = o ? o.index * o.size + 1 : 0, to = o ? Math.min(M.words.length, from + +o.size - 1) : 0, name = fullTitle(M) + (o ? ", words " + from + " to " + to : ""), F = s && (s.first || s.last);
   try { BJCount("share", "drill:" + M.id); } catch (e) {}
-  BJShare.open({ head: "Share " + M.title, note: F ? "It goes with your score, and whoever opens it gets the same words" : "Whoever opens it gets the same words", url: location.origin + location.pathname.replace(/index\.html$/, "") + (o && +o.size === BJTree.areaSize(M.words.length) ? "#" + M.id + "/" + from + "-" + to : href(M.id)), text: F ? "I got " + F.right + " out of " + F.total + " right first time on " + name + ". Your turn" : name + ", in Beijing Jake's Word Driller", title: name, clean: document.documentElement.classList.contains("clean") });
+  BJShare.open({ head: "Share " + M.title, note: F ? "It goes with your score, and whoever opens it gets the same words" : "Whoever opens it gets the same words", url: testLink(o && +o.size === BJTree.areaSize(M.words.length) ? "#" + M.id + "/" + from + "-" + to : href(M.id)), text: (F ? "I got " + F.right + " out of " + F.total + " right first time on " + name + ". I challenge you to beat it" : "I challenge you to a test on " + name), title: name, clean: document.documentElement.classList.contains("clean") });
 }
 $("m-share").innerHTML = BJShare.ICON + "<span>Share</span>"; $("m-share").addEventListener("click", () => shareTest(null));
 function showModuleScreen() {
