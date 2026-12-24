@@ -1,0 +1,15 @@
+Remind me tomorrow|내일 알려 주세요
+Remind me every day|매일 알림 받기
+It goes in your own calendar, so there's nothing to log in to|내 캘린더에 들어가니까 로그인할 필요가 없어요
+This app can't open your calendar. Copy the link, then open it in Safari or Chrome|이 앱에서는 캘린더를 열 수 없어요. 링크를 복사해서 Safari나 Chrome에서 열어 주세요
+What time?|몇 시에?
+Add to my calendar|내 캘린더에 추가
+A different calendar|다른 캘린더
+Google Calendar|Google 캘린더
+Add to Google Calendar|Google 캘린더에 추가
+Save it there and you're done. Delete it there when you've had enough|캘린더에서 저장하면 끝이에요. 그만 받고 싶으면 캘린더에서 지우세요
+Today's Door Run|오늘의 Door Run
+Spotted a mistake?|틀린 데를 찾았나요?
+A wrong meaning, a wrong translation, a wrong sound|틀린 뜻, 틀린 번역, 틀린 소리
+Set homework with your own words or mine: HSK, everyday Chinese and chengyu|직접 만든 단어나 제 목록으로 숙제를 내세요: HSK, 생활 중국어, 성어
+When somebody tells us about a mistake, it sends us what they typed, the word it was about and the language they were using, not who they are.|누군가 틀린 데를 알려 주면 이 서비스가 적은 내용, 해당 단어, 사용 중이던 언어를 저희에게 보내요. 누구인지는 보내지 않아요.

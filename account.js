@@ -554,13 +554,14 @@
   /* Tell Jake about each new sign-up: one email to nihao@beijingjake.uk through Web3Forms, the contact form's service.
      Fire and forget: if it fails, the sign-up still works */
   const NOTIFY_KEY = "d6d3d8b0-dfff-477b-abdd-59b58eaf6c07";
-  function tellJake(subject, about) {   /* also used when somebody reports a quiz (quiz.js) */
+  /* true if it got there */
+  async function tellJake(subject, about) {   /* also used when somebody reports a quiz (quiz.js) or spots a mistake (oops.js) */
     try {
-      fetch("https://api.web3forms.com/submit", {
+      const r = await fetch("https://api.web3forms.com/submit", {
         method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, keepalive: true,
         body: JSON.stringify(Object.assign({ access_key: NOTIFY_KEY, subject, from_name: "Beijing Jake website" }, about, { "When": new Date().toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "full", timeStyle: "short" }) + " (London)" }))
-      }).catch(() => {});
-    } catch (e) {}
+      }); return r.ok;
+    } catch (e) { return false; }
   }
   const notifyNewSignup = (email, kind) => tellJake("New Beijing Jake sign-up", { "New user": email, "Type": kind === "tutor" ? "Tutor" : "Learner", "Page": location.pathname });
   async function signUp(email, password, kind) {
