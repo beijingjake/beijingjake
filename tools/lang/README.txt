@@ -23,6 +23,7 @@ After changing any English on the site
 To add a language
   A folder in tr/ named after it (it, ru, ar …). node tools/lang/need.js it lines prints what it hasn't got, ready to translate, and so do words, ex, lit, tip, idioms and places.
   Then its name in ALL (and LOCALE, OFFER and picker) in lang.js, tidy and the header in build.js, its typed answers in WAYS in drill/index.html, and "Log in" and "Account" at the end of the login-pill line in style.css.
+  Then the titles and pictures under shared links: a block in tools/cards/say.js, its two letters in PAGED in lang.js, and tools/cards/make.js (its README says how).
   Korean's little words change with the letter before, so they're written both ways round, 은(는) 이(가) 을(를) 과(와) (으)로, and josa in lang.js picks one. Its verbs change too, so drill/index.html knows their endings (koForms).
 
 How it's kept fair: a race, a quiz or homework is always kept in English and put into each person's language on their own phone, so a French phone and an English one get the same doors in the same places.

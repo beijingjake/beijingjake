@@ -32,6 +32,13 @@ for c in CARDS["cards"]:
     q=sub(r'<meta property="og:image:height" content="630">','<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="'+esc(c["alt"])+'">',q)
     q=sub(r'<meta charset="utf-8">\n','<meta charset="utf-8">\n<script>window.BJ_AT = "'+c["page"]+'"; if (!location.hash) history.replaceState(null, "", '+('location.pathname + location.search + "#'+c["hash"]+'"' if c["hash"] else '"/" + location.search')+')</script>\n',q)
     open(O+"/"+c["page"]+".html","w",encoding="utf8").write(q)
+# ---- and in every other language: doorrun.io/fr/flags-3 has the title and the picture in French, and sends people on to the test
+SHELL=open(S+"/tools/cards/page.html",encoding="utf8").read(); OTHERS=[re.search(r"list-(\w\w)\.json$",f).group(1) for f in sorted(glob.glob(S+"/tools/cards/list-??.json"))]
+for l in OTHERS:
+    D=json.load(open(S+"/tools/cards/list-"+l+".json",encoding="utf8")); has={c["page"] for c in D["cards"]}; assert not PAGES-has,(l,"no card yet, run node tools/cards/make.js:",sorted(PAGES-has)); os.makedirs(O+"/"+l,exist_ok=True)
+    for c in D["cards"]:
+        assert os.path.exists(O+"/"+c["img"]),c["img"]; at="" if c["page"]=="index" else c["page"]; v1={"lang":l,"locale":D["locale"],"site":"Door Run","title":c["title"],"desc":c["desc"],"url":HERE+l+"/"+at,"img":HERE+c["img"],"alt":c["alt"],"root":"../","to":"../"+at,"hash":"","langs":"|".join(OTHERS),"start":D["start"]}
+        open(O+"/"+l+"/"+c["page"]+".html","w",encoding="utf8").write(re.sub(r"\{\{(\w+)\}\}",lambda m:esc(v1[m.group(1)]),SHELL))
 # ---- logging in here too: the site's own page, but it brings you back to the game
 if LOGIN:
     a=open(S+"/account.html",encoding="utf8").read(); a=sub(r'<link rel="canonical" href="[^"]*">','<link rel="canonical" href="'+HERE+'account">',a); a=a.replace(HOME+"account",HERE+"account").replace("| Beijing Jake</title>","| Door Run</title>")
@@ -45,7 +52,7 @@ if LOGIN:
     open(O+"/account.html","w",encoding="utf8").write(a)
 # ---- what it is on somebody's phone, and what's kept for when they're offline
 json.dump({"id":"./","name":"Door Run","short_name":"Door Run","description":"Four doors, one English word and a hungry tiger","lang":"en","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#0a1a35","theme_color":"#143560","categories":["games","education"],"icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(O+"/manifest.webmanifest","w"),indent=1)
-sw=open(S+"/sw.js",encoding="utf8").read(); there=[os.path.relpath(p,O) for p in glob.glob(O+"/**/*",recursive=True) if os.path.isfile(p)]; no=re.compile(r"^(sw\.js|README|CNAME|404|robots|sitemap|quiz/|lang/|drill/vendor/pdfjs/|img/og-|img/c/|img/flags/|.*LICENSE)"); want=["./"]+["./"+p for p in sorted(there) if not no.match(p) and not (p.endswith(".html") and p[:-5] in PAGES)]+(["./account"] if LOGIN else [])
+sw=open(S+"/sw.js",encoding="utf8").read(); there=[os.path.relpath(p,O) for p in glob.glob(O+"/**/*",recursive=True) if os.path.isfile(p)]; no=re.compile(r"^(sw\.js|README|CNAME|404|robots|sitemap|quiz/|lang/|drill/vendor/pdfjs/|img/og-|img/c/|(?:"+"|".join(OTHERS)+r")/|img/flags/|.*LICENSE)"); want=["./"]+["./"+p for p in sorted(there) if not no.match(p) and not (p.endswith(".html") and p[:-5] in PAGES)]+(["./account"] if LOGIN else [])
 sw=re.sub(r"const ASSETS = \[[\s\S]*?\n\];",lambda m:"const ASSETS = [\n"+",\n".join('  "'+w+'"' for w in want)+"\n];",sw,count=1); open(O+"/sw.js","w",encoding="utf8").write(sw)
 open(O+"/CNAME","w").write("doorrun.io\n"); open(O+"/.nojekyll","w").write(""); open(O+"/robots.txt","w").write("User-agent: *\nAllow: /\n\nSitemap: "+HERE+"sitemap.xml\n"); open(O+"/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+HERE+'</loc></url></urlset>\n')
 open(O+"/404.html","w",encoding="utf8").write('<!doctype html><html lang="en"><meta charset="utf-8"><title>Door Run</title><meta name="viewport" content="width=device-width,initial-scale=1"><script>location.replace("/" + location.search + location.hash)</script><p><a href="/">Door Run</a></p></html>\n')
