@@ -1,0 +1,480 @@
+1900|pouvoir, être capable de|poder, ser capaz de|können, in der Lage sein
+1901|hum, oui|ajá, sí|hm, ja
+1902|fin de l'année|fin de año|Jahresende
+1903|âge|edad|Alter
+1904|faire, s'occuper de, tripoter|hacer, arreglar, enredar|machen, hantieren
+1905|femme, sexe féminin|mujer, sexo femenino|Frau, weibliches Geschlecht
+1906|de temps en temps|de vez en cuando|gelegentlich, ab und zu
+1907|tapoter; prendre (une photo), filmer|dar palmadas; sacar (una foto), filmar|klopfen; (Foto) machen, filmen
+1908|rangée, rang; aligner|fila, hilera; alinear|Reihe; anordnen
+1909|carte (à jouer); marque; panneau|carta (de juego); marca; letrero|Spielkarte; Marke; Schild
+1910|faire la queue|hacer cola|Schlange stehen
+1911|volley-ball|voleibol|Volleyball
+1912|marque; panneau|marca; letrero|Marke; Schild
+1913|juger, déterminer; jugement|juzgar, determinar; juicio|beurteilen; Urteil
+1914|accompagner, tenir compagnie|acompañar, hacer compañía|begleiten, Gesellschaft leisten
+1915|critiquer|criticar|kritisieren
+1916|peau|piel|Haut
+1917|caractère, humeur|carácter, genio|Temperament, Laune
+1918|chaussures en cuir|zapatos de piel|Lederschuhe
+1919|classificateur pour les textes et articles|clasificador para textos y artículos|Zählwort für Texte und Artikel
+1920|tranche, morceau plat; étendue|rodaja, trozo plano; extensión|Scheibe, flaches Stück; Fläche
+1921|ping-pong, tennis de table|ping-pong, tenis de mesa|Tischtennis
+1922|ordinaire, habituel; d'ordinaire|corriente, habitual; normalmente|gewöhnlich, alltäglich; sonst
+1923|cassé, abîmé; casser|roto, estropeado; romper|kaputt, zerrissen; zerbrechen
+1924|raisin|uva|Weintraube
+1925|vin (de raisin)|vino (de uva)|Wein (aus Trauben)
+1926|répandu, général|generalizado, común|weit verbreitet, allgemein
+1927|ordinaire, commun|corriente, común|gewöhnlich, normal
+1928|mandarin (langue standard)|chino mandarín (estándar)|Mandarin, Hochchinesisch
+1929|période; numéro (de revue)|periodo; número (de revista)|Periode; Ausgabe (Zeitschrift)
+1930|fin du semestre|final del semestre|Semesterende
+1931|milieu du semestre|mitad del semestre|Semestermitte
+1932|ensuite, deuxièmement|en segundo lugar, después|zweitens, als Nächstes
+1933|parmi eux, dont|entre ellos, de los cuales|darunter, davon
+1934|jouer (un rôle), avoir (un effet)|cumplir (una función), tener (efecto)|(eine Rolle) spielen, (Wirkung) haben
+1935|air, gaz, souffle; fâcher|aire, gas, aliento; enfadar|Luft, Gas, Atem; ärgern
+1936|température de l'air|temperatura del aire|Lufttemperatur
+1937|kilogramme|kilogramo|Kilogramm
+1938|dix millions; surtout, à tout prix|diez millones; por nada del mundo|zehn Millionen; auf jeden Fall, bloß
+1939|visa|visado|Visum
+1940|devant, à l'avant|delante, al frente|vorne, voraus
+1941|devant et derrière; autour de, vers|delante y detrás; alrededor de|vorn und hinten; ungefähr um
+1942|frapper (à la porte), taper|llamar (a la puerta), golpear|klopfen, anklopfen
+1943|pont|puente|Brücke
+1944|habile; qui tombe bien|hábil; oportuno|geschickt; zufällig passend
+1945|chocolat|chocolate|Schokolade
+1946|instrument (à cordes ou clavier)|instrumento (de cuerda o teclado)|Saiten- oder Tasteninstrument
+1947|léger|ligero|leicht (Gewicht)
+1948|les jeunes, jeunesse|joven, juventud|junge Leute, Jugend
+1949|détendu, facile|relajado, fácil|entspannt, mühelos
+1950|situation|situación|Situation, Lage
+1951|fêter, célébrer|celebrar|feiern
+1952|équipe (de sport)|equipo (deportivo)|Mannschaft
+1953|supporter, fan de sport|hincha, aficionado|Fußballfan, Fan
+1954|quartier, arrondissement, zone|distrito, zona|Bezirk, Gebiet
+1955|différence; distinguer|diferencia; distinguir|Unterschied; unterscheiden
+1956|prendre, aller chercher, retirer|coger, recoger, sacar|holen, abholen, abheben
+1957|obtenir, remporter|obtener, lograr|erzielen, erreichen
+1958|annuler|cancelar|absagen, stornieren
+1959|entier, complet; complètement|entero, todo; completamente|ganz, vollständig; völlig
+1960|la totalité, tout|la totalidad, todo|sämtliche, alles
+1961|tous sans exception|todos sin excepción|alle ohne Ausnahme
+1962|le monde entier, mondial|el mundo entero, global|die ganze Welt, global
+1963|tout le corps|todo el cuerpo|der ganze Körper
+1964|manquer de|carecer de, faltar|fehlen, mangeln an
+1965|défaut|defecto, punto débil|Schwäche, Mangel
+1966|manquer de, être à court de|carecer de, andar escaso de|nicht genug haben, entbehren
+1967|en effet, vraiment|efectivamente, de verdad|tatsächlich, wirklich
+1968|cependant, toutefois|sin embargo|jedoch, allerdings
+1969|la vie (d'une personne)|la vida (de una persona)|das Leben (eines Menschen)
+1970|nombre de personnes|número de personas|Personenzahl
+1971|personnel, effectifs|personal, plantilla|Personal, Mitarbeiter
+1972|n'importe quel, tout|cualquier|jeglicher, irgendein
+1973|tâche, mission|tarea, misión|Aufgabe, Auftrag
+1974|jeter, lancer|tirar, lanzar|werfen, wegwerfen
+1975|encore, toujours (écrit)|aún, todavía (formal)|noch, noch immer (schriftlich)
+1976|encore, toujours|aún, todavía|noch immer, weiterhin
+1977|quotidien, de tous les jours|cotidiano, diario|alltäglich
+1978|journal intime|diario (personal)|Tagebuch
+1979|date|fecha|Datum
+1980|jours, vie; date|días, vida; fecha|Tage, Leben; Tag
+1981|entrer (écrit)|entrar (formal)|eintreten (schriftlich)
+1982|entrer à l'école, s'inscrire|ingresar en la escuela|eingeschult werden, das Studium beginnen
+1983|prendre sa chambre (hôtel), emménager|registrarse (en un hotel), instalarse|einchecken (Hotel), einziehen
+1984|se promener|pasear|spazieren gehen
+1985|scanner un code|escanear un código|einen Code scannen
+1986|forêt|bosque (grande)|Wald
+1987|discuter de, se concerter|consultar, tratar (un asunto)|besprechen, beraten
+1988|produit, marchandise|producto, mercancía|Ware, Produkt
+1989|triste, avoir le cœur brisé|triste, con el corazón roto|traurig, tief betrübt
+1990|venir à domicile, passer chez|ir a domicilio, visitar|nach Hause kommen, vorbeikommen
+1991|un peu, légèrement (écrit)|ligeramente (formal)|leicht, etwas (schriftlich)
+1992|un peu, légèrement|un poco, ligeramente|ein wenig, geringfügig
+1993|rare|raro, poco común|selten, ungewöhnlich
+1994|petite quantité|pequeña cantidad|kleine Menge
+1995|minorité|minoría|Minderheit
+1996|adolescent|adolescente|Jugendlicher
+1997|degrés Celsius|grados Celsius|Grad Celsius
+1998|corps; classificateur pour les tenues|cuerpo; clasificador para trajes|Körper; Zählwort für Anzüge
+1999|même, voire|incluso, hasta|sogar
+2000|naître, donner naissance; cru|nacer, dar a luz; crudo|geboren werden, gebären; roh
+2001|vie|vida|Leben
+2002|affaires, commerce|negocio, comercio|Geschäft, Handel
+2003|province; économiser|provincia; ahorrar|Provinz; sparen
+2004|rester, être de trop|sobrar, quedar|übrig bleiben
+2005|échouer; échec|fracasar; fracaso|scheitern; Misserfolg
+2006|maître artisan; chauffeur|maestro (de un oficio); conductor|Meister (Handwerk); Fahrer
+2007|perdre|perder|verlieren
+2008|professeurs et élèves|profesores y alumnos|Lehrer und Schüler
+2009|déçu; être déçu|decepcionado; decepcionarse|enttäuscht; enttäuscht sein
+2010|très, tout à fait|muy, sumamente|sehr, höchst
+2011|réel, pratique; réalité|real, práctico; realidad|tatsächlich, praktisch; Realität
+2012|emploi du temps, horaires|horario|Zeitplan, Fahrplan
+2013|en réalité, en fait|en realidad, de hecho|in Wirklichkeit, eigentlich
+2014|aliments, produits alimentaires|alimentos, productos alimenticios|Lebensmittel
+2015|nourriture|comida, alimento|Nahrung, Essen
+2016|vraiment; honnête|realmente; honesto|wirklich; ehrlich
+2017|faire (que), rendre; utiliser|hacer (que); usar|bewirken; benutzen
+2018|ambassade|embajada|Botschaft (diplomatisch)
+2019|utiliser, employer|utilizar, emplear|verwenden, benutzen
+2020|marché|mercado|Markt
+2021|si oui ou non|si … o no|ob … oder nicht
+2022|convenir à, aller à|convenir, sentar bien|passen zu, geeignet sein für
+2023|siècle|siglo|Jahrhundert
+2024|vidéo|vídeo|Video
+2025|centre-ville, zone urbaine|centro urbano|Stadtgebiet, Innenstadt
+2026|questions d'examen|preguntas de examen|Prüfungsaufgaben
+2027|s'adapter à|adaptarse a|sich anpassen
+2028|faire payer|cobrar (una tarifa)|Gebühren verlangen
+2029|revenu; recevoir|ingresos; ingresar|Einkommen; einnehmen
+2030|ranger, faire (ses bagages)|recoger, ordenar, hacer (la maleta)|aufräumen, packen
+2031|écouter (la radio)|escuchar, sintonizar (la radio)|(Radio) hören
+2032|classificateur pour les chansons et poèmes|clasificador para canciones y poemas|Zählwort für Lieder und Gedichte
+2033|capitale|capital (ciudad)|Hauptstadt
+2034|tout d'abord, premièrement|en primer lugar, ante todo|zuerst, als Erstes
+2035|ne pas supporter, insupportable|no aguantar, no soportar|nicht aushalten können
+2036|guichetier, contrôleur|taquillero, revisor|Fahrkartenverkäufer, Schaffner
+2037|se blesser, être blessé|herirse, lesionarse|sich verletzen, verletzt werden
+2038|perdre (un match); transporter|perder (un partido); transportar|verlieren (Spiel); transportieren
+2039|mûr; cuit; bien connu|maduro; hecho; conocido|reif; gar; vertraut
+2040|bien connaître, familier|conocer bien, familiar|vertraut sein mit, gut kennen
+2041|nombre, chiffre; plusieurs|número; varios|Zahl; mehrere
+2042|quantité, nombre|cantidad|Anzahl, Menge
+2043|bois, petite forêt|bosque, arboleda|Wäldchen, Wald
+2044|chiffre, nombre|cifra, número|Ziffer, Zahl
+2045|beau (garçon), stylé|guapo, apuesto|gut aussehend, cool
+2046|en passant, au passage|de paso, ya que estás|nebenbei, bei der Gelegenheit
+2047|sans problème, se dérouler bien|sin problemas, ir bien|reibungslos, glatt
+2048|ordre, séquence|orden, secuencia|Reihenfolge
+2049|façon de dire, version|manera de decirlo, versión|Ausdrucksweise, Darstellung
+2050|expliquer; explication|explicar, aclarar; explicación|erläutern; Erläuterung
+2051|mode d'emploi|manual de instrucciones|Bedienungsanleitung
+2052|master (diplôme)|máster|Master (Abschluss)
+2053|mourir, mort; à mort, extrêmement|morir, muerto; a más no poder|sterben, tot; zu Tode, extrem
+2054|vitesse|velocidad|Geschwindigkeit
+2055|plastique|plástico|Plastik, Kunststoff
+2056|acide, aigre|ácido, agrio|sauer
+2057|yaourt|yogur|Joghurt
+2058|calculer, compter; considérer comme|calcular, contar; considerarse|rechnen, zählen; gelten als
+2059|comme tu veux; décontracté|como quieras; informal|wie du willst; beliebig, lässig
+2060|avec, à mesure que|a medida que, con|mit, im Zuge von
+2061|tous, tout; (posséder)|todos, todo; (poseer)|alle, sämtliche; (besitzen)
+2062|classificateur pour les machines; scène|clasificador para máquinas; escenario|Zählwort für Geräte; Bühne
+2063|soulever, porter à plusieurs|levantar, cargar entre varios|heben, (zu mehreren) tragen
+2064|lever la tête|levantar la cabeza|den Kopf heben, aufblicken
+2065|attitude|actitud|Haltung, Einstellung
+2066|jouer (piano, guitare); rebondir|tocar (piano, guitarra); rebotar|spielen (Klavier, Gitarre); federn
+2067|parler de, discuter|hablar de, conversar|reden über, sprechen
+2068|s'allonger, être allongé|tumbarse, estar tumbado|liegen, sich hinlegen
+2069|classificateur pour les trajets|clasificador para viajes|Zählwort für Fahrten
+2070|discuter, débattre|debatir, discutir|diskutieren
+2071|détester; pénible, agaçant|detestar, odiar; pesado, molesto|nicht ausstehen können; nervig, abscheulich
+2072|caractéristique, particularité|característica|Merkmal, Besonderheit
+2073|porter (à la main); mentionner|llevar (en la mano); mencionar|(in der Hand) tragen; erwähnen
+2074|proposer, avancer (une idée)|plantear, proponer|vorbringen, vorschlagen
+2075|mentionner, évoquer|mencionar|erwähnen
+2076|fournir, offrir|proporcionar, ofrecer|bereitstellen, anbieten
+2077|à l'avance; avancer (une date)|con antelación; adelantar|im Voraus; vorverlegen
+2078|rappeler, avertir|recordar, avisar|erinnern, aufmerksam machen
+2079|bilan de santé, visite médicale|revisión médica|ärztliche Untersuchung, Check-up
+2080|température corporelle|temperatura corporal|Körpertemperatur
+2081|poids (du corps)|peso (corporal)|Körpergewicht
+2082|remplir (un formulaire)|rellenar (un formulario)|ausfüllen (Formular)
+2083|condition|condición, requisito|Bedingung, Voraussetzung
+2084|compréhension orale, ouïe|comprensión auditiva, oído|Hörverstehen, Gehör
+2085|auditeurs, public|oyentes, audiencia|Zuhörer, Hörer
+2086|s'arrêter|parar, detenerse|anhalten, stoppen
+2087|se garer, stationner|aparcar|parken
+2088|parking|aparcamiento|Parkplatz (Anlage)
+2089|cesser, arrêter|cesar, detener|aufhören, einstellen
+2090|passer, être relié; mener à|pasar, comunicar; llevar a|durchgehen, verbunden sein; führen nach
+2091|passer, traverser; grâce à, par|pasar, atravesar; mediante|durchqueren, bestehen; durch, mittels
+2092|avis, annonce; informer|aviso; avisar, informar|Mitteilung; benachrichtigen
+2093|enfance|infancia|Kindheit
+2094|en même temps|al mismo tiempo|gleichzeitig
+2095|pareil, de même|igual, del mismo modo|ebenso, genauso
+2096|seau, tonneau|cubo, barril|Eimer, Fass
+2097|douloureux, avoir mal|doloroso, doler|schmerzhaft, wehtun
+2098|mal de tête|dolor de cabeza|Kopfschmerzen
+2099|image, dessin, schéma|imagen, dibujo, diagrama|Bild, Zeichnung, Diagramm
+2100|image, photo|imagen, foto|Bild, Foto
+2101|terre, sol; (ringard)|tierra, suelo; (hortera)|Erde, Boden; (altmodisch)
+2102|pousser|empujar|schieben, drücken
+2103|reporter, repousser|aplazar, posponer|verschieben, aufschieben
+2104|lancer (un produit), sortir|lanzar (un producto), sacar|herausbringen, einführen
+2105|enlever, ôter (un vêtement)|quitarse (ropa)|ausziehen, ablegen
+2106|sortir, s'absenter|salir, ausentarse|ausgehen, außer Haus gehen
+2107|manteau, veste|abrigo, chaqueta|Mantel, Jacke
+2108|complètement; complet|completamente; completo|völlig; vollständig
+2109|bonne nuit|buenas noches (al despedirse)|gute Nacht
+2110|dîner|cena|Abendessen
+2111|acheter en ligne|comprar por internet|online einkaufen
+2112|souvent, bien souvent|a menudo, muchas veces|oftmals, häufig
+2113|adresse web|dirección web|Internetadresse
+2114|dangereux; danger|peligroso; peligro|gefährlich; Gefahr
+2115|être, servir de, agir comme|ser, actuar como|sein, dienen als
+2116|goût, odeur|sabor, olor|Geschmack, Geruch
+2117|goût, saveur|sabor, gusto|Geschmack
+2118|hygiène; propre, hygiénique|higiene; higiénico|Hygiene; hygienisch
+2119|température|temperatura|Temperatur
+2120|sentir (une odeur)|oler|riechen
+2121|document, fichier|documento, archivo|Dokument, Datei
+2122|article, texte|artículo, texto|Artikel, Aufsatz
+2123|écriture, texte écrit|escritura, texto|Schrift, Text
+2124|sans, ne pas avoir (écrit)|sin, no tener (formal)|ohne, nicht haben (schriftlich)
+2125|ne pas pouvoir, impossible de|no poder, ser imposible|außerstande sein, nicht können
+2126|ennuyeux; s'ennuyer|aburrido; aburrirse|langweilig; sich langweilen
+2127|quoi qu'il en soit, peu importe|sin importar, no importa qué|egal was, ganz gleich ob
+2128|déjeuner|almuerzo, comida|Mittagessen
+2129|malentendu; mal comprendre|malentendido; malinterpretar|Missverständnis; missverstehen
+2130|aspirer, inspirer, absorber|aspirar, inhalar, absorber|saugen, einatmen
+2131|partie ouest|parte oeste|westlicher Teil
+2132|tomate|tomate|Tomate
+2133|attirer|atraer|anziehen, faszinieren
+2134|fin, mince; détaillé|fino, delgado; detallado|dünn, fein; genau
+2135|attentif, soigneux|cuidadoso, atento|sorgfältig, aufmerksam
+2136|baisser, diminuer|descender, bajar|sinken, zurückgehen
+2137|frais (aliment); savoureux|fresco (alimento); sabroso|frisch (Lebensmittel); schmackhaft
+2138|fleurs fraîches|flores frescas|frische Blumen
+2139|salé|salado|salzig
+2140|envier (sans jalousie), admirer|envidiar (sana envidia), admirar|beneiden, bewundern
+2141|en ligne|en línea|online
+2142|hors ligne, en vrai|fuera de línea, en persona|offline, vor Ort
+2143|existant, actuel|existente, actual|vorhanden, derzeitig
+2144|parfumé, sentir bon|fragante, aromático|duftend, wohlriechend
+2145|comparé à, par rapport à|en comparación con|im Vergleich zu
+2146|opposé, contraire; au contraire|opuesto, contrario; al contrario|gegenteilig; im Gegenteil
+2147|mutuel, l'un l'autre|mutuo, recíproco|gegenseitig, wechselseitig
+2148|identique, le même|idéntico, igual|gleich, identisch
+2149|détaillé|detallado|detailliert, ausführlich
+2150|sonner, faire du bruit; bruyant|sonar; ruidoso|klingeln, ertönen; laut
+2151|idée, avis|idea, opinión|Idee, Gedanke
+2152|classificateur pour les projets et tâches|clasificador para proyectos y tareas|Zählwort für Projekte und Punkte
+2153|nouvelle, message|noticia, mensaje|Nachricht, Neuigkeit
+2154|en-cas, spécialité de rue|tentempié, comida callejera|Imbiss, kleine Spezialität
+2155|jeune homme, gars|chaval, joven|junger Mann, Bursche
+2156|roman|novela|Roman
+2157|petit groupe|grupo pequeño|kleine Gruppe
+2158|effet, résultat|efecto, resultado|Wirkung, Effekt
+2159|blague; se moquer de|chiste; reírse de|Witz; auslachen
+2160|sang|sangre|Blut
+2161|cœur|corazón|Herz
+2162|dur, éprouvant; se donner du mal|duro, agotador; esforzarse mucho|anstrengend, mühsam; sich abmühen
+2163|humeur, état d'esprit|estado de ánimo, humor|Stimmung, Laune
+2164|signal, réseau|señal, cobertura|Signal, Empfang
+2165|information, message|información, mensaje|Information, Nachricht
+2166|confiance, assurance|confianza|Zuversicht, Vertrauen
+2167|excité, enthousiaste|entusiasmado, excitado|begeistert, aufgeregt
+2168|se réveiller|despertarse|aufwachen
+2169|-ité (nature, caractère), suffixe|-idad (naturaleza, carácter), sufijo|-heit, -keit (Eigenschaft), Suffix
+2170|bonheur; heureux|felicidad; feliz|Glück; glücklich
+2171|personnalité, caractère|personalidad, carácter|Charakter, Persönlichkeit
+2172|frères; frérot|hermanos; colega|Brüder; Kumpel
+2173|ours|oso|Bär
+2174|réparer|reparar, arreglar|reparieren
+2175|réparer, remettre en état|reparar, arreglar|reparieren, instand setzen
+2176|beaucoup, de nombreux|muchos, numerosos|viele, zahlreiche
+2177|frais de scolarité|matrícula, tasas académicas|Studiengebühren, Schulgeld
+2178|faculté, institut|facultad, instituto|Fakultät, Institut
+2179|appuyer, écraser|presionar, aplastar|drücken, pressen
+2180|dentifrice|pasta de dientes|Zahnpasta
+2181|sel|sal|Salz
+2182|étudier, faire des recherches; recherche|investigar; investigación|forschen, untersuchen; Forschung
+2183|étudiant en master ou doctorat|estudiante de posgrado|Masterstudent, Doktorand
+2184|grave, sévère|grave, serio|schwerwiegend, ernst
+2185|jouer (un rôle)|actuar, interpretar|spielen (Rolle), darstellen
+2186|chanter (sur scène)|cantar (en público)|singen (auf der Bühne)
+2187|lunettes|gafas|Brille
+2188|sous les yeux; en ce moment|ante los ojos; en este momento|vor Augen; momentan
+2189|soleil, lumière du soleil|luz del sol|Sonnenschein, Sonnenlicht
+2190|prendre (une habitude), former|adquirir (un hábito), formar|(Gewohnheit) entwickeln, sich angewöhnen
+2191|apparence, air|aspecto, apariencia|Aussehen, Anschein
+2192|si, au cas où|si, en caso de que|wenn, falls
+2193|clé|llave|Schlüssel
+2194|peut-être|quizás, tal vez|vielleicht
+2195|nuit|noche|Nacht
+2196|la nuit, le soir|la noche|Nacht, Abend
+2197|feuille (d'arbre)|hoja (de árbol)|Blatt (Pflanze)
+2198|tout, toutes choses|todo, todas las cosas|alles
+2199|déjà (écrit)|ya (formal)|bereits (schriftlich)
+2200|en moins de, dans les limites de|dentro de, en menos de|innerhalb von
+2201|avis, opinion|opinión, objeción|Meinung, Einwand
+2202|toute la vie|toda la vida|das ganze Leben
+2203|art|arte|Kunst
+2204|provoquer, susciter|provocar, causar|verursachen, hervorrufen
+2205|impression|impresión|Eindruck
+2206|gagner|ganar|gewinnen
+2207|gagner, remporter (l'estime)|ganarse, conseguir|gewinnen, (Respekt) ernten
+2208|postuler à un emploi|presentarse a un empleo|sich auf eine Stelle bewerben
+2209|courageux|valiente|mutig, tapfer
+2210|pour toujours, à jamais|para siempre|für immer, ewig
+2211|servir à|servir para|dienen zu, benutzt werden um
+2212|être utilisé pour|usarse para|verwendet werden für
+2213|qualité, point fort|virtud, punto fuerte|Stärke, Vorzug
+2214|excellent, remarquable|excelente, sobresaliente|hervorragend, ausgezeichnet
+2215|par, à partir de|por, a partir de|von, durch
+2216|huile, graisse|aceite, grasa|Öl, Fett
+2217|surtout, en particulier|sobre todo, especialmente|insbesondere, vor allem
+2218|se promener, visiter et s'amuser|pasear y divertirse|Ausflüge machen, sich vergnügen
+2219|en raison de, du fait que|debido a|aufgrund von, infolge
+2220|amitié|amistad|Freundschaft
+2221|intéressant, amusant|interesante, divertido|interessant, unterhaltsam
+2222|efficace, valable|eficaz, válido|wirksam, gültig
+2223|amitié (entre peuples, amis)|amistad (entre pueblos, amigos)|Freundschaft (auch zwischen Völkern)
+2224|avoir, posséder|tener, poseer|haben, besitzen
+2225|agréable, joyeux|agradable, alegre|angenehm, vergnügt
+2226|alors, c'est ainsi que|entonces, así que|daraufhin, also
+2227|et, avec (écrit)|y, con (formal)|und, mit (schriftlich)
+2228|grammaire|gramática|Grammatik
+2229|préparer la leçon à l'avance|preparar la lección|den Stoff vorbereiten
+2230|en fait, c'est donc ça; à l'origine|resulta que; originalmente|ach so, eigentlich; ursprünglich
+2231|pardonner|perdonar|verzeihen, vergeben
+2232|raison, cause|razón, causa|Grund, Ursache
+2233|se tenir loin de|mantenerse lejos de|sich fernhalten von
+2234|doyen, directeur (d'un institut)|decano, director (de un instituto)|Dekan, Institutsleiter
+2235|cour (de maison)|patio|Hof
+2236|fixer un rendez-vous; environ|quedar, concertar; aproximadamente|sich verabreden; ungefähr
+2237|rendez-vous (amoureux)|cita (romántica)|Date, Verabredung
+2238|gâteau de lune|pastel de luna|Mondkuchen
+2239|lire; lecture|leer; lectura|lesen; Lektüre
+2240|mois (de l'année)|mes (del año)|Monat (im Jahr)
+2241|nuage|nube|Wolke
+2242|permettre, autoriser|permitir|erlauben, gestatten
+2243|encore une fois|una vez más|nochmals, abermals
+2244|on verra plus tard; et puis|ya se verá; además|später sehen wir weiter; außerdem
+2245|pour l'instant, provisoire|por ahora, temporal|vorläufig, vorübergehend
+2246|mettre en pause, suspendre|pausar, suspender|pausieren, unterbrechen
+2247|petit-déjeuner|desayuno|Frühstück
+2248|tôt le matin, matin|primera hora de la mañana|früher Morgen
+2249|responsabilité|responsabilidad|Verantwortung
+2250|croître, augmenter|crecer, aumentar|wachsen, zunehmen
+2251|recruter|contratar, buscar personal|(Personal) einstellen, anwerben
+2252|toucher; prendre (feu), attraper|tocar; prender (fuego), pillar|berühren; (Feuer) fangen, erwischen
+2253|prendre feu|incendiarse, prender fuego|Feuer fangen, brennen
+2254|celui qui (suffixe de personne)|el que (sufijo de persona)|-er, derjenige, der (Suffix)
+2255|véritable; véritablement|auténtico; verdaderamente|echt, wahr; wirklich
+2256|entier, complet; pile (heure)|entero; en punto (hora)|ganz, komplett; Punkt (Uhrzeit)
+2257|tout le, entier|todo el, entero|der ganze, gesamte
+2258|ranger, mettre en ordre|ordenar, organizar|ordnen, aufräumen
+2259|certificat, preuve, carte|certificado, prueba, carné|Bescheinigung, Nachweis, Ausweis
+2260|normal|normal|normal
+2261|pile, juste à point; par chance|justo, exacto; casualmente|genau richtig; zufällig gerade
+2262|pièce d'identité, papiers|documento de identidad, papeles|Ausweispapiere
+2263|prouver; attestation|demostrar; certificado|beweisen; Bescheinigung
+2264|correct, exact|correcto, acertado|richtig, korrekt
+2265|officiel, formel|oficial, formal|offiziell, förmlich
+2266|particule de possession (classique)|partícula de posesión (clásica)|Besitzpartikel (klassisch)
+2267|soutenir; soutien|apoyar; apoyo|unterstützen; Unterstützung
+2268|payer, régler|pagar, abonar|bezahlen, zahlen
+2269|après, ensuite|después, tras|danach, nach
+2270|entre|entre|zwischen
+2271|avant, auparavant|antes, antes de|zuvor, vor
+2272|connaissances, savoir|conocimientos, saber|Wissen, Kenntnisse
+2273|parmi, au milieu de|entre, dentro de|unter, inmitten
+2274|valoir; valeur|valer; valor|wert sein; Wert
+2275|mériter, valoir la peine|merecer, valer la pena|sich lohnen, wert sein
+2276|direct; directement|directo; directamente|direkt
+2277|plante|planta|Pflanze
+2278|montrer du doigt, désigner|señalar, referirse a|zeigen auf, bezeichnen
+2279|signaler, faire remarquer|señalar, indicar|darauf hinweisen
+2280|n'avoir d'autre choix que|no quedar otra que|nichts anderes übrig bleiben als
+2281|mouchoir en papier, serviette|pañuelo de papel, servilleta|Papiertaschentuch, Serviette
+2282|qualité (d'un produit)|calidad|Qualität
+2283|au moins|por lo menos|mindestens, wenigstens
+2284|cuisine chinoise|comida china|chinesisches Essen
+2285|âge mûr, la quarantaine|mediana edad|mittleres Alter
+2286|planter, cultiver|plantar, cultivar|pflanzen, anbauen
+2287|point essentiel, priorité|punto clave, prioridad|Schwerpunkt, das Wichtigste
+2288|accorder de l'importance à|dar importancia a|Wert legen auf, wichtig nehmen
+2289|autour, alentours|alrededor, entorno|Umgebung, rundherum
+2290|idée, plan|idea, plan|Idee, Einfall
+2291|souhaiter|desear (buenos deseos)|wünschen (Gutes)
+2292|féliciter|felicitar|gratulieren
+2293|célèbre, renommé|famoso, célebre|berühmt, namhaft
+2294|spécialement; spécialisé|especialmente; especializado|extra, eigens; spezialisiert
+2295|spécialité (études); professionnel|especialidad (carrera); profesional|Studienfach; professionell
+2296|tourner, transférer|girar, transferir|drehen, abbiegen, übertragen
+2297|transférer (un message), partager|reenviar (un mensaje), compartir|weiterleiten, teilen
+2298|prendre une correspondance (avion)|hacer escala, cambiar de avión|umsteigen (Flug)
+2299|gagner (de l'argent)|ganar (dinero)|verdienen (Geld)
+2300|charger, installer; faire semblant|cargar, instalar; fingir|einpacken, installieren; so tun als ob
+2301|exact, précis; (autoriser)|exacto, preciso; (permitir)|genau, präzise; (erlauben)
+2302|exact, précis|preciso, exacto|genau, präzise
+2303|ponctuel, à l'heure|puntual, a la hora|pünktlich
+2304|documentation, données|materiales, datos|Unterlagen, Daten
+2305|minutieux, attentif|minucioso, atento|gründlich, sorgfältig
+2306|depuis, à partir de; soi-même|desde; uno mismo|von, seit; selbst
+2307|nature; naturel; naturellement|naturaleza; natural; naturalmente|Natur; natürlich
+2308|étudier seul, faire l'étude|estudiar por cuenta propia|selbstständig lernen
+2309|sûr de soi; confiance en soi|seguro de sí mismo; autoconfianza|selbstbewusst; Selbstvertrauen
+2310|apprendre en autodidacte|aprender de forma autodidacta|sich selbst beibringen
+2311|résumer, faire le bilan; bilan|resumir; resumen, balance|zusammenfassen; Zusammenfassung
+2312|louer (comme locataire)|alquilar (como inquilino)|mieten
+2313|groupe, équipe|grupo, equipo|Gruppe, Team
+2314|final, ultime; finalement|final, último; finalmente|endgültig, letztlich
+2315|respecter; respect|respetar; respeto|respektieren; Respekt
+2316|environ, à peu près; gauche et droite|más o menos, alrededor de; izquierda y derecha|ungefähr, etwa; links und rechts
+2317|siège, place; classificateur (montagnes, bâtiments)|asiento; clasificador (montañas, edificios)|Sitz, Platz; Zählwort (Berge, Gebäude)
+2318|façon de faire, méthode|manera de hacer, método|Vorgehensweise, Methode
+2319|rêver, faire un rêve|soñar, tener un sueño|träumen, einen Traum haben
+2320|œuvre|obra|Werk
+2321|en tant que; servir de|como, en calidad de; servir de|als; dienen als
+2322|siège, place assise|asiento|Sitzplatz
+2323|rédaction (scolaire)|redacción (escolar)|Schulaufsatz
+2324|hé, eh|eh, oye|hey, ach
+2325|oh là là, aïe|ay, madre mía|oje, ach du meine Güte
+2326|hélas, ah (soupir)|ay (suspiro)|ach (Seufzer)
+2327|prendre soin de, chérir|cuidar con cariño|pfleglich behandeln, hegen
+2328|paisible, calme; installer|tranquilo, en paz; instalar|ruhig, friedlich; anbringen
+2329|consoler, réconforter|consolar|trösten
+2330|installer|instalar|installieren, montieren
+2331|sombre|oscuro|dunkel
+2332|veiller tard|trasnochar|lange aufbleiben, die Nacht durchmachen
+2333|saisir (une occasion), maîtriser; certitude|aprovechar, dominar; certeza|ergreifen, beherrschen; Gewissheit
+2334|au milieu de la nuit|en plena noche|mitten in der Nacht
+2335|à la tombée du jour, crépuscule|al anochecer, atardecer|Abenddämmerung, gegen Abend
+2336|colis; envelopper|paquete; envolver|Paket; einwickeln
+2337|contenir, renfermer|contener|enthalten
+2338|comprendre, inclure|incluir|umfassen, einschließen
+2339|emballer; emballage|embalar; embalaje|verpacken; Verpackung
+2340|fin, mince (épaisseur)|fino, delgado (grosor)|dünn (Dicke)
+2341|trésor, précieux|tesoro, valioso|Schatz, kostbar
+2342|protéger, garantir|proteger, garantizar|schützen, sichern
+2343|agent de sécurité|guardia de seguridad|Wachmann
+2344|bébé, mon trésor|bebé, tesoro|Baby, Schatz
+2345|maintenir, garder|mantener|aufrechterhalten, beibehalten
+2346|conserver, sauvegarder|conservar, guardar|aufbewahren, speichern
+2347|précieux, de valeur|valioso, preciado|wertvoll, kostbar
+2348|garder, réserver|conservar, reservar|behalten, sich vorbehalten
+2349|assurance; sûr|seguro; seguro, sin riesgo|Versicherung; sicher
+2350|date limite de conservation|fecha de caducidad, vida útil|Haltbarkeitsdauer
+2351|se présenter, s'enregistrer|presentarse, registrarse|sich melden (bei Ankunft)
+2352|reportage; couvrir (une info)|reportaje; informar (prensa)|Bericht (Medien); berichten
+2353|rapport; faire un rapport|informe; informar|Bericht; Bericht erstatten
+2354|appeler la police|llamar a la policía|die Polizei rufen
+2355|pluie torrentielle|lluvia torrencial|Platzregen, Unwetter
+2356|se plaindre|quejarse|sich beschweren, klagen
+2357|dos; réciter par cœur|espalda; recitar de memoria|Rücken; auswendig aufsagen
+2358|derrière, dans le dos|detrás, a espaldas de|dahinter, hinter dem Rücken
+2359|couette, couverture|edredón, manta|Bettdecke
+2360|local, de la région|local, de aquí|hiesig, örtlich
+2361|compétence, talent|habilidad, destreza|Können, Fertigkeit
+2362|soi-même, en personne; moi|uno mismo, en persona; yo|persönlich, selbst; ich
+2363|essence, nature|esencia, naturaleza|Wesen, Kern
+2364|l'un l'autre, réciproquement|el uno al otro, recíprocamente|einander, gegenseitig
+2365|score (d'un match)|marcador, resultado (de un partido)|Spielstand
+2366|proportion, rapport|proporción, ratio|Verhältnis, Anteil
+2367|métaphore; comparer à|metáfora; comparar con|Metapher; vergleichen mit
+2368|forcément, devoir|forzosamente, deber|gewiss, müssen
+2369|après tout|al fin y al cabo|schließlich, immerhin
+2370|éviter|evitar|vermeiden
+2371|cérémonie de clôture|ceremonia de clausura|Abschlussfeier
+2372|inévitable, inévitablement|inevitable, inevitablemente|unvermeidlich, zwangsläufig
+2373|indispensable|imprescindible|unentbehrlich
+2374|nécessaire|necesario|notwendig
+2375|alors, aussitôt (écrit)|entonces, enseguida (formal)|dann, sogleich (schriftlich)
+2376|changer, fluctuer; changement|cambiar, fluctuar; cambio|sich ändern, schwanken; Änderung
+2377|pratique; faciliter|cómodo; facilitar|bequem; erleichtern
+2378|supérette|tienda de conveniencia, tienda 24 horas|Spätkauf, Minimarkt
+2379|titre|título|Titel, Überschrift

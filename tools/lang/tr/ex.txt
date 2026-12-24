@@ -1,0 +1,143 @@
+0|Mon petit frère est un peu plus petit que moi.|Mi hermano menor es un poco más bajo que yo.|Mein jüngerer Bruder ist ein bisschen kleiner als ich.
+1|Mes loisirs sont la guitare et la lecture.|Mis aficiones son tocar la guitarra y leer.|Meine Hobbys sind Gitarre spielen und Lesen.
+2|Je travaille la journée et j'étudie le chinois le soir.|Trabajo de día y estudio chino por la noche.|Tagsüber arbeite ich, abends lerne ich Chinesisch.
+3|Je m'en occupe.|De esto me encargo yo.|Ich kümmere mich darum.
+4|Tu peux me rendre un service ?|¿Me haces un favor?|Kannst du mir einen Gefallen tun?
+5|Le directeur est en réunion dans le bureau.|El director está reunido en el despacho.|Der Schulleiter hat gerade eine Besprechung im Büro.
+6|Il y a vingt élèves dans notre classe.|En nuestra clase hay veinte alumnos.|In unserer Klasse sind zwanzig Schüler.
+7|Ça fait une éternité que je t'attends !|¡Llevo un buen rato esperándote!|Ich warte schon ewig auf dich!
+8|Mon grand-père lit le journal tous les matins.|Mi abuelo lee el periódico todas las mañanas.|Mein Großvater liest jeden Morgen Zeitung.
+9|Écris les mots nouveaux dans ton cahier, s'il te plaît.|Escribe las palabras nuevas en tu cuaderno, por favor.|Schreib die neuen Wörter bitte in dein Heft.
+10|Répète encore une fois, s'il te plaît.|Dilo otra vez, por favor.|Sag es bitte noch einmal.
+11|L'eau s'est transformée en glace.|El agua se convirtió en hielo.|Das Wasser wurde zu Eis.
+12|Pékin a beaucoup changé ces dernières années.|Pekín ha cambiado mucho en los últimos años.|Peking hat sich in den letzten Jahren sehr verändert.
+13|Je prends des notes en cours.|Tomo apuntes en clase.|Im Unterricht mache ich mir Notizen.
+14|Mon ordinateur portable est trop vieux.|Mi portátil es demasiado viejo.|Mein Laptop ist zu alt.
+15|Non seulement il parle chinois, mais il parle aussi japonais.|No solo habla chino, también habla japonés.|Er spricht nicht nur Chinesisch, sondern auch Japanisch.
+16|C'est non seulement pas cher ici, mais aussi très bon.|Este sitio no solo es barato, sino que además está rico.|Hier ist es nicht nur billig, sondern auch lecker.
+17|Peu après, il est rentré dans son pays.|Poco después volvió a su país.|Kurz danach ging er in sein Land zurück.
+18|Il ne s'est levé qu'à dix heures.|No se levantó hasta las diez.|Er ist erst um zehn aufgestanden.
+19|Je me suis inscrit dans une chorale.|Me he apuntado a un coro.|Ich bin einem Chor beigetreten.
+20|On pique-nique sur la pelouse.|Hagamos un pícnic en el césped.|Lass uns auf der Wiese picknicken.
+21|J'habite au quatrième étage (cinquième niveau en Chine).|Vivo en la quinta planta (contando la planta baja).|Ich wohne im vierten Stock (in China die fünfte Etage).
+22|Son chinois n'est pas mal.|Su chino no está nada mal.|Sein Chinesisch ist nicht schlecht.
+23|Je vais au supermarché acheter des fruits.|Voy al supermercado a comprar fruta.|Ich gehe in den Supermarkt, um Obst zu kaufen.
+24|Il a eu de bons résultats à cet examen.|Ha sacado buena nota en este examen.|Er hat in dieser Prüfung gut abgeschnitten.
+25|La gare n'est pas loin d'ici.|La estación no está lejos de aquí.|Der Bahnhof ist nicht weit von hier.
+26|Tout le monde y est allé sauf moi.|Fueron todos menos yo.|Alle sind hingegangen, nur ich nicht.
+27|Il aime la musique depuis tout petit.|Le gusta la música desde pequeño.|Er liebt Musik, seit er klein war.
+28|Il est tard, rentrons en taxi.|Es tarde, volvamos en taxi.|Es ist spät, lass uns mit dem Taxi nach Hause fahren.
+29|N'oublie pas de prendre un parapluie.|No te olvides de llevar un paraguas.|Vergiss nicht, einen Regenschirm mitzunehmen.
+30|Ce week-end, je vais ranger ma chambre.|El fin de semana voy a limpiar mi habitación.|Am Wochenende putze ich mein Zimmer.
+31|Quels sont tes projets pour l'année prochaine ?|¿Qué planes tienes para el año que viene?|Was hast du nächstes Jahr vor?
+32|Le cinéma est dans le centre commercial.|El cine está dentro del centro comercial.|Das Kino ist im Einkaufszentrum.
+33|Je t'ai envoyé un e-mail.|Te he mandado un correo.|Ich habe dir eine E-Mail geschickt.
+34|Suis le plan et tu ne te perdras pas.|Sigue el mapa y no te perderás.|Folg der Karte, dann verläufst du dich nicht.
+35|Comment se lit ce caractère ?|¿Cómo se lee este carácter?|Wie liest man dieses Zeichen?
+36|C'est trop court comme délai.|Es muy poco tiempo.|Die Zeit ist zu kurz.
+37|Lis le deuxième paragraphe, s'il te plaît.|Lee el segundo párrafo, por favor.|Lies bitte den zweiten Absatz.
+38|Je fais de l'exercice tous les matins.|Hago ejercicio todas las mañanas.|Ich mache jeden Morgen Sport.
+39|Elle adore lire.|Le encanta leer.|Sie liest sehr gern.
+40|Notre hôtel est près de la mer.|Nuestro hotel está cerca de la playa.|Unser Hotel ist nah am Meer.
+41|Pose le livre sur la table.|Pon el libro en la mesa.|Leg das Buch auf den Tisch.
+42|Cette chambre est grande et propre.|Esta habitación es grande y está limpia.|Dieses Zimmer ist groß und sauber.
+43|Dans ce restaurant, c'est bon et pas cher.|La comida de este restaurante es barata y está rica.|Das Essen in diesem Restaurant ist billig und lecker.
+44|Ne t'inquiète pas, je prendrai soin de moi.|No te preocupes, me cuidaré.|Keine Sorge, ich passe auf mich auf.
+45|Je me suis aperçu que mon portefeuille avait disparu.|Me di cuenta de que mi cartera había desaparecido.|Ich merkte, dass mein Portemonnaie weg war.
+46|J'ai un rhume et un peu de fièvre.|Estoy resfriado y tengo algo de fiebre.|Ich bin erkältet und habe ein bisschen Fieber.
+47|Je m'intéresse beaucoup à l'histoire de la Chine.|Me interesa mucho la historia de China.|Ich interessiere mich sehr für chinesische Geschichte.
+48|J'ai étudié le français au lycée.|Estudié francés en el instituto.|In der Oberstufe habe ich Französisch gelernt.
+49|D'après la météo, il va pleuvoir demain.|Según el pronóstico, mañana lloverá.|Laut Wetterbericht regnet es morgen.
+50|Il est très grand.|Es muy alto.|Er ist sehr groß.
+51|Je vais au travail en bus tous les jours.|Voy a trabajar en autobús todos los días.|Ich fahre jeden Tag mit dem Bus zur Arbeit.
+52|Cette valise pèse vingt kilos.|Esta maleta pesa veinte kilos.|Dieser Koffer wiegt zwanzig Kilo.
+53|Il y a du vent dehors, couvre-toi bien.|Fuera hace viento, abrígate bien.|Draußen ist es windig, zieh dich warm an.
+54|Merci de t'inquiéter pour moi.|Gracias por preocuparte.|Danke, dass du dich kümmerst.
+55|Ne pense plus au passé.|No le des más vueltas al pasado.|Denk nicht mehr an die Vergangenheit.
+56|On ne l'a su que plus tard.|No lo supimos hasta más tarde.|Wir haben es erst später erfahren.
+57|Pense à me le rendre quand tu auras fini.|Acuérdate de devolvérmelo cuando acabes.|Denk daran, es mir zurückzugeben, wenn du fertig bist.
+58|Je voudrais changer de travail.|Quiero cambiar de trabajo.|Ich möchte den Job wechseln.
+59|L'environnement est très agréable ici, et l'air est pur.|El entorno aquí es estupendo y el aire es puro.|Die Umgebung hier ist toll und die Luft frisch.
+60|Réponds à ma question, s'il te plaît.|Contesta a mi pregunta, por favor.|Bitte beantworte meine Frage.
+61|À quelle heure commence la réunion ?|¿A qué hora empieza la reunión?|Wann fängt die Besprechung an?
+62|Tu peux prendre du thé ou du café.|Puedes tomar té o café.|Du kannst Tee oder Kaffee trinken.
+63|Le médecin m'a examiné.|El médico me hizo una revisión.|Der Arzt hat mich untersucht.
+64|Cette question est très simple.|Esta pregunta es muy sencilla.|Diese Aufgabe ist sehr einfach.
+65|Un yuan fait dix jiao.|Un yuan son diez jiao.|Ein Yuan sind zehn Jiao.
+66|J'ai laissé mon sac dans la salle de classe.|Me he dejado la mochila en el aula.|Ich habe meine Tasche im Klassenzimmer vergessen.
+67|J'irai te chercher à l'aéroport.|Iré a recogerte al aeropuerto.|Ich hole dich vom Flughafen ab.
+68|Je peux t'emprunter ton stylo un instant ?|¿Me prestas el bolígrafo un momento?|Kann ich mir kurz deinen Stift leihen?
+69|Cette rue est très calme le soir.|Esta calle es muy tranquila por la noche.|Diese Straße ist abends sehr ruhig.
+70|Ce problème est difficile à résoudre.|Este problema es difícil de resolver.|Dieses Problem ist schwer zu lösen.
+71|Quelles émissions de télé aimes-tu ?|¿Qué programas de televisión te gustan?|Welche Fernsehsendungen magst du?
+72|Je vous présente : voici mon ami.|Os presento: este es mi amigo.|Darf ich vorstellen: Das ist mein Freund.
+73|À quelle heure finit la réunion ?|¿A qué hora termina la reunión?|Wann ist die Besprechung zu Ende?
+74|Je bois du café presque tous les jours.|Tomo café casi todos los días.|Ich trinke fast jeden Tag Kaffee.
+75|C'est une très bonne occasion.|Es una gran oportunidad.|Das ist eine tolle Gelegenheit.
+76|Quelle saison préfères-tu ?|¿Qué estación te gusta más?|Welche Jahreszeit magst du am liebsten?
+77|Je vais souvent à la salle de sport.|Voy a menudo al gimnasio.|Ich gehe oft ins Fitnessstudio.
+78|On a réservé un hôtel.|Hemos reservado un hotel.|Wir haben ein Hotel gebucht.
+79|Je ne me sens pas bien, je dois voir un médecin.|No me encuentro bien, tengo que ir al médico.|Mir geht es nicht gut, ich muss zum Arzt.
+80|Il est trois heures et quart.|Son las tres y cuarto.|Es ist Viertel nach drei.
+81|On a des invités ce soir.|Esta noche tenemos invitados en casa.|Heute Abend haben wir Gäste.
+82|Il va bientôt pleuvoir.|Está a punto de llover.|Es fängt gleich an zu regnen.
+83|Il aime jouer au basket depuis tout petit.|Le gusta jugar al baloncesto desde pequeño.|Er spielt gern Basketball, seit er klein war.
+84|Je ne connais pas encore bien cette ville.|Todavía no conozco bien esta ciudad.|Ich kenne diese Stadt noch nicht so gut.
+85|On a bavardé longtemps.|Estuvimos charlando un buen rato.|Wir haben uns lange unterhalten.
+86|Ça fait deux ans qu'il a quitté la Chine.|Hace dos años que se fue de China.|Er ist seit zwei Jahren aus China weg.
+87|Je suis très satisfait de ce résultat.|Estoy muy satisfecho con este resultado.|Ich bin mit diesem Ergebnis sehr zufrieden.
+88|Ce film est vraiment ennuyeux.|Esta película es muy aburrida.|Dieser Film ist richtig langweilig.
+89|Combien coûte une entrée ?|¿Cuánto cuesta una entrada?|Was kostet eine Eintrittskarte?
+90|Elle a été très triste d'apprendre la nouvelle.|Se puso muy triste al oír la noticia.|Sie war sehr traurig, als sie die Nachricht hörte.
+91|Il est en troisième année d'école.|Está en tercer curso.|Er geht in die dritte Klasse.
+92|La banque est juste à côté du supermarché.|El banco está justo al lado del supermercado.|Die Bank ist direkt neben dem Supermarkt.
+93|Il fait beau aujourd'hui.|Hoy hace sol.|Heute ist es sonnig.
+94|Ma femme adore lire.|A mi mujer le encanta leer.|Meine Frau liest sehr gern.
+95|Je suis allé à Harbin l'année dernière.|El año pasado fui a Harbin.|Letztes Jahr war ich in Harbin.
+96|Le week-end, le centre commercial est bondé.|Los fines de semana el centro comercial está a tope.|Am Wochenende ist das Einkaufszentrum brechend voll.
+97|À quelle heure ferme ce magasin ?|¿A qué hora cierra esta tienda?|Wann schließt dieser Laden?
+98|Je suis chez moi le matin et je vais travailler l'après-midi.|Por la mañana estoy en casa y por la tarde voy a trabajar.|Vormittags bin ich zu Hause, nachmittags gehe ich arbeiten.
+99|Ma montre retarde de cinq minutes.|Mi reloj va cinco minutos atrasado.|Meine Uhr geht fünf Minuten nach.
+100|Son cartable est très lourd.|Su mochila pesa mucho.|Seine Schultasche ist sehr schwer.
+101|J'ai acheté ce livre dans une librairie.|Compré este libro en una librería.|Dieses Buch habe ich in einer Buchhandlung gekauft.
+102|Tu as fini tes devoirs ?|¿Has terminado los deberes?|Hast du deine Hausaufgaben fertig?
+103|Je suis content pour toi.|Me alegro por ti.|Ich freue mich für dich.
+104|Excusez-moi, vous êtes combien ?|Disculpen, ¿cuántos son?|Entschuldigung, wie viele Personen sind Sie?
+105|Pour bien apprendre le chinois, je m'entraîne tous les jours.|Para aprender bien chino, practico todos los días.|Um gut Chinesisch zu lernen, übe ich jeden Tag.
+106|Le directeur est dans son bureau.|El director está en el despacho.|Der Schulleiter ist im Büro.
+107|Je voudrais enregistrer cette valise.|Quiero facturar esta maleta.|Ich möchte diesen Koffer aufgeben.
+108|Écrivez votre nom complet, s'il vous plaît.|Escriba su nombre completo, por favor.|Schreiben Sie bitte Ihren vollständigen Namen.
+109|Ces fruits sont très frais.|Esta fruta está muy fresca.|Dieses Obst ist ganz frisch.
+110|Je n'ai pas encore décidé lequel choisir.|Todavía no he decidido cuál elegir.|Ich habe noch nicht entschieden, welches ich nehme.
+111|J'ai acheté un médicament contre le rhume à la pharmacie.|Compré una medicina para el resfriado en la farmacia.|Ich habe in der Apotheke Erkältungsmedizin gekauft.
+112|Cette entreprise est très exigeante avec ses employés.|Esta empresa exige mucho a sus empleados.|Diese Firma stellt hohe Anforderungen an ihre Mitarbeiter.
+113|En général, je me lève à sept heures.|Normalmente me levanto a las siete.|Normalerweise stehe ich um sieben auf.
+114|J'écoute de la musique en cuisinant.|Escucho música mientras cocino.|Beim Kochen höre ich Musik.
+115|On a dépensé 300 kuai en tout.|Gastamos 300 kuai en total.|Wir haben insgesamt 300 Kuai ausgegeben.
+116|Le ciel est couvert aujourd'hui, il va peut-être pleuvoir.|Hoy está nublado, puede que llueva.|Heute ist es bewölkt, vielleicht regnet es.
+117|Ça m'a beaucoup influencé.|Esto influyó mucho en mí.|Das hat mich stark beeinflusst.
+118|Qu'est-ce que tu veux boire ?|¿Qué quieres beber?|Was möchtest du trinken?
+119|Va tout droit et tu y es.|Sigue todo recto y llegarás.|Geh immer geradeaus, dann bist du da.
+120|Il est encore en retard !|¡Otra vez llega tarde!|Er kommt schon wieder zu spät!
+121|Tu veux bien venir avec moi ?|¿Quieres venir conmigo?|Möchtest du mit mir kommen?
+122|Je suis tombé sur mon professeur au supermarché.|Me encontré con mi profesor en el supermercado.|Ich habe im Supermarkt meinen Lehrer getroffen.
+123|Tu as grandi !|¡Has crecido!|Du bist gewachsen!
+124|Son mari est médecin.|Su marido es médico.|Ihr Mann ist Arzt.
+125|Tu peux t'occuper de mon chat ?|¿Puedes cuidar de mi gato?|Kannst du auf meine Katze aufpassen?
+126|Ne te presse pas, prends ton temps.|No te apures, tómate tu tiempo.|Keine Eile, lass dir Zeit.
+127|Mon appareil photo est cassé.|Se me ha estropeado la cámara.|Meine Kamera ist kaputt.
+128|Il faut beaucoup s'entraîner pour parler couramment.|Solo practicando mucho se puede hablar con fluidez.|Nur mit viel Übung spricht man fließend.
+129|Ce genre de fruit est délicieux.|Este tipo de fruta está muy rico.|Diese Sorte Obst schmeckt sehr gut.
+130|La personne assise au milieu est mon professeur.|La persona sentada en medio es mi profesor.|Die Person in der Mitte ist mein Lehrer.
+131|Son principal problème, c'est qu'il n'a pas assez confiance en lui.|Su principal problema es que no tiene suficiente confianza en sí mismo.|Sein Hauptproblem ist, dass er nicht selbstbewusst genug ist.
+132|Fais attention en traversant la rue.|Ten cuidado al cruzar la calle.|Pass auf, wenn du über die Straße gehst.
+133|Il se soucie toujours des autres.|Siempre se preocupa por los demás.|Er kümmert sich immer um andere.
+134|Ô sainte nuit, les étoiles brillent de tout leur éclat|Oh, noche santa, las estrellas brillan radiantes|O heilige Nacht, die Sterne leuchten hell
+135|C'est la nuit où naquit notre cher Sauveur|Es la noche del nacimiento de nuestro amado Salvador|Es ist die Nacht der Geburt unseres lieben Heilands
+136|Longtemps le monde a langui dans le péché et l'erreur|Largo tiempo yació el mundo sumido en pecado y error|Lange lag die Welt in Sünde und Irrtum und sehnte sich
+137|Jusqu'à ce qu'Il paraisse et que l'âme sente sa valeur|Hasta que Él apareció y el alma sintió su valor|Bis Er erschien und die Seele ihren Wert spürte
+138|Un frisson d'espoir, le monde las se réjouit|Un estremecimiento de esperanza, el mundo cansado se regocija|Ein Schauer der Hoffnung, die müde Welt frohlockt
+139|Car là-bas se lève un matin nouveau et glorieux|Pues a lo lejos despunta una mañana nueva y gloriosa|Denn dort bricht ein neuer, herrlicher Morgen an
+140|Tombez à genoux, entendez la voix des anges|Caed de rodillas, oíd las voces de los ángeles|Fallt auf die Knie, o hört die Engelsstimmen
+141|Ô nuit divine, ô nuit où naquit le Christ|Oh, noche divina, oh, noche en que nació Cristo|O göttliche Nacht, o Nacht, in der Christus geboren ward
+142|Ô nuit divine, ô nuit divine|Oh, noche divina, oh, noche divina|O göttliche Nacht, o göttliche Nacht

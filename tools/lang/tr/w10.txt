@@ -1,0 +1,412 @@
+4240|fatigué, fatigue|fatigado, cansancio|erschöpft, Ermüdung
+4241|un court instant|un breve instante|ein kurzer Augenblick
+4242|partial, unilatéral|parcial, sesgado|einseitig
+4243|escroc, menteur|estafador, embustero|Betrüger, Schwindler
+4244|flotter (dans l'air); léger|flotar (en el aire), ondear; ligero|wehen, schweben; leicht
+4245|flotter (sur l'eau), dériver|flotar (en el agua), ir a la deriva|treiben (auf dem Wasser)
+4246|chaîne (télé), fréquence|canal (de televisión)|Kanal, Sender
+4247|fréquent, répété|frecuente, repetido|häufig, wiederholt
+4248|pauvre, démuni|pobre, necesitado|arm, bedürftig
+4249|fréquence|frecuencia|Frequenz, Häufigkeit
+4250|déguster, goûter|degustar, saborear|kosten, verkosten
+4251|égal, égalité|igual, igualdad|gleichberechtigt, Gleichheit
+4252|ordinaire, banal|corriente, común|gewöhnlich, alltäglich
+4253|Juger du tout d'après un petit morceau|Juzgar el todo por una pequeña parte|Vom Teil auf das Ganze schließen
+4254|Avoir toujours plusieurs issues ou plans de secours|Tener siempre varias salidas o planes de reserva|Immer mehrere Fluchtwege oder Notpläne haben
+4255|Se contredire soi-même|Contradecirse a uno mismo|Sich selbst widersprechen
+4256|Qui m'aime aime mon chien. Aimer quelqu'un et tout ce qui le touche|Quien quiere a Beltrán, quiere a su can. Querer a alguien y todo lo suyo|Wer mich liebt, liebt auch meinen Hund. Jemanden lieben und alles, was dazugehört
+4257|Punir une personne pour servir d'avertissement aux autres|Castigar a uno para advertir a los demás|Einen bestrafen, um die anderen zu warnen
+4258|Tout gâcher en voulant aller trop vite|Echar algo a perder por forzar el progreso|Etwas ruinieren, weil man es erzwingen will
+4259|Si liés que quand l'un tombe, l'autre souffre|Tan unidos que si uno cae, el otro sufre|So eng verbunden, dass der andere leidet, wenn einer fällt
+4260|Gaspiller sa salive devant un public qui n'y comprend rien|Gastar saliva con quien no sabe apreciarlo|Perlen vor die Säue werfen. Worte an die Falschen verschwenden
+4261|Une nullité déguisée en grand personnage|Un don nadie vestido de gran señor|Eine Null in hoher Stellung
+4262|Faire d'une pierre deux coups|Matar dos pájaros de un tiro|Zwei Fliegen mit einer Klappe schlagen
+4263|L'hostilité derrière un visage aimable. Hypocrite|Hostilidad tras una cara amable. Tener dos caras|Feindseligkeit hinter einem freundlichen Gesicht. Falsch
+4264|La touche finale qui donne vie à l'ensemble|El toque final que da vida a algo|Der letzte Schliff, der etwas zum Leben erweckt
+4265|La beauté du printemps. Le temps des nouveaux départs|La belleza de la primavera. Tiempo de nuevos comienzos|Die Schönheit des Frühlings. Zeit für einen Neuanfang
+4266|Foncer avec audace et de grandes ambitions|Avanzar con audacia y gran ambición|Mit großem Ehrgeiz kühn voranstürmen
+4267|Talents cachés. Des experts qu'on ne remarque pas|Talento oculto. Expertos que nadie reconoce|Verborgene Talente. Unerkannte Könner
+4268|Voir quelqu'un d'un œil nouveau après ses progrès|Ver a alguien con otros ojos tras su mejora|Jemanden nach seinen Fortschritten mit neuen Augen sehen
+4269|Avoir peur de dangers imaginaires|Asustarse de peligros imaginarios|Sich vor eingebildeten Gefahren fürchten
+4270|Présenter des excuses humbles et sincères|Pedir perdón con humildad y sinceridad|Sich demütig und aufrichtig entschuldigen
+4271|Se consoler avec des chimères. Promesses en l'air|Consolarse con fantasías. Promesas vacías|Sich mit Luftschlössern trösten. Leere Versprechungen
+4272|Gâcher quelque chose en voulant trop en faire|Estropear algo por pasarse|Etwas verderben, weil man es übertreibt
+4273|Intimider les autres grâce au pouvoir d'un autre|Intimidar a otros amparándose en el poder ajeno|Andere mit der Macht eines anderen einschüchtern
+4274|Quelqu'un à l'esprit étroit qui prend son petit monde pour l'univers|Alguien de miras estrechas que cree que su mundo lo es todo|Jemand mit engem Horizont, der seine kleine Welt für alles hält
+4275|Dormir sur ses deux oreilles, souvent avec trop d'insouciance|Dormir a pierna suelta, a menudo demasiado confiado|Sorglos schlafen, oft zu selbstzufrieden
+4276|Quelqu'un qu'un rien effraie après une mauvaise expérience|Quien se asusta de todo tras una mala experiencia|Ein gebranntes Kind, das bei allem erschrickt
+4277|Châteaux en Espagne. Un projet sans fondement|Castillos en el aire. Un plan sin base|Luftschlösser. Ein Plan ohne Fundament
+4278|Proposer une idée modeste pour en faire venir de meilleures|Ofrecer una idea modesta para que surjan otras mejores|Eine bescheidene Idee anbieten, um bessere hervorzulocken
+4279|L'expérience est un guide fiable|La experiencia es buena guía|Erfahrung ist ein guter Wegweiser
+4280|Être coincé dans une situation dont on ne peut plus sortir|Estar metido en algo de lo que no se puede salir|In etwas feststecken, aus dem man nicht mehr herauskommt
+4281|Brûler ses vaisseaux. S'engager sans retour possible|Quemar las naves. Comprometerse sin vuelta atrás|Alle Brücken hinter sich abbrechen. Ohne Rückweg alles wagen
+4282|S'inquiéter pour rien|Preocuparse sin motivo|Sich grundlos Sorgen machen
+4283|Tirer les leçons des erreurs de ceux d'avant|Aprender de los errores de los anteriores|Aus den Fehlern der Vorgänger lernen
+4284|Se proposer soi-même pour une tâche|Ofrecerse uno mismo para una tarea|Sich selbst für eine Aufgabe empfehlen
+4285|Être hérissé de colère|Estar hecho una furia|Vor Wut kochen
+4286|Un couple séparé qui se retrouve|Una pareja separada que se reúne|Ein getrenntes Paar findet wieder zusammen
+4287|Être comme un poisson dans l'eau|Estar como pez en el agua|Sich fühlen wie ein Fisch im Wasser
+4288|Déformer la vérité exprès, souvent pour montrer son pouvoir|Tergiversar la verdad a propósito, a menudo para mostrar poder|Die Wahrheit absichtlich verdrehen, oft als Machtbeweis
+4289|À quelque chose malheur est bon|No hay mal que por bien no venga|Ein Unglück kann sich als Glück entpuppen
+4290|La vérité finit par éclater|La verdad acaba saliendo a la luz|Am Ende kommt die Wahrheit ans Licht
+4291|Attendre la chance au lieu de faire des efforts|Esperar la suerte en vez de esforzarse|Auf das Glück warten, statt sich anzustrengen
+4292|C'est en forgeant qu'on devient forgeron|La práctica hace al maestro|Übung macht den Meister
+4293|Pâlir à la simple mention de ce qu'on craint|Palidecer con solo oír mencionar lo temido|Schon bei der Erwähnung des Gefürchteten erblassen
+4294|À force de persévérance, on vient à bout de tout|Con perseverancia se consigue todo|Mit Ausdauer schafft man alles
+4295|Réparer après la perte pour que ça ne recommence pas. Mieux vaut tard que jamais|Arreglarlo tras la pérdida para que no se repita. Más vale tarde que nunca|Nach dem Schaden nachbessern, damit es nicht noch einmal passiert. Besser spät als nie
+4296|Se sentir impuissant devant une tâche qui nous dépasse|Sentirse impotente ante algo que te supera|Sich angesichts einer übergroßen Aufgabe machtlos fühlen
+4297|Se consoler avec de faux espoirs|Consolarse con falsas esperanzas|Sich mit falschen Hoffnungen trösten
+4298|Incurable. Une situation sans remède|Sin cura. Una situación sin remedio|Unheilbar. Nicht mehr zu retten
+4299|Se serrer les coudes dans les moments difficiles|Arrimar el hombro en tiempos difíciles|In schweren Zeiten zusammenhalten
+4300|Que chaque année se passe en paix, un vœu du Nouvel An|Que cada año sea de paz, un deseo de Año Nuevo|Jedes Jahr Frieden und Sicherheit, ein Neujahrswunsch
+4301|Faire le malin devant un expert|Presumir delante de un experto|Vor einem Fachmann angeben
+4302|Toujours dans le mille. Réussir à chaque fois|Dar siempre en el blanco. Acertar cada vez|Immer ins Schwarze treffen. Jeder Versuch gelingt
+4303|Travailler dans son coin sans tenir compte du monde réel|Trabajar aislado, sin mirar el mundo real|Im stillen Kämmerlein arbeiten, fern der Wirklichkeit
+4304|Suivre les règles mécaniquement. Aussi, chercher à partir d'indices|Seguir las reglas mecánicamente. También, buscar por pistas|Regeln mechanisch befolgen. Auch: anhand von Hinweisen suchen
+4305|Quand deux se battent, un troisième en profite|Cuando dos pelean, un tercero sale ganando|Wenn zwei sich streiten, freut sich der Dritte
+4306|De la théorie sans pratique. Stratège en chambre|Teoría sin práctica. Estratega de salón|Theorie ohne Praxis. Vom Schreibtisch aus Krieg führen
+4307|Se prendre à son propre piège|Caer en la propia trampa|Sich in der eigenen Falle fangen
+4308|Changer d'avis comme de chemise. À l'origine, se laisser berner par un faux changement|Cambiar de idea como de camisa. En origen, dejarse engañar por un cambio que no cambia nada|Ständig die Meinung ändern. Ursprünglich: sich von einer Scheinänderung täuschen lassen
+4309|Demander à quelqu'un d'agir contre ses intérêts. Peine perdue|Pedir a alguien que actúe contra sus intereses. Causa perdida|Jemanden bitten, gegen seine Interessen zu handeln. Aussichtslos
+4310|Une musique si belle qu'elle vous reste dans la tête|Música tan bella que se queda contigo|Musik, die so schön ist, dass sie nachklingt
+4311|Faire passer du faux pour du vrai|Hacer pasar lo falso por auténtico|Fälschungen als echt ausgeben
+4312|Parfait, sans le moindre défaut visible|Perfecto, sin una sola costura|Makellos, wie aus einem Guss
+4313|Aider un méchant à faire le mal|Ayudar a un malvado a hacer daño|Einem Bösewicht beim Bösen helfen
+4314|Une immense supercherie. Remplacer le vrai en secret|Un engaño monumental. Sustituir en secreto lo auténtico|Ein riesiger Betrug. Heimlich das Echte austauschen
+4315|La persévérance vient à bout de tous les obstacles|La perseverancia vence cualquier obstáculo|Beharrlichkeit überwindet jedes Hindernis
+4316|Du conte du garçon dont les peintures prenaient vie. Le don de rendre les idées réelles|Del cuento del niño cuyas pinturas cobraban vida. El don de hacer reales las ideas|Aus dem Märchen vom Jungen, dessen Bilder lebendig wurden. Die Gabe, Ideen wahr zu machen
+4317|Irréprochable. Impossible à critiquer|Impecable. Imposible ponerle un pero|Tadellos. Unangreifbar
+4318|Se débarrasser des gens une fois qu'ils ont servi|Deshacerse de la gente cuando ya ha servido|Menschen fallen lassen, sobald sie ausgedient haben
+4319|Chercher la petite bête|Buscarle tres pies al gato|Haarspalterei betreiben. Absichtlich nach Fehlern suchen
+4320|Essayer par tous les moyens possibles|Intentarlo por todos los medios|Alles Mögliche versuchen
+4321|Confus et difficile à démêler|Confuso y difícil de distinguir|Verworren und schwer zu durchschauen
+4322|De tout son cœur|De todo corazón|Mit ganzem Herzen
+4323|Alerter l'adversaire en agissant trop tôt ou sans prudence|Alertar al rival por actuar con descuido o antes de tiempo|Schlafende Hunde wecken. Den Gegner durch Unvorsicht warnen
+4324|De toutes les directions. De partout|Por los cuatro costados. Por todas partes|Aus allen Himmelsrichtungen. Überall
+4325|Avoir si peur qu'on voit le danger partout|Tan asustado que ve peligro en todas partes|Vor lauter Angst überall Gefahr sehen
+4326|Connu de tous|Conocido por todos|Allseits bekannt. In aller Munde
+4327|Dans toute la ville, à tous les coins de rue|Por toda la ciudad, en cada esquina|In der ganzen Stadt, an jeder Ecke
+4328|Attirer un adversaire hors de son terrain|Sacar a un rival de su terreno|Den Gegner aus seiner Hochburg locken
+4329|Travailler dur et tenir bon dans l'adversité|Trabajar duro y resistir las penurias|Hart arbeiten und trotz Entbehrungen weiterkämpfen
+4330|Malgré soi. C'est plus fort que nous|Sin querer. No poder evitarlo|Unwillkürlich. Man kann nicht anders
+4331|Attaquer quelqu'un par sous-entendus|Atacar a alguien con indirectas|Jemanden mit versteckten Andeutungen angreifen
+4332|Une imitation maladroite qui se retourne contre soi|Una imitación torpe que te deja peor|Plumpe Nachahmung, die einen schlechter aussehen lässt
+4333|Figurer parmi les meilleurs. En tête de liste|Estar entre los mejores. A la cabeza de la lista|Zu den Besten gehören. Ganz oben auf der Liste
+4334|Tout avaler sans comprendre ni digérer|Tragárselo todo sin entenderlo ni digerirlo|Etwas aufnehmen, ohne es zu verstehen oder zu verdauen
+4335|Apparaître pour répondre aux besoins du moment|Surgir para responder a las necesidades del momento|Entstehen, weil die Zeit danach verlangt
+4336|Échouer au tout dernier pas|Fracasar en el último paso|Kurz vor dem Ziel scheitern
+4337|Rester figé dans ses habitudes, refuser d'avancer|Estancarse, negarse a avanzar|Festgefahren sein und sich nicht weiterentwickeln wollen
+4338|Être complices dans le mal|Confabularse para hacer el mal|Unter einer Decke stecken. Gemeinsam Übles tun
+4339|Cacher son incompétence parmi les doués. Faire nombre|Esconder la propia incompetencia entre los hábiles. Hacer bulto|Sein Unvermögen unter Könnern verstecken. Nur die Zahl vollmachen
+4340|Une détermination farouche contre l'impossible|Una determinación férrea contra lo imposible|Verbissene Entschlossenheit gegen das Unmögliche
+4341|Quelqu'un qui n'a nulle part où aller. Insultant|Alguien sin nadie a quien acudir. Insultante|Jemand, der nirgends hinkann. Beleidigend
+4342|S'y prendre trop tard|Dejarlo todo hasta que es demasiado tarde|Alles aufschieben, bis es zu spät ist
+4343|Une avancée irrésistible qui balaie tout|Un avance imparable que lo arrasa todo|Unaufhaltsamer Vormarsch, der alles mitreißt
+4344|Des rumeurs ou opinions qui se répandent à grand bruit|Rumores u opiniones que se extienden con estruendo|Gerüchte oder Meinungen, die sich lautstark verbreiten
+4345|Échouer à un examen ou une sélection|Suspender un examen o no ser elegido|Bei einer Prüfung oder Auswahl durchfallen
+4346|Se surestimer follement. Tenter l'impossible|Sobrestimarse muchísimo. Intentar lo imposible|Sich maßlos überschätzen. Das Aussichtslose versuchen
+4347|Une foule de visiteurs. Très fréquenté|Lleno de visitantes. Muy concurrido|Von Besuchern überlaufen. Sehr beliebt
+4348|Agir à l'opposé de son propre but|Actuar en contra de tu propio objetivo|Mit seinem Tun dem eigenen Ziel entgegenarbeiten
+4349|Étroitement liés|Estrechamente relacionados|Aufs Engste verbunden
+4350|Totalement incompatibles, comme l'eau et le feu|Totalmente incompatibles, como el agua y el aceite|Völlig unvereinbar, wie Feuer und Wasser
+4351|Méticuleux, qui ne laisse rien au hasard|Meticuloso, sin dejar nada al azar|Peinlich genau, bis ins Kleinste sorgfältig
+4352|Négligent, qui passe à côté des détails|Descuidado, que pasa por alto los detalles|Schludrig, ohne Blick fürs Detail
+4353|Une façon polie de dire voleur|Una forma educada de decir ladrón|Ein höfliches Wort für einen Dieb
+4354|De la plus grande urgence|De máxima urgencia|Äußerst dringend
+4355|Remettre sans cesse à plus tard|Aplazar algo una y otra vez|Etwas immer wieder aufschieben
+4356|Un scandale dont toute la ville parle|Un escándalo del que habla toda la ciudad|Ein Skandal, der Stadtgespräch ist
+4357|Insignifiant, négligeable|Insignificante, trivial|Unbedeutend, nicht der Rede wert
+4358|Peser d'un poids décisif. Très influent|Tener un peso decisivo. Muy influyente|Das Zünglein an der Waage sein. Sehr einflussreich
+4359|Complètement différent|Completamente distinto|Grundverschieden
+4360|Exactement pareil|Exactamente igual|Haargenau gleich
+4361|Surmonter les obstacles pour ouvrir la voie|Superar obstáculos y abrir camino|Hindernisse überwinden und einen Weg bahnen
+4362|Montrer l'exemple|Predicar con el ejemplo|Mit gutem Beispiel vorangehen
+4363|Les gens suivent l'exemple de leurs chefs, souvent le mauvais|La gente sigue el ejemplo de sus jefes, normalmente el malo|Die Leute folgen dem Beispiel ihrer Oberen, meist dem schlechten
+4364|Être à court d'idées, à bout de ressources|Quedarse sin recursos ni ideas|Mit seinem Latein am Ende sein
+4365|Spectaculaire et grandiose|Espectacular y a lo grande|Spektakulär und in großem Stil
+4366|Sans bruit et sans laisser de trace|En silencio, sin dejar rastro|Lautlos, ohne eine Spur
+4367|Les soucis laissés derrière soi qui nous retiennent|Preocupaciones por lo que dejas atrás que te frenan|Sorgen um Zurückgelassenes, die einen aufhalten
+4368|Durement gagné|Conseguido con mucho esfuerzo|Hart erkämpft
+4369|Un raisonnement figé qui ignore le changement|Un pensamiento rígido que ignora los cambios|Starres Denken, das Veränderungen übersieht
+4370|Marchander|Regatear|Feilschen
+4371|Allier intégrité et compétence|Tener integridad y talento a la vez|Charakter und Können zugleich besitzen
+4372|Aux anges, euphorique|Eufórico, loco de alegría|Überglücklich, in Hochstimmung
+4373|La stabilité à long terme|Estabilidad duradera|Dauerhafte Stabilität
+4374|Aider les gens à sortir de leurs ennuis|Ayudar a la gente a salir de sus apuros|Menschen aus ihren Nöten helfen
+4375|Un coup d'œil rapide et superficiel|Un vistazo rápido y superficial|Ein schneller, oberflächlicher Blick
+4376|Chercher sans cesse à progresser|Superarse constantemente|Unablässig an sich arbeiten
+4377|Faire ou penser la même chose sans s'être concertés|Hacer o pensar lo mismo sin haberlo acordado|Ohne Absprache dasselbe tun oder denken
+4378|Vivre et travailler en paix, heureux|Vivir y trabajar en paz y contento|Zufrieden leben und arbeiten
+4379|Complètement disparu|Desaparecido por completo|Spurlos verschwunden
+4380|Aimé de tous et souvent cité|Muy querido y citado a menudo|Überall beliebt und oft zitiert
+4381|Ça fait longtemps !|¡Cuánto tiempo sin verte!|Lange nicht gesehen!
+4382|Mériter pleinement un honneur|Totalmente merecedor de un honor|Einer Ehre vollauf würdig
+4383|Les besoins essentiels de la vie quotidienne|Las necesidades básicas de la vida diaria|Die Grundbedürfnisse des täglichen Lebens
+4384|Baisser la garde. Être imprudent|Bajar la guardia. Ser descuidado|Unachtsam werden. Etwas auf die leichte Schulter nehmen
+4385|Constant, inébranlable|Constante, inquebrantable|Unerschütterlich, beständig
+4386|Des milliers et des milliers|Miles y miles|Tausende und Abertausende
+4387|Tout ce qu'on peut désirer|Todo lo que puedas desear|Alles, was das Herz begehrt
+4388|Quelque chose qu'on croyait fini revient, souvent en mal|Algo que se creía acabado vuelve, normalmente algo malo|Etwas Totgeglaubtes flammt wieder auf, meist etwas Schlechtes
+4389|Sincèrement, du fond du cœur|Sinceramente, de todo corazón|Aufrichtig und von Herzen
+4390|Toujours présent à l'esprit|Siempre en tus pensamientos|Einem nicht mehr aus dem Kopf gehen
+4391|Une circulation dense et animée|Tráfico intenso y bullicioso|Dichter, reger Verkehr
+4392|Abattu, la tête basse|Abatido, cabizbajo|Niedergeschlagen, mit hängendem Kopf
+4393|Un lien indestructible|Un vínculo inquebrantable|Ein unlösbares Band
+4394|Le brouhaha d'une foule|El bullicio de una multitud|Das Stimmengewirr einer Menschenmenge
+4395|À perte de vue|Hasta donde alcanza la vista|So weit das Auge reicht
+4396|Une influence progressive qu'on ne remarque pas|Una influencia gradual que no se nota|Ein allmählicher Einfluss, den man nicht bemerkt
+4397|Être au bout du rouleau|Estar en las últimas|Am Ende sein, ohne Ausweg
+4398|Ne pas pouvoir se retenir|No poder contenerse|Sich nicht beherrschen können
+4399|Audacieux et décidé|Audaz y decidido|Kühn und entschlossen
+4400|Un bouleversement total, ou le chaos complet|Un cambio total, o un caos absoluto|Umwälzende Veränderung oder völliges Chaos
+4401|Impuissant, sans aucun choix|Impotente, sin otra opción|Hilflos, ohne andere Wahl
+4402|Très content de soi et de son succès|Pagado de sí mismo por su éxito|Selbstgefällig über den eigenen Erfolg
+4403|Un carrefour, aussi le moment de choisir|Una encrucijada, también un momento de decisión|Eine Kreuzung, auch ein Scheideweg
+4404|L'un après l'autre, par vagues|Uno tras otro, en oleadas|Wellenartig, eins nach dem anderen
+4405|Plein d'énergie et d'entrain|Lleno de energía y entusiasmo|Voller Energie und Tatendrang
+4406|Progresser à pas de géant|Avanzar a pasos agigantados|Riesige Fortschritte machen
+4407|Se donner corps et âme|Dejarse la piel en algo|Sein ganzes Herzblut hineinstecken
+4408|Qui attire le regard|Que llama la atención|Auffällig, ins Auge springend
+4409|Très efficace|Muy eficaz|Äußerst wirkungsvoll
+4410|Parler sans s'arrêter|Hablar sin parar|Wie ein Wasserfall reden
+4411|Exaucer toutes les demandes|Conceder todo lo que se pide|Jede Bitte erfüllen
+4412|Il n'y a pas si longtemps|No hace tanto tiempo|Vor gar nicht langer Zeit
+4413|Fixer du regard|Mirar fijamente, sin pestañear|Unverwandt anstarren
+4414|Expliquer des choses profondes avec des mots simples|Explicar cosas profundas con palabras sencillas|Tiefgründiges einfach erklären
+4415|Dépensier, qui jette l'argent par les fenêtres|Derrochador, que gasta a manos llenas|Verschwenderisch, mit dem Geld um sich werfen
+4416|Rayonnant de bonheur|Radiante de felicidad|Strahlend vor Glück
+4417|grand fleuve|gran río|großer Fluss
+4418|vague, flots|ola, oleaje|Welle
+4419|riz (sur pied)|arroz (planta)|Reis (Pflanze)
+4420|parfum des fleurs|fragancia de las flores|Blumenduft
+4421|les deux rives (d'un fleuve)|ambas orillas (de un río)|beide Ufer (eines Flusses)
+4422|sur la rive|en la orilla|am Ufer
+4423|habitué à|acostumbrado a|gewohnt
+4424|batelier|barquero|Fährmann, Bootsmann
+4425|chant de travail (des bateliers)|canto de trabajo (de los barqueros)|Arbeitslied (der Bootsleute)
+4426|être habitué à voir|estar acostumbrado a ver|an den Anblick gewöhnt sein
+4427|voile (de bateau)|vela (de barco)|Segel
+4428|fleur|flor|Blume
+4429|jeune homme, gars|mozo, muchacho|junger Bursche
+4430|cœur, largeur d'esprit|corazón, amplitud de miras|Herz, Weitherzigkeit
+4431|large, vaste|ancho, vasto|weit, breit
+4432|ouvrir (une voie), créer|abrir (camino), crear|bahnen, erschließen
+4433|un nouveau monde, de nouveaux horizons|un mundo nuevo, nuevos horizontes|eine neue Welt, neue Horizonte
+4434|réveiller, éveiller|despertar|aufwecken, wachrütteln
+4435|dormir profondément|dormir profundamente|tief schlafen
+4436|haute montagne|alta montaña|hoher Berg
+4437|patrie|patria|Vaterland, Heimat
+4438|vaste, immense|vasto, extenso|weit, ausgedehnt
+4439|terre, territoire|tierra, territorio|Land, Boden
+4440|radieux (temps, paysage)|radiante (tiempo, paisaje)|strahlend schön (Wetter, Landschaft)
+4441|grande route|camino principal|große Straße
+4442|large, spacieux|amplio, espacioso|breit, geräumig
+4443|si|si|wenn, falls
+4444|chacals et loups; ennemis cruels|chacales y lobos; enemigos crueles|Schakale und Wölfe; grausame Feinde
+4445|accueillir|recibir, dar la bienvenida|empfangen, begrüßen
+4446|son (chose ou animal)|su (de cosa o animal)|sein (Ding oder Tier)
+4447|fusil de chasse|escopeta de caza|Jagdgewehr
+4448|héros|héroe|Held
+4449|jeunesse|juventud|Jugend
+4450|chaud, chaleureux|cálido|warm
+4451|éclatant, splendide|brillante, espléndido|glänzend, prächtig
+4452|d'accord|vale, de acuerdo|okay, in Ordnung
+4453|c'est combien ?|¿cuánto cuesta?|was kostet das?
+4454|je prends celui-ci|quiero este|ich nehme das hier
+4455|où sont les toilettes ?|¿dónde está el baño?|wo ist die Toilette?
+4456|ce n'est rien|no es nada|schon gut
+4457|pas de problème|no hay problema|kein Problem
+4458|pas la peine|no hace falta|nicht nötig
+4459|attends un instant|espera un momento|einen Moment
+4460|c'est possible ?, ça va ?|¿puede ser?, ¿vale?|geht das?, ist das okay?
+4461|mmh, ouais|ajá, sí|mhm, ja
+4462|non, ça ne va pas|no, no puede ser|geht nicht
+4463|non, ce n'est pas ça|no, no es así|nein, ist es nicht
+4464|je n'en veux pas|no quiero|will ich nicht
+4465|c'est ça, exact|eso es, exacto|stimmt genau
+4466|ça va, pas mal|no está mal|ganz okay
+4467|très bien|muy bien|sehr gut
+4468|ah bon ?|¿ah, sí?|ach ja?
+4469|c'est vrai ?|¿de verdad?|wirklich?
+4470|on n'y peut rien|no hay nada que hacer|da kann man nichts machen
+4471|il le faut, obligatoire|hay que hacerlo, por supuesto|muss sein
+4472|c'est obligatoire ?|¿es obligatorio?|muss das sein?
+4473|je ne sais pas|no lo sé|ich weiß nicht
+4474|je ne comprends pas|no entiendo|ich verstehe nicht
+4475|parlez plus lentement, s'il vous plaît|hable más despacio, por favor|bitte sprechen Sie langsamer
+4476|tu parles anglais ?|¿hablas inglés?|sprichst du Englisch?
+4477|je parle un petit peu chinois|hablo un poquito de chino|ich spreche ein bisschen Chinesisch
+4478|doucement, ça viendra|poco a poco, sin prisa|immer mit der Ruhe
+4479|waouh, tu parles super bien chinois|vaya, qué bien hablas chino|wow, dein Chinesisch ist super
+4480|quoi (familier)|qué (coloquial)|was (umgangssprachlich)
+4481|ça veut dire quoi ?|¿qué quiere decir?|was soll das heißen?
+4482|qu'est-ce que tu fais ?|¿qué haces?|was machst du gerade?
+4483|laisse tomber|déjalo|vergiss es
+4484|je voudrais|me gustaría|ich möchte
+4485|vouloir, avoir l'intention de|querer, tener ganas de|wollen, vorhaben
+4486|j'aime|me gusta|ich mag
+4487|jeter un œil|echar un vistazo|mal anschauen
+4488|mange !|¡come!|iss ruhig!
+4489|on en reparlera|ya hablaremos de eso|darauf zurückkommen
+4490|je trouve que|creo que, me parece|ich finde
+4491|pas encore|todavía no|noch nicht
+4492|je m'en charge, laisse-moi faire|ya lo hago yo, déjame a mí|ich mach das, lass mich
+4493|bien que … pourtant …|aunque … sin embargo …|obwohl … trotzdem …
+4494|comment s'est passée ta semaine ?|¿qué tal tu semana?|wie war deine Woche?
+4495|comment ça va ces temps-ci ?|¿qué tal te va últimamente?|wie geht es dir in letzter Zeit?
+4496|tu as pris du ventre|te ha crecido la barriga|dein Bauch ist größer geworden
+4497|allô|¿diga?, ¿sí?|hallo (am Telefon)
+4498|trop fort, impressionnant|qué crack, impresionante|echt stark
+4499|marrant|gracioso, cómico|witzig
+4500|la vache !, punaise !|¡madre mía!, ¡ostras!|ach du Schande!
+4501|oh mon Dieu|ay, Dios mío|oh mein Gott
+4502|oh là là, ma mère !|ay, madre|oh Mann
+4503|idiot, gros bêta|tonto, bobo|Dummerchen, Dummkopf
+4504|génial, trop fort (vulgaire)|la leche, cojonudo (vulgar)|krass, geil (derb)
+4505|putain ! (vulgaire)|¡hostia!, ¡joder! (vulgar)|verdammte Scheiße! (derb)
+4506|connard, abruti (vulgaire)|gilipollas (vulgar)|Vollidiot (derb)
+4507|mort de rire|me parto de risa|ich lach mich tot
+4508|crevé, mort de fatigue|muerto de cansancio|todmüde
+4509|mort de faim|muerto de hambre|am Verhungern
+4510|mort de soif|muerto de sed|am Verdursten
+4511|mort de chaud|muerto de calor|umkommen vor Hitze
+4512|mort de froid|muerto de frío|am Erfrieren
+4513|je m'ennuie à mourir|me muero de aburrimiento|sterbenslangweilig
+4514|mignon|mono, adorable|süß, niedlich
+4515|sage, gentil (petit)|buen chico, buena chica|braver Junge, braves Mädchen
+4516|comme tu es sage|qué bueno eres, qué bien te portas|du bist aber brav
+4517|mademoiselle, belle (pour appeler)|guapa, señorita (al llamar)|hübsche Dame, junge Frau (Anrede)
+4518|petit, enfant (pour appeler)|niño, peque|Kleiner, Kind (Anrede)
+4519|mon pote, mec|colega, tío|Kumpel, Alter
+4520|étranger (personne)|extranjero (persona)|Ausländer (Westler)
+4521|je t'aime|te quiero|ich liebe dich
+4522|tu me manques|te echo de menos|ich vermisse dich
+4523|bisous, je t'embrasse|te mando un beso|Küsschen
+4524|câlin|abrazo, abracito|Umarmung, knuddeln
+4525|fais-moi un câlin|dame un abrazo|nimm mich in den Arm
+4526|se tenir la main|darse la mano, ir de la mano|Händchen halten
+4527|aller aux toilettes|ir al baño|auf die Toilette gehen
+4528|faire pipi|hacer pis|Pipi machen
+4529|chier (vulgaire)|cagar (vulgar)|kacken (derb)
+4530|avoir la diarrhée|tener diarrea|Durchfall haben
+4531|vomir|vomitar|sich übergeben
+4532|avoir mal à la tête|doler la cabeza|Kopfschmerzen haben
+4533|j'ai bien mangé, je n'ai plus faim|estoy lleno|ich bin satt
+4534|est-ce que vous avez … ?|¿tenéis …?, ¿hay …?|habt ihr …?, gibt es …?
+4535|un bol de riz|un cuenco de arroz|eine Schale Reis
+4536|sans piment|sin picante|nicht scharf, ohne Chili
+4537|sans coriandre|sin cilantro|ohne Koriander
+4538|je ne mange pas de viande|no como carne|ich esse kein Fleisch
+4539|eau chaude|agua caliente|heißes Wasser
+4540|tu en veux ?|¿quieres?|möchtest du?
+4541|tu veux … ?|¿quieres …?|willst du …?
+4542|une bouteille de bière, s'il vous plaît|una botella de cerveza, por favor|eine Flasche Bier, bitte
+4543|un verre de vin rouge, s'il vous plaît|una copa de vino tinto, por favor|ein Glas Rotwein, bitte
+4544|encore un verre|otra copa, otro vaso|noch ein Glas
+4545|je ne peux pas (plus) boire|no puedo beber (más)|ich kann nicht (mehr) trinken
+4546|l'addition|la cuenta|die Rechnung, bitte
+4547|c'est trop cher|es demasiado caro|zu teuer
+4548|un peu moins cher|un poco más barato|etwas billiger
+4549|je peux payer par carte ?|¿puedo pagar con tarjeta?|kann ich mit Karte zahlen?
+4550|WeChat|WeChat|WeChat
+4551|Alipay|Alipay|Alipay
+4552|scanner le code|escanear el código|den Code scannen
+4553|il n'y en a plus|ya no queda, se ha acabado|alles weg, ausverkauft
+4554|on y va|vámonos|gehen wir
+4555|dépêche-toi|date prisa|beeil dich
+4556|vas-y d'abord|ve tú primero|geh du schon vor
+4557|pardon, je passe|con permiso, dejen pasar|darf ich mal durch
+4558|où veux-tu aller ?|¿adónde quieres ir?|wo willst du hin?
+4559|je veux aller à Chengdu|quiero ir a Chengdu|ich will nach Chengdu
+4560|comment y aller ?|¿cómo se llega?|wie komme ich hin?
+4561|je me suis perdu|me he perdido|ich habe mich verlaufen
+4562|on est arrivés|ya hemos llegado|wir sind da
+4563|c'est vraiment loin|qué lejos|so weit weg
+4564|c'est où ?|¿dónde está?|wo ist das?
+4565|où est mon téléphone ?|¿dónde está mi móvil?|wo ist mein Handy?
+4566|à la prochaine|hasta la próxima|bis zum nächsten Mal
+4567|gare|estación de tren|Bahnhof
+4568|Didi (le VTC chinois)|Didi (el Uber chino)|Didi (Chinas Fahrdienst)
+4569|aller au travail|ir a trabajar|zur Arbeit gehen
+4570|finir le travail|salir del trabajo|Feierabend haben
+4571|le cours commence|empieza la clase|der Unterricht beginnt
+4572|le cours est fini|se acaba la clase|der Unterricht ist aus
+4573|monter (en voiture, en bus)|subir (al coche, al autobús)|einsteigen
+4574|descendre (de voiture, du bus)|bajar (del coche, del autobús)|aussteigen
+4575|combien de temps ?|¿cuánto tiempo?|wie lange?
+4576|le mois dernier|el mes pasado|letzten Monat
+4577|le mois prochain|el mes que viene|nächsten Monat
+4578|lundi|lunes|Montag
+4579|dimanche|domingo|Sonntag
+4580|merci pour tout ton travail|gracias por tu esfuerzo|danke für deine Mühe
+4581|je suis britannique|soy británico|ich komme aus Großbritannien
+4582|d'où viens-tu ?|¿de dónde eres?|woher kommst du?
+4583|tu es de quelle nationalité ?|¿de qué nacionalidad eres?|welche Nationalität hast du?
+4584|tu viens de quel pays ?|¿de qué país eres?|aus welchem Land kommst du?
+4585|tu viens d'où en Chine ?|¿de qué parte de China eres?|woher in China kommst du?
+4586|tu aimes la Chine ?|¿te gusta China?|gefällt dir China?
+4587|tu fais quoi dans la vie ?|¿a qué te dedicas?|was machst du beruflich?
+4588|quel âge as-tu ?|¿qué edad tienes?|wie alt bist du?
+4589|quel âge as-tu ? (à un enfant)|¿cuántos años tienes? (a un niño)|wie alt bist du? (zu Kindern)
+4590|combien mesures-tu ?|¿cuánto mides?|wie groß bist du?
+4591|tu fais un mètre combien ?|¿mides uno y cuánto?|einen Meter und wie viel bist du groß?
+4592|1,90 m|1,90 m|1,90 m
+4593|Japon|Japón|Japan
+4594|personne du Sud|persona del sur|Südchinese, Südländer
+4595|le Nord-Est (de la Chine)|el Noreste (de China)|der Nordosten (Chinas)
+4596|20|20|20
+4597|30|30|30
+4598|100|100|100
+4599|1 000|1000|1.000
+4600|10 000|10 000|10.000
+4601|karaoké|karaoke|Karaoke
+4602|viens, viens|ven, ven|komm, komm her
+4603|à Rome, fais comme les Romains|donde fueres, haz lo que vieres|andere Länder, andere Sitten
+4604|ça te va ? (dialecte du Henan)|¿te parece bien? (dialecto de Henan)|passt das? (Henan-Dialekt)
+4605|pardon, excusez-moi (taïwanais)|perdón, disculpa (taiwanés)|Entschuldigung (taiwanisch)
+4606|déchets, ordures|basura|Müll, Abfall
+4607|Ô sainte nuit, les étoiles brillent de tout leur éclat|Oh, noche santa, las estrellas brillan radiantes|O heilige Nacht, die Sterne leuchten hell
+4608|C'est ce soir que naît notre Sauveur bien-aimé|Esta es la noche en que nace nuestro amado Salvador|Dies ist die Nacht, in der unser lieber Heiland geboren wird
+4609|Le monde languissait dans le péché, plein d'attente|El mundo entero esperaba, sumido en el pecado|Die Welt lag in Sünde und sehnte sich
+4610|Le Sauveur vient et apporte l'espoir aux hommes|Llega el Salvador y trae esperanza a los hombres|Der Heiland kommt und bringt den Menschen Hoffnung
+4611|Les cœurs las retrouvent la joie|Los cansados hallan gozo y alegría|Die Müden finden Freude und Jubel
+4612|Au loin, l'aube fait jaillir un flot de lumière|A lo lejos, el alba lanza un haz de luz|In der Ferne strahlt ein neuer Morgen auf
+4613|À genoux ! Écoutez les anges qui chantent|¡De rodillas! Oíd cantar a los ángeles|Fallt auf die Knie! Hört die Engel singen
+4614|Ô nuit divine ! Mon Seigneur est né ce soir|¡Oh, noche divina! Mi Señor ha nacido hoy|O göttliche Nacht! Mein Herr ist heute geboren
+4615|Ô nuit divine ! Ô nuit de paix|¡Oh, noche divina! ¡Noche de paz!|O göttliche Nacht! O Nacht des Friedens
+4616|saint, sacré|santo|heilig
+4617|nombreux, multitude|muchos, multitud|viele, eine Schar
+4618|étoile|estrella|Stern
+4619|éclairer, illuminer|iluminar, brillar sobre|bescheinen, erleuchten
+4620|lumineux; lumière|luminoso; luz|hell; Licht
+4621|cette nuit, ce soir|esta noche|heute Nacht
+4622|heure bénie|hora propicia|gesegnete Stunde
+4623|cher, bien-aimé|querido, amado|lieb, geliebt
+4624|Sauveur|Salvador|Heiland, Erlöser
+4625|naître (un être divin)|nacer (un ser divino)|geboren werden (ein göttliches Wesen)
+4626|monde|mundo|Welt
+4627|tous les êtres vivants|todos los seres vivos|alle Lebewesen
+4628|péché, mal|pecado, maldad|Sünde, das Böse
+4629|au milieu de, dans|en medio de, dentro de|inmitten, in
+4630|espérer ardemment|anhelar, esperar|sich sehnen, erhoffen
+4631|descendre, venir (du ciel)|descender, venir (del cielo)|herabkommen (vom Himmel)
+4632|apporter|traer|bringen
+4633|espoir|esperanza|Hoffnung
+4634|las, épuisé|cansado, rendido|matt, müde
+4635|obtenir, trouver|obtener, hallar|erlangen, finden
+4636|joie (chrétienne)|gozo (cristiano)|Freude (christlich)
+4637|euphorique, joyeux|jubiloso, eufórico|ausgelassen, froh
+4638|un endroit lointain, au loin|un lugar lejano, a lo lejos|die Ferne
+4639|aube, aurore|alba, amanecer|Morgengrauen, Morgendämmerung
+4640|jaillir, projeter|emitir, lanzar|ausstrahlen, hervorschießen
+4641|une étendue de|una extensión de|eine Fläche von, ein Meer von
+4642|rayons, éclat|rayos de luz, resplandor|Strahlen, Glanz
+4643|venez ensemble|venid juntos|kommt zusammen
+4644|se prosterner, adorer à genoux|postrarse, adorar de rodillas|niederknien und anbeten
+4645|écoutez, s'il vous plaît|escuchad, por favor|bitte hört
+4646|ange|ángel|Engel
+4647|chanter|cantar|singen
+4648|sacré, divin|sagrado, divino|heilig, göttlich
+4649|mon Seigneur|mi Señor|mein Herr (Gott)
+4650|aujourd'hui (écrit)|hoy (formal)|heute (schriftlich)
+4651|paix, sécurité|paz, seguridad|Frieden, Sicherheit

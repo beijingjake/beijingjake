@@ -1,0 +1,416 @@
+2120|La vérification rapide a pris trop de temps. Vérifie ta connexion, puis réessaie|La comprobación rápida ha caducado. Revisa tu conexión e inténtalo de nuevo|Die kurze Prüfung hat zu lange gedauert. Prüf deine Verbindung und versuch es noch mal
+2121|La vérification rapide n'est pas passée. Recharge la page et réessaie. Si ça continue dans l'appli de ton écran d'accueil, ouvre le site dans Safari ou Chrome|La comprobación rápida no ha pasado. Recarga la página e inténtalo de nuevo. Si sigue ocurriendo en la aplicación de tu pantalla de inicio, abre la web en Safari o Chrome|Die kurze Prüfung hat nicht geklappt. Lad die Seite neu und versuch es noch mal. Wenn das in der App auf deinem Startbildschirm öfter passiert, öffne die Seite in Safari oder Chrome
+2122|Site de Beijing Jake|Web de Beijing Jake|Website von Beijing Jake
+2124|{x} (Londres)|{x} (Londres)|{x} (London)
+2126|Prof|Profe|Lehrkraft
+2127|Élève|Estudiante|Lernende
+2128|Patiente {x} secondes, puis demande un autre e-mail|Espera {x} segundos y pide otro correo|Bitte warte {x} Sekunden und fordere dann eine neue E-Mail an
+2129|Cet e-mail et ce mot de passe ne vont pas ensemble. Vérifie-les, ou réinitialise ton mot de passe|Ese correo y esa contraseña no coinciden. Revísalos o restablece tu contraseña|E-Mail und Passwort passen nicht zusammen. Prüf sie oder setz dein Passwort zurück
+2130|Confirme d'abord ton e-mail. Utilise le bouton de l'e-mail de bienvenue, ou renvoie-le|Confirma primero tu correo. Usa el botón del correo de bienvenida o vuelve a enviarlo|Bitte bestätige zuerst deine E-Mail. Nutz den Knopf in der Willkommensmail oder lass sie noch mal schicken
+2131|C'est déjà ton mot de passe. Choisis-en un nouveau|Esa ya es tu contraseña. Elige una nueva|Das ist schon dein Passwort. Wähl ein neues
+2132|Patiente une minute, puis redemande|Espera un minuto y vuelve a pedirlo|Bitte warte eine Minute und frag dann noch mal
+2133|Ce lien a déjà servi, ou un plus récent a été envoyé. Seul le dernier e-mail marche|Este enlace ya se ha usado, o se envió uno más nuevo. Solo funciona el último correo|Dieser Link wurde schon benutzt, oder es gibt einen neueren. Nur die letzte E-Mail funktioniert
+2134|Les e-mails de connexion ne sont pas encore activés. Réessaie bientôt|Los correos de inicio de sesión aún no están activados. Vuelve a probar pronto|Anmelde-E-Mails sind noch nicht aktiviert. Bitte versuch es bald noch mal
+2135|Les nouveaux comptes sont désactivés pour le moment|Las cuentas nuevas están desactivadas ahora mismo|Neue Konten sind gerade nicht möglich
+2136|Impossible de joindre ton compte pour enregistrer tes derniers progrès. Connecte-toi à internet et réessaie|No he podido llegar a tu cuenta para guardar tu último progreso. Conéctate a internet e inténtalo de nuevo|Dein Konto war nicht erreichbar, um den letzten Fortschritt zu speichern. Geh ins Internet und versuch es noch mal
+2137|Connexion impossible. Vérifie ton internet et réessaie|No se ha podido conectar. Revisa tu internet e inténtalo de nuevo|Keine Verbindung. Prüf dein Internet und versuch es noch mal
+2138|Quelque chose a coincé. Réessaie|Algo ha fallado. Inténtalo de nuevo|Etwas ist schiefgegangen. Bitte versuch es noch mal
+2139|Enregistrement sur ton compte…|Guardando en tu cuenta…|Wird in deinem Konto gespeichert…
+2140|Progrès enregistrés sur ton compte|Progreso guardado en tu cuenta|Fortschritt in deinem Konto gespeichert
+2141|Hors ligne. Tes progrès sont en sécurité sur cet appareil et seront envoyés à ton retour|Sin conexión. Tu progreso está a salvo en este dispositivo y se sincronizará cuando vuelvas|Offline. Dein Fortschritt ist auf diesem Gerät sicher und wird abgeglichen, sobald du wieder online bist
+2142|Impossible de joindre ton compte pour l'instant. Tes progrès sont en sécurité sur cet appareil|No he podido acceder a tu cuenta ahora mismo. Tu progreso está a salvo en este dispositivo|Dein Konto ist gerade nicht erreichbar. Dein Fortschritt ist auf diesem Gerät sicher
+2143|Compte : {x}|Sesión iniciada como {x}|Angemeldet als {x}
+2144|Avec ton compte|Sesión iniciada con tu cuenta|Mit deinem Konto angemeldet
+2145|Crée un compte gratuit ou connecte-toi pour garder tes progrès sur tous tes appareils|Crea una cuenta gratis o inicia sesión para tener tu progreso en todos tus dispositivos|Erstell ein kostenloses Konto oder melde dich an, um deinen Fortschritt auf allen Geräten zu haben
+2146|Ton nom, tel que tu le veux sur le certificat|Tu nombre, como lo quieres en el certificado|Dein Name, wie er auf dem Zertifikat stehen soll
+2147|Ton nom|Tu nombre|Dein Name
+2148|Tes progrès ¦ Beijing Jake|Tu progreso ¦ Beijing Jake|Dein Fortschritt ¦ Beijing Jake
+2149|Tes progrès|Tu progreso|Dein Fortschritt
+2150|Tes modules, tes tentatives et les mots qui te font trébucher|Tus módulos, tus intentos y las palabras que se te atragantan|Deine Module, deine Versuche und die Wörter, über die du stolperst
+2151|Ton certificat|Tu certificado|Dein Zertifikat
+2152|jiǎngzhuàng, un certificat de mérite de Beijing Jake|jiǎngzhuàng, un certificado de mérito de Beijing Jake|jiǎngzhuàng, eine Ehrenurkunde von Beijing Jake
+2153|Dans tous les sens|En todas las direcciones|In alle Richtungen
+2154|Certifie que|Esto certifica que|Hiermit wird bestätigt, dass
+2155|Du français au chinois, du chinois au français et choix du pinyin|Del español al chino, del chino al español y elegir el pinyin|Deutsch nach Chinesisch, Chinesisch nach Deutsch und Pinyin wählen
+2156|Imprimer ou enregistrer en PDF|Imprimir o guardar como PDF|Drucken oder als PDF speichern
+2157|Ton nom reste sur cet appareil. Il n'est ni enregistré ni envoyé ailleurs|Tu nombre se queda en este dispositivo. No se guarda ni se envía a ningún sitio|Dein Name bleibt auf diesem Gerät. Er wird nirgends gespeichert oder verschickt
+2158|Tes chiffres|Tus números|Deine Zahlen
+2159|module commencé|módulo empezado|Modul begonnen
+2160|modules commencés|módulos empezados|Module begonnen
+2161|module terminé|módulo completado|Modul geschafft
+2162|modules terminés|módulos completados|Module geschafft
+2163|mot acquis|palabra superada|Wort geschafft
+2164|mots acquis|palabras superadas|Wörter geschafft
+2165|manche jouée|ronda hecha|Runde gespielt
+2166|manches jouées|rondas hechas|Runden gespielt
+2167|Pas encore de progrès du Word Driller sur cet appareil|Todavía no hay progreso del Word Driller en este dispositivo|Auf diesem Gerät gibt es noch keinen Word-Driller-Fortschritt
+2168|Commence un module et tes tentatives apparaîtront ici. Tu as commencé sur un autre appareil ? Connecte-toi ici et tes progrès te suivent|Empieza un módulo y tus intentos aparecerán aquí. ¿Has iniciado sesión en otro dispositivo? Hazlo aquí y tu progreso vendrá contigo|Fang ein Modul an, dann erscheinen deine Versuche hier. Auf einem anderen Gerät angemeldet? Melde dich hier an, dann kommt dein Fortschritt mit
+2169|Ouvrir le Word Driller de Beijing Jake|Abrir el Word Driller de Beijing Jake|Beijing Jakes Word Driller öffnen
+2170|Les modules que tu as commencés|Los módulos que has empezado|Deine begonnenen Module
+2171|Terminé du premier coup|Completado a la primera|Auf Anhieb geschafft
+2172|Tous les mots acquis|Todas las palabras superadas|Alle Wörter geschafft
+2173|{x} zone faite|{x} zona hecha|{x} Bereich geschafft
+2174|{x} zones faites|{x} zonas hechas|{x} Bereiche geschafft
+2175|{x} badge|{x} insignia|{x} Abzeichen
+2176|{x} badges|{x} insignias|{x} Abzeichen
+2177|{n} tentatives, {x} mots acquis sur {m}|{n} intentos, {x} de {m} palabras superadas|{n} Versuche, {x} von {m} Wörtern geschafft
+2178|{n} tentatives, {x} mot acquis sur 1|{n} intentos, {x} de 1 palabra superada|{n} Versuche, {x} von 1 Wort geschafft
+2179|1 tentative, {x} mots acquis sur {n}|1 intento, {x} de {n} palabras superadas|1 Versuch, {x} von {n} Wörtern geschafft
+2180|1 tentative, {x} mot acquis sur 1|1 intento, {x} de 1 palabra superada|1 Versuch, {x} von 1 Wort geschafft
+2181|{x} mots acquis sur {n}|{x} de {n} palabras superadas|{x} von {n} Wörtern geschafft
+2182|{x} mot acquis sur 1|{x} de 1 palabra superada|{x} von 1 Wort geschafft
+2183|Voir|Ver|Ansehen
+2184|Le pinyin à partir des caractères|El pinyin a partir de los caracteres|Pinyin zu den Schriftzeichen
+2185|un essai|un intento|einem Versuch
+2186|{x} essais|{x} intentos|{x} Versuchen
+2187|Terminé|Completado|Geschafft
+2188|5 essais ou moins|5 intentos o menos|Höchstens 5 Versuche
+2189|3 essais ou moins|3 intentos o menos|Höchstens 3 Versuche
+2190|D'une traite|De una vez|In einem Zug
+2191|Terminé, tous les mots justes du premier coup|Completado, todas las palabras bien a la primera|Geschafft, jedes Wort auf Anhieb richtig
+2192|du premier coup|a la primera|auf Anhieb
+2193|en {x}|en {x}|in {x}
+2194|Pas encore essayé|Sin probar todavía|Noch nicht versucht
+2195|{x} jusqu'ici. Continue|{x} hasta ahora. Sigue así|Bisher {x}. Weiter so
+2196|Continue|Sigue así|Weiter so
+2197|Cet essai a dépassé {x}. Recommence pour retenter|Este intento ya pasa de {x}. Reinicia para volver a probar|Dieser Durchgang ist über {x} hinaus. Starte neu, um es noch mal zu versuchen
+2198|Tous les mots justes dès la première manche|Todas las palabras bien en la primera ronda|Jedes Wort in der ersten Runde richtig
+2199|Tous les mots justes en {x} essais maximum|Todas las palabras bien en {x} intentos como mucho|Jedes Wort innerhalb von {x} Versuchen richtig
+2200|{x} jusqu'ici, plus qu'un essai|{x} hasta ahora, queda un intento|Bisher {x}, noch ein Versuch
+2201|{x} jusqu'ici, encore {y} essais|{x} hasta ahora, quedan {y} intentos|Bisher {x}, noch {y} Versuche
+2202|Réussis tous les mots dans un essai du module entier|Acierta todas las palabras en un intento del módulo entero|Mach in einem Durchgang des ganzen Moduls jedes Wort richtig
+2203|les 3 sens sont faits|las 3 direcciones hechas|alle 3 Richtungen geschafft
+2204|{x} sens sur 3|{x} de 3 direcciones|{x} von 3 Richtungen
+2205|Tous les sens, d'une traite|Todas las direcciones, de una vez|Alle Richtungen, in einem Zug
+2206|les 3, chacun du premier coup|las 3, cada una a la primera|alle 3, jede auf Anhieb
+2207|Les 3 sens, chacun du premier coup|Las 3 direcciones, cada una a la primera|Alle 3 Richtungen, jede auf Anhieb
+2208|C'est un peu vide par ici|Esto está un poco vacío|Hier sieht es noch etwas leer aus
+2209|Ouah, ton premier badge ! Continue|¡Vaya, tu primera insignia! Sigue así|Wow, dein erstes Abzeichen! Weiter so
+2210|Tu avances bien|Vas por buen camino|Es wird
+2211|Un trio de badges, magnifique|Un trío de insignias, precioso|Drei Abzeichen, herrlich
+2212|Excellent|Excelente|Ausgezeichnet
+2213|Plus de la moitié ! La maîtrise approche !!|¡Más de la mitad! ¡¡Se acerca el dominio!!|Mehr als die Hälfte! Die Meisterschaft naht!!
+2214|Tu y es presque !!!!|¡¡¡¡Ya casi está!!!!|Fast geschafft!!!!
+2215|C'est terminé. Tu connais vraiment tout ça. Chapeau bas|Lo has completado. Te lo sabes de verdad. Me quito el sombrero|Du hast es geschafft. Du kannst das wirklich. Ich ziehe den Hut
+2216|Badges, {x} sur {y}|Insignias, {x} de {y}|Abzeichen, {x} von {y}
+2217|Chaque sens du module entier rapporte quatre badges : Terminé, 5 essais ou moins, 3 essais ou moins et D'une traite. Un essai, c'est une manche : tous les mots justes dès la première manche, et c'est d'une traite. Fais les trois sens pour Dans tous les sens. Un badge manqué ? Recommence un essai et fais mieux|Cada dirección del módulo entero da cuatro insignias: Completado, 5 intentos o menos, 3 intentos o menos y De una vez. Un intento es una ronda: acierta todas en la primera ronda y es de una vez. Haz las tres direcciones para En todas las direcciones. ¿Te falta alguna? Empieza otro intento y supérala|Jede Richtung des ganzen Moduls bringt vier Abzeichen: Geschafft, Höchstens 5 Versuche, Höchstens 3 Versuche und In einem Zug. Ein Versuch ist eine Runde: Alles in der ersten Runde richtig, das ist In einem Zug. Schaff alle drei Richtungen für In alle Richtungen. Eins verpasst? Starte einen neuen Durchgang und hol es dir
+2218|Les grands|Las grandes|Die großen
+2219|Tes badges, {x} sur {y}|Tus insignias, {x} de {y}|Deine Abzeichen, {x} von {y}
+2220|15 badges à gagner dans chaque module commencé. Ouvre un module ci-dessous pour tous les voir|15 insignias por ganar en cada módulo que empieces. Abre uno abajo para verlas todas|In jedem begonnenen Modul gibt es 15 Abzeichen. Öffne unten ein Modul, um alle zu sehen
+2221|Tu l'as fait dans tous les sens. Félicitations !|Lo has hecho en todas las direcciones. ¡Enhorabuena!|Du hast es in alle Richtungen geschafft. Glückwunsch!
+2222|100 % d'une traite, après {x}|100 % de una vez, tras {x}|100 % in einem Zug, nach {x}
+2223|{x} jusqu'ici, un en cours|{x} hasta ahora, uno en marcha|Bisher {x}, einer läuft
+2224|{x} jusqu'ici|{x} hasta ahora|Bisher {x}
+2225|, au mot {n} sur {x}|, en la palabra {n} de {x}|, bei Wort {n} von {x}
+2226|Pas terminé|Sin terminar|Nicht beendet
+2227|Toujours en cours{x}|Aún en marcha{x}|Läuft noch{x}
+2228|{x} blancs justes sur {y} du premier coup, puis {z}|{x} de {y} huecos bien a la primera, luego {z}|{x} von {y} Lücken auf Anhieb richtig, dann {z}
+2229|{x} blancs justes sur {y}|{x} de {y} huecos bien|{x} von {y} Lücken richtig
+2230|Tous les mots justes du premier coup. Fantastique !|Todas las palabras bien a la primera. ¡Fantástico!|Jedes Wort auf Anhieb richtig. Fantastisch!
+2231|Tous les mots justes après {n} manches|Todas las palabras bien tras {n} rondas|Jedes Wort richtig nach {n} Runden
+2232|Tous les mots justes après 1 manche|Todas las palabras bien tras 1 ronda|Jedes Wort richtig nach 1 Runde
+2233|Toujours en cours : encore {n} mots à réussir{x}|Aún en marcha: quedan {n} palabras por acertar{x}|Läuft noch: {n} Wörter noch zu schaffen{x}
+2234|Toujours en cours : encore 1 mot à réussir{x}|Aún en marcha: queda 1 palabra por acertar{x}|Läuft noch: 1 Wort noch zu schaffen{x}
+2235|{x}, tes progrès ¦ Beijing Jake|{x}, tu progreso ¦ Beijing Jake|{x}, dein Fortschritt ¦ Beijing Jake
+2236|Tous les mots acquis, zone par zone (fais un essai du module entier pour le terminer)|Todas las palabras superadas, zona a zona (haz un intento del módulo entero para completarlo)|Alle Wörter geschafft, Bereich für Bereich (mach einen Durchgang des ganzen Moduls, um es abzuschließen)
+2237|{x}, {y} mots acquis sur {n}|{x}, {y} de {n} palabras superadas|{x}, {y} von {n} Wörtern geschafft
+2238|{x}, {y} mot acquis sur 1|{x}, {y} de 1 palabra superada|{x}, {y} von 1 Wort geschafft
+2239|Tous les modules|Todos los módulos|Alle Module
+2240|Ouvrir dans le Word Driller|Abrir en el Word Driller|Im Word Driller öffnen
+2241|100 % du premier coup sur le module entier, dans 3 sens. Fais les 3 pour ton certificat|100 % a la primera en el módulo entero, en 3 direcciones. Haz las 3 para tu certificado|100 % in einem Versuch für das ganze Modul, in 3 Richtungen. Schaff alle 3 für dein Zertifikat
+2242|Obtenir ton certificat|Conseguir tu certificado|Zertifikat holen
+2243|Zones|Zonas|Bereiche
+2244|Chaque zone réussie à 100 % du premier coup, dans les trois sens, gagne sa coche|Cada zona hecha al 100 % a la primera, en tres direcciones, gana su marca|Jeder Bereich, der in drei Richtungen auf Anhieb zu 100 % sitzt, bekommt seinen Haken
+2245|{x}, dans tous les sens|{x}, en todas las direcciones|{x}, in alle Richtungen
+2246|{x}, {y} sens sur 3|{x}, {y} de 3 direcciones|{x}, {y} von 3 Richtungen
+2247|{n} tentatives|{n} intentos|{n} Versuche
+2248|1 tentative|1 intento|1 Versuch
+2249|Tentatives|Intentos|Versuche
+2250|Qu'est-ce qui compte comme tentative ?|¿Qué cuenta como intento?|Was zählt als Versuch?
+2251|Une tentative, c'est chaque passage d'un module entier ou d'une zone entière. Les manches s'ajoutent au fur et à mesure|Un intento es cada vez que pasas por un módulo o una zona entera. Las rondas se añaden según las terminas|Ein Versuch ist jedes Mal, wenn du ein ganzes Modul oder einen ganzen Bereich durchgehst. Runden kommen dazu, sobald du sie beendest
+2252|Aucune tentative enregistrée. Elles le sont depuis le 30 novembre 2026 : tout ce qui précède n'apparaît que dans tes progrès actuels|Todavía no hay intentos registrados. Se registran desde el 30 de noviembre de 2026, así que lo anterior solo aparece como tu progreso actual|Noch keine Versuche erfasst. Sie werden seit dem 30. November 2026 erfasst, alles davor zeigt sich nur in deinem aktuellen Fortschritt
+2253|Tentative {n}, {x}|Intento {n}, {x}|Versuch {n}, {x}
+2254|Manche {n} : {x} justes sur {y}, {z} faux, avec une pause|Ronda {n}: {x} de {y} bien, {z} mal, con una pausa|Runde {n}: {x} von {y} richtig, {z} falsch, mit Pause
+2255|Manche {n} : {x} justes sur {y}, {z} faux|Ronda {n}: {x} de {y} bien, {z} mal|Runde {n}: {x} von {y} richtig, {z} falsch
+2256|Manche {n} : {x} justes sur {y}, tout juste, avec une pause|Ronda {n}: {x} de {y} bien, todas bien, con una pausa|Runde {n}: {x} von {y} richtig, alles richtig, mit Pause
+2257|Manche {n} : {x} justes sur {y}, tout juste|Ronda {n}: {x} de {y} bien, todas bien|Runde {n}: {x} von {y} richtig, alles richtig
+2258|+{x} de plus|+{x} más|+{x} weitere
+2259|Commencé, aucune manche finie|Empezado, ninguna ronda terminada|Begonnen, noch keine Runde beendet
+2260|Les mots que tu as le plus ratés|Las palabras que más has fallado|Deine häufigsten Fehler
+2261|Aucun pour l'instant. Tous les mots justes|Ninguna por ahora. Todas bien|Bisher keine. Jedes Wort richtig
+2262|Ils apparaissent quand tu as fini une manche|Aparecen cuando termines una ronda|Sie erscheinen, sobald du eine Runde beendet hast
+2263|Conseil : commence par ces mots, ou imprime la liste et teste-toi sur papier|Consejo: empieza por estas palabras, o imprime la lista y ponte a prueba en papel|Tipp: Fang mit diesen Wörtern an oder druck die Liste aus und teste dich auf Papier
+2264|a terminé {x} dans tous les sens : 100 % du premier coup, de trois façons|ha completado {x} en todas las direcciones: 100 % a la primera, de tres maneras|{x} in alle Richtungen geschafft hat: 100 % in einem Versuch, auf drei Arten
+2265|Décerné le {x}, beijingjake.co.uk|Otorgado el {x}, beijingjake.co.uk|Verliehen am {x}, beijingjake.co.uk
+2266|Je cherche tes derniers progrès sur ton compte…|Buscando en tu cuenta el progreso más reciente…|Ich suche in deinem Konto nach dem neuesten Fortschritt…
+2267|Impossible de joindre ton compte pour l'instant. Voici les progrès de cet appareil|No he podido acceder a tu cuenta ahora mismo. Este es el progreso de este dispositivo|Dein Konto ist gerade nicht erreichbar. Hier ist der Fortschritt auf diesem Gerät
+2269|Ton prof utilise Beijing Jake pour donner des devoirs et suivre tes progrès. Ouvre le lien pour rejoindre la classe.|Tu profe usa Beijing Jake para poner tarea y ver cómo te va. Abre el enlace para entrar.|Deine Lehrkraft nutzt Beijing Jake, um Hausaufgaben aufzugeben und zu sehen, wie es bei dir läuft. Öffne den Link, um beizutreten.
+2270|Rejoins ta classe de chinois|Entra en tu clase de chino|Tritt deiner Chinesischklasse bei
+2271|Rejoins ta classe de chinois ¦ Beijing Jake|Entra en tu clase de chino ¦ Beijing Jake|Tritt deiner Chinesischklasse bei ¦ Beijing Jake
+2273|Ce n'est pas encore activé|Esto aún no está activado|Das ist noch nicht aktiviert
+2274|Ça n'a pas chargé|No se ha cargado|Das hat nicht geladen
+2275|Réessaie dans un jour ou deux|Prueba en uno o dos días|Versuch es in ein, zwei Tagen noch mal
+2276|Vérifie ta connexion et rouvre le lien|Revisa tu conexión y vuelve a abrir el enlace|Prüf deine Verbindung und öffne den Link noch mal
+2277|Je ne trouve pas ce prof|No encuentro a ese profe|Ich finde diese Lehrkraft nicht
+2278|Vérifie le lien avec ton prof. Il doit ressembler à beijingjake.co.uk/join#ms-li|Comprueba el enlace con tu profe. Debería parecerse a beijingjake.co.uk/join#ms-li|Prüf den Link mit deiner Lehrkraft. Er sollte so aussehen: beijingjake.co.uk/join#ms-li
+2279|Apprends le chinois avec {x} ¦ Beijing Jake|Aprende chino con {x} ¦ Beijing Jake|Lern Chinesisch mit {x} ¦ Beijing Jake
+2280|lǎoshī, prof|lǎoshī, profe|lǎoshī, Lehrkraft
+2281|Rejoindre {x}|Entrar con {x}|Bei {x} mitmachen
+2282|C'est gratuit. Tu créeras un compte, et {x} pourra suivre tes progrès et te donner des devoirs|Es gratis. Crearás una cuenta, y {x} podrá ver cómo te va y ponerte tarea|Kostet nichts. Du erstellst ein Konto, und {x} kann sehen, wie es bei dir läuft, und dir Hausaufgaben aufgeben
+2283|{x} ne prend pas de nouveaux élèves en ce moment|{x} no acepta estudiantes nuevos ahora mismo|{x} nimmt gerade niemanden neu auf
+2284|Aller à ton tableau de bord|Ir a tu panel|Zu deinem Dashboard
+2285|Ton tableau de bord ¦ Beijing Jake|Tu panel ¦ Beijing Jake|Dein Dashboard ¦ Beijing Jake
+2287|Bonjour|Buenos días|Guten Morgen
+2289|Bon après-midi|Buenas tardes|Guten Tag
+2291|Bonsoir|Buenas noches|Guten Abend
+2292|Tu as un devoir à faire. {x}|Tienes una tarea pendiente. {x}|Du hast eine Hausaufgabe zu erledigen. {x}
+2293|Tu as un devoir à faire. Rien ne presse : il n'y a pas de date|Tienes una tarea pendiente. Sin prisa: no tiene fecha|Du hast eine Hausaufgabe zu erledigen. Keine Eile: Sie hat kein Datum
+2294|Tu as {x} devoirs à faire. {y}|Tienes {x} tareas pendientes. {y}|Du hast {x} Hausaufgaben zu erledigen. {y}
+2295|Tu as {x} devoirs à faire. Rien ne presse : il n'y a pas de date|Tienes {x} tareas pendientes. Sin prisa: no tienen fecha|Du hast {x} Hausaufgaben zu erledigen. Keine Eile: Sie haben kein Datum
+2296|Tes scores, tes mots et tes devoirs seront ici|Aquí estarán tus puntuaciones, tus palabras y tu tarea|Hier findest du deine Punkte, deine Wörter und deine Hausaufgaben
+2297|{n} réponses aujourd'hui. Beau travail|{n} respuestas hoy. Buen trabajo|Heute schon {n} Antworten. Gute Arbeit
+2298|1 réponse aujourd'hui. Beau travail|1 respuesta hoy. Buen trabajo|Heute schon 1 Antwort. Gute Arbeit
+2299|Tu t'es entraîné {n} jours cette semaine|Has practicado {n} días esta semana|Du hast diese Woche an {n} Tagen geübt
+2300|Tu t'es entraîné 1 jour cette semaine|Has practicado 1 día esta semana|Du hast diese Woche an 1 Tag geübt
+2301|Nouvelle semaine. Dix mots, c'est un bon début|Semana nueva. Diez palabras son un buen comienzo|Eine neue Woche. Zehn Wörter sind ein guter Anfang
+2302|Ton record : {x} sur {y}|Tu mejor resultado: {x} de {y}|Dein bestes Ergebnis: {x} von {y}
+2303|Fais mieux|Supéralo|Übertriff es
+2304|Cours pour ta classe|Corre por tu clase|Lauf für deine Klasse
+2306|Les portes du jour sont faites. {n} jours d'affilée|Las puertas de hoy están hechas. {n} días seguidos|Die Türen von heute sind geschafft. {n} Tage in Folge
+2307|Les portes du jour sont faites. 1 jour d'affilée|Las puertas de hoy están hechas. 1 día seguido|Die Türen von heute sind geschafft. 1 Tag in Folge
+2308|Les portes du jour sont faites|Las puertas de hoy están hechas|Die Türen von heute sind geschafft
+2309|Huit portes et un tigre. {n} jours d'affilée|Ocho puertas y un tigre. {n} días seguidos|Acht Türen und ein Tiger. {n} Tage in Folge
+2310|Huit portes et un tigre. 1 jour d'affilée|Ocho puertas y un tigre. 1 día seguido|Acht Türen und ein Tiger. 1 Tag in Folge
+2311|Huit portes et un tigre|Ocho puertas y un tigre|Acht Türen und ein Tiger
+2312|Fait. Voilà ta fleur du jour|Hecho. Ahí va tu flor de hoy|Fertig. Das ist deine Blume für heute
+2313|{x} sur {y} jusqu'ici|{x} de {y} hasta ahora|Bisher {x} von {y}
+2314|Dix mots, certains à revoir et d'autres nouveaux|Diez palabras, algunas para repasar y otras nuevas|Zehn Wörter, ein paar zum Wiederholen und ein paar neue
+2315|Continuer : {x}|Seguir: {x}|Weitermachen: {x}
+2316|Commence par dix mots|Empieza con diez palabras|Fang mit zehn Wörtern an
+2317|Tu vois le chinois avec son pinyin et tu choisis le sens. Chaque réponse compte dans tes stats|Ves el chino con su pinyin y eliges el significado. Cada respuesta cuenta para tus estadísticas|Du siehst das Chinesische mit Pinyin und wählst die Bedeutung. Jede Antwort zählt für deine Statistik
+2318|Garde-le sur tous tes appareils|Tenlo en todos tus dispositivos|Hab es auf all deinen Geräten
+2319|Tes progrès ne sont que sur cet appareil. Un compte gratuit les garde en sécurité, sur ton téléphone et ton ordinateur|Tu progreso está solo en este dispositivo. Una cuenta gratis lo mantiene a salvo, en el teléfono y en el ordenador|Dein Fortschritt ist nur auf diesem Gerät. Mit einem kostenlosen Konto ist er sicher, auf Handy und Laptop
+2320|S'inscrire gratuitement|Registrarse gratis|Kostenlos registrieren
+2322|Sans date|Sin fecha|Kein Datum
+2323|Rien à faire pour l'instant|Nada pendiente por ahora|Gerade nichts zu tun
+2324|Quand tu veux|Cuando quieras|Wann immer du magst
+2325|Fait ({x})|Hecho ({x})|Erledigt ({x})
+2326|Voir tous les rangs|Ver todos los rangos|Alle Ränge ansehen
+2327|Ton rang|Tu rango|Dein Rang
+2328|Mots que tu connais|Palabras que sabes|Wörter, die du kannst
+2329|Réussis dans un test|Acertadas en un test|In einem Test richtig
+2330|Justes du premier coup|Bien a la primera|Auf Anhieb richtig
+2331|30 derniers jours|Últimos 30 días|Letzte 30 Tage
+2332|Depuis le début|Desde siempre|Insgesamt
+2333|Finis une manche pour voir ça|Termina una ronda para ver esto|Beende eine Runde, um das zu sehen
+2334|Jours d'entraînement|Días de práctica|Übungstage
+2335|Jours d'affilée|Días seguidos|Tage in Folge
+2336|Ton record !|Tu mejor marca|Dein neuer Rekord
+2337|Reviens demain|Vuelve mañana|Komm morgen wieder
+2338|Temps cette semaine|Tiempo esta semana|Zeit diese Woche
+2339|Réponses cette semaine|Respuestas esta semana|Antworten diese Woche
+2340|Sur {n} jours|En {n} días|An {n} Tagen
+2341|Sur 1 jour|En 1 día|An 1 Tag
+2342|Rien pour l'instant|Todavía nada|Noch nichts
+2343|Réponses par jour|Respuestas al día|Antworten pro Tag
+2344|{n} réponses ces {x} derniers jours|{n} respuestas en los últimos {x} días|{n} Antworten in den letzten {x} Tagen
+2345|1 réponse ces {x} derniers jours|1 respuesta en los últimos {x} días|1 Antwort in den letzten {x} Tagen
+2346|Rien ces {x} derniers jours|Nada en los últimos {x} días|Nichts in den letzten {x} Tagen
+2347|{n} réponses, {x} justes|{n} respuestas, {x} bien|{n} Antworten, {x} richtig
+2348|1 réponse, {x} juste|1 respuesta, {x} bien|1 Antwort, {x} richtig
+2349|Pas d'entraînement|Sin práctica|Nicht geübt
+2350|Réponses par jour, {x} derniers jours|Respuestas al día, últimos {x} días|Antworten pro Tag, letzte {x} Tage
+2351|Jour|Día|Tag
+2352|Réponses|Respuestas|Antworten
+2353|Choisis S'entraîner|Elige Practicar|Wähl Üben
+2354|Choisis Tester|Elige Test|Wähl Testen
+2355|Choisis Écouter|Elige Escuchar|Wähl Hören
+2356|Écrire les caractères|Escribir caracteres|Schriftzeichen schreiben
+2357|Remplis une feuille du Scribe au clavier|Escribe una hoja del Scribe|Tipp ein Scribe-Blatt aus
+2358|Justes du premier coup, dans chaque sens|Bien a la primera, en cada dirección|Auf Anhieb richtig, je Richtung
+2359|Finis une manche et ça se remplit|Termina una ronda y esto se llena|Beende eine Runde, dann füllt sich das hier
+2360|{x}, c'est là que tu rates le plus. {y} la prochaine fois|{x} es donde más fallas. {y} la próxima vez|Bei {x} liegst du am häufigsten daneben. {y} beim nächsten Mal
+2361|Tu n'as pas encore essayé {x}. {y} quand tu commences une liste|Todavía no has probado {x}. {y} cuando empieces una lista|{x} hast du noch nicht probiert. {y}, wenn du eine Liste anfängst
+2362|Ceux que tu as ratés, dans tous les modules, les pires d'abord. Réussis-en un trois jours différents et il quitte la liste|Las que has fallado, de todos los módulos, las peores primero. Acierta una en tres días distintos y sale de la lista|Deine falschen aus allen Modulen, die schlimmsten zuerst. Hast du eins an drei verschiedenen Tagen richtig, verschwindet es
+2363|{x} fois|{x} veces|{x}-mal
+2365|Raté|Fallada|Falsch
+2366|Travailler les 10 pires|Practicar las 10 peores|Die 10 schlimmsten üben
+2367|Travailler les {x}|Practicar las {x}|Alle {x} üben
+2368|En montrer 10|Mostrar 10|10 anzeigen
+2369|Les montrer tous ({x})|Mostrar las {x}|Alle {x} anzeigen
+2370|Où tu en es|Cuánto llevas|Wie weit du bist
+2371|sur {x} mots|de {x} palabras|von {x} Wörtern
+2372|Dernièrement|Últimamente|Zuletzt
+2373|Tes manches terminées apparaissent ici|Aquí aparecen tus rondas terminadas|Hier erscheinen deine beendeten Runden
+2374|{n} manches|{n} rondas|{n} Runden
+2375|1 manche|1 ronda|1 Runde
+2376|pas terminé|sin terminar|nicht beendet
+2377|Toutes les tentatives, et tes badges|Todos los intentos y tus insignias|Alle Versuche und deine Abzeichen
+2378|Les tests que tu fais à partir de maintenant : lesquels, quand, combien de temps et ton score|Los tests que hagas desde ahora: cuáles, cuándo, cuánto tiempo y tu puntuación|Die Tests, die du ab jetzt machst: welche, wann, wie lange und deine Punkte
+2379|Les mots que tu rates et ce que tu as tapé à la place|Las palabras que fallas y lo que escribiste|Deine falschen Wörter und was du dafür getippt hast
+2380|Pas tes listes de mots. Ton prof voit seulement que tu en as travaillé une|No tus propias listas. Solo se ve que practicaste una|Nicht deine eigenen Wortlisten. Man sieht nur, dass du eine geübt hast
+2381|Ton prof|Tu profe|Deine Lehrkraft
+2382|Ton prof t'invite dans sa classe. Connecte-toi ou inscris-toi d'abord, et tu reviendras directement ici|Tu profe te ha invitado a su clase. Inicia sesión o regístrate primero y volverás directamente aquí|Deine Lehrkraft hat dich in ihre Klasse eingeladen. Melde dich an oder registrier dich, dann kommst du direkt hierher zurück
+2383|Tu apprends avec un prof ? Connecte-toi pour rejoindre sa classe. Il pourra te donner des devoirs et suivre tes progrès|¿Aprendes con un profe? Inicia sesión para entrar en su clase. Podrá ponerte tarea y ver cómo te va|Lernst du mit einer Lehrkraft? Melde dich an, um ihrer Klasse beizutreten. Sie kann dir Hausaufgaben geben und sehen, wie es läuft
+2384|, {x}, depuis le {y}|, {x}, desde el {y}|, {x}, seit {y}
+2385|Quitter la classe de {x}|Salir de la clase de {x}|Klasse von {x} verlassen
+2386|Quitter la classe de {x} ? Tes progrès ne seront plus visibles, et les résultats gardés pour la classe seront supprimés. Tes propres progrès restent|¿Salir de la clase de {x}? Dejará de ver cómo te va, y se eliminan los resultados guardados. Tu progreso se queda contigo|Klasse von {x} verlassen? Dein Fortschritt ist dort nicht mehr zu sehen, und die gespeicherten Ergebnisse werden gelöscht. Dein eigener Fortschritt bleibt
+2387|Quitter la classe de {x} ? Tes progrès ne seront plus visibles. Tes propres progrès restent|¿Salir de la clase de {x}? Dejará de ver cómo te va. Tu progreso se queda contigo|Klasse von {x} verlassen? Dein Fortschritt ist dort nicht mehr zu sehen. Dein eigener Fortschritt bleibt
+2388|Quitter la classe|Salir de la clase|Klasse verlassen
+2389|Rester|Quedarme|Bleiben
+2390|Ce que ton prof peut voir|Lo que puede ver tu profe|Was deine Lehrkraft sehen kann
+2391|Tu apprends avec un prof ? Rejoins sa classe avec le code reçu. Il pourra te donner des devoirs et suivre tes progrès|¿Aprendes con un profe? Entra en su clase con el código que te dio. Podrá ponerte tarea y ver cómo te va|Lernst du mit einer Lehrkraft? Tritt ihrer Klasse mit dem Code bei, den du bekommen hast. Sie kann dir Hausaufgaben geben und sehen, wie es läuft
+2392|Rejoindre une autre classe|Entrar en otra clase|Einer weiteren Klasse beitreten
+2393|Code de la classe|Código de la clase|Klassencode
+2394|Trouver la classe|Buscar la clase|Klasse finden
+2396|Un code fait 6 lettres et chiffres|Los códigos tienen 6 letras y números|Codes haben 6 Buchstaben und Zahlen
+2397|Tu es déjà dans cette classe|Ya estás en esta clase|Du bist schon in dieser Klasse
+2398|Ton nom, tel que ton prof te connaît|Tu nombre, como te conoce tu profe|Dein Name, wie deine Lehrkraft dich kennt
+2399|Ton âge|Tu edad|Dein Alter
+2400|18 ans ou plus|18 o más|18 oder älter
+2401|Moins de 18 ans|Menos de 18|Unter 18
+2402|Mon parent, mon tuteur ou mon école a dit que je pouvais rejoindre|Mis padres, tutores o mi colegio me han dado permiso para entrar|Meine Eltern, Erziehungsberechtigten oder meine Schule haben es erlaubt
+2403|{x} verra|{x} verá|{x} sieht
+2404|Tu peux partir quand tu veux, et ce qui est gardé pour la classe est supprimé|Puedes salir cuando quieras, y se elimina lo guardado para la clase|Du kannst jederzeit gehen, und was für die Klasse gespeichert ist, wird gelöscht
+2405|Rejoindre la classe|Entrar en la clase|Der Klasse beitreten
+2406|Tape d'abord ton nom|Escribe primero tu nombre|Gib erst deinen Namen ein
+2407|Choisis d'abord ton âge|Elige primero tu edad|Wähl erst dein Alter
+2408|Demande d'abord à ton parent, ton tuteur ou ton école, puis coche la case|Pregunta antes a tus padres, tutores o colegio y marca la casilla|Frag erst deine Eltern, Erziehungsberechtigten oder deine Schule und setz dann das Häkchen
+2410|Pas maintenant|Ahora no|Jetzt nicht
+2411|Je regarde les nouveautés sur ton compte…|Buscando lo último en tu cuenta…|Ich sehe in deinem Konto nach Neuem…
+2412|Impossible de joindre ton compte pour l'instant. Voici ce qu'il y a sur cet appareil|No he podido acceder a tu cuenta ahora mismo. Esto es lo que hay en este dispositivo|Dein Konto ist gerade nicht erreichbar. Hier ist, was auf diesem Gerät liegt
+2414|Hier|Ayer|Gestern
+2415|Voir les chiffres|Ver los números|Zahlen ansehen
+2416|Ce match a déjà commencé, ou il est terminé|Esa partida ya ha empezado o ha terminado|Dieses Duell hat schon angefangen oder ist vorbei
+2417|Je ne trouve pas de classe avec ce code. Vérifie-le avec ton prof|No encuentro ninguna clase con ese código. Compruébalo con tu profe|Ich finde keine Klasse mit diesem Code. Prüf ihn mit deiner Lehrkraft
+2418|Cette classe ne prend pas de nouveaux élèves en ce moment. Demande à ton prof|Esta clase no acepta estudiantes nuevos ahora mismo. Pregunta a tu profe|Diese Klasse nimmt gerade niemanden neu auf. Frag deine Lehrkraft
+2419|C'est ta propre classe|Es tu propia clase|Das ist deine eigene Klasse
+2420|Ce prof n'est pas encore habilité à enseigner ici aux moins de 18 ans. Demande-lui d'écrire à nihao@beijingjake.uk|Este profe aún no puede dar clase aquí a menores de 18. Pídele que escriba a nihao@beijingjake.uk|Diese Lehrkraft ist hier noch nicht für unter 18-Jährige freigeschaltet. Bitte sie, an nihao@beijingjake.uk zu schreiben
+2421|Cette classe est complète|Esta clase está completa|Diese Klasse ist voll
+2422|C'est le maximum de classes pour un compte|Es el máximo de clases por cuenta|Mehr Klassen kann ein Konto nicht haben
+2423|Il faut un compte de prof pour ça|Para esto hace falta una cuenta de profe|Dafür brauchst du ein Lehrkraft-Konto
+2424|Quelqu'un a déjà pris celui-là. Essaies-en un autre|Alguien ya tiene ese. Prueba con otro|Das ist schon vergeben. Versuch ein anderes
+2425|Utilise des minuscules, des chiffres et des tirets, entre 3 et 24|Usa minúsculas, números y guiones, entre 3 y 24|Nimm Kleinbuchstaben, Zahlen und Bindestriche, 3 bis 24 davon
+2426|Un lien a besoin d'un nom, et d'une adresse qui commence par https://|Los enlaces necesitan un nombre y una dirección que empiece por https://|Links brauchen einen Namen und eine Adresse, die mit https:// beginnt
+2427|C'est le maximum de matchs pour un prof. Supprime quelques anciens|Es el máximo de partidas por profe. Elimina algunas antiguas|Mehr Duelle kann eine Lehrkraft nicht haben. Lösch ein paar alte
+2428|Les comptes de prof ne sont pas encore activés. Réessaie bientôt|Las cuentas de profe aún no están activadas. Vuelve a probar pronto|Lehrkraft-Konten sind noch nicht aktiviert. Bitte versuch es bald noch mal
+2429|Pour aujourd'hui|Para hoy|Heute fällig
+2430|Pour demain|Para mañana|Morgen fällig
+2431|C'était pour hier|Era para ayer|War gestern fällig
+2432|Pour le {x}|Para el {x}|Fällig am {x}
+2433|C'était pour le {x}|Era para el {x}|War am {x} fällig
+2434|Terminé le {x}|Terminado el {x}|Beendet am {x}
+2435|Dernier jour|Último día|Letzter Tag
+2436|Se termine demain|Termina mañana|Endet morgen
+2437|Se termine le {x}|Termina el {x}|Endet am {x}
+2438|Égalité, {x} partout|Empate a {x}|Unentschieden, je {x}
+2439|{x} a gagné, {y} à {z}|Ganó {x}, {y} a {z}|{x} hat gewonnen, {y} zu {z}
+2440|On attend une autre classe|Esperando a otra clase|Warten auf eine andere Klasse
+2441|Personne n'a encore rejoint cette classe|Todavía no hay nadie en esta clase|Dieser Klasse ist noch niemand beigetreten
+2442|Personne n'a encore essayé. {n} élèves|Todavía no ha probado nadie. {n} estudiantes|Noch hat es niemand versucht. {n} Lernende
+2443|Personne n'a encore essayé. 1 élève|Todavía no ha probado nadie. 1 estudiante|Noch hat es niemand versucht. 1 Person
+2444|{x} sur {y} a essayé|{x} de {y} ha probado|{x} von {y} hat es versucht
+2445|{x} sur {y} ont essayé|{x} de {y} han probado|{x} von {y} haben es versucht
+2446|Ton record est de {x} sur {y}, en {n} essais. {z}|Tu mejor resultado es {x} de {y}, en {n} intentos. {z}|Dein bestes Ergebnis ist {x} von {y}, aus {n} Versuchen. {z}
+2447|Ton record est de {x} sur {y}, en 1 essai. {z}|Tu mejor resultado es {x} de {y}, en 1 intento. {z}|Dein bestes Ergebnis ist {x} von {y}, aus 1 Versuch. {z}
+2448|Cet essai n'est pas arrivé jusqu'à ta classe. Vérifie ta connexion et recommence|Ese intento no ha llegado a tu clase. Revisa tu conexión y vuelve a correrlo|Dieser Versuch ist nicht bei deiner Klasse angekommen. Prüf deine Verbindung und lauf noch mal
+2449|Enseigne le chinois avec Beijing Jake : donne des listes de mots en devoir, vois les scores de chaque élève et les mots ratés|Enseña chino con Beijing Jake: pon listas de palabras como tarea, mira las puntuaciones de cada estudiante y las palabras que falla|Unterrichte Chinesisch mit Beijing Jake: Gib Wortlisten als Hausaufgabe auf und sieh die Punkte und falschen Wörter aller Lernenden
+2450|Enseigner ¦ Beijing Jake|Enseñar ¦ Beijing Jake|Unterrichten ¦ Beijing Jake
+2451|Ceci est un exemple. Les élèves sont inventés et rien n'est enregistré.|Esto es un ejemplo. Los estudiantes son inventados y no se guarda nada.|Das ist ein Beispiel. Die Lernenden sind erfunden und nichts wird gespeichert.
+2452|Commencer à enseigner pour de vrai|Empezar a dar clase de verdad|Richtig loslegen
+2453|le {x}|el {x}|am {x}
+2454|Ta session est terminée. Reconnecte-toi|Tu sesión ha terminado. Vuelve a iniciar sesión|Deine Sitzung ist abgelaufen. Melde dich noch mal an
+2455|Voir le chinois et le pinyin, choisir le sens|Ver el chino y el pinyin, elegir el significado|Chinesisch und Pinyin sehen, Bedeutung wählen
+2456|Le jeu : voir le français, foncer à travers le bon chinois|El juego: ver el español, atravesar el chino correcto|Das Spiel: Deutsch sehen, durch das richtige Chinesisch rennen
+2457|Remplir tous les blancs d'une feuille du Scribe|Rellenar todos los huecos de una hoja del Scribe|Alle Lücken eines Scribe-Blatts ausfüllen
+2458|Ton compte de prof est en pause|Tu cuenta de profe está en pausa|Dein Lehrkraft-Konto ist pausiert
+2459|Écris à nihao@beijingjake.uk et je m'en occupe|Escribe a nihao@beijingjake.uk y lo arreglo|Schreib an nihao@beijingjake.uk, dann kümmere ich mich darum
+2460|lǎoshī hǎo. Bonjour, prof|lǎoshī hǎo. Hola, profe|lǎoshī hǎo. Hallo zusammen, liebe Lehrkraft
+2461|Donne des devoirs, vois comment ça s'est passé et sache quoi revoir la prochaine fois|Pon tarea, mira cómo ha ido y descubre qué repasar la próxima vez|Gib Hausaufgaben auf, sieh, wie es lief, und weiß, was als Nächstes dran ist
+2462|Ce que tu peux faire|Lo que puedes hacer|Was du machen kannst
+2463|Reçois ton propre lien pour tes élèves, avec un QR code. Ils l'ouvrent, s'inscrivent gratuitement et sont dans ta classe|Consigue tu propio enlace para tus estudiantes, con un código QR. Lo abren, se registran gratis y ya están en tu clase|Hol dir deinen eigenen Link für deine Lernenden, mit QR-Code. Sie öffnen ihn, registrieren sich kostenlos und sind in deiner Klasse
+2464|Donne des devoirs avec tes mots ou les miens : HSK, GCSE, chinois du quotidien et chengyu|Pon tarea con tus palabras o las mías: HSK, GCSE, chino cotidiano y chengyu|Gib Hausaufgaben mit deinen eigenen Wörtern oder meinen auf: HSK, GCSE, Alltagschinesisch und Chengyu
+2465|Épingle une note, le lien de ton appel et des listes de mots en haut de leur tableau de bord|Fija una nota, el enlace de tu videollamada y listas de palabras arriba en sus paneles|Hefte eine Notiz, den Link zu deinem Videoanruf und Wortlisten oben in ihre Dashboards
+2466|Vois les scores de chaque élève, les mots ratés et ce qu'il a mis à la place|Mira las puntuaciones de cada estudiante, las palabras falladas y lo que puso en su lugar|Sieh die Punkte aller Lernenden, die falschen Wörter und was sie stattdessen geschrieben haben
+2467|Joue classe contre classe, contre ton autre classe ou celle d'un autre prof|Juega clase contra clase, contra tu otra clase o la de otro profe|Spiel Klasse gegen Klasse, gegen deine andere Klasse oder die einer anderen Lehrkraft
+2468|S'inscrire comme prof|Registrarse como profe|Als Lehrkraft registrieren
+2471|Voir un exemple|Ver un ejemplo|Beispiel ansehen
+2474|Moins de 18 ans et écoles|Menores de 18 y colegios|Unter 18 und Schulen
+2475|Les comptes de prof sont réservés aux élèves de 18 ans ou plus pour l'instant. Tu enseignes à des enfants, ou dans une école ?|De momento, las cuentas de profe son para estudiantes de 18 años o más. ¿Das clase a niños, o en un colegio?|Lehrkraft-Konten sind vorerst für Lernende ab 18. Du unterrichtest Kinder oder an einer Schule?
+2476|Deux petites choses et tu peux enseigner|Dos cosas rápidas y ya puedes dar clase|Noch zwei Kleinigkeiten, dann kannst du loslegen
+2477|Commencer à enseigner|Empezar a dar clase|Mit dem Unterricht beginnen
+2479|Mes élèves ici ont 18 ans ou plus, et je n'utiliserai leurs résultats que pour les aider à apprendre.|Mis estudiantes aquí tienen 18 años o más, y solo usaré sus resultados para ayudarles a aprender.|Meine Lernenden hier sind mindestens 18, und ich nutze ihre Ergebnisse nur, um ihnen beim Lernen zu helfen.
+2480|Comment je prends soin des données|Cómo cuido los datos|Wie ich mit Daten umgehe
+2481|Quel nom tes élèves doivent-ils voir ?|¿Qué nombre verán tus estudiantes?|Welchen Namen sollen deine Lernenden sehen?
+2482|Tape le nom sous lequel tes élèves te connaissent|Escribe el nombre con el que te conocen tus estudiantes|Gib den Namen ein, unter dem dich deine Lernenden kennen
+2483|Coche d'abord la case pour accepter|Marca primero la casilla para aceptar|Setz erst das Häkchen zur Zustimmung
+2484|Voir d'abord un exemple|Ver primero un ejemplo|Erst ein Beispiel ansehen
+2485|Débutants du mardi|Principiantes de los martes|Anfängerkurs am Dienstag
+2486|Créer la classe|Crear la clase|Klasse erstellen
+2487|Nom de la classe|Nombre de la clase|Name der Klasse
+2488|Un élève ou plusieurs. Tes élèves voient ce nom|Un estudiante o muchos. Tus estudiantes ven este nombre|Eine Person oder viele. Deine Lernenden sehen diesen Namen
+2489|Donne un nom à la classe|Ponle nombre a la clase|Gib der Klasse einen Namen
+2490|lǎoshī hǎo. Bonjour, {x}|lǎoshī hǎo. Hola, {x}|lǎoshī hǎo. Hallo, {x}
+2491|Crée une classe, puis invite tes élèves|Crea una clase y luego invita a tus estudiantes|Erstell eine Klasse und lade dann deine Lernenden ein
+2492|Ta première classe|Tu primera clase|Deine erste Klasse
+2493|{x} élèves sur {n} se sont entraînés ces 7 derniers jours|{x} de {n} estudiantes han practicado en los últimos 7 días|{x} von {n} Lernenden haben in den letzten 7 Tagen geübt
+2494|{x} élève sur 1 s'est entraîné ces 7 derniers jours|{x} de 1 estudiante ha practicado en los últimos 7 días|{x} von 1 Person hat in den letzten 7 Tagen geübt
+2495|Invite tes élèves et leur entraînement apparaît ici|Invita a tus estudiantes y aquí aparecerá su práctica|Lade deine Lernenden ein, dann erscheint ihr Üben hier
+2496|Classes|Clases|Klassen
+2499|Élève|Estudiante|Name
+2500|Dernier entraînement|Última práctica|Zuletzt geübt
+2501|7 derniers jours|Últimos 7 días|Letzte 7 Tage
+2502|Pas encore|Todavía no|Noch nicht
+2503|Silencieux depuis {n} jours|Sin actividad desde hace {n} días|Seit {n} Tagen still
+2504|Silencieux depuis 1 jour|Sin actividad desde hace 1 día|Seit 1 Tag still
+2505|{n} réponses, {x}|{n} respuestas, {x}|{n} Antworten, {x}
+2506|{n} réponses|{n} respuestas|{n} Antworten
+2507|1 réponse, {x}|1 respuesta, {x}|1 Antwort, {x}
+2508|1 réponse|1 respuesta|1 Antwort
+2509|Appuie sur un nom pour voir les scores et les erreurs|Pulsa un nombre para ver las puntuaciones y los fallos|Tipp auf einen Namen für Punkte und falsche Antworten
+2510|Donner des devoirs|Poner tarea|Hausaufgaben aufgeben
+2512|Rien pour l'instant. Prends une de mes listes, ou la tienne|Todavía no has puesto nada. Usa una de mis listas o la tuya|Noch nichts aufgegeben. Nimm eine meiner Listen oder deine eigene
+2513|Rien pour l'instant. Prends une de mes listes, ou ajoute la tienne|Todavía no has puesto nada. Usa una de mis listas o sube la tuya|Noch nichts aufgegeben. Nimm eine meiner Listen oder lad deine eigene hoch
+2514|Donné {x}|Puesta {x}|Aufgegeben {x}
+2515|Pour {x}|Para {x}|Für {x}
+2516|Aucun élève|Sin estudiantes|Keine Lernenden
+2517|Ce qu'ils ratent le plus|Lo que más fallan|Was am häufigsten falsch ist
+2518|Rien pour l'instant. Les erreurs apparaissent ici après leur première manche|Todavía nada. Los fallos aparecen aquí después de su primera ronda|Noch nichts. Falsche Antworten erscheinen hier nach der ersten Runde
+2519|Qui|Quién|Wer
+2520|Fois|Veces|Anzahl
+2521|Donner ces mots en devoir|Ponerlas como tarea|Als Hausaufgabe aufgeben
+2522|Mots à revoir|Palabras para repasar|Wörter zum Wiederholen
+2523|Impossible de les charger pour l'instant|No he podido cargarlas ahora mismo|Die ließen sich gerade nicht laden
+2524|Invite tes élèves dans {x}|Invita a tus estudiantes a {x}|Lade deine Lernenden zu {x} ein
+2525|Inviter un autre élève|Invitar a otro estudiante|Noch jemanden einladen
+2526|Envoie-leur le lien, ou dicte-leur le code. Ils s'inscrivent gratuitement, choisissent Rejoindre et apparaissent ici|Mándales el enlace o díctales el código. Se registran gratis, eligen Entrar y aparecen aquí|Schick ihnen den Link oder lies den Code vor. Sie registrieren sich kostenlos, wählen Beitreten und erscheinen hier
+2528|Lien copié. Colle-le dans un message à ton élève|Enlace copiado. Pégalo en un mensaje para tu estudiante|Link kopiert. Füg ihn in eine Nachricht ein
+2529|Rejoins ma classe de chinois|Entra en mi clase de chino|Komm in meine Chinesischklasse
+2530|Rejoins {x} sur Beijing Jake|Entra en {x} en Beijing Jake|Tritt {x} auf Beijing Jake bei
+2531|Cette classe est fermée aux nouveaux élèves. Tu peux l'ouvrir ci-dessous|Esta clase está cerrada a estudiantes nuevos. Puedes abrirla abajo|Diese Klasse nimmt niemanden neu auf. Unten kannst du sie öffnen
+2532|Réserver un cours|Reservar una clase|Stunde buchen
+2533|Le nom du lien|Cómo se llama el enlace|Wie der Link heißt
+2534|Son adresse|Su dirección|Seine Adresse
+2535|Ajouter un lien|Añadir un enlace|Link hinzufügen
+2536|Ton lien|Tu enlace|Dein Link
+2537|Mets-le dans ta bio, sur une carte ou dans un message. La personne qui l'ouvre voit qui tu es, s'inscrit gratuitement et arrive dans ta classe|Ponlo en tu bio, en una tarjeta o en un mensaje. Quien lo abra ve quién eres, se registra gratis y llega a tu clase|Setz ihn in deine Bio, auf eine Karte oder in eine Nachricht. Wer ihn öffnet, sieht, wer du bist, registriert sich kostenlos und landet in deiner Klasse
+2538|Le copier|Copiarlo|Kopieren
+2539|Apprends le chinois avec {x}|Aprende chino con {x}|Lern Chinesisch mit {x}
+2540|Le QR code n'a pas chargé. Vérifie ta connexion|El código QR no se ha cargado. Revisa tu conexión|Der QR-Code hat nicht geladen. Prüf deine Verbindung
+2541|Ouvert une fois. {n} élèves jusqu'ici|Abierto una vez. {n} estudiantes hasta ahora|Einmal geöffnet. Bisher {n} Lernende
+2542|Ouvert une fois. 1 élève jusqu'ici|Abierto una vez. 1 estudiante hasta ahora|Einmal geöffnet. Bisher 1 Person
+2543|Ouvert {x} fois. {n} élèves jusqu'ici|Abierto {x} veces. {n} estudiantes hasta ahora|{x}-mal geöffnet. Bisher {n} Lernende
+2544|Ouvert {x} fois. 1 élève jusqu'ici|Abierto {x} veces. 1 estudiante hasta ahora|{x}-mal geöffnet. Bisher 1 Person
+2545|À qui tu enseignes, depuis combien de temps, tout ce que tu dirais à quelqu'un dans la première minute|A quién enseñas, desde cuándo, lo que le contarías a alguien en el primer minuto|Wen du unterrichtest, seit wann, was du jemandem in der ersten Minute erzählen würdest
+2546|Ton nom dans le lien|Tu nombre en el enlace|Dein Name im Link
+2547|À propos de toi|Sobre ti|Über dich
+2548|Liens sur ta page|Enlaces en tu página|Links auf deiner Seite
+2549|Une page de réservation, ton propre site, une vidéo|Una página de reservas, tu propia web, un vídeo|Eine Buchungsseite, deine eigene Website, ein Video
+2550|Dans quelle classe arrivent les gens|En qué clase entra la gente|In welche Klasse die Leute kommen
+2551|Modifier ton lien et ta page|Cambiar tu enlace y tu página|Deinen Link und deine Seite ändern
+2552|Enregistré. Ouvre ton lien pour voir le résultat|Guardado. Abre tu enlace para verlo|Gespeichert. Öffne deinen Link, um es zu sehen
+2554|L'enregistrer comme image|Guardarlo como imagen|Als Bild speichern
+2556|Épinglé pour {x}|Fijado para {x}|Angeheftet für {x}
+2557|C'est en haut du tableau de bord de tes élèves. Le lien de votre appel, la page de la semaine, tout ce qu'ils te demandent sans arrêt|Está arriba en los paneles de tus estudiantes. El enlace de la videollamada, la página de esta semana, lo que siempre te piden|Steht ganz oben im Dashboard deiner Lernenden. Der Link zum Videoanruf, die Seite für diese Woche, alles, wonach sie ständig fragen
+2558|Quoi dire à ta classe|Qué decirle a tu clase|Was du deiner Klasse sagen willst
+2559|Épinglé|Fijado|Angeheftet

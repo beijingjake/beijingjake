@@ -1,0 +1,173 @@
+0|Des aveugles palpent un éléphant|Unos ciegos palpan un elefante|Blinde betasten einen Elefanten
+1|Un lapin rusé a trois terriers|Un conejo astuto tiene tres madrigueras|Ein schlauer Hase hat drei Baue
+2|Sa propre lance contre son propre bouclier|La propia lanza contra el propio escudo|Der eigene Speer gegen den eigenen Schild
+3|Aimer la maison, et même les corbeaux sur son toit|Amar la casa y hasta los cuervos de su tejado|Das Haus lieben und auch die Krähen auf seinem Dach
+4|Tuer le poulet pour avertir le singe|Matar al pollo para advertir al mono|Das Huhn töten, um den Affen zu warnen
+5|Tirer sur les pousses pour les faire grandir|Tirar de los brotes para que crezcan|An den Setzlingen ziehen, damit sie wachsen
+6|Sans les lèvres, les dents ont froid|Sin labios, los dientes pasan frío|Sind die Lippen weg, frieren die Zähne
+7|Jouer de la cithare à une vache|Tocar la cítara para una vaca|Einer Kuh auf der Zither vorspielen
+8|Un macaque coiffé d'un chapeau de fonctionnaire|Un macaco con sombrero de funcionario|Ein Makak mit Beamtenhut
+9|Une flèche, deux aigles|Una flecha, dos águilas|Ein Pfeil, zwei Adler
+10|Un couteau caché dans un sourire|Un cuchillo escondido en una sonrisa|Ein Messer im Lächeln versteckt
+11|Peindre un dragon, puis lui dessiner les pupilles|Pintar un dragón y luego ponerle las pupilas|Einen Drachen malen und ihm dann die Augen tupfen
+12|Le printemps est doux, les fleurs s'ouvrent|La primavera es cálida, las flores se abren|Der Frühling ist warm, die Blumen blühen
+13|Chevaucher le vent, fendre les vagues|Cabalgar el viento, romper las olas|Auf dem Wind reiten, die Wellen brechen
+14|Un tigre tapi, un dragon caché|Un tigre agazapado, un dragón oculto|Ein kauernder Tiger, ein verborgener Drache
+15|Se frotter les yeux et regarder de nouveau|Frotarse los ojos y volver a mirar|Sich die Augen reiben und noch einmal hinsehen
+16|Un arc reflété dans une coupe ressemble à un serpent|Un arco reflejado en una copa parece una serpiente|Ein Bogen spiegelt sich im Becher wie eine Schlange
+17|Porter des branches épineuses sur le dos et demander à être puni|Cargar ramas espinosas a la espalda y pedir castigo|Dornenzweige auf dem Rücken tragen und um Strafe bitten
+18|Dessiner une galette pour calmer sa faim|Dibujar una torta para calmar el hambre|Einen Fladen malen, um den Hunger zu stillen
+19|Dessiner un serpent et lui ajouter des pattes|Dibujar una serpiente y ponerle patas|Eine Schlange malen und Füße hinzufügen
+20|Le renard emprunte la puissance du tigre|El zorro toma prestado el poder del tigre|Der Fuchs leiht sich die Macht des Tigers
+21|Une grenouille au fond d'un puits|Una rana en el fondo de un pozo|Ein Frosch auf dem Grund eines Brunnens
+22|Un oreiller haut, aucun souci|Almohada alta, ninguna preocupación|Ein hohes Kissen, keine Sorgen
+23|Un oiseau effrayé par l'arc|Un pájaro asustado por el arco|Ein vom Bogen erschreckter Vogel
+24|Un pavillon dans les airs|Un pabellón en el aire|Ein Pavillon in der Luft
+25|Lancer une brique pour attirer du jade|Lanzar un ladrillo para atraer jade|Einen Ziegel werfen, um Jade anzulocken
+26|Un vieux cheval connaît le chemin|Un caballo viejo conoce el camino|Ein altes Pferd kennt den Weg
+27|Qui chevauche un tigre a du mal à descendre|Montado en un tigre, cuesta bajarse|Wer auf dem Tiger reitet, kommt schwer herunter
+28|Briser les marmites, couler les bateaux|Romper las ollas, hundir las barcas|Die Kochtöpfe zerschlagen, die Boote versenken
+29|Un homme de Qi craint que le ciel ne tombe|Un hombre de Qi teme que se caiga el cielo|Ein Mann aus Qi fürchtet, dass der Himmel einstürzt
+30|La leçon du char de devant qui s'est renversé|La lección del carro de delante que volcó|Die Lehre des vorausfahrenden Wagens, der umkippte
+31|Mao Sui se recommande lui-même|Mao Sui se recomienda a sí mismo|Mao Sui empfiehlt sich selbst
+32|Des cheveux si furieux qu'ils soulèvent le chapeau|El pelo tan furioso que levanta el sombrero|Vor Zorn gesträubtes Haar hebt den Hut an
+33|Un miroir brisé redevenu entier|Un espejo roto que vuelve a estar entero|Ein zerbrochener Spiegel wird wieder ganz
+34|Comme un poisson qui a trouvé l'eau|Como un pez que ha encontrado agua|Wie ein Fisch, der Wasser gefunden hat
+35|Montrer un cerf et l'appeler cheval|Señalar un ciervo y llamarlo caballo|Auf einen Hirsch zeigen und ihn Pferd nennen
+36|Le vieil homme de la frontière perd son cheval|El viejo de la frontera pierde su caballo|Der Alte an der Grenze verliert sein Pferd
+37|L'eau baisse et les rochers apparaissent|El agua baja y aparecen las rocas|Das Wasser sinkt und die Steine kommen zum Vorschein
+38|Garder une souche en attendant les lapins|Vigilar un tocón esperando conejos|An einem Baumstumpf auf Hasen warten
+39|L'habitude fait naître l'habileté|La familiaridad engendra destreza|Aus Vertrautheit entsteht Geschick
+40|On parle de tigres et les visages changent de couleur|Se habla de tigres y las caras cambian de color|Man spricht vom Tiger, und die Gesichter verfärben sich
+41|Une barre de fer polie jusqu'à devenir une aiguille|Una barra de hierro limada hasta ser aguja|Eine Eisenstange, zur Nadel geschliffen
+42|Les moutons sont perdus, alors on répare l'enclos|Se han perdido las ovejas, así que se arregla el redil|Die Schafe sind weg, also flickt man den Pferch
+43|Contempler l'océan et soupirer|Contemplar el océano y suspirar|Auf den Ozean blicken und seufzen
+44|Penser à des prunes pour calmer sa soif|Pensar en ciruelas para calmar la sed|An Pflaumen denken, um den Durst zu stillen
+45|Le mal a atteint l'espace entre le cœur et le diaphragme, hors de portée des remèdes|El mal ha llegado entre el corazón y el diafragma, donde no alcanza la medicina|Die Krankheit sitzt zwischen Herz und Zwerchfell, wohin keine Arznei reicht
+46|Dans le même bateau, traverser le fleuve ensemble|En la misma barca, cruzar el río juntos|Im selben Boot gemeinsam den Fluss überqueren
+47|Année après année, paix et sécurité|Año tras año, paz y seguridad|Jahr für Jahr Frieden und Sicherheit
+48|Manier la hache devant la porte de Lu Ban, le maître charpentier|Presumir con el hacha ante la puerta de Lu Ban, el maestro carpintero|Vor der Tür des Meisterzimmermanns Lu Ban die Axt schwingen
+49|Cent tirs, cent fois dans le mille|Cien disparos, cien aciertos|Hundert Schüsse, hundert Treffer
+50|Construire un char portes fermées|Construir un carro a puerta cerrada|Hinter verschlossenen Türen einen Wagen bauen
+51|Chercher un bon cheval d'après un dessin|Buscar un buen caballo con solo su dibujo|Ein edles Pferd nur nach dem Bild suchen
+52|La bécassine et la palourde se battent|La agachadiza y la almeja se pelean|Schnepfe und Muschel kämpfen miteinander
+53|Parler de guerre sur le papier|Hablar de guerra sobre el papel|Auf dem Papier über Krieg reden
+54|Filer un cocon et s'y enfermer|Tejer un capullo y quedar atrapado dentro|Einen Kokon spinnen und sich selbst einwickeln
+55|Trois le matin, quatre le soir|Tres por la mañana, cuatro por la tarde|Morgens drei, abends vier
+56|Demander sa peau à un tigre|Pedirle la piel a un tigre|Einen Tiger um sein Fell bitten
+57|Les dernières notes tournent autour des poutres|Las últimas notas rodean las vigas del techo|Die letzten Töne kreisen um die Dachbalken
+58|Faire passer des yeux de poisson pour des perles|Hacer pasar ojos de pez por perlas|Fischaugen als Perlen ausgeben
+59|Les vêtements du ciel n'ont pas de coutures|La ropa celestial no tiene costuras|Himmlische Kleider haben keine Nähte
+60|Servir de fantôme au tigre pour attirer de nouvelles victimes|Hacer de fantasma del tigre y atraerle nuevas víctimas|Dem Tiger als Geist dienen und neue Opfer anlocken
+61|Voler le ciel et échanger le soleil|Robar el cielo y cambiar el sol|Den Himmel stehlen und die Sonne austauschen
+62|Le vieux fou déplace les montagnes|El viejo tonto mueve las montañas|Der närrische Alte versetzt die Berge
+63|Le pinceau magique de Ma Liang|El pincel mágico de Ma Liang|Ma Liangs Zauberpinsel
+64|Aucun point faible à attaquer|Ningún punto débil que atacar|Keine Schwachstelle zum Angreifen
+65|Plus d'oiseaux, alors on range l'arc|Ya no hay pájaros, así que se guarda el arco|Die Vögel sind weg, also legt man den Bogen weg
+66|Souffler sur les poils pour chercher les défauts|Soplar el pelaje para buscar defectos|Das Fell auseinanderblasen, um Makel zu suchen
+67|Mille façons, cent plans|Mil maneras, cien planes|Tausend Wege, hundert Pläne
+68|Pattes qui s'agitent, yeux plissés (de la Ballade de Mulan : on ne distingue pas le lièvre de la hase)|Patas que patalean, ojos entornados (de la Balada de Mulán: no se distingue la liebre macho de la hembra)|Zappelnde Füße, blinzelnde Augen (aus der Ballade von Mulan: Rammler und Häsin sind nicht zu unterscheiden)
+69|Tout le cœur, toute la pensée|Todo el corazón, toda la mente|Ganzes Herz, ganzer Sinn
+70|Battre l'herbe et effrayer le serpent|Golpear la hierba y espantar a la serpiente|Aufs Gras schlagen und die Schlange aufscheuchen
+71|Quatre côtés, huit directions|Cuatro lados, ocho direcciones|Vier Seiten, acht Richtungen
+72|Chaque plante, chaque arbre a l'air d'un soldat ennemi|Cada planta y cada árbol parecen un soldado enemigo|Jede Pflanze, jeder Baum sieht aus wie ein feindlicher Soldat
+73|Chaque famille comprend, chaque foyer sait|Cada familia lo entiende, cada hogar lo sabe|Jede Familie versteht es, jeder Haushalt weiß es
+74|Grandes rues, petites ruelles|Calles grandes, callejuelas pequeñas|Große Straßen, kleine Gassen
+75|Attirer le tigre hors de la montagne|Sacar al tigre de la montaña|Den Tiger vom Berg weglocken
+76|Difficulté et amertume, effort et lutte|Penuria y amargura, esfuerzo y lucha|Mühsal und Bitterkeit, Streben und Kämpfen
+77|Ne pas dépendre de soi|No depender de uno mismo|Nicht in der eigenen Hand liegen
+78|Garder du sable en bouche et le cracher sur une ombre (comme une créature de légende qui rendait les gens malades)|Tener arena en la boca y escupirla a una sombra (como una criatura legendaria que enfermaba a la gente)|Sand im Mund halten und auf einen Schatten spucken (wie ein Sagentier, das Menschen krank machte)
+79|Dong Shi imite le froncement de sourcils de la belle Xi Shi|Dong Shi imita el ceño fruncido de la bella Xi Shi|Dong Shi ahmt das Stirnrunzeln der schönen Xi Shi nach
+80|Nom inscrit avec l'avant-garde (qui portait des bannières de roseau en tête de l'armée)|Nombre inscrito con la vanguardia (que llevaba estandartes de juncos al frente del ejército)|Name bei der Vorhut (die mit Schilfbannern vor dem Heer herging)
+81|Avaler une datte tout rond|Tragarse un dátil entero|Eine Dattel ganz hinunterschlucken
+82|Né en réponse à son temps|Nacido en respuesta a su tiempo|Als Antwort auf die Zeit geboren
+83|Il manque un dernier panier de terre à l'ouvrage|A la obra le falta un último cesto de tierra|Dem Werk fehlt ein letzter Korb Erde
+84|S'en tenir aux vieux pas et s'enfermer|Seguir los viejos pasos y encerrarse|Bei alten Schritten bleiben und sich einmauern
+85|Le loup et le bei (bête légendaire aux pattes courtes, portée par le loup) s'associent pour le mal|El lobo y el bei (bestia legendaria de patas cortas que monta sobre el lobo) se alían para el mal|Der Wolf und das Bei (ein kurzbeiniges Sagentier, das auf dem Wolf reitet) tun gemeinsam Böses
+86|Un faux joueur de flûte complète l'orchestre|Un falso flautista completa la orquesta|Ein falscher Flötenspieler füllt das Orchester auf
+87|L'oiseau Jingwei essaie de combler la mer|El pájaro Jingwei intenta rellenar el mar|Der Vogel Jingwei will das Meer auffüllen
+88|Un chien qui a perdu son foyer|Un perro que ha perdido su hogar|Ein Hund, der sein Zuhause verloren hat
+89|Creuser un puits quand on a déjà soif|Cavar un pozo cuando ya se tiene sed|Erst bei Durst einen Brunnen graben
+90|Un élan comme celui du bambou qu'on fend|Un ímpetu como el del bambú al rajarse|Ein Schwung wie beim Spalten von Bambus
+91|Grand vacarme, poussière qui s'élève|Gran alboroto, polvo que se levanta|Großes Geschrei, aufsteigender Staub
+92|Ton nom arrive après celui de Sun Shan (le dernier reçu)|Tu nombre queda detrás del de Sun Shan (el último de los aprobados)|Dein Name steht hinter dem von Sun Shan (dem Letzten auf der Liste)
+93|Une fourmi essaie de secouer un grand arbre|Una hormiga intenta sacudir un gran árbol|Eine Ameise will einen großen Baum schütteln
+94|L'entrée et la cour sont comme un marché|La puerta y el patio parecen un mercado|Tor und Hof sind wie ein Markt
+95|Les brancards vers le sud, les traces vers le nord|Las varas del carro al sur, las huellas al norte|Die Deichsel zeigt nach Süden, die Spur führt nach Norden
+96|Souffle lié au souffle|Aliento unido a aliento|Atem an Atem gebunden
+97|L'eau et le feu ne peuvent coexister|El agua y el fuego no pueden coexistir|Wasser und Feuer vertragen sich nicht
+98|Pas négligent d'un seul fil|Ni un solo hilo de descuido|Nicht um einen Faden nachlässig
+99|Grosses branches, grandes feuilles|Ramas gruesas, hojas grandes|Dicke Zweige, große Blätter
+100|Le gentilhomme sur la poutre|El caballero de la viga|Der Edelmann auf dem Dachbalken
+101|Pas un instant ne permet d'attendre|Ni un instante admite demora|Kein Augenblick duldet Aufschub
+102|Retarder une fois, retarder encore|Aplazar una vez, volver a aplazar|Einmal verschieben, noch einmal verschieben
+103|Vent et pluie sur toute la ville|Viento y lluvia por toda la ciudad|Wind und Regen in der ganzen Stadt
+104|Si minuscule que ça ne vaut pas d'en parler|Tan diminuto que no merece mencionarse|So winzig, dass es nicht der Rede wert ist
+105|Lever un pied et la balance penche|Levantar un pie y la balanza se inclina|Heb einen Fuß, und die Waage neigt sich
+106|Coupé net, pas pareil|Cortado limpiamente, distinto|Glatt durchgeschnitten, nicht gleich
+107|Un moule, une forme|Un molde, una forma|Eine Form, eine Gestalt
+108|Écarter les ronces, trancher les épines|Apartar zarzas, cortar espinos|Dornen beiseiteschieben, Gestrüpp abhauen
+109|Se prendre soi-même comme modèle|Usarse a uno mismo como medida|Sich selbst zum Maßstab machen
+110|Ceux d'en haut agissent, ceux d'en bas imitent|Los de arriba actúan, los de abajo imitan|Die oben tun es, die unten machen es nach
+111|L'âne du Guizhou n'a plus de tours dans son sac|Al burro de Guizhou se le acabaron los trucos|Dem Esel aus Guizhou sind die Tricks ausgegangen
+112|Grondant et flamboyant|Retumbante y llameante|Dröhnend und lodernd
+113|Pas un son, pas un souffle|Ni un sonido, ni un aliento|Kein Laut, kein Atemzug
+114|Les soucis quand on regarde en arrière|Las preocupaciones al mirar atrás|Sorgen beim Blick zurück
+115|Sa venue n'a pas été facile|No fue fácil que llegara|Es kam nicht leicht zustande
+116|Marquer le bateau pour retrouver l'épée (tombée dans le fleuve)|Marcar la barca para hallar la espada (caída al río)|Das Boot markieren, um das Schwert zu finden (das in den Fluss fiel)
+117|Demander un prix, rendre un prix|Pedir un precio, devolver otro|Einen Preis fordern, einen Preis zurückgeben
+118|Vertu et talent, tous deux réunis|Virtud y talento, ambos presentes|Tugend und Talent, beides vorhanden
+119|Humeur haute, éclat ardent|Ánimo alto, espíritu en llamas|Stimmung hoch, Geist lodernd
+120|Longue ordonnance, paix durable|Largo orden, paz duradera|Lange Ordnung, dauerhafter Frieden
+121|Chasser les soucis, résoudre les difficultés|Alejar penas, resolver dificultades|Sorgen vertreiben, Schwierigkeiten lösen
+122|Regarder les fleurs depuis un cheval au galop|Mirar flores desde un caballo al galope|Blumen vom galoppierenden Pferd aus betrachten
+123|Se renforcer sans répit|Fortalecerse sin descanso|Sich ohne Rast stärken
+124|Pas convenu, et pourtant pareil|No acordado y, sin embargo, igual|Nicht verabredet und doch gleich
+125|Vivre en paix, aimer son métier|Vivir en paz, disfrutar del trabajo|In Frieden wohnen, die Arbeit lieben
+126|Balayé, plus rien ne reste|Barrido, no queda nada|Weggefegt, nichts mehr da
+127|Viande finement tranchée et rôtie, un régal pour toutes les bouches|Carne en lonchas finas y asada, grata a todas las bocas|Fein geschnittenes und gebratenes Fleisch, das jedem Mund schmeckt
+128|Très longtemps, pas vu|Muchísimo tiempo, no visto|Sehr lange nicht gesehen
+129|L'assumer sans honte|Asumirlo sin vergüenza|Es ohne Scham annehmen
+130|Se vêtir, manger, se loger, se déplacer|Vestir, comer, alojarse, moverse|Kleidung, Essen, Wohnen, Reisen
+131|S'en occuper d'un cœur léger|Tratarlo con el corazón ligero|Es mit leichtem Herzen angehen
+132|Du début à la fin, sans jamais changer|De principio a fin, sin cambiar nunca|Von Anfang bis Ende unverändert
+133|Atteindre les milliers, monter aux dizaines de milliers|Llegar a miles, subir a decenas de miles|Tausende erreichen, zu Zehntausenden steigen
+134|Tout ce qui doit y être y est|Todo lo que debe haber, lo hay|Alles, was da sein soll, ist da
+135|Des cendres mortes se rallument|Las cenizas muertas arden de nuevo|Tote Asche brennt wieder
+136|Vrai cœur, intention réelle|Corazón verdadero, intención real|Wahres Herz, echte Absicht
+137|Y penser sans cesse, sans oublier|Pensar y pensar, sin olvidar|Immer daran denken, nie vergessen
+138|Des chars comme l'eau qui coule, des chevaux comme un dragon|Carros como agua que fluye, caballos como un dragón|Wagen wie fließendes Wasser, Pferde wie ein Drache
+139|Tête basse, esprit perdu|Cabeza gacha, ánimo perdido|Kopf gesenkt, Mut verloren
+140|Un lien qu'on ne peut dénouer|Un lazo que no se puede desatar|Ein Band, das sich nicht lösen lässt
+141|Des voix qui bouillonnent comme un chaudron|Voces que hierven como un caldero|Stimmen, die wie ein Kessel brodeln
+142|Un regard, aucune limite|Una mirada, ningún límite|Ein Blick, keine Grenze
+143|Glissement caché, changement silencieux|Desplazamiento oculto, cambio silencioso|Verborgenes Verschieben, stille Wandlung
+144|Le soleil se couche et la route s'arrête|El sol se pone y el camino se acaba|Die Sonne sinkt und der Weg ist zu Ende
+145|Un sentiment qu'on ne peut retenir|Un sentimiento que no se puede contener|Gefühle, die man nicht zurückhalten kann
+146|Grandes lames, larges haches|Grandes cuchillas, hachas anchas|Große Messer, breite Äxte
+147|Le ciel se retourne, la terre se renverse|El cielo se vuelca, la tierra se vuelve|Der Himmel kippt, die Erde stürzt um
+148|Il n'y a rien à y faire|No se puede hacer nada|Da ist nichts zu machen
+149|Content de soi, ambitions comblées|Ufano, con las ambiciones cumplidas|Selbstzufrieden, die Ziele erreicht
+150|Un croisement en forme du caractère dix|Un cruce con la forma del carácter diez|Eine Kreuzung in Form des Zeichens für zehn
+151|L'un monte, l'autre descend|Uno sube, otro baja|Dies steigt, jenes fällt
+152|L'esprit et la volonté s'élancent comme le vent|El ánimo y la voluntad se alzan como el viento|Geist und Wille wehen auf wie der Wind
+153|Envol soudain, avancée furieuse|Vuelo repentino, avance feroz|Plötzlicher Flug, wildes Vorstürmen
+154|Cracher son cœur, verser goutte à goutte son sang|Vomitar el corazón, gotear la sangre|Das Herz ausspucken, das Blut vergießen
+155|Attire les regards|Atrae las miradas|Zieht die Blicke an
+156|Des résultats éclatants|Resultados sobresalientes|Herausragend erfolgreich
+157|Couler à flots sans s'arrêter|Fluir a raudales sin parar|Unaufhörlich strömend
+158|Pour chaque demande, toujours une réponse|Para cada petición, siempre una respuesta|Wo eine Bitte ist, gibt es immer eine Antwort
+159|Combien de temps a passé depuis ?|¿Cuánto tiempo ha pasado desde entonces?|Wie viel Zeit ist seitdem vergangen?
+160|Les yeux immobiles, les pupilles fixes|Los ojos quietos, las pupilas fijas|Augen reglos, Pupillen starr
+161|Entrer en profondeur, ressortir simple|Entrar hondo, salir sencillo|Tief hineingehen, einfach herauskommen
+162|Grandes mains, grands pieds|Manos grandes, pies grandes|Große Hände, große Füße
+163|Un air de joie qui déborde|Un aire de alegría que rebosa|Überströmend frohe Stimmung
+164|Oh, sainte nuit ! Toutes les étoiles brillent d'un éclat radieux|¡Oh, noche santa! Todas las estrellas brillan con luz radiante|O heilige Nacht! Alle Sterne leuchten in strahlendem Licht
+165|Cette nuit est une heure bénie : notre cher Sauveur est né !|Esta noche es una hora bendita: ¡ha nacido nuestro amado Salvador!|Heute Nacht ist eine gesegnete Stunde: Unser lieber Heiland ist geboren!
+166|Tous les êtres du monde, dans le péché, attendent et espèrent|Todas las gentes del mundo, en pecado, esperan y anhelan|Alle Menschen der Welt, in Sünde, warten und hoffen
+167|Le Sauveur descend et apporte l'espoir aux hommes|El Salvador desciende y trae esperanza a los hombres|Der Heiland kommt herab und bringt den Menschen Hoffnung
+168|Les êtres las ont trouvé joie et allégresse|Los cansados han hallado gozo y deleite|Die Müden haben Freude und Wonne gefunden
+169|Au loin, l'aube projette une nappe de lumière|A lo lejos, el alba lanza un manto de luz|In der Ferne sendet die Dämmerung einen Lichtschein aus
+170|Venez tous vous agenouiller ! Écoutez, les anges chantent !|¡Venid todos a arrodillaros! ¡Escuchad, los ángeles cantan!|Kommt alle und kniet nieder! Hört, die Engel singen!
+171|Sainte nuit ! Notre Seigneur est né aujourd'hui !|¡Noche santa! ¡Hoy ha nacido nuestro Señor!|Heilige Nacht! Unser Herr ist heute geboren!
+172|Sainte nuit ! Nuit de paix !|¡Noche santa! ¡Noche de paz!|Heilige Nacht! Nacht des Friedens!

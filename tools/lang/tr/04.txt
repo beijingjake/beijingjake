@@ -1,0 +1,296 @@
+1010|Mot suivant|Siguiente palabra|Nächstes Wort
+1011|L'écrire|Escribirla|Schreiben
+1012|Pinyin raté|Pinyin fallado|Pinyin falsch
+1013|Tu as tapé|Escribiste|Du hast getippt
+1014|Rien pour l'instant|Todavía nada|Hier ist noch nichts
+1015|Ce service est géré par une seule personne, gratuitement.|Este servicio lo lleva una sola persona, gratis.|Hinter diesem Angebot steht eine einzige Person, kostenlos.
+1016|Tes dons le font vivre|Tus donaciones lo mantienen en marcha|Deine Spenden halten es am Laufen
+1017|Faire un don et soutenir Beijing Jake|Donar y apoyar a Beijing Jake|Spenden und Beijing Jake unterstützen
+1018|(Tu es un sublime spécimen d'être humain)|(Eres un ejemplar sublime de ser humano)|(Du bist ein Prachtexemplar von Mensch)
+1019|Plus tard peut-être|Quizás más tarde|Vielleicht später
+1020|Le HSK 1 et Minuit, chrétiens s'utilisent sans se connecter|Puedes usar HSK 1 y Oh noche santa sin iniciar sesión|HSK 1 und O heilige Nacht kannst du ohne Anmeldung nutzen
+1021|Inscris-toi pour créer les tiens et ouvrir d'autres modules|Regístrate para hacer los tuyos y acceder a más módulos|Registrier dich, um eigene zu erstellen und mehr Module zu öffnen
+1022|S'inscrire, c'est gratuit|Registrarse, gratis|Registrieren, kostenlos
+1023|Continuer avec le HSK 1|Seguir con HSK 1|Mit HSK 1 weitermachen
+1024|Tu as vraiment fait un don ? Il en faut pour que tout reste gratuit, pour toujours|¿De verdad has donado? Hace falta apoyo para que siga siendo gratis siempre|Hast du wirklich gespendet? Ohne Unterstützung bleibt das hier nicht für immer kostenlos
+1025|Si oui, tu es incroyable|Si lo has hecho, eres increíble|Falls ja, bist du unglaublich
+1026|Comment tu es interrogé|Cómo se te pregunta|Wie du abgefragt wirst
+1027|Tu peux aussi changer ça avant chaque test|También puedes cambiarlo antes de cada test|Das kannst du auch vor jedem Test ändern
+1028|Type de réponse|Tipo de respuesta|Antwortart
+1029|Au clavier|Escribiendo|Eintippen
+1030|Choix multiple|Opción múltiple|Multiple Choice
+1031|Je me corrige|Me corrijo yo|Selbst bewerten
+1032|Le choix multiple est fait pour apprendre. Passe au clavier quand tu veux un vrai test|La opción múltiple es para aprender. Pásate a escribir cuando quieras un test de verdad|Multiple Choice ist zum Lernen da. Wechsle zum Eintippen, wenn du einen richtigen Test willst
+1033|Avec le pinyin sous les choix en chinois (du français au chinois)|Con pinyin bajo las opciones en chino (del español al chino)|Mit Pinyin unter den chinesischen Antworten (Deutsch nach Chinesisch)
+1034|D'abord choisir le pinyin|Primero elegir el pinyin|Erst das Pinyin wählen
+1035|Le montrer dès le début|Mostrarlo desde el principio|Von Anfang an zeigen
+1036|Le cacher jusqu'à ma réponse|Ocultarlo hasta que responda|Verstecken, bis ich antworte
+1037|Les options de pinyin servent du chinois au français. Dans les autres sens, le pinyin s'affiche avec la réponse. Tu choisis le sens avant chaque test|Las opciones de pinyin son para el paso del chino al español. En las demás direcciones, el pinyin aparece con la respuesta. Eliges la dirección antes de cada test|Die Pinyin-Optionen gelten für Chinesisch nach Deutsch. In den anderen Richtungen steht das Pinyin bei der Antwort. Die Richtung wählst du vor jedem Test
+1038|Me montrer les mots nouveaux avant de m'interroger|Enseñarme las palabras nuevas antes de preguntármelas|Neue Wörter erst zeigen, dann abfragen
+1039|Afficher une phrase d'exemple et une astuce après chaque mot|Mostrar una frase de ejemplo y un truco después de cada palabra|Nach jedem Wort einen Beispielsatz und eine Eselsbrücke zeigen
+1040|Légers : granuleux, comme une photocopie. Rien ne bouge|Bajos: con grano, como una fotocopia. No se mueve nada|Niedrig: körnig, wie eine Fotokopie. Nichts bewegt sich
+1041|Moyens : en couleur, avec du mouvement seulement quand ça aide|Medios: en color, con movimiento solo cuando ayuda|Mittel: in Farbe, Bewegung nur, wenn sie hilft
+1042|Complets : tout bouge|Altos: se mueve todo|Hoch: Alles bewegt sich
+1043|Enregistré sur cet appareil : ton téléphone et ton ordinateur peuvent être différents|Se guarda en este dispositivo, así que el teléfono y el ordenador pueden ser distintos|Wird auf diesem Gerät gespeichert, Handy und Laptop können also verschieden sein
+1044|Simplifiés|Simplificados|Kurzzeichen
+1046|Traditionnels|Tradicionales|Langzeichen
+1048|Voix|Voz|Stimme
+1050|Jeune femme|Mujer joven|Junge Frau
+1052|Jeune homme|Hombre joven|Junger Mann
+1053|Femme plus âgée|Mujer mayor|Ältere Frau
+1055|Homme plus âgé|Hombre mayor|Älterer Mann
+1056|Les mélanger|Mezclarlas|Mischen
+1057|Une voix différente à chaque fois|Una voz distinta cada vez|Jedes Mal eine andere Stimme
+1058|Vitesse normale|Velocidad normal|Normales Tempo
+1059|Lent|Despacio|Langsam
+1060|Lire chaque mot à voix haute|Leer cada palabra en voz alta|Jedes Wort vorlesen
+1061|Essayer la voix|Probar la voz|Stimme testen
+1062|Musique et sons|Música y sonidos|Musik und Töne
+1063|Couper la musique|Silenciar la música|Musik stummschalten
+1064|Volume de la musique|Volumen de la música|Musiklautstärke
+1065|Couper les effets sonores|Silenciar los efectos de sonido|Soundeffekte stummschalten
+1066|Volume des effets sonores|Volumen de los efectos|Lautstärke der Soundeffekte
+1067|Écouter un effet sonore|Reproducir un efecto de sonido|Einen Soundeffekt abspielen
+1069|Masque l'argot grossier, le chapitre sur l'alcool et les demandes de dons sur cet appareil|Oculta la jerga grosera, el capítulo de beber y las peticiones de donativos en este dispositivo|Blendet auf diesem Gerät den derben Slang, das Trinkkapitel und die Spendenaufrufe aus
+1070|Compte|Cuenta|Konto
+1071|Réinitialiser ramène le module à la manche zéro, avec tous les mots|Restablecer devuelve el módulo a la ronda cero con la lista completa|Zurücksetzen bringt das Modul auf Runde null mit der vollen Wortliste
+1072|Réinitialiser le module|Restablecer módulo|Modul zurücksetzen
+1073|Terminé|Listo|Fertig
+1074|Réinitialiser ce module ?|¿Restablecer este módulo?|Dieses Modul zurücksetzen?
+1075|Tu confirmes ? Les progrès seront perdus|¿Seguro? Se perderá el progreso|Sicher? Der Fortschritt geht verloren
+1076|L'endroit où tu en es va dans Sauvegardes, pour que tu puisses y revenir|El punto en que estás pasa a Partidas guardadas, para que puedas volver|Dein jetziger Stand kommt zu den Speicherständen, damit du zurückkannst
+1077|Partager avec la communauté|Compartir con la comunidad|Mit der Community teilen
+1078|Envoie-moi|Mándame|Schick mir
+1079|à relire. Je vérifie chaque liste à la main. Si elle convient, je l'ajoute au Word Driller et au Scribe pour tout le monde, avec ton nom|para revisarla. Reviso cada lista a mano. Si encaja, la añadiré al Word Driller y al Scribe para todo el mundo, con tu nombre|zum Prüfen. Ich sehe jede Liste von Hand durch. Wenn sie passt, kommt sie für alle in den Word Driller und den Scribe, mit deinem Namen
+1080|Me créditer sous le nom de|Mostrar como autor a|Nennen als
+1081|De quel type de liste s'agit-il ?|¿Qué tipo de lista es?|Was für eine Liste ist es?
+1082|Argot régional ou dialecte|Jerga regional o dialecto|Regionaler Slang oder Dialekt
+1083|Tirée d'un film, d'une série ou d'une chanson|De una película, serie o canción|Aus einem Film, einer Serie oder einem Lied
+1084|Un sentiment ou une humeur|Un sentimiento o un estado de ánimo|Ein Gefühl oder eine Stimmung
+1085|Un thème ou un loisir|Un tema o una afición|Ein Thema oder Hobby
+1086|Quelque chose que je devrais savoir ?|¿Algo que deba saber?|Sollte ich noch etwas wissen?
+1087|Ton e-mail, pour que je te prévienne|Tu correo, para avisarte|Deine E-Mail, damit ich dir Bescheid geben kann
+1088|J'ai créé cette liste ou j'ai le droit de la partager, et j'accepte que Beijing Jake la publie en me créditant|He hecho esta lista o tengo derecho a compartirla, y acepto que Beijing Jake la publique citándome|Ich habe diese Liste erstellt oder darf sie teilen und bin einverstanden, dass Beijing Jake sie mit Namensnennung veröffentlicht
+1089|Envoyer pour relecture|Enviar para revisión|Zur Prüfung schicken
+1090|Appuie sur C'est parti dans Les dix du jour et fais tes dix mots. C'est tout, vraiment. Le reste est là si tu en as envie|Pulsa Empezar en Las diez de hoy y haz tus diez palabras. Eso es todo, de verdad. Lo demás está aquí si lo quieres|Drück bei Die zehn von heute auf Los und mach deine zehn Wörter. Das ist wirklich alles. Der Rest ist da, wenn du ihn willst
+1091|Dix mots par jour : certains à revoir, d'autres nouveaux. Je te montre d'abord les nouveaux, puis je t'interroge dessus. Choisis de quelle liste ils viennent, à côté du bouton C'est parti|Diez palabras al día: algunas para repasar, otras nuevas. Primero te enseño las nuevas y luego te las pregunto. Elige de qué lista salen, junto al botón Empezar|Zehn Wörter am Tag: ein paar zum Wiederholen, ein paar neue. Neue Wörter zeige ich dir zuerst, dann frage ich sie ab. Neben dem Los-Knopf wählst du, aus welcher Liste sie kommen
+1092|Fais-en dix dans la journée et tu reçois une petite fleur rouge,|Haz diez en un día y te llevas una florecita roja,|Zehn an einem Tag, und du bekommst eine kleine rote Blume,
+1093|xiǎo hóng huā, comme celles qu'un prof chinois colle sur un bon devoir. Cinq dans la semaine en font une grande,|xiǎo hóng huā, de las que un profe chino pega en los buenos trabajos. Cinco en una semana hacen una grande,|xiǎo hóng huā, wie sie chinesische Lehrer auf gute Arbeiten kleben. Fünf in einer Woche ergeben eine große,
+1094|dà hóng huā. Cinq et pas sept, parce que tout le monde a besoin d'un jour de repos|dà hóng huā. Son cinco y no siete porque todo el mundo necesita un día libre|dà hóng huā. Fünf und nicht sieben, weil jeder mal einen freien Tag braucht
+1095|Quand les mots reviennent|Cuándo vuelven las palabras|Wann Wörter wiederkommen
+1096|Trouve un mot et je le laisse tranquille un moment : un jour, puis 3, 7, 16, 35 et 90 jours. Rate-le et il revient plus vite. Espacer les mots ainsi est l'une des méthodes les mieux éprouvées pour les retenir|Acierta una palabra y la dejo tranquila un tiempo: un día, luego 3, 7, 16, 35 y 90 días. Fállala y vuelve antes. Espaciar así las palabras es uno de los trucos mejor probados para que se queden|Hast du ein Wort richtig, lasse ich es eine Weile in Ruhe: einen Tag, dann 3, 7, 16, 35 und 90 Tage. Hast du es falsch, kommt es früher wieder. Wörter so zu verteilen ist eine der am besten belegten Methoden, damit sie hängen bleiben
+1097|Modules et zones|Módulos y zonas|Module und Bereiche
+1098|Ouvre Modules et choisis une liste. Chacune se déplie en zones et reste ouverte jusqu'à ce que tu la fermes. Une coche rouge veut dire que tous les mots de la zone sont faits|Abre Módulos y elige una lista. Cada una se despliega en zonas y sigue abierta hasta que la cierras. Una marca roja significa que todas las palabras de esa zona están hechas|Öffne Module und such dir eine Liste aus. Jede klappt in ihre Bereiche auf und bleibt offen, bis du sie schließt. Ein roter Haken heißt, dass jedes Wort in dem Bereich geschafft ist
+1099|Apprendre, S'entraîner, Tester ou Écouter|Aprender, Practicar, Test o Escuchar|Lernen, Üben, Testen oder Hören
+1100|Apprendre te montre le chinois et le pinyin, et tu choisis le sens. S'entraîner te demande le pinyin, puis la traduction. Tester te donne le français et tu tapes le chinois. Écouter lit le mot et tu tapes ce qu'il veut dire. Plus d'options te permet de tout mélanger|Aprender te enseña el chino y el pinyin, y eliges el significado. Practicar pide el pinyin y luego la traducción. Test te da el español y escribes el chino. Escuchar reproduce la palabra y escribes qué significa. Más opciones te deja combinarlos|Lernen zeigt dir Chinesisch und Pinyin, und du wählst die Bedeutung. Üben fragt erst nach dem Pinyin, dann nach der Übersetzung. Testen gibt dir das Deutsche, und du tippst das Chinesische. Hören spielt das Wort ab, und du tippst, was es heißt. Unter Mehr Optionen kannst du mischen
+1101|Une fois un test commencé, son sens et son réglage de pinyin restent les mêmes jusqu'à la fin, sur tous tes appareils|Cuando empieza un test, su dirección y su ajuste de pinyin no cambian hasta que termina, en todos los dispositivos|Sobald ein Test läuft, bleiben Richtung und Pinyin-Einstellung bis zum Ende gleich, auf jedem Gerät
+1102|L'objectif : dans tous les sens|El objetivo: en todas las direcciones|Das Ziel: in alle Richtungen
+1103|Vise 100 % du premier coup, sur un module entier ou une zone. Puis fais-le de trois façons : du français au chinois, du chinois au français, et en choisissant le pinyin à partir des caractères. Réussis les trois du premier coup et tu l'as fait dans tous les sens. Tu auras un certificat, et ces mots resteront vraiment|Apunta al 100 % a la primera, en un módulo entero o en una zona. Luego hazlo de tres maneras: del español al chino, del chino al español y eligiendo el pinyin a partir de los caracteres. Si aciertas las tres a la primera, lo has hecho en todas las direcciones. Te llevas un certificado, y esas palabras se quedan de verdad|Peil 100 % im ersten Anlauf an, für ein ganzes Modul oder einen Bereich. Dann auf drei Arten: Deutsch nach Chinesisch, Chinesisch nach Deutsch und Pinyin zu den Schriftzeichen wählen. Schaffst du alle drei im ersten Anlauf, hast du es in alle Richtungen geschafft. Dafür gibt es ein Zertifikat, und die Wörter sitzen wirklich
+1104|Manches et essais|Rondas e intentos|Runden und Durchgänge
+1105|Passe tous les mots, puis reprends seulement ceux que tu as ratés, manche après manche, jusqu'à ce qu'il n'en reste plus. Ensuite, tente le module entier d'une traite. Tous les mots justes sans pause, et le module est terminé|Pasa por todas las palabras y luego repite solo las que fallaste, ronda tras ronda, hasta que no quede ninguna. Después intenta el módulo entero de una vez. Todas bien y sin pausas, y el módulo está completo|Geh die Wörter durch und wiederhol dann nur die falschen, Runde für Runde, bis keins mehr übrig ist. Dann versuch das ganze Modul am Stück. Jedes Wort richtig ohne Pause, und das Modul ist geschafft
+1106|Chaque passage du module entier est un essai. Réussir au premier essai, c'est le rêve|Cada pasada por el módulo entero es un intento. Lograrlo al primer intento es el sueño|Jeder Lauf durch das ganze Modul ist ein Durchgang. Im ersten Durchgang zu bestehen ist der Traum
+1107|Tous les mots que tu rates vont dans une seule liste, tous modules confondus, jusqu'à 100. Ceux que tu rates le plus sont en haut. Réussis un mot trois jours différents et il quitte la liste. Elle est dans Modules, sur ton tableau de bord et dans le Scribe|Todas las palabras que fallas van a una sola lista, de todos los módulos, hasta 100. Las que más fallas están arriba. Acierta una en tres días distintos y sale de la lista. Está en Módulos, en tu panel y en el Scribe|Jedes Wort, das du falsch hast, kommt auf eine einzige Liste, aus allen Modulen, bis zu 100. Die häufigsten Fehler stehen oben. Hast du ein Wort an drei verschiedenen Tagen richtig, verschwindet es von der Liste. Du findest sie unter Module, in deinem Dashboard und im Scribe
+1108|Rangs|Rangos|Ränge
+1109|Plus tu connais de mots, plus tu montes. Ce sont les anciens examens impériaux,|Cuantas más palabras sabes, más subes. Son los antiguos exámenes imperiales,|Je mehr Wörter du kannst, desto höher steigst du. Es sind die alten kaiserlichen Prüfungen,
+1110|kējǔ. Tu commences comme|kējǔ. Empiezas como|kējǔ. Du fängst an als
+1112|xiùcai à 50 mots,|xiùcai con 50 palabras,|xiùcai bei 50 Wörtern,
+1113|jǔrén à 150,|jǔrén con 150,|jǔrén bei 150,
+1114|gòngshì à 300,|gòngshì con 300,|gòngshì bei 300,
+1115|jìnshì à 600,|jìnshì con 600,|jìnshì bei 600,
+1116|tànhuā à 1 000,|tànhuā con 1000,|tànhuā bei 1.000,
+1117|bǎngyǎn à 1 600, et à 2 500 tu es|bǎngyǎn con 1600, y con 2500 eres|bǎngyǎn bei 1.600, und bei 2.500 bist du
+1118|zhuàngyuán, premier de tout l'empire|zhuàngyuán, el primero de todo el imperio|zhuàngyuán, erster Platz im ganzen Reich
+1119|Un jeu. Tu vois un mot français et quatre portes avec du chinois dessus, et un tigre te suit. Touche la bonne porte. Cinq erreurs dans un niveau et le tigre passe à table|Un juego. Ves una palabra en español y cuatro puertas con chino, y llevas un tigre detrás. Toca la puerta correcta. Cinco fallos en un nivel y el tigre cena|Ein Spiel. Du siehst ein deutsches Wort und vier Türen mit Chinesisch darauf, und hinter dir ist ein Tiger. Tipp auf die richtige Tür. Fünf Fehler in einem Level und der Tiger hat Abendessen
+1120|Il y a de nouvelles portes chaque jour, et tu peux y mettre n'importe laquelle de ces listes, ou tes propres mots. Tu peux aussi défier tes amis|Hay puertas nuevas cada día, y puedes poner en ellas cualquiera de estas listas o tus propias palabras. También puedes correr contra tus amigos|Jeden Tag gibt es neue Türen, und du kannst jede dieser Listen darauf setzen oder deine eigenen Wörter. Gegen deine Freunde laufen geht auch
+1121|N'importe quelle liste de mots, chanson, PDF ou tableur devient ton propre module. Dépose un fichier ou colle du texte. Je le découpe en mots et je remplis le pinyin et la traduction, à partir de mes listes et du dictionnaire CC-CEDICT, et tu les vérifies ou tu ajoutes tes traductions. Chaque liste marche comme le HSK 1, dans le Scribe aussi|Cualquier lista de palabras, canción, PDF u hoja de cálculo se convierte en tu propio módulo. Suelta un archivo o pega texto. Lo divido en palabras y relleno el pinyin y la traducción con mis listas y el diccionario CC-CEDICT, y tú los revisas o añades tus traducciones. Cada lista funciona igual que HSK 1, también en el Scribe|Jede Wortliste, jedes Lied, PDF oder jede Tabelle wird zu deinem eigenen Modul. Leg eine Datei ab oder füg Text ein. Ich zerlege ihn in Wörter und trage Pinyin und Übersetzung ein, aus meinen Listen und dem Wörterbuch CC-CEDICT, und du prüfst sie oder ergänzt eigene. Jede Liste funktioniert wie HSK 1, auch im Scribe
+1122|Ton fichier est lu sur ton appareil et n'est jamais envoyé. Seuls les mots que tu gardes sont enregistrés. Jusqu'à 500 mots par liste et 60 listes. Elles restent sur cet appareil. Connecte-toi si tu les veux sur ton téléphone et ton ordinateur|Tu archivo se lee en tu dispositivo y no se sube nunca. Solo se guardan las palabras que elijas. Hasta 500 palabras por lista y 60 listas. Se guardan en este dispositivo. Inicia sesión si las quieres en el teléfono y en el ordenador|Deine Datei wird auf deinem Gerät gelesen und nie hochgeladen. Nur die Wörter, die du behältst, werden gespeichert. Bis zu 500 Wörter pro Liste und 60 Listen. Sie bleiben auf diesem Gerät. Melde dich an, wenn du sie auf Handy und Laptop haben willst
+1123|Le Scribe|El Scribe|Der Scribe
+1124|Crée tes propres feuilles d'écriture. Choisis un module, une mise en page et un bloc. Par défaut disperse tous les mots à repasser. Apprentissage est un parcours en six cases, de la lecture à voix haute à l'écriture de mémoire. Une seule fois montre chaque mot une fois, aussi grand que la page le permet. Cinq mots par page, c'est l'idéal|Haz tus propias hojas de escritura. Elige un módulo, una disposición y un bloque. Normal esparce todas las palabras para repasarlas. Aprendizaje es un camino de seis casillas, desde leer en voz alta hasta escribir de memoria. Solo una vez muestra cada palabra una vez, tan grande como permita la página. Lo mejor son cinco palabras por página|Mach deine eigenen Schreibblätter. Wähl ein Modul, ein Layout und einen Block. Standard verteilt alle Wörter zum Nachziehen. Lernen ist ein Weg mit sechs Feldern, vom lauten Lesen bis zum Schreiben aus dem Gedächtnis. Nur einmal zeigt jedes Wort einmal, so groß wie die Seite erlaubt. Fünf Wörter pro Seite sind ideal
+1125|Choisis ensuite un style : Classique, Le Camarade ou Le Calligraphe. Télécharge des feuilles A4, une affiche A3 pour le mur, ou un fond d'écran pour garder les mots sous les yeux. Je conseille d'imprimer recto verso. Envie d'économiser le papier ? Enregistre le PDF et écris dessus sur ton iPad|Luego elige un estilo: Clásico, El Camarada o El Calígrafo. Descarga hojas A4, un póster A3 para la pared o un fondo de pantalla para tener las palabras delante. Recomiendo imprimir a doble cara. ¿Quieres ahorrar papel? Guarda el PDF y escribe encima en tu iPad|Dann such dir einen Stil aus: Klassisch, Der Genosse oder Der Kalligraf. Lade A4-Blätter herunter, ein A3-Poster für die Wand oder einen Handyhintergrund, damit du die Wörter immer vor Augen hast. Ich empfehle beidseitigen Druck. Papier sparen? Speicher das PDF und schreib auf dem iPad darauf
+1126|Apprendre ou te tester dans le Scribe|Aprender o ponerte a prueba en el Scribe|Im Scribe lernen oder dich testen
+1127|Les tracer à l'écran te montre chaque trait dans l'ordre, et tu le copies du doigt. Active De mémoire quand tu te sens d'attaque|Trazarlas en la pantalla te enseña cada trazo en orden, y lo copias con el dedo. Activa De memoria cuando quieras|Auf dem Bildschirm nachziehen zeigt dir jeden Strich der Reihe nach, und du malst ihn mit dem Finger nach. Schalte Aus dem Gedächtnis ein, wenn du so weit bist
+1128|Les taper passe par les six cases une par une, et tu remplis tous les blancs : la traduction, le pinyin et les caractères. Pour les tons, tape un chiffre après chaque syllabe ou touches-en un. Pas de clavier chinois ? Touche les caractères à la place. Tu obtiens un score, et tu peux envoyer la feuille à n'importe qui, sans connexion|Escribirlas recorre las seis casillas una a una y rellenas todos los huecos: la traducción, el pinyin y los caracteres. Para los tonos, escribe un número después de cada sílaba o toca uno. ¿Sin teclado chino? Toca los caracteres. Sacas una puntuación y puedes mandar la hoja a cualquiera, sin que tenga que iniciar sesión|Eintippen geht die sechs Felder einzeln durch, und du füllst jede Lücke: Übersetzung, Pinyin und Schriftzeichen. Für die Töne tippst du nach jeder Silbe eine Zahl oder wählst einen aus. Keine chinesische Tastatur? Tipp die Zeichen einfach an. Du bekommst Punkte und kannst das Blatt jedem schicken, ganz ohne Anmeldung
+1129|Fait pour apprendre. Choisis la bonne réponse parmi six. L'indice en élimine trois mauvaises. Passe au clavier quand tu veux un vrai test|Es la de aprender. Elige la respuesta correcta entre seis. La pista descarta tres incorrectas. Pásate a escribir cuando quieras un test de verdad|Zum Lernen gedacht. Wähl aus sechs Antworten die richtige. Der Tipp schließt drei falsche aus. Wechsle zum Eintippen, wenn du einen richtigen Test willst
+1130|Répondre au clavier|Responder escribiendo|Antworten eintippen
+1131|Les réponses proches comptent et les petites fautes de frappe passent. Si la correction se trompe, appuie sur Je le savais en fait. Du français au chinois, tape les caractères, ou le pinyin avec les accents ou les chiffres de ton, comme ni3 hao3|Las respuestas parecidas cuentan y los errores pequeños no importan. Si la corrección se equivoca, pulsa En realidad lo sabía. Del español al chino, escribe los caracteres o el pinyin con tildes de tono o números, como ni3 hao3|Fast richtige Antworten zählen, kleine Tippfehler sind okay. Liegt die Bewertung daneben, drück auf Ich wusste es eigentlich. Bei Deutsch nach Chinesisch tippst du die Zeichen oder das Pinyin mit Tonzeichen oder Zahlen, wie ni3 hao3
+1132|Les autres sens du mot dans le dictionnaire comptent aussi, et un bon synonyme passe comme Assez proche. Dans les deux cas, tu verras le sens exact qu'enseigne le module|Los otros significados de la palabra en el diccionario también cuentan, y un buen sinónimo vale como Casi. En ambos casos verás el significado exacto que enseña el módulo|Andere Bedeutungen aus dem Wörterbuch zählen auch, und ein gutes Synonym gilt als Nah dran. In beiden Fällen siehst du die genaue Bedeutung, die das Modul lehrt
+1133|Sauvegarder, mettre en pause et recommencer|Guardar, pausar y reiniciar|Speichern, pausieren und neu starten
+1134|Tes progrès s'enregistrent tout seuls, tu peux donc t'arrêter quand tu veux. Appuie sur Enregistrer pour garder ce point précis dans Sauvegardes et y revenir plus tard. Recommencer y garde aussi l'endroit où tu en étais|Tu progreso se guarda solo, así que puedes parar cuando quieras. Pulsa Guardar para dejar este punto exacto en Partidas guardadas y volver más tarde. Al reiniciar también se guarda dónde estabas|Dein Fortschritt speichert sich von selbst, du kannst also jederzeit aufhören. Drück auf Speichern, um genau diese Stelle bei den Speicherständen abzulegen und später weiterzumachen. Auch beim Neustart wird deine Stelle dort abgelegt
+1135|Un essai avec une pause ne peut pas valider le module. Termine-le pour voir les mots à reprendre|Un intento con pausa no puede completar el módulo. Termínalo para ver qué palabras repetir|Ein Durchgang mit Pause kann das Modul nicht abschließen. Mach ihn fertig, um zu sehen, welche Wörter du wiederholen solltest
+1136|Ton téléphone et ton ordinateur|Tu teléfono y tu ordenador|Dein Handy und dein Laptop
+1137|Connecte-toi sur les deux et tout te suit : mots, fleurs, rangs, devoirs, tout. Fais la moitié d'une manche dans le bus et finis-la à ton bureau. C'est gratuit, et rien d'autre ici ne demande de compte|Inicia sesión en los dos y todo te sigue: palabras, flores, rangos, tarea, todo. Haz media ronda en el autobús y termínala en tu mesa. Es gratis, y no necesitas cuenta para nada más de aquí|Melde dich auf beiden an, und alles kommt mit: Wörter, Blumen, Ränge, Hausaufgaben, einfach alles. Mach eine halbe Runde im Bus und beende sie am Schreibtisch. Es ist kostenlos, und für alles andere hier brauchst du kein Konto
+1138|Codes|Códigos|Codes
+1139|Tu préfères rester anonyme ? Appuie sur Obtenir le code à tout moment, puis colle-le dans Tu as un code sur n'importe quel appareil pour reprendre exactement où tu en étais. Sans connexion|¿Prefieres el anonimato? Pulsa Obtener el código en cualquier momento y pégalo en Tienes un código, en cualquier dispositivo, para seguir justo donde estabas. Sin iniciar sesión|Du bleibst lieber anonym? Drück jederzeit auf Code holen und füg ihn auf einem beliebigen Gerät bei Hast du einen Code ein, um genau dort weiterzumachen. Ohne Anmeldung
+1140|Ton tableau de bord et ton prof|Tu panel y tu profe|Dein Dashboard und deine Lehrkraft
+1141|Tes mots, tes scores et les jours où tu t'es entraîné. Si tu as un prof ici, rejoins sa classe avec son code, et ses devoirs apparaissent sur le premier écran.|Tus palabras, tus puntuaciones y los días que practicaste. Si tienes un profe aquí, entra en su clase con su código y su tarea aparecerá en la primera pantalla.|Deine Wörter, deine Punkte und die Tage, an denen du geübt hast. Wenn du hier eine Lehrkraft hast, tritt ihrer Klasse mit dem Code bei, dann stehen die Hausaufgaben auf dem ersten Bildschirm.
+1142|Ouvrir ton tableau de bord|Abrir tu panel|Dein Dashboard öffnen
+1143|Tu enseignes ? Donne des listes de mots en devoir, les miennes ou les tiennes, et vois les scores de chaque élève et les mots ratés.|¿Das clase? Pon listas de palabras como tarea, las mías o las tuyas, y mira las puntuaciones de cada alumno y las palabras que ha fallado.|Du unterrichtest? Gib Wortlisten als Hausaufgabe auf, meine oder deine, und sieh die Punkte jedes Schülers und die falschen Wörter.
+1144|Voir comment ça marche pour les profs|Ver cómo funciona para profes|So funktioniert's für Lehrkräfte
+1145|Étudie d'abord|Estudia primero|Erst lernen
+1146|Écris à la main. Imprime la liste depuis Plus d'options, lis-la, puis cache un côté et teste-toi sur papier. Ensuite, lance le test|Escribe a mano. Imprime la lista desde Más opciones, léela entera, tapa un lado y ponte a prueba en papel. Después empieza el test|Schreib mit der Hand. Druck die Liste unter Mehr Optionen aus, lies sie durch, deck dann eine Seite ab und teste dich auf Papier. Dann starte den Test
+1147|Voix, musique et sons|Voces, música y sonidos|Stimmen, Musik und Töne
+1148|Choisis une voix dans Réglages :|Elige una voz en Ajustes:|Wähl eine Stimme in den Einstellungen:
+1151|Hàorán, ou mélange-les. Touche lent pour entendre un mot lentement. La musique accompagne tes exercices, et je t'encourage à chaque réponse. Coupe l'une ou l'autre dans Réglages|Hàorán, o mézclalas. Toca despacio para oír cualquier palabra lentamente. Suena música mientras practicas, y te animo cuando respondes. Silencia cualquiera de las dos en Ajustes|Hàorán, oder misch sie. Tipp auf langsam, um ein Wort langsam zu hören. Beim Üben läuft Musik, und ich feuere dich bei jeder Antwort an. Beides kannst du in den Einstellungen stummschalten
+1152|Pas de son ? Vérifie le volume et que ton téléphone n'est pas en silencieux. Si un enregistrement ne charge pas, tu entendras la voix chinoise de ton appareil|¿No se oye? Revisa el volumen y que el teléfono no esté en silencio. Si una grabación no carga, oirás la voz china de tu dispositivo|Kein Ton? Prüf die Lautstärke und ob dein Handy stummgeschaltet ist. Wenn eine Aufnahme nicht lädt, hörst du stattdessen die chinesische Stimme deines Geräts
+1153|Légers : granuleux comme une photocopie, et rien ne bouge. Moyens : du mouvement seulement quand ça aide. Complets : tout. C'est dans Réglages, et en bas de chaque page|Bajos tiene grano, como una fotocopia, y no se mueve nada. Medios se mueve solo cuando ayuda. Altos lo tiene todo. Está en Ajustes y al final de cada página|Niedrig ist körnig wie eine Fotokopie, und nichts bewegt sich. Mittel bewegt sich nur, wenn es hilft. Hoch ist alles. Du findest es in den Einstellungen und unten auf jeder Seite
+1154|Touches|Teclas|Tasten
+1155|De 1 à 6 pour choisir une réponse. Entrée vérifie et passe à la suite. Y ou N pour te corriger|Del 1 al 6 eliges respuesta. Intro comprueba y sigue. Y o N para corregirte|1 bis 6 wählt eine Antwort. Enter prüft und geht weiter. Y oder N bewertet dich selbst
+1156|La garder comme appli|Tenerlo como aplicación|Als App behalten
+1157|Appuie sur Installer l'appli sur le premier écran. Sur Mac dans Safari, choisis Fichier, puis Ajouter au Dock. Sur iPhone, touche Partager, puis Sur l'écran d'accueil. Une fois installée, elle marche aussi hors ligne|Pulsa Instalar la aplicación en la primera pantalla. En Mac, con Safari, elige Archivo y luego Añadir al Dock. En iPhone, toca Compartir y luego Añadir a pantalla de inicio. Una vez instalada, también funciona sin conexión|Drück auf dem ersten Bildschirm auf App installieren. Auf dem Mac in Safari wählst du Ablage, dann Zum Dock hinzufügen. Auf dem iPhone tippst du auf Teilen, dann Zum Home-Bildschirm. Danach läuft sie auch offline
+1158|Crédits|Créditos|Danksagung
+1159|Sens supplémentaires tirés de|Significados adicionales de|Weitere Bedeutungen aus
+1161|(CC BY-SA 4.0) et synonymes de|(CC BY-SA 4.0) y sinónimos de|(CC BY-SA 4.0) und Synonyme aus
+1163|(CC BY 4.0). Tracés de|(CC BY 4.0). Trazos de|(CC BY 4.0). Strichfolgen von
+1166|), corrigés par|), corregidos por|), ausgewertet mit
+1169|Polices|Fuentes|Schriften
+1170|C'est compris|Entendido|Alles klar
+1171|un essai|un intento|einem Durchgang
+1172|{x} essais|{x} intentos|{x} Durchgängen
+1175|Bonjour, je suis Xiǎo Yǔ. Je vais t'aider à apprendre le chinois !|Hola, soy Xiǎo Yǔ. ¡Te ayudo a aprender chino!|Hallo, ich bin Xiǎo Yǔ. Ich helfe dir, Chinesisch zu lernen!
+1178|Bonjour, je suis Ā Jié. Apprenons le chinois ensemble !|Hola, soy Ā Jié. ¡Aprendamos chino juntos!|Hallo, ich bin Ā Jié. Lass uns zusammen Chinesisch lernen!
+1180|Bonjour, je suis Yùlán. Prends ton temps, tu apprendras bien le chinois|Hola, soy Yùlán. Con calma, vas a aprender chino muy bien|Hallo, ich bin Yùlán. Lass dir Zeit, du wirst gut Chinesisch lernen
+1183|Bonjour, je suis Hàorán. En chinois, ce qui compte, c'est la persévérance|Hola, soy Hàorán. Con el chino, lo que cuenta es la constancia|Hallo, ich bin Hàorán. Beim Chinesischen kommt es aufs Dranbleiben an
+1184|Mots {n}–{x}{y}|Palabras {n}–{x}{y}|Wörter {n}–{x}{y}
+1185|Ce code a l'air trop court. Vérifie-le et réessaie|Ese código parece demasiado corto. Revísalo e inténtalo de nuevo|Der Code sieht zu kurz aus. Prüf ihn und versuch es noch mal
+1186|Il y a un caractère qui n'a rien à faire dans ce code. Vérifie-le et réessaie|Ese código tiene un carácter que no corresponde. Revísalo e inténtalo de nuevo|In dem Code ist ein Zeichen, das da nicht hingehört. Prüf ihn und versuch es noch mal
+1187|Ce code ne correspond plus à cette liste. Elle a peut-être changé depuis|Ese código ya no encaja con esta lista. Puede que haya cambiado desde entonces|Der Code passt nicht mehr zu dieser Liste. Vielleicht hat sie sich seitdem geändert
+1188|Ce code n'est pas bon. Vérifie-le et réessaie|Ese código no es correcto. Revísalo e inténtalo de nuevo|Der Code stimmt nicht. Prüf ihn und versuch es noch mal
+1189|Tes mots|Tus palabras|Deine Wörter
+1190|Module entier|Módulo entero|Ganzes Modul
+1191|Mots de ton code|Palabras de tu código|Wörter aus deinem Code
+1193|Repris grâce à ton code|Recuperado con tu código|Aus deinem Code übernommen
+1194|Progrès repris grâce à ton code : {x} mots faits sur {n}|Progreso recuperado con tu código: {x} de {n} palabras hechas|Fortschritt aus deinem Code übernommen: {x} von {n} Wörtern geschafft
+1195|Progrès repris grâce à ton code : {x} mot fait sur 1|Progreso recuperado con tu código: {x} de 1 palabra hecha|Fortschritt aus deinem Code übernommen: {x} von 1 Wort geschafft
+1196|Leur propre liste de mots|Su propia lista de palabras|Eigene Wortliste
+1197|Série au hasard de {x}|Serie al azar de {x}|Zufälliges Set mit {x}
+1198|Manche {x}, reprise, {y} sur {z} faits|Ronda {x}, repitiendo, {y} de {z} hechas|Runde {x}, Wiederholung, {y} von {z} geschafft
+1199|{x}, {y} sur {z} faits|{x}, {y} de {z} hechas|{x}, {y} von {z} geschafft
+1200|{x} fait, {n} mots à reprendre|{x} hecho, {n} palabras por repetir|{x} fertig, {n} Wörter zu wiederholen
+1201|{x} fait, 1 mot à reprendre|{x} hecho, 1 palabra por repetir|{x} fertig, 1 Wort zu wiederholen
+1202|{x} terminé|{x} superado|{x} geschafft
+1203|Série terminée|Serie superada|Set geschafft
+1204|Tout est fait, à toi le module entier|Todo superado, listo para el módulo entero|Alles geschafft, bereit für das ganze Modul
+1205|Terminé en {x}|Completado en {x}|Geschafft in {x}
+1206|Où tu en étais|Donde estabas|Wo du warst
+1207|Choisis tes options, puis appuie sur C'est parti|Elige tus opciones y pulsa Empezar|Wähl deine Optionen und drück dann auf Los
+1208|Cet essai recommence. L'endroit où tu en étais est dans Sauvegardes|Este intento ha empezado otra vez. Donde estabas está en Partidas guardadas|Dieser Durchgang beginnt von vorn. Deine alte Stelle liegt bei den Speicherständen
+1209|Cette sauvegarde ne correspond plus à la liste et ne peut pas s'ouvrir. La liste a peut-être changé|Esta partida ya no encaja con la lista y no se puede abrir. Puede que la lista haya cambiado|Dieser Speicherstand passt nicht mehr zur Liste und lässt sich nicht öffnen. Vielleicht hat sie sich geändert
+1210|Sauvegarde ouverte : {x}|Partida abierta: {x}|Speicherstand geöffnet: {x}
+1211|Gardée quand tu as recommencé|Guardada cuando reiniciaste|Beim Neustart gespeichert
+1212|Gardée quand tu as réinitialisé le module|Guardada cuando restableciste el módulo|Beim Zurücksetzen des Moduls gespeichert
+1213|Gardée quand tu as lancé un nouveau test|Guardada cuando empezaste un test nuevo|Beim Start eines neuen Tests gespeichert
+1214|Gardée quand tu as ouvert une autre sauvegarde|Guardada cuando abriste otra partida|Beim Öffnen eines anderen Speicherstands gespeichert
+1215|Aujourd'hui {x}|Hoy {x}|Heute {x}
+1216|Hier {x}|Ayer {x}|Gestern {x}
+1217|Sauvegardes de {x}|Partidas guardadas de {x}|Speicherstände für {x}
+1218|Pas encore de sauvegarde. Appuie sur Enregistrer pendant un test pour garder ta place, puis reviens ici. Recommencer y garde aussi ta place|Todavía no hay partidas. Pulsa Guardar durante un test para conservar tu sitio y vuelve aquí. Al reiniciar también se guarda aquí|Noch keine Speicherstände. Drück während eines Tests auf Speichern, um deine Stelle zu behalten, und komm hierher zurück. Auch beim Neustart wird sie hier abgelegt
+1219|Ouvrir le module|Abrir el módulo|Modul öffnen
+1220|Où tu en es : {x}|Dónde estás ahora: {x}|Wo du gerade bist: {x}
+1221|Essai sauvegardé|Intento guardado|Gespeicherter Durchgang
+1222|Le plus récent|Lo último|Neuester
+1223|Supprimer cette sauvegarde|Eliminar esta partida|Diesen Speicherstand löschen
+1224|Supprimer cette sauvegarde ?|¿Eliminar esta partida?|Diesen Speicherstand löschen?
+1225|Les sauvegardes sont liées à ton compte : tu les retrouves sur tous les appareils où tu te connectes|Las partidas se sincronizan con tu cuenta, así que están en todos los dispositivos donde inicies sesión|Speicherstände werden mit deinem Konto abgeglichen, du hast sie also auf jedem Gerät, auf dem du dich anmeldest
+1226|Les sauvegardes restent sur cet appareil. Connecte-toi pour les avoir partout|Las partidas se guardan en este dispositivo. Inicia sesión para tenerlas en todos|Speicherstände bleiben auf diesem Gerät. Melde dich an, um sie überall zu haben
+1227|Sauvegardes ¦ Word Driller de Beijing Jake|Partidas guardadas ¦ Word Driller de Beijing Jake|Speicherstände ¦ Beijing Jakes Word Driller
+1228|Essai {x}|Intento {x}|Durchgang {x}
+1229|Série de {x}|Serie de {x}|Set mit {x}
+1230|Manche {x}|Ronda {x}|Runde {x}
+1231|Du chinois au français|Del chino al español|Chinesisch nach Deutsch
+1232|Du français au chinois|Del español al chino|Deutsch nach Chinesisch
+1233|À l'écoute|Escuchando|Hören
+1234|Ton {x} essai|Tu {x} intento|Dein {x} Versuch
+1235|Ton essai numéro {x}|Tu intento número {x}|Dein Versuch Nummer {x}
+1236|Ta série de {x}|Tu serie de {x}|Dein Set mit {x}
+1237|Déjà terminé en {x}|Completado antes en {x}|Schon mal geschafft in {x}
+1238|{x} est en cours, au mot {n} sur {y}. Continue !|{x} está en marcha, por la palabra {n} de {y}. ¡Sigue así!|{x} läuft noch, du bist bei Wort {n} von {y}. Weiter so!
+1239|{n} mots à reprendre. Continue !|{n} palabras por repetir. ¡Sigue así!|{n} Wörter zu wiederholen. Weiter so!
+1240|1 mot à reprendre. Continue !|1 palabra por repetir. ¡Sigue así!|1 Wort zu wiederholen. Weiter so!
+1241|Devoir fait|Tarea hecha|Hausaufgabe erledigt
+1242|Série d'entraînement terminée|Serie de práctica superada|Übungsset geschafft
+1243|À toi le module entier|Listo para el módulo entero|Bereit für das ganze Modul
+1244|Connecte-toi pour débloquer|Inicia sesión para desbloquear|Zum Freischalten anmelden
+1245|Pas commencé|Sin empezar|Noch nicht begonnen
+1246|En cours|En marcha|Läuft
+1247|Quand tu veux|Cuando quieras|Wann du willst
+1248|{x} sur {y} du premier coup|{x} de {y} a la primera|{x} von {y} auf Anhieb richtig
+1249|De {x}|De {x}|Von {x}
+1250|Feuille du Scribe, au clavier|Hoja del Scribe, escrita|Scribe-Blatt, getippt
+1251|{x} sur {y}|{x} de {y}|{x} von {y}
+1252|Devoirs : {x}|Tarea: {x}|Hausaufgaben: {x}
+1253|Devoirs : {x} à faire|Tarea: {x} pendiente|Hausaufgaben: {x} offen
+1254|Ensuite : {x}|Siguiente: {x}|Als Nächstes: {x}
+1255|Donné par ton prof|Puesta por tu profe|Von deiner Lehrkraft aufgegeben
+1256|Modules ¦ Word Driller de Beijing Jake|Módulos ¦ Word Driller de Beijing Jake|Module ¦ Beijing Jakes Word Driller
+1257|{x}, mot {n} sur {y}|{x}, palabra {n} de {y}|{x}, Wort {n} von {y}
+1258|{n} mots à reprendre|{n} palabras por repetir|{n} Wörter zu wiederholen
+1259|1 mot à reprendre|1 palabra por repetir|1 Wort zu wiederholen
+1260|Je cherche sur ton compte où tu en étais…|Buscando en tu cuenta por dónde ibas…|Ich sehe in deinem Konto nach, wo du zuletzt warst…
+1261|{x} ¦ Word Driller de Beijing Jake|{x} ¦ Word Driller de Beijing Jake|{x} ¦ Beijing Jakes Word Driller
+1262|Les devoirs viennent de ton prof, il te faut donc un compte pour les voir. C'est gratuit|La tarea la pone tu profe, así que necesitas una cuenta para verla. Es gratis|Hausaufgaben kommen von deiner Lehrkraft, deshalb brauchst du ein Konto, um sie zu sehen. Kostet nichts
+1263|L'endroit où tu en étais est dans Sauvegardes|Donde estabas antes está en Partidas guardadas|Deine alte Stelle liegt bei den Speicherständen
+1264|Parfait ! Sans une seule erreur|¡Perfecto! Todas y cada una|Perfekt! Jedes einzelne
+1265|Si près du but. Très bien !|Por muy poco. ¡Muy bien!|Ganz knapp. Sehr gut!
+1266|Très bien|Muy bien|Sehr gut
+1267|Plus de la moitié. Continue !|Más de la mitad. ¡Sigue así!|Mehr als die Hälfte. Weiter so!
+1268|Continue ! Tu gères|¡Sigue! Tú puedes|Weiter so! Du packst das
+1269|Persévère|No te rindas|Bleib dran
+1270|{x} sur {y}|{x} de {y}|{x} von {y}
+1271|{x}, mots {y} à {z}|{x}, palabras {y} a {z}|{x}, Wörter {y} bis {z}
+1272|Partager {x}|Compartir {x}|{x} teilen
+1273|Ton score part avec, et la personne qui l'ouvre a les mêmes mots|Va con tu puntuación, y quien lo abra tendrá las mismas palabras|Deine Punkte gehen mit, und wer den Link öffnet, bekommt dieselben Wörter
+1274|La personne qui l'ouvre a les mêmes mots|Quien lo abra tendrá las mismas palabras|Wer den Link öffnet, bekommt dieselben Wörter
+1275|J'ai eu {x} sur {y} du premier coup : {z}. À toi|He acertado {x} de {y} a la primera: {z}. Te toca|Ich hatte {x} von {y} auf Anhieb richtig: {z}. Du bist dran
+1276|{x}, dans le Word Driller de Beijing Jake|{x}, en el Word Driller de Beijing Jake|{x}, in Beijing Jakes Word Driller
+1277|Tes sauvegardes de ce module ({x})|Tus partidas de este módulo ({x})|Deine Speicherstände für dieses Modul ({x})
+1278|Télécharger les résultats (PDF)|Descargar resultados (PDF)|Ergebnisse herunterladen (PDF)
+1279|Partager ce test|Compartir este test|Diesen Test teilen
+1280|Commencer un nouveau test|Empezar un test nuevo|Neuen Test starten
+1281|Ton code contient {n} mots à tester. Un test est déjà en cours ici : commences-en un nouveau pour utiliser le code|Tu código tiene {n} palabras para el test. Aquí ya tienes uno a medias: empieza uno nuevo para usar el código|Dein Code enthält {n} Wörter zum Testen. Hier läuft schon ein Test: Starte einen neuen, um den Code zu nutzen
+1282|Ton code contient 1 mot à tester. Un test est déjà en cours ici : commences-en un nouveau pour utiliser le code|Tu código tiene 1 palabra para el test. Aquí ya tienes uno a medias: empieza uno nuevo para usar el código|Dein Code enthält 1 Wort zum Testen. Hier läuft schon ein Test: Starte einen neuen, um den Code zu nutzen
+1283|Sélectionné : appuie sur copier|Seleccionado: pulsa copiar|Ausgewählt: Drück auf Kopieren
+1284|Code pour {x}. Colle-le dans Tu as un code sur n'importe quel appareil pour les retester|Código para {x}. Pégalo en Tienes un código, en cualquier dispositivo, para volver a practicarlas|Code für {x}. Füg ihn auf einem beliebigen Gerät bei Hast du einen Code ein, um sie noch mal zu testen
+1285|Ton code pour l'endroit exact où tu en es : réglages, réponses et manches. Colle-le dans Tu as un code sur n'importe quel appareil pour reprendre d'ici|Tu código para el punto exacto en que estás: ajustes, respuestas y rondas. Pégalo en Tienes un código, en cualquier dispositivo, para seguir desde aquí|Dein Code für genau diese Stelle: Einstellungen, bisherige Antworten und Runden. Füg ihn auf einem beliebigen Gerät bei Hast du einen Code ein, um hier weiterzumachen
+1286|{x} : {n} mots|{x}: {n} palabras|{x}: {n} Wörter
+1287|{x} : 1 mot|{x}: 1 palabra|{x}: 1 Wort
+1288|Donné par {x}|Puesta por {x}|Aufgegeben von {x}
+1289|{x}. Réussis tous les mots, peu importe le nombre de manches. Ton prof voit ton score et les mots ratés|{x}. Acierta todas las palabras, en las rondas que hagan falta. Tu profe ve tu puntuación y las palabras falladas|{x}. Mach jedes Wort richtig, egal wie viele Runden es braucht. Deine Lehrkraft sieht deine Punkte und die falschen Wörter
+1290|Ton record jusqu'ici : {x}|Lo mejor hasta ahora: {x}|Bisher am besten: {x}
+1291|Recommencer|Hacerlo otra vez|Noch mal machen
+1292|Manche {x}, {n} mots à reprendre|Ronda {x}, repitiendo {n} palabras|Runde {x}, {n} Wörter noch mal
+1293|Manche {x}, 1 mot à reprendre|Ronda {x}, repitiendo 1 palabra|Runde {x}, 1 Wort noch mal
+1294|En pause au mot {n} sur {x}|En pausa en la palabra {n} de {x}|Pausiert bei Wort {n} von {x}
+1295|Continuer|Continuar|Weiter
+1296|{n} mots à réussir|{n} palabras por acertar|{n} Wörter zu schaffen
+1297|1 mot à réussir|1 palabra por acertar|1 Wort zu schaffen
+1298|{x} fait. {n} mots à reprendre|{x} hecho. {n} palabras por repetir|{x} fertig. {n} Wörter zu wiederholen
+1299|{x} fait. 1 mot à reprendre|{x} hecho. 1 palabra por repetir|{x} fertig. 1 Wort zu wiederholen
+1300|Écris-les à la main avant de recommencer|Escríbelas a mano antes de repetir|Schreib sie mit der Hand auf, bevor du sie wiederholst
+1301|Reprendre les {x} que tu as ratés|Repetir las {x} que fallaste|Die {x} falschen noch mal machen
+1302|Exporter les mots ratés en PDF|Exportar las falladas a PDF|Falsche Wörter als PDF
+1303|Fichier Pleco|Archivo para Pleco|Pleco-Datei
+1305|Voilà tes dix mots|Ahí están tus diez|Das waren deine zehn
+1306|Dix de plus|Otras diez|Noch mal zehn
+1307|Les {n} mots justes|Las {n} palabras bien|Alle {n} Wörter richtig
+1308|Le mot est juste|La única palabra, bien|Das eine Wort ist richtig
+1309|Réussis-les encore deux autres jours et ils quittent la liste. Il y en a {n} pour l'instant|Aciértalas otros dos días y salen de la lista. Ahora hay {n} palabras|Mach sie an zwei weiteren Tagen richtig, dann verschwinden sie von der Liste. Gerade stehen {n} Wörter darauf
+1310|Réussis-les encore deux autres jours et ils quittent la liste. Il y en a 1 pour l'instant|Aciértalas otros dos días y salen de la lista. Ahora hay 1 palabra|Mach sie an zwei weiteren Tagen richtig, dann verschwinden sie von der Liste. Gerade steht 1 Wort darauf
+1311|Réussis-les encore deux autres jours et ils quittent la liste. Elle est vide pour l'instant|Aciértalas otros dos días y salen de la lista. Ahora no queda ninguna|Mach sie an zwei weiteren Tagen richtig, dann verschwinden sie von der Liste. Gerade ist sie leer
+1312|En faire encore|Hacer algunas más|Noch ein paar
+1313|C'est bon pour l'instant|Por ahora vale|Genug für jetzt
+1314|{x} sur {y} du premier coup, tout juste après {n} manches. Ton prof peut voir ton résultat|{x} de {y} a la primera, todas bien tras {n} rondas. Tu profe puede ver cómo te ha ido|{x} von {y} auf Anhieb richtig, alle richtig nach {n} Runden. Deine Lehrkraft kann dein Ergebnis sehen
+1315|{x} sur {y} du premier coup, tout juste après 1 manche. Ton prof peut voir ton résultat|{x} de {y} a la primera, todas bien tras 1 ronda. Tu profe puede ver cómo te ha ido|{x} von {y} auf Anhieb richtig, alle richtig nach 1 Runde. Deine Lehrkraft kann dein Ergebnis sehen
+1316|{x} sur {y} du premier coup. Ton prof peut voir ton résultat|{x} de {y} a la primera. Tu profe puede ver cómo te ha ido|{x} von {y} auf Anhieb richtig. Deine Lehrkraft kann dein Ergebnis sehen
+1317|Ton prof peut voir ton résultat|Tu profe puede ver cómo te ha ido|Deine Lehrkraft kann dein Ergebnis sehen
+1318|Ton record : {x}|Tu mejor resultado: {x}|Dein bestes Ergebnis: {x}
+1319|Devoir suivant|Siguiente tarea|Nächste Hausaufgabe
+1320|{x} fait|{x} hecho|{x} fertig
+1321|Série terminée|Serie hecha|Set fertig
+1322|Les {x} justes après {n} manches|Las {x} bien tras {n} rondas|Alle {x} richtig nach {n} Runden
+1323|Les {x} justes après 1 manche|Las {x} bien tras 1 ronda|Alle {x} richtig nach 1 Runde
+1324|Choisir autre chose|Elegir otra cosa|Etwas anderes wählen
+1325|Voilà toutes les zones de {x}. Tente maintenant le module entier d'une traite|Esas son todas las zonas de {x}. Ahora intenta el módulo entero de una vez|Das waren alle Bereiche von {x}. Versuch jetzt das ganze Modul am Stück
+1326|Tenter le module entier|Intentar el módulo entero|Ganzes Modul versuchen
+1327|Tous les mots justes|Todas las palabras bien|Jedes Wort richtig
+1328|Tout est fait|Todo superado|Alles geschafft
+1329|Mais il y a eu une pause dans cet essai. Fais le module entier d'une traite pour le terminer|Pero en ese intento hubo una pausa. Haz el módulo entero de una vez para completarlo|Aber in diesem Durchgang gab es eine Pause. Mach das ganze Modul am Stück, um es abzuschließen

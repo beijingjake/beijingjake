@@ -24,7 +24,7 @@
   const done = (m) => { if (isDone(m)) return true; const c = isCleared(m); return c.size > 0 && m.words.every(w => c.has(w[0])); };
 
   /* ---------- the pieces ---------- */
-  function mixed(node, text) { String(text).split(/([\u3400-\u9fff]+)/).forEach(t => { if (/[\u3400-\u9fff]/.test(t)) { const z = el("span", "zh", t); z.lang = "zh-CN"; node.append(z); } else if (t) node.append(t); }); return node; }
+  function mixed(node, text) { (window.BJLang ? BJLang.t(String(text)) : String(text)).split(/([\u3400-\u9fff]+)/).forEach(t => { if (/[\u3400-\u9fff]/.test(t)) { const z = el("span", "zh", t); z.lang = "zh-CN"; node.append(z); } else if (t) node.append(t); }); return node; }
   function side(okText, text, chev) { const n = el("span", "n"); if (okText) n.append(el("span", "ok", okText)); if (text) n.append(el("span", "", text)); if (chev) { const c = el("i", "chev"); c.setAttribute("aria-hidden", "true"); n.append(c); } return n; }
   function fold(id, title, okText, count, fill, cls) {
     const d = el("details", "tree-d fold" + (cls ? " " + cls : "")), s = el("summary"), b = el("div", "fold-body");

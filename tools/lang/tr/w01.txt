@@ -1,0 +1,470 @@
+0|petit (de taille)|bajo (de estatura)|klein (Körpergröße)
+1|aimer; loisir, passe-temps|afición; gustar|Hobby; gern tun
+2|la journée, de jour|de día|tagsüber
+3|faire, s'occuper de|hacer; gestionar|erledigen; tun
+4|aider|ayudar|helfen
+5|bureau|oficina|Büro
+6|classe|clase; curso|Klasse
+7|une demi-journée; un bon moment|medio día; un buen rato|ein halber Tag; eine ganze Weile
+8|journal|periódico|Zeitung
+9|cahier|cuaderno|Heft
+10|fois (du début à la fin); partout|vez (de principio a fin); por todas partes|Mal (von Anfang bis Ende); überall
+11|devenir, se transformer en|convertirse en|werden zu
+12|changement; changer|cambio; cambiar|Veränderung; sich verändern
+13|notes|apuntes|Notizen
+14|carnet; ordinateur portable|cuaderno; portátil|Notizbuch; Laptop
+15|non seulement|no solo|nicht nur
+16|non seulement… mais aussi|no solo… sino también|nicht nur… sondern auch
+17|bientôt, peu après|pronto, poco después|bald, kurz danach
+18|seulement; pas avant; (talent)|solo; no… hasta; (talento)|erst; nur; (Talent)
+19|participer à|participar en|teilnehmen an
+20|pelouse, prairie|césped, pradera|Wiese, Rasen
+21|étage; couche|piso, planta; capa|Stockwerk; Schicht
+22|mauvais; manquer de|malo; faltar|schlecht; fehlen
+23|supermarché|supermercado|Supermarkt
+24|résultats, notes|notas, resultados|Noten, Ergebnisse
+25|gare, arrêt|estación, parada|Bahnhof, Haltestelle
+26|sauf; en plus de|excepto; además de|außer
+27|depuis l'enfance|desde pequeño|von klein auf
+28|prendre un taxi|tomar un taxi|ein Taxi nehmen
+29|apporter, emporter; (ceinture)|llevar, traer; (cinturón)|mitbringen, mitnehmen; (Gürtel)
+30|nettoyer|limpiar|putzen
+31|prévoir de; projet|planear; plan|vorhaben; Plan
+32|cinéma|cine|Kino
+33|e-mail|correo electrónico|E-Mail
+34|carte, plan|mapa|Landkarte, Karte
+35|lire|leer|lesen
+36|court|corto|kurz
+37|section, paragraphe|párrafo, tramo|Abschnitt, Absatz
+38|faire de l'exercice|hacer ejercicio|Sport treiben, trainieren
+39|lire, étudier|leer, estudiar|lesen, lernen
+40|restaurant; hôtel|restaurante; hotel|Restaurant; Hotel
+41|poser, mettre; lâcher|poner; soltar|legen, stellen; loslassen
+42|chambre, pièce|habitación|Zimmer
+43|(petit) restaurant|restaurante (pequeño)|(kleines) Restaurant
+44|être tranquille, ne pas s'inquiéter|estar tranquilo, no preocuparse|beruhigt sein, sich keine Sorgen machen
+45|découvrir, s'apercevoir|descubrir, darse cuenta|entdecken, bemerken
+46|s'enrhumer; rhume|resfriarse; resfriado|sich erkälten; Erkältung
+47|s'intéresser à|interesarse por|sich interessieren für
+48|lycée|instituto (bachillerato)|Oberstufe
+49|selon, d'après|según|laut, gemäß
+50|taille, stature|estatura|Körpergröße, Statur
+51|bus|autobús|Bus
+52|kilogramme|kilogramo|Kilogramm
+53|il y a du vent|hacer viento|windig sein
+54|se soucier de|preocuparse por|sich kümmern um, Anteil nehmen
+55|le passé; passer|el pasado; pasar|Vergangenheit; hinübergehen
+56|ensuite, plus tard|después, más tarde|später, danach
+57|rendre|devolver|zurückgeben
+58|changer, échanger|cambiar|tauschen, wechseln
+59|environnement|medio ambiente, entorno|Umwelt, Umgebung
+60|répondre; réponse|responder; respuesta|antworten; Antwort
+61|réunion|reunión|Besprechung, Sitzung
+62|ou, ou bien|o, o bien|oder
+63|vérifier; examen|revisar; revisión|prüfen; Untersuchung
+64|simple|sencillo, simple|einfach
+65|coin, angle; corne; (1/10 de yuan)|esquina, ángulo; cuerno; (1/10 de yuan)|Ecke, Winkel; Horn; (1/10 Yuan)
+66|salle de classe|aula|Klassenzimmer
+67|aller chercher; recevoir; répondre (au téléphone)|recoger; recibir; contestar (el teléfono)|abholen; empfangen; (Anruf) annehmen
+68|emprunter; prêter|pedir prestado; prestar|leihen; verleihen
+69|rue|calle|Straße
+70|résoudre|resolver|lösen
+71|émission, programme|programa|Sendung, Programm
+72|présenter; recommander|presentar; recomendar|vorstellen; empfehlen
+73|finir, se terminer|terminar, acabar|enden, beenden
+74|presque|casi|fast, beinahe
+75|occasion|oportunidad|Gelegenheit
+76|saison|estación (del año)|Jahreszeit
+77|souvent|a menudo|oft
+78|hôtel|hotel|Hotel
+79|voir le médecin|ir al médico|zum Arzt gehen
+80|quart d'heure; graver|cuarto (de hora); grabar|Viertelstunde; schnitzen
+81|invité, client|invitado, cliente|Gast
+82|être sur le point de|estar a punto de|gleich, bald
+83|basket|baloncesto|Basketball
+84|comprendre; se renseigner sur|comprender; informarse sobre|verstehen; sich informieren über
+85|bavarder, discuter|charlar|plaudern, sich unterhalten
+86|quitter, partir|irse, marcharse|verlassen, weggehen
+87|satisfait|satisfecho|zufrieden
+88|ennuyeux|aburrido|langweilig
+89|billet d'entrée|entrada|Eintrittskarte
+90|triste|triste|traurig
+91|année scolaire, niveau|curso, grado|Schuljahr, Klassenstufe
+92|à côté|al lado|neben, daneben
+93|dégagé, ensoleillé|despejado, soleado|sonnig, klar
+94|épouse, femme|esposa, mujer|Ehefrau
+95|l'année dernière|el año pasado|letztes Jahr
+96|centre commercial|centro comercial|Einkaufszentrum
+97|magasin|tienda|Laden, Geschäft
+98|matin, matinée|mañana (antes del mediodía)|Vormittag
+99|montre|reloj de pulsera|Armbanduhr
+100|cartable|mochila (escolar)|Schultasche
+101|librairie|librería|Buchhandlung
+102|terminer, accomplir|completar|abschließen, fertigstellen
+103|pour, à cause de|para, por|für, wegen
+104|personne (classificateur poli); position|persona (clasificador cortés); posición|Person (höfliches Zählwort); Position
+105|afin de, pour|para, con el fin de|um zu
+106|directeur, proviseur|director (de colegio)|Schulleiter
+107|valise; (coffre de voiture)|maleta; (maletero)|Koffer; (Kofferraum)
+108|nom complet|nombre completo|vollständiger Name
+109|frais|fresco|frisch
+110|choisir; choix|elegir; elección|wählen; Wahl
+111|pharmacie|farmacia|Apotheke
+112|exiger; exigence|exigir; requisito|verlangen; Anforderung
+113|ordinaire; en général|normal; por lo general|gewöhnlich; im Allgemeinen
+114|d'un côté; en même temps|un lado; al mismo tiempo|eine Seite; gleichzeitig
+115|au total, en tout|en total|insgesamt
+116|couvert, nuageux|nublado|bewölkt, bedeckt
+117|influencer; influence|influir; influencia|beeinflussen; Einfluss
+118|boisson|bebida|Getränk
+119|toujours, sans arrêt; tout droit|siempre, todo el tiempo; todo recto|ständig, die ganze Zeit; geradeaus
+120|encore, de nouveau|otra vez, de nuevo|wieder, noch einmal
+121|être prêt à, vouloir bien|estar dispuesto a|bereit sein, gern wollen
+122|rencontrer (par hasard), tomber sur|encontrarse con, toparse con|begegnen, stoßen auf
+123|grandir, pousser; (chef)|crecer; (jefe)|wachsen; (Leiter)
+124|mari|marido|Ehemann
+125|s'occuper de, prendre soin de|cuidar|sich kümmern um, pflegen
+126|inquiet, pressé|preocupado, impaciente|unruhig, besorgt
+127|appareil photo|cámara de fotos|Fotoapparat, Kamera
+128|seulement si… (alors)|solo si… (entonces)|nur wenn… (dann)
+129|sorte, espèce|tipo, especie|Art, Sorte
+130|au milieu, entre|en medio, entre|in der Mitte, dazwischen
+131|principal|principal|hauptsächlich, Haupt-
+132|faire attention|prestar atención, tener cuidado|aufpassen, achten auf
+133|toujours|siempre|immer
+134|classificateur général|clasificador general|allgemeines Zählwort
+135|bouche; classificateur pour les membres d'une famille|boca; clasificador para miembros de la familia|Mund; Zählwort für Familienmitglieder
+136|classificateur pour les livres; (à l'origine)|clasificador para libros; (originalmente)|Zählwort für Bücher; (ursprünglich)
+137|classificateur pour les objets plats; (ouvrir)|clasificador para objetos planos; (abrir)|Zählwort für Flaches; (öffnen)
+138|classificateur pour les animaux|clasificador para animales|Zählwort für Tiere
+139|classificateur pour les vêtements|clasificador para prendas y cosas|Zählwort für Kleidung und Dinge
+140|tasse, verre|taza, vaso|Tasse, Glas
+141|bol|cuenco, tazón|Schale, Schüssel
+142|bouteille|botella|Flasche
+143|paire|par|Paar
+144|classificateur pour les choses longues et fines|clasificador para cosas largas y finas|Zählwort für Langes und Schmales
+145|être|ser|sein
+146|avoir, il y a|tener, haber|haben, es gibt
+147|demander|preguntar|fragen
+148|manger|comer|essen
+149|boire|beber|trinken
+150|savoir|saber|wissen
+151|connaître, reconnaître|conocer, reconocer|kennen, erkennen
+152|appeler, s'appeler; (par)|llamar, llamarse; (por)|rufen, heißen; (von)
+153|apprendre, étudier|aprender, estudiar|lernen
+154|comprendre|entender|verstehen
+155|parler, dire|hablar, decir|sprechen, sagen
+156|vouloir, avoir besoin de|querer, necesitar|wollen, brauchen
+157|avoir envie de; penser|querer; pensar|mögen, wollen; denken
+158|trouver, avoir l'impression|sentir, parecer|finden, das Gefühl haben
+159|écrire|escribir|schreiben
+160|dessiner, peindre; peinture|dibujar, pintar; cuadro|malen, zeichnen; Bild
+161|habiter|vivir, residir|wohnen
+162|s'asseoir, être assis|sentarse|sitzen
+163|jouer, s'amuser|jugar, divertirse|spielen
+164|dormir|dormir|schlafen
+165|utiliser|usar|benutzen
+166|espérer|esperar, desear|hoffen
+167|venir|venir|kommen
+168|aller|ir|gehen
+169|revenir, rentrer; (fois)|volver; (vez)|zurückkehren; (Mal)
+170|acheter|comprar|kaufen
+171|vendre|vender|verkaufen
+172|essayer|probar, intentar|versuchen, probieren
+173|envoyer, émettre|enviar, emitir|senden, schicken
+174|envoyer (par la poste)|enviar (por correo)|(per Post) schicken
+175|oublier|olvidar|vergessen
+176|se souvenir|recordar|sich erinnern
+177|laver|lavar|waschen
+178|chercher, trouver|buscar, encontrar|suchen, finden
+179|visiter|visitar|besichtigen
+180|porter (des vêtements), mettre|llevar puesto, ponerse (ropa)|(Kleidung) tragen, anziehen
+181|porter (des accessoires)|llevar, ponerse (accesorios)|(Accessoires) tragen, aufsetzen
+182|bon, bien; (aimer)|bueno, bien; (ser aficionado a)|gut; (gern haben)
+183|mauvais; cassé|malo; estropeado|schlecht; kaputt
+184|rapide, vite; bientôt|rápido; pronto|schnell; bald
+185|lent|lento|langsam
+186|beau, joli|bonito, guapo|schön, hübsch
+187|laid, moche|feo|hässlich
+188|intéressant|interesante|interessant
+189|propre|limpio|sauber
+190|sale|sucio|schmutzig
+191|occupé|ocupado|beschäftigt
+192|fatigué|cansado|müde
+193|avoir faim|tener hambre|hungrig
+194|avoir soif|tener sed|durstig
+195|content|contento|froh
+196|délicieux, bon (à manger)|rico, delicioso|lecker, köstlich
+197|fort, puissant|fuerte, poderoso|stark, mächtig
+198|faible|débil|schwach
+199|vieux, ancien|viejo|alt
+200|nouveau, neuf|nuevo|neu
+201|cher|caro|teuer
+202|bon marché, pas cher|barato|billig
+203|pareil, le même|igual, lo mismo|gleich, genauso
+204|… est pareil que …|… es igual que …|… ist genauso wie …
+205|… n'est pas pareil que …|… no es igual que …|… ist nicht genauso wie …
+206|… n'est pas aussi bien que …|… no es tan bueno como …|… ist nicht so gut wie …
+207|comparer; que (comparaison)|comparar; que (comparación)|vergleichen; als
+208|… est mieux que …|… es mejor que …|… ist besser als …
+209|assez bien, plutôt bien|bastante bueno|ziemlich gut
+210|le meilleur|el mejor|am besten
+211|le pire|el peor|am schlechtesten
+212|encore mieux|aún mejor|noch besser
+213|en dehors de … et aussi …|además de … también …|außer … auch …
+214|bien que … mais …|aunque … pero …|obwohl … aber …
+215|si … alors …|si … entonces …|wenn … dann …
+216|à la fois … et …|tanto … como …|sowohl … als auch …
+217|de plus en plus|cada vez más|immer mehr
+218|quand, au moment où|cuando|als, wenn
+219|parce que … donc …|como … por eso …|weil … deshalb …
+220|mais|pero|aber
+221|mais, cependant; (seulement)|pero, sin embargo; (solo)|allerdings, jedoch; (nur)
+222|et, de plus|y además|und außerdem
+223|… ou … (affirmation)|… o … (afirmación)|… oder … (Aussage)
+224|… ou … ? (question)|… ¿o …? (pregunta)|… oder …? (Frage)
+225|par conséquent, donc|por lo tanto|deshalb, daher
+226|faire … en même temps que …|mientras …, … (a la vez)|während …, zugleich …
+227|dès que …|en cuanto …|sobald …
+228|premièrement|en primer lugar|erstens
+229|deuxièmement|en segundo lugar|zweitens
+230|troisièmement|en tercer lugar|drittens
+231|pourtant, mais|en cambio, sin embargo|jedoch, dagegen
+232|non, ne … pas|no|nicht, nein
+233|ne pas avoir, il n'y a pas|no tener, no hay|nicht haben, es gibt nicht
+234|ne … plus|ya no|nicht mehr
+235|espèces, argent liquide|dinero en efectivo|Bargeld
+236|morceau; yuan (à l'oral)|trozo; yuan (hablado)|Stück; Yuan (gesprochen)
+237|yuan (à l'écrit)|yuan (escrito)|Yuan (geschrieben)
+238|mao, dixième de yuan; (poil)|mao, décima de yuan; (pelo)|Mao, Zehntel-Yuan; (Haar)
+239|argent de poche|dinero de bolsillo, paga|Taschengeld
+240|changer de l'argent|cambiar dinero|Geld wechseln
+241|quand ?|¿cuándo?|wann?
+242|pourquoi ?|¿por qué?|warum?
+243|comment c'est ?, qu'en penses-tu ?|¿qué tal?, ¿qué te parece?|wie ist es?, wie wäre es?
+244|quoi ?|¿qué?|was?
+245|lequel ?|¿cuál?|welcher?
+246|qui ?|¿quién?|wer?
+247|où ?|¿dónde?|wo?
+248|de quelle longueur ?|¿cómo de largo?|wie lang?
+249|combien de temps ?|¿cuánto tiempo?|wie lange?
+250|quel âge ? (enfant)|¿cuántos años? (niño)|wie alt? (Kind)
+251|quel âge ?|¿qué edad?|wie alt?
+252|quelle heure ?|¿a qué hora?|um wie viel Uhr?
+253|combien ?|¿cuánto?, ¿cuántos?|wie viel?, wie viele?
+254|comment ?|¿cómo?|wie?
+255|d'où ?|¿de dónde?|woher?
+256|où vas-tu ?|¿adónde vas?|wohin gehst du?
+257|avec qui ?|¿con quién?|mit wem?
+258|quel jour de la semaine ?|¿qué día de la semana?|welcher Wochentag?
+259|quelle date ?|¿qué fecha?|welches Datum?
+260|quelle année ?|¿qué año?|welches Jahr?
+261|bonjour, salut|hola|hallo
+262|bonjour (le matin)|buenos días|guten Morgen
+263|bonsoir|buenas noches (al saludar)|guten Abend
+264|comment vas-tu ?|¿cómo estás?|wie geht es dir?
+265|quel est ton signe chinois ?|¿cuál es tu signo chino?|welches chinesische Tierkreiszeichen bist du?
+266|quel est votre nom ? (poli)|¿cómo se llama usted? (cortés)|wie heißen Sie? (höflich)
+267|comment t'appelles-tu ?|¿cómo te llamas?|wie heißt du?
+268|merci|gracias|danke
+269|pardon / ce n'est rien|lo siento / no pasa nada|Entschuldigung / macht nichts
+270|bonne année|feliz Año Nuevo|frohes neues Jahr
+271|bienvenue|bienvenido|willkommen
+272|meilleurs vœux|mis mejores deseos|alles Gute
+273|au revoir|adiós|auf Wiedersehen
+274|santé !, trinquer|¡salud!, brindar|prost!, anstoßen
+275|super !, génial !|¡qué bien!, ¡genial!|super!, toll!
+276|c'est affreux !|¡qué desastre!|wie schrecklich!
+277|aimer|gustar|mögen
+278|penser, trouver|pensar, creer|denken, meinen
+279|excellent, très bien|muy bien, excelente|sehr gut, ausgezeichnet
+280|confortable, à l'aise|cómodo|bequem, angenehm
+281|certainement; certain|seguro, sin falta; cierto|bestimmt, sicher; gewiss
+282|dire n'importe quoi|decir tonterías|Unsinn reden
+283|être d'accord|estar de acuerdo|zustimmen, einverstanden sein
+284|s'opposer à, être contre|oponerse a, estar en contra|dagegen sein, ablehnen
+285|préférer|preferir|lieber mögen
+286|s'intéresser à …|tener interés en …|Interesse haben an …
+287|ce n'est pas juste|no es correcto|das stimmt nicht
+288|heureux, joyeux|feliz, contento|glücklich, fröhlich
+289|croire, faire confiance à|creer|glauben
+290|détester, haïr|odiar|hassen
+291|utile|útil|nützlich
+292|inutile|inútil|nutzlos
+293|sûr, en sécurité|seguro|sicher
+294|important|importante|wichtig
+295|printemps|primavera|Frühling
+296|été|verano|Sommer
+297|automne|otoño|Herbst
+298|hiver|invierno|Winter
+299|an, année|año|Jahr
+300|mois; lune|mes; luna|Monat; Mond
+301|jour, date|día, fecha|Tag, Datum
+302|heure (sur l'horloge); point; commander (un plat)|hora (del reloj); punto; pedir (comida)|Uhr (Uhrzeit); Punkt; (Essen) bestellen
+303|heure (durée)|hora (duración)|Stunde
+304|minute|minuto|Minute
+305|demi, moitié|medio, mitad|halb, Hälfte
+306|tard|tarde|spät
+307|tôt|temprano|früh
+308|quelle heure est-il ?|¿qué hora es?|wie spät ist es?
+309|lundi|lunes|Montag
+310|mardi|martes|Dienstag
+311|mercredi|miércoles|Mittwoch
+312|jeudi|jueves|Donnerstag
+313|vendredi|viernes|Freitag
+314|samedi|sábado|Samstag
+315|dimanche|domingo|Sonntag
+316|tôt le matin|por la mañana temprano|früh am Morgen
+317|midi|mediodía|Mittag
+318|après-midi|tarde (después del mediodía)|Nachmittag
+319|soir|noche, tarde-noche|Abend
+320|chaque matin|cada mañana|jeden Morgen
+321|chaque soir|cada noche|jeden Abend
+322|chaque jour|cada día|jeden Tag
+323|chaque mois|cada mes|jeden Monat
+324|chaque année|cada año|jedes Jahr
+325|aujourd'hui|hoy|heute
+326|demain|mañana (el día siguiente)|morgen
+327|hier|ayer|gestern
+328|avant-hier|anteayer|vorgestern
+329|après-demain|pasado mañana|übermorgen
+330|souvent|a menudo|oft
+331|récemment, ces derniers temps|últimamente|in letzter Zeit, kürzlich
+332|week-end|fin de semana|Wochenende
+333|enfin, après tout|al fin y al cabo, por fin|schließlich, letzten Endes
+334|tout de suite|enseguida, ahora mismo|sofort, gleich
+335|maintenant|ahora|jetzt
+336|parfois|a veces|manchmal
+337|déjà|ya|schon, bereits
+338|rarement|rara vez|selten
+339|ici|aquí|hier
+340|là-bas|allí|dort
+341|près, proche|cerca|nah
+342|loin|lejos|weit, fern
+343|sur, en haut; monter|arriba, encima; subir|auf, oben; hinaufgehen
+344|sous, en bas; descendre|abajo, debajo; bajar|unter, unten; hinuntergehen
+345|vers, en direction de|hacia|in Richtung, nach
+346|en face|enfrente|gegenüber
+347|derrière, après|detrás, después|hinten, nach
+348|devant, avant|delante, antes|vorn, vor
+349|dans, à l'intérieur|dentro, en|in, innen
+350|dehors, à l'extérieur|fuera|außen, draußen
+351|quitter; être à (une distance) de|dejar; estar a (distancia) de|verlassen; entfernt sein von
+352|gauche|izquierda|links
+353|droite|derecha|rechts
+354|à proximité, dans le coin|cerca de aquí, en los alrededores|in der Nähe
+355|être à, se trouver à; à, dans|estar en; en|sein in, sich befinden; in, an
+356|jin (0,5 kg)|jin (0,5 kg)|Jin (0,5 kg)
+357|kilomètre|kilómetro|Kilometer
+358|mètre|metro|Meter
+359|centimètre|centímetro|Zentimeter
+360|monter, s'élever; litre|subir, elevarse; litro|steigen; Liter
+361|beaucoup, nombreux|mucho|viel, viele
+362|peu|poco|wenig
+363|étroit|estrecho|eng, schmal
+364|mince, maigre|delgado|dünn, schlank
+365|grand, haut; hauteur|alto; altura|groß, hoch; Höhe
+366|un peu|un poco|ein bisschen
+367|quelques, un peu de|algunos, unos|einige, etwas
+368|presque, à peu près|casi, más o menos|fast, ungefähr
+369|fermer, éteindre|cerrar, apagar|schließen, ausmachen
+370|ouvrir; allumer; conduire|abrir; encender; conducir|öffnen; anmachen; fahren
+371|entrée|entrada (lugar)|Eingang
+372|sortie; (exporter)|salida; (exportar)|Ausgang; (exportieren)
+373|occupé, pas libre|ocupado (sitio)|besetzt
+374|gratuit|gratis|kostenlos
+375|maison, famille; (spécialiste)|casa, familia; (especialista)|Zuhause, Familie; (Fachmann)
+376|papa|papá|Papa
+377|père|padre|Vater
+378|maman|mamá|Mama
+379|mère|madre|Mutter
+380|grand frère|hermano mayor|älterer Bruder
+381|petit frère|hermano menor|jüngerer Bruder
+382|grande sœur|hermana mayor|ältere Schwester
+383|petite sœur|hermana menor|jüngere Schwester
+384|fils|hijo|Sohn
+385|fille (enfant de)|hija|Tochter
+386|grand-mère (paternelle)|abuela (paterna)|Großmutter (väterlicherseits)
+387|grand-père (paternel)|abuelo (paterno)|Großvater (väterlicherseits)
+388|petit-fils (par le fils)|nieto (por parte del hijo)|Enkel (Sohn des Sohnes)
+389|petite-fille (par le fils)|nieta (por parte del hijo)|Enkelin (Tochter des Sohnes)
+390|tante (maternelle)|tía (materna)|Tante (mütterlicherseits)
+391|oncle|tío|Onkel
+392|se marier|casarse|heiraten
+393|âge|edad|Alter
+394|ans (âge)|años (de edad)|Jahre alt
+395|gros|gordo|dick
+396|intelligent, malin|inteligente, listo|klug, schlau
+397|amical|amistoso, amable|freundlich
+398|calme, tranquille|tranquilo, silencioso|ruhig, still
+399|chaleureux, bienveillant|cordial, cercano|herzlich, nett
+400|magnifique, beau|hermoso, bello|wunderschön
+401|plein d'humour|gracioso, con humor|humorvoll
+402|célèbre|famoso|berühmt
+403|passeport|pasaporte|Reisepass
+404|correspondant|amigo por correspondencia|Brieffreund
+405|enfant|niño, hijo|Kind
+406|ami|amigo|Freund
+407|garçon|chico, niño|Junge
+408|fille|chica, niña|Mädchen
+409|animal de compagnie|mascota|Haustier
+410|chat|gato|Katze
+411|chien|perro|Hund
+412|cheval|caballo|Pferd
+413|lapin|conejo|Kaninchen, Hase
+414|oiseau|pájaro|Vogel
+415|je, moi|yo|ich
+416|tu, toi|tú|du
+417|il, lui|él|er
+418|elle|ella|sie (eine Frau)
+419|il, elle (chose ou animal)|ello (cosa o animal)|es (Ding oder Tier)
+420|nous|nosotros|wir
+421|vous (pluriel)|vosotros, ustedes|ihr
+422|ils, eux|ellos|sie (mehrere)
+423|mon, le mien|mi, mío|mein
+424|ton, le tien|tu, tuyo|dein
+425|son, le sien (à lui)|su, suyo (de él)|sein
+426|son, le sien (à elle)|su, suyo (de ella)|ihr (von ihr)
+427|son (chose ou animal)|su (de cosa o animal)|sein (Ding oder Tier)
+428|notre, le nôtre|nuestro|unser
+429|votre, le vôtre|vuestro, de ustedes|euer
+430|leur, le leur|su, suyo (de ellos)|ihr (von ihnen)
+431|cheveux|pelo, cabello|Haare
+432|yeux, œil|ojos, ojo|Augen, Auge
+433|bouche|boca|Mund
+434|oreilles, oreille|orejas, oreja|Ohren, Ohr
+435|main|mano|Hand
+436|pied|pie|Fuß
+437|anniversaire|cumpleaños|Geburtstag
+438|numéro de téléphone|número de teléfono|Telefonnummer
+439|adresse|dirección|Adresse
+440|j'aime beaucoup …|me gusta mucho …|ich mag … sehr
+441|je déteste …, je ne supporte pas …|odio …, no soporto …|ich kann … nicht leiden
+442|site web|sitio web|Website
+443|ordinateur|ordenador|Computer
+444|page web|página web|Webseite
+445|aller sur internet|navegar por internet|im Internet surfen
+446|téléphone portable|teléfono móvil|Handy
+447|téléphoner|llamar por teléfono|telefonieren, anrufen
+448|taper au clavier|escribir a máquina, teclear|tippen
+449|internaute|internauta|Internetnutzer
+450|ami en ligne, internaute|amigo de internet, internauta|Internetfreund, Netznutzer
+451|recevoir|recibir|bekommen, erhalten
+452|calculatrice|calculadora|Taschenrechner
+453|réseaux sociaux|redes sociales|soziale Medien
+454|jouer au football|jugar al fútbol|Fußball spielen
+455|jouer au badminton|jugar al bádminton|Badminton spielen
+456|faire du skateboard|montar en monopatín|Skateboard fahren
+457|faire du tai-chi|practicar taichí|Tai-Chi machen
+458|courir, faire du jogging|correr|laufen, joggen
+459|faire de la randonnée en montagne|subir montañas|auf Berge steigen, bergsteigen
+460|pêcher|pescar|angeln
+461|nager|nadar|schwimmen
+462|jouer de la guitare|tocar la guitarra|Gitarre spielen
+463|lire un roman|leer una novela|einen Roman lesen
+464|promener le chien|pasear al perro|mit dem Hund spazieren gehen
+465|regarder la télé|ver la televisión|fernsehen
+466|écouter de la musique|escuchar música|Musik hören
+467|se faire des amis|hacer amigos|Freunde finden
+468|regarder un film|ver una película|einen Film ansehen
+469|regarder l'opéra de Pékin|ver ópera de Pekín|Pekingoper ansehen

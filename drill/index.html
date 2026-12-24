@@ -24,10 +24,11 @@
 <meta name="apple-mobile-web-app-title" content="Word Driller">
 <link rel="preload" href="../fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts.css?v=89">
-<link rel="stylesheet" href="../style.css?v=89">
-<script src="../fx.js?v=89"></script>
-<link rel="stylesheet" href="drill.css?v=89">
+<link rel="stylesheet" href="../fonts.css?v=90">
+<link rel="stylesheet" href="../style.css?v=90">
+<script src="../lang.js?v=90" data-words></script>
+<script src="../fx.js?v=90"></script>
+<link rel="stylesheet" href="drill.css?v=90">
 </head>
 <body>
 
@@ -576,6 +577,7 @@
   <form method="dialog" class="dlg">
     <div class="dlg-head"><h2 id="set-h">Settings</h2><button class="icon-btn" value="close" aria-label="Close settings">×</button></div>
     <div class="set-rows">
+    <div class="set-row set-lang" id="set-lang"></div>
     <details class="set-row" name="set"><summary><span>How you're tested</span><span class="set-now" id="now-tests"></span></summary><div class="set-body">
       <p class="hint">You can change these before each test too</p>
       <fieldset>
@@ -728,21 +730,22 @@
   </form>
 </dialog>
 
-<script src="../count.js?v=89"></script>
-<script src="../ink.js?v=89"></script>
-<script src="../carp.js?v=89"></script>
-<script src="../sound.js?v=89"></script>
-<script src="../dragon.js?v=89"></script>
-<script src="../account.js?v=89"></script>
-<script src="../class.js?v=89"></script>
-<script src="../stats.js?v=89"></script>
-<script src="../habit.js?v=89"></script>
-<script src="../share.js?v=89"></script>
-<script src="modules.js?v=89"></script>
-<script src="today.js?v=89"></script>
-<script src="tree.js?v=89"></script>
-<script src="write.js?v=89"></script>
-<script src="sheet.js?v=89"></script>
+<script src="../count.js?v=90"></script>
+<script src="../ink.js?v=90"></script>
+<script src="../carp.js?v=90"></script>
+<script src="../sound.js?v=90"></script>
+<script src="../dragon.js?v=90"></script>
+<script src="../account.js?v=90"></script>
+<script src="../class.js?v=90"></script>
+<script src="../stats.js?v=90"></script>
+<script src="../habit.js?v=90"></script>
+<script src="../share.js?v=90"></script>
+<script src="modules.js?v=90"></script>
+<script>BJLang.words(window.BJ_MODULES);</script>
+<script src="today.js?v=90"></script>
+<script src="tree.js?v=90"></script>
+<script src="write.js?v=90"></script>
+<script src="sheet.js?v=90"></script>
 <script>
 "use strict";
 /* ================= basics ================= */
@@ -1324,7 +1327,7 @@ function classRecord(s, a) {
     ref: M.id + "@" + a.start, homework_id: M.hw ? M.hw.id : null, kind: "drill", module: mine ? "" : M.hw ? M.src || "" : M.id,
     title: (mine ? "Their own word list" : M.hw ? M.hw.title : fullTitle(M) + (a.kind === "set" && a.label ? ", " + a.label : "")).slice(0, 200),
     dir: first.dir || "", total: first.total, first_right: first.right, rounds: a.rounds.length, done: !!a.done, own_marked: a.own,
-    wrong: mine ? [] : [...times].filter(([k]) => !priv(k)).map(([k, n]) => { const w = map.get(k) || [k, "", ""], r = s.results[k]; return [w[0], w[1], w[2], r && r.typed && r.by !== "dunno" ? r.typed : "", n]; }),
+    wrong: mine ? [] : [...times].filter(([k]) => !priv(k)).map(([k, n]) => { const w = map.get(k) || [k, "", ""], r = s.results[k]; return [w[0], w[1], BJLang.english(w[0], w[1], w[2]), r && r.typed && r.by !== "dunno" ? r.typed : "", n]; }),
     secs: Math.min(86400, a.rounds.reduce((t, r) => t + (r.secs || 0), 0)), started_at: new Date(a.start).toISOString(), finished_at: new Date(last.date).toISOString()
   });
 }
@@ -1542,7 +1545,7 @@ function showSaves(sub) {
       const open = el("button", "btn small", "Open"); open.type = "button"; open.addEventListener("click", () => openSave(m, x));
       const del = el("button", "ls-x", "×"); del.type = "button"; del.setAttribute("aria-label", "Delete this save");
       del.addEventListener("click", () => {
-        if (!window.confirm("Delete this save? " + (x.label || ""))) return;
+        if (!window.confirm(BJLang.t("Delete this save?") + " " + BJLang.t(x.label || ""))) return;
         const st = progress[m.id]; if (st && Array.isArray(st.saves)) st.saves = st.saves.filter(y => y.id !== x.id);
         saveProgress(); showSaves(sub);
       });
@@ -2522,10 +2525,19 @@ function mcHint() {   /* rule out three wrong answers, leaving the right one and
 }
 
 /* ================= marking ================= */
-const STOP = new Set("to a an the of in on at for be is are am one ones someone something sth sb your my his her its it".split(" "));
-const norm = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
-const stripLead = (s) => s.replace(/^(to|a|an|the|be) /, "");
-const stem = (w) => { const s = w.replace(/'s$/, "").replace(/(ing|ed|es|s)$/, ""); return s.length >= 3 ? s : w; };
+/* What's allowed for in each language: the little words that don't matter, the ones that go in front, and the endings that change. Accents never matter */
+const WAYS = {
+  en: { stop: "to a an the of in on at for be is are am one ones someone something sth sb your my his her its it", lead: /^(to|a|an|the|be) /, end: /('s|ing|ed|es|s)$/ },
+  fr: { stop: "le la les l un une des du de d au aux a en se s etre est sont on qqn qqch quelqu quelque chose mon ma mes ton ta tes son sa ses ce cette", lead: /^(?:(?:le|la|les|un|une|des|du|se|etre) |(?:l|s|d)')/, end: /(?:ees|ee|es|er|e|s|x)$/ },
+  es: { stop: "el la los las un una unos unas de del al a en se ser estar es algo alguien mi tu su lo", lead: /^(el|la|los|las|un|una|unos|unas|ser|estar) /, end: /(?:arse|erse|irse|os|as|es|o|a|s)$/ },
+  de: { stop: "der die das den dem ein eine einen einem zu zum zur sich sein ist sind etw etwas jmd jemand jemanden mein dein von im in am an", lead: /^(der|die|das|den|dem|ein|eine|einen|sich|zu) /, end: /(?:en|er|es|em|e|n|s)$/ },
+  ko: { stop: "", lead: /^$/, end: /(?:하다|이다|다|요)$/ }
+}, WAY = WAYS[BJLang.id] || WAYS.en, FOREIGN = BJLang.id !== "en";
+const STOP = new Set(WAY.stop.split(" ").filter(Boolean));
+const plainer = (s) => BJLang.id === "ko" ? s : s.replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const norm = (s) => FOREIGN ? plainer(s.toLowerCase().normalize("NFC").replace(/[’‘]/g, "'")).replace(/[^\p{L}\p{N}' ]+/gu, " ").replace(/\s+/g, BJLang.id === "ko" ? "" : " ").trim() : s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
+const stripLead = (s) => s.replace(WAY.lead, "");
+const stem = (w) => { const s = FOREIGN ? w.replace(WAY.end, "") : w.replace(/'s$/, "").replace(/(ing|ed|es|s)$/, ""); return s.length >= (BJLang.id === "ko" ? 1 : 3) ? s : w; };
 function lev(a, b) {
   const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
   let prev = Array.from({ length: n + 1 }, (_, j) => j);
@@ -2547,7 +2559,7 @@ function glosses(en) {
   const pieces = [];
   en.split(/;|\//).map(s => s.trim()).filter(Boolean).forEach(p => {
     pieces.push(p);
-    if (/measure word|particle|used (after|before|to|for|in|with)|indicating|prefix|suffix|unit of/i.test(p)) return;   // "measure word for paintings, photos" stays whole
+    if (/measure word|particle|used (after|before|to|for|in|with)|indicating|prefix|suffix|unit of|classificateur|particule|préfixe|suffixe|clasificador|partícula|prefijo|sufijo|Zählwort|Partikel|Vorsilbe|Nachsilbe|양사|조사|접두사|접미사/i.test(p)) return;   // "measure word for paintings, photos" stays whole
     const bits = p.split(/,(?![^(]*\))/).map(x => x.trim()).filter(Boolean);
     if (bits.length > 1) pieces.push(...bits);
   });
@@ -2579,7 +2591,7 @@ function judgeEnglish(typed, en) {
 /* More meanings: CC-CEDICT's other meanings for the same word and reading (counted right),
    and Open English WordNet synonyms of the meaning taught here ("close enough"). Built by tools/build_meanings.py */
 let MORE = null;
-try { fetch("meanings.json").then(r => r.ok ? r.json() : null).then(j => { MORE = j; }).catch(() => {}); } catch (e) {}
+try { if (!FOREIGN) fetch("meanings.json").then(r => r.ok ? r.json() : null).then(j => { MORE = j; }).catch(() => {}); } catch (e) {}
 const LIGHT = new Set("to a an the be sth sb someone something one one's oneself".split(" "));
 const lightWords = (x) => x.split(" ").filter(w => w && !LIGHT.has(w)).map(stem);
 function judgeStrict(typed, en) {   // dictionary meanings: the whole meaning must match, word for word, not just part of it
@@ -3212,7 +3224,7 @@ async function tablePdf(o) {
   const meas = document.createElement("canvas").getContext("2d");
   function wrap(text, font, max) {
     meas.font = font;
-    const out = []; let lineText = "";
+    text = BJLang.t(String(text)); const out = []; let lineText = "";
     const pushWord = (word) => {
       const test = lineText ? lineText + " " + word : word;
       if (meas.measureText(test).width <= max) { lineText = test; return; }
@@ -3383,6 +3395,7 @@ function syncSettings() {
   $("set-audio").checked = !!settings.audio; $("set-extras").checked = !!settings.extras;
   $("set-mcpy").checked = !!settings.mcPy; $("mcpy-row").hidden = settings.answer !== "choice";
   $("set-music-mute").checked = !settings.music; $("set-sfx-mute").checked = !settings.sfx;
+  if (!$("set-lang").firstChild) $("set-lang").append(BJLang.picker());
   $("music-vol").value = Math.round(settings.musicVol * 100); $("sfx-vol").value = Math.round(settings.sfxVol * 100);
   showVolumes();
   const busy = !$("scr-drill").hidden && testOn(), ce = (busy ? tDir() : settings.dir) === "ce";
@@ -3783,6 +3796,7 @@ function scRows(cells, avail) {   /* the title block: as few rows as fit, with t
   rows.forEach(rw => { const tot = rw.reduce((a, c) => a + c.nat, 0); let x = 0; rw.forEach(c => { c.w = c.nat / tot * avail; c.x = x; x += c.w; }); });
   return rows;
 }
+const scT = (s) => window.BJLang ? BJLang.t(s) : s;   /* before the capitals go on, or it can't be looked up */
 function scFoot(G, ty, words, pageNo, pages, noVocab) {
   /* line one: who made it, what it's for, which module, chunk and sheet. Then the vocab */
   const k = G.fk, phone = SC.fmt === "phone", two = (v) => String(v).padStart(2, "0"), m = scMod(), nChunks = scChunks(m).length;
@@ -3791,6 +3805,7 @@ function scFoot(G, ty, words, pageNo, pages, noVocab) {
   meta.push({ lab: "Module", val: [[fullTitle(m)]] });
   if (scCustom) meta.push({ lab: "Words", val: [[String(scCustom.words.length)]] }, { lab: "Sheet", val: [[two(pageNo) + " / " + two(pages)]] });   /* homework, or a sheet somebody sent */
   else if (!phone) meta.push({ lab: "Chunk (" + (SC.order === "random" ? "random" : SC.order === "list" ? "in order" : "alphabetical") + ")", val: [[SC.size ? two(SC.chunk + 1) + " / " + two(nChunks) : "Whole module"]] }, { lab: "Sheet", val: [[two(pageNo) + " / " + two(pages)]] });
+  meta.forEach(c => { c.lab = scT(c.lab); c.val = c.val.map(p => [scT(p[0])]); });
   const vocab = noVocab ? [] : words.map(w => ({ lab: scGloss(w[2]), val: [[zhOf(w), 1], ["  " + w[1]]], word: true }));
   const labS = ty.labS * k, valS = ty.valS * k, padX = 7 * k, rowH = 24 * k, avail = G.x1 - G.x0;
   meta.concat(vocab).forEach(c => {
@@ -3959,10 +3974,10 @@ function scDrawPath(c, P) {
     c.fillStyle = ty.line === "#1d1d1d" ? "#1d1d1d" : ty.line; c.fillRect(b.x, b.y + 5 * k, badge, badge);
     c.fillStyle = "#ffffff"; c.font = ty.lab(8.5 * k); c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(b.l, b.x + badge / 2, b.y + 5 * k + badge / 2 + 0.5 * k);
     c.textAlign = "left"; c.textBaseline = "alphabetic";
-    const title = b.show.map((f, i) => i && f === "py" ? "pinyin" : SC_FIELD[f]).join(", "), hf = ty.lab(ty.labS * 1.35 * k);
+    const title = b.show.map((f, i) => i && f === "py" ? "pinyin" : scT(SC_FIELD[f])).join(", "), hf = ty.lab(ty.labS * 1.35 * k);
     c.fillStyle = ty.valC; c.font = hf; scSpaced(c, scFit(ty.up ? title.toUpperCase() : title, hf, ty.tr * k, b.w - badge - pad), b.x + badge + pad, b.y + 12 * k, ty.tr * k);
     const af = "italic " + (6.6 * k).toFixed(2) + "px " + SC_GARA;
-    c.fillStyle = ty.labC; c.font = af; c.fillText(scFit(b.ask, af, 0, b.w - badge - pad), b.x + badge + pad, b.y + 21 * k);
+    c.fillStyle = ty.labC; c.font = af; c.fillText(scFit(scT(b.ask), af, 0, b.w - badge - pad), b.x + badge + pad, b.y + 21 * k);
     /* the words: numbered, what's shown in full, what's asked as a line to write on (Hanzi as small writing boxes) */
     const y0 = b.y + 30 * k, rh = (b.y + b.h - y0) / n, numW = 11 * k, cx = b.x + numW, cw = b.w - numW;
     words.forEach((wd, i) => {
@@ -3990,7 +4005,7 @@ function scDrawPath(c, P) {
           c.fillStyle = f === "py" ? ty.pyC : ty.valC; c.font = font; c.fillText(scFit(t, font, 0, wdt), x, ly);
         } else {
           c.strokeStyle = "rgba(128, 128, 128, .7)"; scLine(c, x, ly + 1.5 * k, x + wdt, ly + 1.5 * k, 0.45 * k);
-          c.fillStyle = "rgba(128, 128, 128, .8)"; c.font = ty.lab(4.6 * k); c.fillText(f === "py" ? "PINYIN" : "ENGLISH", x, ly + 6.5 * k);
+          c.fillStyle = "rgba(128, 128, 128, .8)"; c.font = ty.lab(4.6 * k); c.fillText(f === "py" ? "PINYIN" : scT("English").toUpperCase(), x, ly + 6.5 * k);
         }
       });
     });
@@ -4111,7 +4126,7 @@ function scDraw(c, P, px) {
   const yb = F.top + F.rows.length * F.rowH;
   scLine(c, G.x0, yb, G.x1, yb, ty.outer * k);
   /* every sheet carries its maker: the address, beneath the title block */
-  const sig = ty.up ? "BEIJINGJAKE.CO.UK  ·  BEIJING JAKE'S SCRIBE TOOL" : "beijingjake.co.uk  ·  Beijing Jake's Scribe Tool", sf = ty.lab(F.labS * 0.95), str = ty.tr * k;
+  const tool = "beijingjake.co.uk  ·  " + scT("Beijing Jake's Scribe Tool"), sig = ty.up ? tool.toUpperCase() : tool, sf = ty.lab(F.labS * 0.95), str = ty.tr * k;
   c.fillStyle = ty.labC; c.font = sf; scSpaced(c, sig, G.W / 2 - scW(sig, sf, str) / 2, yb + 13 * k, str);
 }
 
@@ -4138,7 +4153,7 @@ function scDrawGrid(c, px, kind) {
   c.setLineDash([]); c.strokeStyle = ty.line;
   for (let q = 0; q <= cols; q++) scLine(c, x0 + q * cell, y0, x0 + q * cell, y0 + h, (q === 0 || q === cols ? ty.outer : ty.inner * 1.4) * k);
   for (let r = 0; r <= rows; r++) scLine(c, x0, y0 + r * cell, x0 + w, y0 + r * cell, (r === 0 || r === rows ? ty.outer : ty.inner * 1.4) * k);
-  const sig = ty.up ? "BEIJINGJAKE.CO.UK  ·  BEIJING JAKE'S SCRIBE TOOL" : "beijingjake.co.uk  ·  Beijing Jake's Scribe Tool", sf = ty.lab(ty.labS * 0.95), str = ty.tr * k;
+  const tool = "beijingjake.co.uk  ·  " + scT("Beijing Jake's Scribe Tool"), sig = ty.up ? tool.toUpperCase() : tool, sf = ty.lab(ty.labS * 0.95), str = ty.tr * k;
   c.textAlign = "left"; c.textBaseline = "alphabetic"; c.fillStyle = ty.labC; c.font = sf;
   scSpaced(c, sig, G.W / 2 - scW(sig, sf, str) / 2, Math.min(G.H - G.crop - 4 * k, y0 + h + 22 * k), str);
 }
@@ -4522,6 +4537,7 @@ function lsModules() {
     const extra = {};
     ok.forEach(w => { if (w[4]) extra[String(w[0])] = String(w[4]); });
     words.forEach(w => { if (!BUILTIN_WORDS.has(w[0])) only.add(w[0]); });
+    BJLang.leave([l.title, l.blurb].concat(words.map(w => w[2])));
     MODULES.push({ id: l.id, group: "lists", title: l.title, blurb: l.blurb || "", tag: "Your own words", mine: true, words, cite: {}, extra });
   });
   MINE_ONLY = only;
@@ -4541,7 +4557,7 @@ function hwModule(h) {
     seen.add(w[0]);
     if (map && map.has(w[0])) { words.push(map.get(w[0])); return; }
     const ex = String(w[5] || "").trim(), zhEx = reHan.test(ex);
-    words.push([String(w[0]), String(w[1]), String(w[2]), zhEx ? ex : "", "", zhEx ? "" : ex, "", String(w[3] || ""), "", 0]);
+    words.push([String(w[0]), String(w[1]), BJLang.gloss(String(w[0]), String(w[1]), String(w[2])), zhEx ? ex : "", "", zhEx ? "" : ex, "", String(w[3] || ""), "", 0]);
     if (w[4]) extra[String(w[0])] = String(w[4]);
   });
   if (!words.length) return null;
@@ -5326,7 +5342,7 @@ function lsSave() {
 }
 function lsDelete() {
   const l = lsEditId && lsById(lsEditId); if (!l) return;
-  if (!window.confirm("Delete “" + l.title + "”? Your progress on it stays, but the list goes from every device")) return;
+  if (!window.confirm("“" + l.title + "”\n" + BJLang.t("Delete this list? Your progress on it stays, but the list goes from every device"))) return;
   Object.assign(l, { deleted: true, updated: Date.now(), words: [], title: "", blurb: "" });
   lsSaveLocal(); lsModules(); lsSync();
   location.hash = "#lists";

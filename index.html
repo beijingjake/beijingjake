@@ -24,9 +24,10 @@
 <meta name="apple-mobile-web-app-title" content="Beijing Jake">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=89">
-<link rel="stylesheet" href="style.css?v=89">
-<script src="fx.js?v=89"></script>
+<link rel="stylesheet" href="fonts.css?v=90">
+<link rel="stylesheet" href="style.css?v=90">
+<script src="lang.js?v=90"></script>
+<script src="fx.js?v=90"></script>
 <script>
 /* Show the 成 chéng intro whenever someone arrives from outside (typed address, bookmark, link from TikTok etc.).
    Skip it when they come from another page of this site or press Back, and unless graphics are on High */
@@ -134,9 +135,9 @@ try { var bjInside = false; try { bjInside = !!document.referrer && new URL(docu
   </footer>
 </main>
 
-<script src="count.js?v=89"></script>
-<script src="ink.js?v=89"></script>
-<script src="dragon.js?v=89"></script>
+<script src="count.js?v=90"></script>
+<script src="ink.js?v=90"></script>
+<script src="dragon.js?v=90"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
 </script>
@@ -154,7 +155,7 @@ document.addEventListener("click", (e) => { document.querySelectorAll(".top-menu
   const $ = (id) => document.getElementById(id), COUNT = 72, PER = 12, X = window.BJFx;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000), packs = new Map();
-  const pack = (n) => { if (!packs.has(n)) packs.set(n, fetch("idioms/" + n + ".json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(p => { BJInk.learn(p.ink); return p; }).catch(e => { packs.delete(n); throw e; })); return packs.get(n); };
+  const pack = (n) => { if (!packs.has(n)) packs.set(n, Promise.all([fetch("idioms/" + n + ".json").then(r => { if (!r.ok) throw 0; return r.json(); }), BJLang.idioms()]).then(([p, mine]) => { BJInk.learn(p.ink); p.rows.forEach(w => { const m = mine && mine[w.zh]; if (m) { w.lit = m[0]; w.en = m[1]; w.g = m[2].split("|"); BJLang.leave([m[0], m[1], ...w.g]); } }); return p; }).catch(e => { packs.delete(n); throw e; })); return packs.get(n); };
   let turn = 0, at = ((day * 5) % COUNT + COUNT) % COUNT, seen = 0;   /* 5 apart, so neighbours in the list aren't neighbours in the week */
   $("art-day").textContent = new Date().getDate(); X.mark($("art-word"), "tick", { delay: 900 });
 

@@ -1,0 +1,72 @@
+0|dessiner/serpent/ajouter/pattes|dibujar/serpiente/añadir/patas|malen/Schlange/hinzufügen/Füße
+1|face à/vache/jouer/cithare|para/vaca/tocar/cítara|vor/Kuh/spielen/Zither
+2|aveugle/personne/palper/éléphant|ciego/persona/palpar/elefante|blind/Mensch/betasten/Elefant
+3|sourire/dans/cacher/couteau|sonrisa/dentro/esconder/cuchillo|Lächeln/in/verstecken/Messer
+4|puits/fond/de/grenouille|pozo/fondo/de/rana|Brunnen/Grund/von/Frosch
+5|vieux/cheval/connaître/chemin|viejo/caballo/conocer/camino|alt/Pferd/kennen/Weg
+6|grand/mains/grand/pieds|grande/manos/grande/pies|groß/Hände/groß/Füße
+7|lancer/brique/attirer/jade|lanzar/ladrillo/atraer/jade|werfen/Ziegel/anlocken/Jade
+8|dessiner/galette/combler/faim|dibujar/torta/llenar/hambre|malen/Fladen/stillen/Hunger
+9|rusé/lapin/trois/terriers|astuto/conejo/tres/madrigueras|schlau/Hase/drei/Baue
+10|chevaucher/tigre/difficile/descendre|montar/tigre/difícil/bajarse|reiten/Tiger/schwer/absteigen
+11|poisson/yeux/mêler à/perles|pez/ojos/mezclar con/perlas|Fisch/Augen/mischen unter/Perlen
+12|aimer/maison/jusqu'à/corbeau|amar/casa/hasta/cuervo|lieben/Haus/bis zu/Krähe
+13|garder/souche/attendre/lapin|vigilar/tocón/esperar/conejo|bewachen/Baumstumpf/warten auf/Hase
+14|eau/baisse/rochers/apparaissent|agua/baja/rocas/aparecen|Wasser/sinkt/Steine/erscheinen
+15|tuer/poulet/avertir/singe|matar/pollo/advertir/mono|töten/Huhn/warnen/Affe
+16|haut/oreiller/sans/souci|alta/almohada/sin/preocupación|hoch/Kissen/ohne/Sorgen
+17|tirer/pousses/aider/pousser|tirar/brotes/ayudar/crecer|ziehen/Setzlinge/helfen/wachsen
+18|comme/poisson/trouver/eau|como/pez/obtener/agua|wie/Fisch/bekommen/Wasser
+19|montrer/cerf/appeler/cheval|señalar/ciervo/llamar/caballo|zeigen auf/Hirsch/nennen/Pferd
+20|renard/emprunter/tigre/puissance|zorro/tomar prestado/tigre/poder|Fuchs/leihen/Tiger/Macht
+21|lèvres/perdues/dents/froid|labios/perdidos/dientes/frío|Lippen/fort/Zähne/kalt
+22|printemps/doux/fleurs/s'ouvrent|primavera/cálida/flores/abrirse|Frühling/warm/Blumen/aufgehen
+23|battre/herbe/effrayer/serpent|golpear/hierba/espantar/serpiente|schlagen/Gras/aufscheuchen/Schlange
+24|ciel/vêtements/sans/coutures|cielo/ropa/sin/costuras|Himmel/Kleider/ohne/Nähte
+25|perdre/moutons/réparer/enclos|perder/ovejas/reparar/redil|verlieren/Schafe/flicken/Pferch
+26|peindre/dragon/pointer/pupilles|pintar/dragón/puntear/pupilas|malen/Drache/tupfen/Augen
+27|fermer/porte/construire/char|cerrar/puerta/construir/carro|schließen/Tür/bauen/Wagen
+28|chars/eau/chevaux/dragon|carros/agua/caballos/dragón|Wagen/Wasser/Pferde/Drache
+29|regarder/prunes/arrêter/soif|mirar/ciruelas/parar/sed|blicken auf/Pflaumen/stillen/Durst
+30|voler/ciel/échanger/soleil|robar/cielo/cambiar/sol|stehlen/Himmel/tauschen/Sonne
+31|coupe/arc/serpent/reflet|copa/arco/serpiente/reflejo|Becher/Bogen/Schlange/Spiegelbild
+32|tapi/tigre/caché/dragon|agazapado/tigre/oculto/dragón|kauernd/Tiger/verborgen/Drache
+33|papier/sur/parler/guerre|papel/sobre/hablar/guerra|Papier/auf/reden über/Krieg
+34|brisé/miroir/de nouveau/rond|roto/espejo/de nuevo/redondo|zerbrochen/Spiegel/wieder/rund
+35|attirer/tigre/quitter/montagne|atraer/tigre/dejar/montaña|locken/Tiger/verlassen/Berg
+36|briser/marmites/couler/bateaux|romper/ollas/hundir/barcas|zerschlagen/Töpfe/versenken/Boote
+37|face à/soif/creuser/puits|ante/sed/cavar/pozo|angesichts/Durst/graben/Brunnen
+38|graver/bateau/chercher/épée|marcar/barca/buscar/espada|einritzen/Boot/suchen/Schwert
+39|même/bateau/ensemble/traverser|misma/barca/juntos/cruzar|gleich/Boot/gemeinsam/überqueren
+40|souffler/poils/chercher/défauts|soplar/pelo/buscar/defectos|blasen/Fell/suchen/Makel
+41|matin/trois/soir/quatre|mañana/tres/tarde/cuatro|Morgen/drei/Abend/vier
+42|herbe/arbres/tous/soldats|hierba/árboles/todos/soldados|Gras/Bäume/alle/Soldaten
+43|air/au milieu/tour/pavillon|aire/en medio/torre/pabellón|Luft/mitten in/Turm/Pavillon
+44|oiseaux/partis/arc/ranger|pájaros/idos/arco/guardar|Vögel/weg/Bogen/weglegen
+45|galoper/cheval/regarder/fleurs|galopar/caballo/mirar/flores|galoppieren/Pferd/ansehen/Blumen
+46|parler de/tigre/visage/change|hablar de/tigre/cara/cambia|reden über/Tiger/Gesicht/verfärbt sich
+47|eau/feu/pas/tolérer|agua/fuego/no/tolerar|Wasser/Feuer/nicht/dulden
+48|effrayé/arc/de/oiseau|asustado/arco/de/pájaro|erschreckt/Bogen/von/Vogel
+49|mortes/cendres/de nouveau/brûler|muertas/cenizas/de nuevo/arder|tot/Asche/wieder/brennen
+50|grosses/branches/grandes/feuilles|gruesas/ramas/grandes/hojas|dick/Zweige/groß/Blätter
+51|sud/brancards/nord/traces de roues|sur/varas del carro/norte/rodadas|Süden/Deichsel/Norden/Radspuren
+52|furieux/cheveux/pousser/chapeau|furioso/pelo/empujar/sombrero|zornig/Haar/hochdrücken/Hut
+53|une/flèche/deux/aigles|una/flecha/dos/águilas|ein/Pfeil/zwei/Adler
+54|frontière/vieil homme/perd/cheval|frontera/anciano/pierde/caballo|Grenze/alter Mann/verliert/Pferd
+55|grandes/rues/petites/ruelles|grandes/calles/pequeñas/callejuelas|groß/Straßen/klein/Gassen
+56|avec/tigre/négocier/peau|con/tigre/negociar/piel|mit/Tiger/feilschen um/Fell
+57|ciel/se retourne/terre/se renverse|cielo/se vuelca/tierra/se vuelve|Himmel/kippt/Erde/stürzt um
+58|mille/façons/cent/plans|mil/maneras/cien/planes|tausend/Wege/hundert/Pläne
+59|toute/ville/vent/pluie|toda/ciudad/viento/lluvia|ganz/Stadt/Wind/Regen
+60|profond/entrer/peu profond/sortir|hondo/entrar/somero/salir|tief/hinein/seicht/heraus
+61|quatre/côtés/huit/directions|cuatro/lados/ocho/direcciones|vier/Seiten/acht/Richtungen
+62|habitué/pouvoir/faire naître/habileté|familiar/poder/engendrar/destreza|vertraut/können/erzeugen/Geschick
+63|cent/tirs/cent/dans le mille|cien/disparos/cien/aciertos|hundert/Schüsse/hundert/Treffer
+64|soleil/se couche/route/finit|sol/se pone/camino/termina|Sonne/sinkt/Weg/endet
+65|gens/voix/chaudron/bouillir|gente/voces/caldero/hervir|Menschen/Stimmen/Kessel/brodeln
+66|chevaucher/vent/fendre/vagues|cabalgar/viento/romper/olas|reiten/Wind/brechen/Wellen
+67|dix/caractère/route/bouche|diez/carácter/camino/boca|zehn/Schriftzeichen/Weg/Mund
+68|tout/cœur/toute/pensée|todo/corazón/toda/mente|ganz/Herz/ganz/Sinn
+69|un/regard/sans/limite|una/mirada/sin/límite|ein/Blick/ohne/Grenze
+70|devant/char/de/avertissement|delante/carro/de/advertencia|voraus/Wagen/von/Warnung
+71|soudain/vol/féroce/avancer|repentino/vuelo/feroz/avanzar|plötzlich/Flug/wild/vorrücken

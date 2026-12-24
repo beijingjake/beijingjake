@@ -1,0 +1,480 @@
+940|temps, durée|tiempo|Zeit
+941|affaire, chose à faire|asunto, cosa|Angelegenheit, Sache
+942|dormir|dormir|schlafen
+943|parler|hablar|reden, sprechen
+944|quatre|cuatro|vier
+945|ils, elles (choses ou animaux)|ellos (cosas o animales)|sie (Dinge oder Tiere)
+946|elles|ellas|sie (mehrere Frauen)
+947|trop|demasiado|zu, allzu
+948|jour; ciel|día; cielo|Tag; Himmel
+949|temps qu'il fait, météo|tiempo (meteorológico)|Wetter
+950|écouter|escuchar|zuhören, hören
+951|entendre|oír|hören, vernehmen
+952|camarade de classe|compañero de clase|Mitschüler
+953|dehors|fuera|draußen
+954|allô|¿diga?, ¿sí? (al teléfono)|hallo (am Telefon)
+955|question, problème|pregunta, problema|Frage, Problem
+956|cinq|cinco|fünf
+957|pleuvoir|llover|regnen
+958|finir le travail|salir del trabajo|Feierabend haben
+959|finir le cours|terminar la clase|Unterrichtsschluss haben
+960|monsieur; mari|señor; marido|Herr; Ehemann
+961|petit|pequeño|klein
+962|petit enfant, petit ami|niño pequeño, amiguito|kleines Kind
+963|écolier|alumno de primaria|Grundschüler
+964|quelques, un peu de|algunos, unos|einige, ein paar
+965|semaine|semana|Woche
+966|dimanche|domingo|Sonntag
+967|dimanche|domingo|Sonntag
+968|élève, étudiant|estudiante, alumno|Schüler, Student
+969|étudier, apprendre|estudiar, aprender|lernen, studieren
+970|neige|nieve|Schnee
+971|aussi|también|auch
+972|un|uno|eins
+973|moitié|mitad|Hälfte
+974|un coup, un petit moment|un momento, una vez|einmal, kurz
+975|un peu|un poco|ein bisschen
+976|certains|algunos, los hay que|manche
+977|un peu, légèrement|un poco, algo|ein wenig, etwas
+978|quelques-uns, certains; plutôt|algunos; algo, bastante|einige, manche; ziemlich
+979|pluie|lluvia|Regen
+980|encore, à nouveau; ensuite|otra vez; luego|noch einmal; dann
+981|ce, cette, ceci|este, esto|dieser, das
+982|par ici, de ce côté|por aquí, este lado|hier drüben, diese Seite
+983|celui-ci|este (de aquí)|dieses hier
+984|ici|aquí|hier
+985|ceux-ci|estos|diese (mehrere)
+986|vraiment; vrai|de verdad; verdadero|wirklich; wahr
+987|être en train de|estar haciendo (ahora)|gerade dabei sein
+988|chinois (langue)|chino (idioma)|Chinesisch
+989|collégien, lycéen|estudiante de secundaria|Schüler der weiterführenden Schule
+990|caractère, écriture|carácter, letra|Schriftzeichen
+991|faire, fabriquer|hacer|machen, tun
+992|cuisiner, faire à manger|cocinar, hacer la comida|kochen
+993|ah, oh|ah, oh|ach, ah
+994|blanc|blanco|weiß
+995|classe; équipe (de travail)|clase; turno|Klasse; Schicht
+996|aider|ayudar|helfen
+997|sac; emballer|bolsa; envolver|Tasche; einpacken
+998|ne … pas (interdiction); se séparer|no (hagas); separarse|nicht (tu das nicht); sich trennen
+999|pas mal|nada mal, bastante bien|nicht schlecht
+1000|désolé, excuse-moi; gêné|perdón; avergonzado|Entschuldigung; verlegen
+1001|long|largo|lang
+1002|sortir|salir|hinausgehen
+1003|aller à l'étranger|ir al extranjero|ins Ausland gehen
+1004|sortir (vers ici)|salir (hacia aquí)|herauskommen
+1005|sortir de chez soi|salir de casa|aus dem Haus gehen
+1006|sortir (vers là-bas)|salir (hacia allá)|hinausgehen
+1007|mot, terme|palabra, término|Wort
+1008|fois|vez|Mal
+1009|de, depuis|de, desde|von, aus
+1010|faux, erroné|equivocado, incorrecto|falsch
+1011|frapper; jouer|golpear; jugar|schlagen; spielen
+1012|ouvrir|abrir|öffnen
+1013|mais|pero|aber
+1014|mais, cependant|pero, sin embargo|aber, jedoch
+1015|particule de degré ou de manière|partícula de grado o modo|Partikel für Grad oder Art
+1016|particule qui forme les adverbes|partícula que forma adverbios|Partikel für Adverbien
+1017|comprendre|entender|verstehen
+1018|bouger|moverse|sich bewegen
+1019|voler (dans l'air)|volar|fliegen
+1020|dire à, informer|decir a, contar|sagen, mitteilen
+1021|avec; suivre|con; seguir|mit; folgen
+1022|passer, traverser; particule d'expérience passée|pasar, cruzar; partícula de experiencia pasada|vorbeigehen, überqueren; Partikel für Erfahrung
+1023|venir ici, viens|venir aquí|herüberkommen
+1024|fêter le Nouvel An|celebrar el Año Nuevo|Neujahr feiern
+1025|encore, toujours; ou bien|todavía; o (en preguntas)|immer noch; oder
+1026|noir|negro|schwarz
+1027|thé noir|té negro|schwarzer Tee
+1028|rouge|rojo|rot
+1029|derrière, arrière|detrás, parte de atrás|hinten, Rückseite
+1030|fleur; dépenser|flor; gastar|Blume; ausgeben
+1031|revenir|volver (aquí)|zurückkommen
+1032|retourner, rentrer|volver (allí), regresar|zurückgehen
+1033|aéroport|aeropuerto|Flughafen
+1034|billet d'avion|billete de avión|Flugticket
+1035|classificateur pour les pièces; entre|clasificador para habitaciones; entre|Zählwort für Räume; zwischen
+1036|entrer|entrar|eintreten, hineingehen
+1037|entrer (vers ici)|entrar (hacia aquí)|hereinkommen
+1038|entrer (vers là-bas)|entrar (hacia allá)|hineingehen
+1039|alors, justement; dès|entonces, justo; ya|dann, gleich; schon
+1040|commencer; début|empezar; comienzo|anfangen, beginnen; Anfang
+1041|la rentrée, reprendre l'école|empezar el curso|Schulbeginn haben
+1042|passer un examen, tester|examinar, hacer un examen|prüfen, geprüft werden
+1043|examen; passer un examen|examen; examinarse|Prüfung; eine Prüfung machen
+1044|possible, peut-être; possibilité|posible, quizás; posibilidad|möglich, vielleicht; Möglichkeit
+1045|heureux, joyeux|feliz, alegre|fröhlich, glücklich
+1046|à l'intérieur|dentro|innen, drinnen
+1047|immeuble; étage|edificio; piso|Gebäude; Stockwerk
+1048|route, chemin|camino, carretera|Straße, Weg
+1049|en route, en chemin|por el camino|unterwegs
+1050|voyager, faire du tourisme|viajar, hacer turismo|reisen, Tourismus
+1051|thé vert|té verde|grüner Tee
+1052|vert|verde|grün
+1053|chaque|cada|jeder
+1054|entrée, devant la porte|entrada, puerta|Eingang, vor der Tür
+1055|côté, face; surface|lado, cara; superficie|Seite, Gesicht; Fläche
+1056|nom; classificateur pour les personnes|nombre; clasificador para personas|Name; Zählwort für Personen
+1057|prendre, tenir|tomar, sostener|nehmen, halten
+1058|tellement, comme ça; alors|tan, así; entonces|so, derart; dann
+1059|comme cela, de cette façon|así, de ese modo|so, auf jene Weise
+1060|thé au lait|té con leche|Milchtee
+1061|garçon|chico, niño|Junge
+1062|fille|chica, niña|Mädchen
+1063|courir|correr|rennen, laufen
+1064|billet, ticket|billete, entrada|Ticket, Fahrkarte
+1065|se lever; se mettre à|levantarse; empezar a|aufstehen; anfangen zu
+1066|devant, avant|delante|vorn, Vorderseite
+1067|balle, ballon|pelota, balón|Ball
+1068|laisser, faire (faire); par|dejar, hacer (que); por|lassen; von
+1069|monter (vers ici)|subir (hacia aquí)|heraufkommen
+1070|dessus, en haut|encima, arriba|oben, obere Seite
+1071|monter (vers là-bas)|subir (hacia allá)|hinaufgehen
+1072|corps; santé|cuerpo; salud|Körper; Gesundheit
+1073|temps, heure, moment|tiempo, hora, momento|Zeit, Stunde
+1074|affaire, chose|asunto, cosa|Angelegenheit, Sache
+1075|offrir; livrer; raccompagner|regalar; entregar; acompañar|schenken; liefern; begleiten
+1076|bien que|aunque|obwohl
+1077|donc, c'est pourquoi|por eso, así que|deshalb, also
+1078|donner un coup de pied|dar una patada|treten, kicken
+1079|question, exercice; sujet|pregunta, ejercicio; tema|Frage, Aufgabe; Thema
+1080|tête; premier|cabeza; primero|Kopf; erster
+1081|pays étranger|país extranjero|Ausland
+1082|dehors, extérieur|fuera, exterior|draußen, Außenseite
+1083|finir, terminer|terminar, acabar|fertig sein, beenden
+1084|dix mille|diez mil|zehntausend
+1085|en ligne, sur internet|en línea, en internet|online, im Internet
+1086|pourquoi|por qué|warum
+1087|toilettes|baño, aseo|Toilette
+1088|descendre (vers ici)|bajar (hacia aquí)|herunterkommen
+1089|dessous, en bas; ensuite|debajo, abajo; a continuación|unten, darunter; als Nächstes
+1090|descendre (vers là-bas)|bajar (hacia allá)|hinuntergehen
+1091|enfant, gamin|niño, crío|Kind, Kleiner
+1092|enfance, quand on était petit|de pequeño, en la infancia|Kindheit, als Kind
+1093|rire, sourire|reír, sonreír|lachen, lächeln
+1094|nom de famille; s'appeler (nom de famille)|apellido; apellidarse|Familienname; (mit Nachnamen) heißen
+1095|un moment, un instant|un rato, un momento|eine Weile, ein Moment
+1096|ensemble|juntos|zusammen
+1097|sens, signification|significado, sentido|Bedeutung
+1098|parce que, à cause de|porque, a causa de|weil, wegen
+1099|nager|nadar|schwimmen
+1100|parfois|a veces|manchmal
+1101|côté droit, à droite|lado derecho|rechte Seite, rechts
+1102|sport, exercice; bouger|deporte, ejercicio; moverse|Sport, Bewegung; sich bewegen
+1103|gare, arrêt; être debout|estación, parada; estar de pie|Bahnhof, Station; stehen
+1104|si, tellement, aussi|tan, así de|so, derart
+1105|comme ceci, ainsi|así, de este modo|so, auf diese Weise
+1106|particule d'action en cours|partícula de acción en curso|Partikel für andauernde Handlung
+1107|juste, exactement; droit|justo, exactamente; recto|gerade, genau; aufrecht
+1108|semaine; tour|semana; vuelta|Woche; Runde
+1109|préparer; avoir l'intention de|preparar; tener la intención de|vorbereiten; vorhaben
+1110|soi-même|uno mismo|selbst
+1111|marcher; partir|caminar; irse|gehen; weggehen
+1112|marcher, aller à pied|caminar, ir a pie|zu Fuß gehen
+1113|football|fútbol|Fußball
+1114|le plus|el más|am meisten, am …sten
+1115|côté gauche, à gauche|lado izquierdo|linke Seite, links
+1116|époux, conjoint|cónyuge, pareja|Ehepartner
+1117|classificateur pour objets à poignée; particule d'objet|clasificador para objetos con asa; partícula de objeto|Zählwort für Dinge mit Griff; Objektpartikel
+1118|déplacer, transporter|mover, trasladar|umstellen, tragen
+1119|déménager|mudarse|umziehen
+1120|moyen, solution|manera, solución|Lösung, Mittel
+1121|aide; aider|ayuda; ayudar|Hilfe; helfen
+1122|rassasié, ne plus avoir faim|lleno (de comer)|satt
+1123|nord|norte|Norden
+1124|le Nord, région du nord|el norte, zona norte|der Norden, nördlich
+1125|par (voix passive)|por (voz pasiva)|von (Passiv)
+1126|assez, plutôt; comparer|bastante; comparar|ziemlich, relativ; vergleichen
+1127|par exemple|por ejemplo|zum Beispiel
+1128|devoir, il faut absolument|deber, tener que|müssen
+1129|changer, devenir|cambiar, volverse|sich ändern, werden
+1130|jouer (sur scène); spectacle|actuar; actuación|aufführen; Aufführung
+1131|autre, d'autres|otro, otros|andere (Dinge)
+1132|les autres, autrui|los demás, otras personas|andere Leute
+1133|hôtel|hotel|Hotel
+1134|glace (eau gelée)|hielo|Eis (gefroren)
+1135|crème glacée|helado|Eiscreme
+1136|patient, malade|paciente, enfermo|Patient, Kranker
+1137|disparaître; ne pas voir|desaparecer; no ver|verschwinden; nicht sehen
+1138|pas besoin de|no hace falta|nicht nötig, nicht brauchen
+1139|différent|diferente, distinto|anders, unterschiedlich
+1140|ça ne va pas, impossible|no puede ser, no vale|geht nicht, nicht erlaubt
+1141|herbe|hierba|Gras
+1142|vérifier, chercher (dans)|comprobar, consultar|prüfen, nachschlagen
+1143|goûter|probar (comida)|probieren, kosten
+1144|souvent, fréquent|a menudo, frecuente|oft, häufig
+1145|courant, fréquent|común, habitual|häufig, verbreitet
+1146|d'usage courant|de uso común|häufig benutzt
+1147|souvent|a menudo|oft
+1148|chemise|camisa|Hemd
+1149|être en retard, arriver en retard|llegar tarde|zu spät kommen
+1150|naître|nacer|geboren werden
+1151|sortir de l'hôpital|salir del hospital, recibir el alta|aus dem Krankenhaus entlassen werden
+1152|collège|escuela secundaria (primer ciclo)|Mittelschule
+1153|dictionnaire|diccionario|Wörterbuch
+1154|intelligent, malin|inteligente, listo|klug, schlau
+1155|probablement, environ; approximatif|probablemente, más o menos; aproximado|wahrscheinlich, ungefähr; grob
+1156|adulte, grande personne|adulto, persona mayor|Erwachsener
+1157|taille, dimension|tamaño|Größe
+1158|panda géant|panda gigante|Großer Panda
+1159|manteau|abrigo|Mantel
+1160|s'inquiéter|preocuparse|sich Sorgen machen
+1161|bien sûr|por supuesto, claro|natürlich, selbstverständlich
+1162|partout|en todas partes|überall
+1163|obtenir; devoir, falloir|obtener; tener que|bekommen; müssen
+1164|obtenir, recevoir|conseguir, obtener|bekommen, erhalten
+1165|marquer des points; score|puntuar; puntuación|punkten; Punktzahl
+1166|si … (en fin de phrase)|si … (al final de la frase)|wenn … (am Satzende)
+1167|terre, sol|tierra, suelo|Erde, Boden
+1168|lieu, emplacement|lugar, ubicación|Ort, Stelle
+1169|endroit|sitio, lugar|Ort, Platz
+1170|électricité|electricidad|Strom, Elektrizität
+1171|ascenseur|ascensor|Aufzug
+1172|livre numérique|libro electrónico|E-Book
+1173|est|este (punto cardinal)|Osten
+1174|nord-est|noreste|Nordosten
+1175|est, l'Orient|este, Oriente|Osten, der Orient
+1176|sud-est|sureste|Südosten
+1177|comprendre, savoir (faire)|comprender, saber|verstehen, wissen
+1178|animal|animal|Tier
+1179|short|pantalones cortos|kurze Hose, Shorts
+1180|dialogue, conversation|diálogo, conversación|Dialog, Gespräch
+1181|écouteurs, casque|auriculares|Kopfhörer
+1182|avoir de la fièvre|tener fiebre|Fieber haben
+1183|se passer, arriver|ocurrir, suceder|geschehen, passieren
+1184|développer, se développer; développement|desarrollar; desarrollo|sich entwickeln; Entwicklung
+1185|nouilles instantanées|fideos instantáneos|Instantnudeln
+1186|méthode|método|Methode
+1187|direction|dirección (rumbo)|Richtung
+1188|maison|casa|Haus
+1189|être en vacances|tener vacaciones|Ferien haben, freihaben
+1190|séparer, se séparer|separar, separarse|trennen
+1191|vent|viento|Wind
+1192|classificateur pour les lettres; sceller|clasificador para cartas; sellar|Zählwort für Briefe; versiegeln
+1193|mari et femme, couple|marido y mujer, matrimonio|Ehepaar, Mann und Frau
+1194|servir, être au service de|servir, atender|dienen, bedienen
+1195|réviser|repasar|wiederholen (Stoff)
+1196|devoir (il faudrait)|deber (convendría)|sollte
+1197|ressentir, éprouver|sentir|fühlen, empfinden
+1198|faire, travailler|hacer, trabajar|tun, machen
+1199|venir de, à l'instant|acabar de, hace un momento|gerade eben, gerade erst
+1200|à l'instant, tout à l'heure|hace un momento|gerade eben, vorhin
+1201|tout juste, à peine|recién, hace nada|soeben, eben erst
+1202|train à grande vitesse|tren de alta velocidad|Hochgeschwindigkeitszug
+1203|plus, encore plus|más, aún más|mehr, noch mehr
+1204|jour ouvrable|día laborable|Arbeitstag
+1205|histoire, récit|historia, cuento|Geschichte, Erzählung
+1206|souffler (vent); racler|soplar (viento); raspar|wehen (Wind); schaben
+1207|éteindre (un appareil)|apagar (un aparato)|(Gerät) ausschalten
+1208|relation, rapport|relación|Beziehung, Verhältnis
+1209|à propos de, concernant|sobre, acerca de|über, bezüglich
+1210|suivre, prêter attention à|seguir, prestar atención a|verfolgen, beachten
+1211|pays, État|país, Estado|Land, Staat
+1212|célébrer une fête|celebrar una fiesta|ein Fest feiern
+1213|mer|mar|Meer
+1214|avoir peur|tener miedo|Angst haben
+1215|beaucoup, plein de|muchos, un montón|sehr viele, eine Menge
+1216|longtemps|mucho tiempo|lange, lange Zeit
+1217|on dirait que, sembler|parecer, como si|scheinen, als ob
+1218|numéro|número|Nummer
+1219|adapté, approprié|adecuado, apropiado|passend, geeignet
+1220|tableau (de classe)|pizarra|Tafel
+1221|feu de circulation|semáforo|Ampel
+1222|dans deux ans|dentro de dos años|übernächstes Jahr
+1223|peintre|pintor|Maler
+1224|jaune|amarillo|gelb
+1225|ou|o|oder
+1226|poulet, poule|pollo, gallina|Huhn
+1227|extrêmement|extremadamente|äußerst, extrem
+1228|urgent, pressé|urgente, con prisa|eilig, dringend
+1229|se souvenir, noter|recordar, anotar|sich merken, notieren
+1230|saison, trimestre|estación, temporada|Saison, Jahreszeit
+1231|ajouter, plus|añadir, sumar|hinzufügen, addieren
+1232|vacances|vacaciones|Ferien, Urlaub
+1233|persévérer, tenir bon|perseverar, persistir|durchhalten, beharren
+1234|contrôle des billets|control de billetes|Fahrkartenkontrolle
+1235|parler, raconter, expliquer|hablar, contar, explicar|erzählen, erklären, reden
+1236|rue|calle|Straße
+1237|sœurs|hermanas|Schwestern
+1238|passer par, à travers; processus|pasar por; proceso|vorbeikommen, durch; Verlauf
+1239|directeur, manager|gerente, director|Manager, Geschäftsführer
+1240|longtemps, long (temps)|mucho tiempo|lange (zeitlich)
+1241|vieux, usé|viejo, usado|alt, gebraucht
+1242|classificateur pour les phrases|clasificador para frases|Zählwort für Sätze
+1243|phrase|frase, oración|Satz
+1244|décider; décision|decidir; decisión|entscheiden; Entscheidung
+1245|carte (bancaire, SIM)|tarjeta|Karte (Bank, SIM)
+1246|fleurir|florecer|blühen
+1247|être en réunion|tener una reunión|eine Besprechung haben
+1248|allumer (un appareil)|encender (un aparato)|(Gerät) einschalten
+1249|content, joyeux|contento, alegre|fröhlich, vergnügt
+1250|il semble que, apparemment|parece que|es scheint, offenbar
+1251|mais; pouvoir|pero; poder|aber; können
+1252|mignon, adorable|mono, adorable|niedlich, süß
+1253|mais|pero|aber
+1254|manuel scolaire|libro de texto|Lehrbuch
+1255|texte (de la leçon)|texto (de la lección)|Lektionstext
+1256|pleurer|llorar|weinen
+1257|eau minérale|agua mineral|Mineralwasser
+1258|venir de, être originaire de|venir de, ser de|kommen aus, stammen aus
+1259|vieux, âgé; toujours|viejo, mayor; siempre|alt; ständig
+1260|personne âgée|anciano|alter Mensch
+1261|visage|cara|Gesicht
+1262|s'entraîner à, pratiquer|practicar, entrenar|üben, trainieren
+1263|s'exercer; exercice|practicar; ejercicio|üben; Übung
+1264|classificateur pour les véhicules|clasificador para vehículos|Zählwort für Fahrzeuge
+1265|bavarder|charlar|plaudern
+1266|bavarder, discuter|charlar|plaudern, sich unterhalten
+1267|voisin|vecino|Nachbar
+1268|étudier à l'étranger|estudiar en el extranjero|im Ausland studieren
+1269|étudiant étranger|estudiante extranjero|ausländischer Student
+1270|escalier|escalera|Treppe
+1271|bord de la route|borde de la carretera|Straßenrand
+1272|carrefour, croisement|cruce|Kreuzung
+1273|route, rue|calle, calzada|Straße, Fahrbahn
+1274|devant, en face de|delante de, frente a|vor, angesichts
+1275|comprendre; clair|entender; claro|verstehen; klar
+1276|liste de noms|lista de nombres|Namensliste
+1277|sud|sur|Süden
+1278|difficile|difícil|schwierig, schwer
+1279|le Sud, région du sud|el sur, zona sur|der Süden, südlich
+1280|homme|hombre|Mann
+1281|garçon (élève)|alumno, chico|Schüler, Junge
+1282|problème difficile, casse-tête|problema difícil|schwieriges Problem
+1283|désagréable à entendre|desagradable de oír|schlecht klingend
+1284|vache, bœuf; (génial)|vaca, buey; (genial)|Rind, Kuh; (krass)
+1285|faire des efforts, travailler dur; assidu|esforzarse; trabajador|sich anstrengen; fleißig
+1286|femme|mujer|Frau
+1287|fille (élève)|alumna, chica|Schülerin, Mädchen
+1288|grimper, ramper|trepar, gatear|klettern, krabbeln
+1289|avoir peur de, craindre|temer, tener miedo de|fürchten, sich fürchten vor
+1290|prendre une photo|hacer una foto|fotografieren
+1291|assiette|plato|Teller
+1292|bière|cerveza|Bier
+1293|d'habitude, en temps normal|normalmente, de costumbre|normalerweise, sonst
+1294|bouteille|botella|Flasche
+1295|monter à (vélo, cheval)|montar en (bici, caballo)|reiten, (Rad) fahren
+1296|étrange, bizarre|extraño, raro|seltsam, merkwürdig
+1297|en fait, en réalité|en realidad, de hecho|eigentlich, in Wirklichkeit
+1298|autre, le reste|otro, los demás|andere, übrige
+1299|se lever, s'élever|levantarse, subir|aufstehen, sich erheben
+1300|décoller (avion)|despegar (avión)|abheben, starten (Flugzeug)
+1301|crayon à papier|lápiz|Bleistift
+1302|il y a deux ans|hace dos años, el año antepasado|vorletztes Jahr
+1303|clair, net; bien comprendre|claro; tener claro|klar, deutlich; genau wissen
+1304|demander un congé|pedir permiso (para faltar)|um Urlaub bitten, sich freinehmen
+1305|inviter, offrir (le repas)|invitar (y pagar)|einladen, ausgeben
+1306|terrain de sport|campo, cancha|Spielfeld, Sportplatz
+1307|puis, ensuite|luego, después|dann, danach
+1308|chaleureux, enthousiaste|entusiasta, cálido|begeistert, herzlich
+1309|reconnaître, connaître|reconocer, conocer|erkennen, kennen
+1310|considérer, estimer|considerar, opinar|meinen, der Ansicht sein
+1311|sérieux, consciencieux|serio, concienzudo|gewissenhaft, ernsthaft
+1312|facile|fácil|leicht, einfach
+1313|si|si|wenn, falls
+1314|parapluie|paraguas|Regenschirm
+1315|balayer|barrer|fegen, kehren
+1316|canapé|sofá|Sofa
+1317|montagne|montaña|Berg
+1318|haut (vêtement), veste|prenda superior, chaqueta|Oberteil, Jacke
+1319|cuillère|cuchara|Löffel
+1320|à ses côtés, sur soi|al lado de uno, consigo|an seiner Seite, bei sich
+1321|taille (d'une personne)|estatura, altura (de alguien)|Körpergröße
+1322|son, voix; fois (sons)|sonido, voz|Laut, Stimme
+1323|se fâcher, se mettre en colère|enfadarse|wütend werden, sich ärgern
+1324|son, voix, bruit|sonido, voz, ruido|Geräusch, Stimme, Ton
+1325|ville, marché|ciudad, mercado|Stadt, Markt
+1326|pièce, salle|habitación, sala|Raum, Zimmer
+1327|monde|mundo|Welt
+1328|recevoir|recibir|erhalten, bekommen
+1329|subir, recevoir|sufrir, recibir|erleiden, empfangen
+1330|être soumis à, recevoir|recibir, ser objeto de|(Lob, Kritik) bekommen, erfahren
+1331|brosser|cepillar|bürsten, putzen
+1332|niveau|nivel|Niveau, Stand
+1333|les quatre saisons|las cuatro estaciones|die vier Jahreszeiten
+1334|soleil|sol|Sonne
+1335|sucre, bonbon|azúcar, caramelo|Zucker, Bonbon
+1336|spécial; particulièrement|especial; especialmente|besonders; speziell
+1337|améliorer, augmenter|mejorar, elevar|verbessern, erhöhen
+1338|sucré, doux|dulce|süß
+1339|sauter|saltar|springen
+1340|entendre dire que|oír decir que|gehört haben, dass
+1341|assez, plutôt|bastante|ziemlich, recht
+1342|soudain, tout à coup|de repente; repentino|plötzlich
+1343|jambe|pierna|Bein
+1344|ailleurs, autre région|otro lugar, otra región|anderer Ort, auswärts
+1345|plat à emporter, livraison de repas|comida para llevar, comida a domicilio|Essen zum Mitnehmen, Lieferessen
+1346|langue étrangère|idioma extranjero|Fremdsprache
+1347|avoir du retard (train, avion)|retrasarse (tren, avión)|Verspätung haben
+1348|soirée, gala|fiesta, gala nocturna|Abendveranstaltung, Party
+1349|tennis|tenis|Tennis
+1350|oublier|olvidar|vergessen
+1351|salle de bains, toilettes|baño, aseo|Badezimmer, Toilette
+1352|culture|cultura|Kultur
+1353|pièce, maison|habitación, casa|Zimmer, Haus
+1354|ouest|oeste|Westen
+1355|nord-ouest|noroeste|Nordwesten
+1356|ouest, l'Occident|oeste, Occidente|Westen, das Abendland
+1357|pastèque|sandía|Wassermelone
+1358|sud-ouest|suroeste|Südwesten
+1359|habitude; être habitué à|costumbre; acostumbrarse a|Gewohnheit; gewöhnt sein an
+1360|aimer, adorer|gustar mucho, adorar|gernhaben, lieben
+1361|se laver, prendre une douche|ducharse, bañarse|duschen, baden
+1362|d'abord|primero, antes|zuerst, zunächst
+1363|banane|plátano|Banane
+1364|caisse, valise|caja, maleta|Kiste, Koffer
+1365|vers; être tourné vers|hacia; estar orientado a|nach, in Richtung; gewandt sein zu
+1366|ressembler à, être comme|parecerse a, ser como|ähneln, sein wie
+1367|appareil photo|cámara|Kamera
+1368|résidence, quartier résidentiel|urbanización, zona residencial|Wohnanlage, Wohnviertel
+1369|faire attention; prudent|tener cuidado; cuidadoso|aufpassen; vorsichtig
+1370|campus|campus|Campus, Schulgelände
+1371|dans le cœur, en son for intérieur|en el corazón, por dentro|im Herzen, innerlich
+1372|Nouvel An|Año Nuevo|Neujahr
+1373|d'accord, ça marche; aller|vale, está bien; ir|okay, in Ordnung; gehen
+1374|bagages|equipaje|Gepäck
+1375|intérêt|interés|Interesse
+1376|prendre des congés|tomarse vacaciones|Urlaub nehmen
+1377|avoir besoin de; besoin|necesitar; necesidad|brauchen; Bedarf
+1378|choisir, sélectionner|elegir, seleccionar|auswählen, wählen
+1379|dent|diente|Zahn
+1380|brosse à dents|cepillo de dientes|Zahnbürste
+1381|mouton, chèvre|oveja, cabra|Schaf, Ziege
+1382|élever, nourrir|criar, mantener|aufziehen, halten
+1383|page|página|Seite (Buch)
+1384|ensemble|juntos|zusammen, gemeinsam
+1385|après, plus tard|después, en el futuro|später, nach
+1386|avant, autrefois|antes, en el pasado|früher, vor
+1387|au-dessus de, plus de|más de, por encima de|über, mehr als
+1388|en dehors de, sauf|aparte de, excepto|außer, außerhalb
+1389|croire (à tort)|creer (equivocadamente)|(fälschlich) glauben
+1390|au-dessous de, moins de|menos de, por debajo de|unter, weniger als
+1391|carte bancaire|tarjeta bancaria|Bankkarte
+1392|devoir, il faudrait|deber, debería|sollen, müssten
+1393|courrier, e-mail|correo|Post, E-Mail
+1394|touriste|turista|Tourist
+1395|jeu|juego|Spiel
+1396|boîte aux lettres, boîte mail|buzón, correo electrónico|Briefkasten, Postfach
+1397|concerner; relatif à|tener que ver con; relativo a|zu tun haben mit; betreffend
+1398|badminton|bádminton|Badminton
+1399|langue|lengua, idioma|Sprache
+1400|imperméable|impermeable, chubasquero|Regenmantel
+1401|rencontrer, croiser|encontrarse con|treffen, begegnen
+1402|jardin, parc|jardín, parque|Garten, Park
+1403|suffixe de métier, membre|sufijo de profesión, miembro|Suffix für Berufe, Mitglied
+1404|de plus en plus|cada vez más|immer mehr, je mehr
+1405|compétition sportive, fête du sport|competición deportiva|Sportfest
+1406|sportif, athlète|deportista, atleta|Sportler
+1407|nous (toi compris)|nosotros (tú incluido)|wir (mit dir)
+1408|que faire ?|¿qué hacer?|was tun?
+1409|comment, de quelle façon|cómo, de qué manera|wie, auf welche Weise
+1410|éclairer; photographier|iluminar; fotografiar|scheinen; fotografieren
+1411|prendre une photo|sacar una foto|ein Foto machen
+1412|jusqu'à, jusqu'à ce que|hasta, hasta que|bis
+1413|seulement|solo, solamente|nur
+1414|papier|papel|Papier
+1415|ne pouvoir que, être obligé de|solo poder, no quedar más remedio|nur … können
+1416|juste, seulement; mais|solo, simplemente; pero|bloß, nur; aber
+1417|du moment que, tant que|siempre que, con tal de que|solange, wenn nur
+1418|seulement si, il n'y a que|solo si, solo hay|nur wenn, es gibt nur
+1419|milieu, centre|medio, centro|Mitte

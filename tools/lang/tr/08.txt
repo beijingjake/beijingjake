@@ -1,0 +1,146 @@
+2560|Retiré|Quitado|Entfernt
+2561|Classe contre classe|Clase contra clase|Klasse gegen Klasse
+2562|Tout le monde court vers les mêmes portes dans Door Run. La classe avec la meilleure moyenne gagne, et quelqu'un qui ne court pas compte pour zéro|Todos corren hacia las mismas puertas en Door Run. Gana la clase con mejor media, y quien no corre cuenta como cero|Alle laufen bei Door Run auf dieselben Türen zu. Die Klasse mit dem besten Durchschnitt gewinnt, und wer nicht läuft, zählt als null
+2563|Lancer un match|Empezar una partida|Duell starten
+2564|Aucun pour l'instant. Deux de tes classes, ou la tienne contre celle d'un autre prof|Ninguna todavía. Dos de tus clases, o la tuya contra la de otro profe|Noch keins. Zwei deiner eigenen Klassen oder deine gegen die einer anderen Lehrkraft
+2565|On attend l'autre classe|Esperando a la otra clase|Warten auf die andere Klasse
+2566|Mêmes mots, mêmes portes, et tout le monde compte|Mismas palabras, mismas puertas, y cuentan todos|Gleiche Wörter, gleiche Türen, und alle zählen
+2567|1. Les mots|1. Las palabras|1. Die Wörter
+2568|2. Qui joue|2. Quién juega|2. Wer spielt
+2569|La classe d'un autre prof|La clase de otro profe|Die Klasse einer anderen Lehrkraft
+2570|Je te donnerai un lien à lui envoyer. Il choisit une de ses classes, et ça commence|Te daré un enlace para mandárselo. Elige una de sus clases y empieza|Ich gebe dir einen Link zum Verschicken. Dort wird eine Klasse ausgewählt, und es geht los
+2571|Ta classe|Tu clase|Deine Klasse
+2572|Contre|Contra|Gegen
+2573|3. Comment ça marche|3. Cómo funciona|3. Wie es läuft
+2574|Combien de temps ?|¿Cuánto tiempo?|Wie lange?
+2575|3 jours|3 días|3 Tage
+2576|Une semaine|Una semana|Eine Woche
+2577|2 semaines|2 semanas|2 Wochen
+2578|Combien de portes ?|¿Cuántas puertas?|Wie viele Türen?
+2579|Le cacher|Ocultarlo|Ausblenden
+2580|Lancer le match|Empezar la partida|Duell starten
+2581|Choisis au moins quatre mots, un pour chaque porte|Elige al menos cuatro palabras, una para cada puerta|Wähl mindestens vier Wörter, eins für jede Tür
+2582|Ça fait {x} mots. Jusqu'à 200, c'est l'idéal|Son {x} palabras. Lo ideal es hasta 200|Das sind {x} Wörter. Bis zu 200 klappt es am besten
+2583|Donne-lui un nom|Ponle un nombre|Gib ihm einen Namen
+2584|C'est parti…|Empezando…|Wird gestartet…
+2585|Ce match n'existe plus|Esa partida ya no está|Dieses Duell gibt es nicht mehr
+2587|Envoie ça à l'autre prof|Mándale esto al otro profe|Schick das an die andere Lehrkraft
+2588|Il l'ouvre, choisit une de ses classes, et c'est parti|Lo abre, elige una de sus clases y ya está en marcha|Link öffnen, eine Klasse auswählen, und es läuft
+2589|Ma classe contre la tienne ?|¿Mi clase contra la tuya?|Meine Klasse gegen deine?
+2591|Copier le lien pour tes élèves|Copiar el enlace para tus estudiantes|Link für deine Lernenden kopieren
+2592|Copié. C'est aussi sur leurs tableaux de bord|Copiado. También está en sus paneles|Kopiert. Es steht auch in ihren Dashboards
+2593|Tes élèves|Tus estudiantes|Deine Lernenden
+2594|C'est le meilleur essai qui compte|Cuenta el mejor intento|Der beste Versuch zählt
+2595|Classe|Clase|Klasse
+2596|Meilleur essai|Mejor intento|Bester Versuch
+2597|Essais|Intentos|Versuche
+2598|Supprimer ce match|Eliminar esta partida|Dieses Duell löschen
+2599|Supprimer {x} ? Les scores partent avec|¿Eliminar {x}? Las puntuaciones también se van|{x} löschen? Die Punkte sind dann auch weg
+2600|Supprimer|Eliminar|Löschen
+2601|Garder|Conservar|Behalten
+2602|Retour à l'enseignement|Volver a enseñar|Zurück zum Unterrichten
+2603|{x}, avec {y}, veut jouer contre une de tes classes|{x}, con {y}, quiere jugar contra una de tus clases|{x} will mit {y} gegen eine deiner Klassen antreten
+2604|Relever le défi|Aceptar el reto|Annehmen
+2605|{n} mots. Ça se termine le {x}|{n} palabras. Termina el {x}|{n} Wörter. Es endet am {x}
+2606|1 mot. Ça se termine le {x}|1 palabra. Termina el {x}|1 Wort. Es endet am {x}
+2607|Quelle classe ?|¿Qué clase?|Welche Klasse?
+2608|E-mails|Correos|E-Mails
+2609|Reçois un e-mail quand un élève termine, avec son nom, son score et la date|Recibe un correo cuando un estudiante termine, con su nombre, su puntuación y cuándo lo hizo|Bekomm eine E-Mail, wenn jemand fertig ist, mit Name, Punkten und Zeitpunkt
+2610|Chaque test terminé|Cada test que terminen|Jeder beendete Test
+2611|Les e-mails ne sont pas encore activés sur le site. J'ai enregistré ton choix pour quand ils le seront|Los correos aún no están activados en la web. He guardado tu elección para cuando lo estén|E-Mails sind auf der Website noch nicht aktiviert. Ich habe deine Auswahl für später gespeichert
+2612|Réglages de la classe|Ajustes de la clase|Klasseneinstellungen
+2613|Renommer|Cambiar nombre|Umbenennen
+2614|De nouveaux élèves peuvent rejoindre avec le code|Pueden entrar estudiantes nuevos con el código|Neue Lernende können mit dem Code beitreten
+2615|Ouverte aux nouveaux élèves|Abierta a estudiantes nuevos|Offen für neue Lernende
+2616|Fermée aux nouveaux élèves|Cerrada a estudiantes nuevos|Für neue Lernende geschlossen
+2617|Créer une autre classe|Crear otra clase|Noch eine Klasse erstellen
+2618|Supprimer cette classe|Eliminar esta clase|Diese Klasse löschen
+2619|Supprimer {x} ? Ses devoirs partent aussi, et tu ne verras plus ces élèves. Ils gardent leurs propres progrès. C'est définitif|¿Eliminar {x}? También se van sus tareas, y dejarás de ver a estos estudiantes. Ellos conservan su progreso. No se puede deshacer|{x} löschen? Die Hausaufgaben sind dann auch weg, und du siehst diese Lernenden nicht mehr. Ihren eigenen Fortschritt behalten sie. Das lässt sich nicht rückgängig machen
+2620|Supprimer la classe|Eliminar la clase|Klasse löschen
+2621|{x}, depuis le {y}|{x}, desde el {y}|{x}, dabei seit {y}
+2622|À {x}|A las {x}|Um {x}
+2623|Tests terminés|Tests terminados|Beendete Tests
+2624|Donner un devoir à {x}|Poner tarea a {x}|{x} Hausaufgaben aufgeben
+2625|Rien de donné pour l'instant|Todavía no hay nada puesto|Noch nichts aufgegeben
+2626|Fait {x} à {y}, {n} essais|Hecho {x} a las {y}, {n} intentos|Erledigt {x} um {y}, {n} Versuche
+2627|Fait {x} à {y}, 1 essai|Hecho {x} a las {y}, 1 intento|Erledigt {x} um {y}, 1 Versuch
+2628|Fait {x} à {y}|Hecho {x} a las {y}|Erledigt {x} um {y}
+2629|Commencé|Empezado|Angefangen
+2630|Les erreurs de {x}|Lo que falla {x}|Was bei {x} falsch ist
+2631|60 derniers jours, les plus ratés d'abord|Últimos 60 días, las más falladas primero|Letzte 60 Tage, die häufigsten Fehler zuerst
+2632|Tous les tests|Todos los tests|Alle Tests
+2633|Aucune erreur dernièrement|Ningún fallo últimamente|In letzter Zeit nichts falsch
+2634|Rien pour l'instant|Todavía nada|Noch nichts
+2635|Réponse donnée|Puso|Geschrieben
+2636|Rien|Nada|Nichts
+2637|Les manches terminées apparaissent ici|Aquí aparecen las rondas terminadas|Hier erscheinen beendete Runden
+2638|Réglages de l'élève|Ajustes del estudiante|Einstellungen für diese Person
+2639|Changer le nom|Cambiar el nombre|Namen ändern
+2640|Nom de l'élève|Nombre del estudiante|Name
+2641|Retirer de cette classe|Quitar de esta clase|Aus dieser Klasse entfernen
+2642|Retirer {x} ? Tu ne verras plus ses résultats. Ses propres progrès restent, et le code permet de revenir|¿Quitar a {x}? Dejarás de ver sus resultados. Conserva su progreso y puede volver a entrar con el código|{x} entfernen? Du siehst die Ergebnisse dann nicht mehr. Der eigene Fortschritt bleibt, und mit dem Code geht es wieder zurück
+2643|Garder|Conservar|Behalten
+2644|Un test|Un test|Ein Test
+2645|, {x} {y}, {z} sur {w} justes du premier coup|, {x} {y}, {z} de {w} bien a la primera|, {x} {y}, {z} von {w} auf Anhieb richtig
+2646|corrigé par l'élève|corregido por el estudiante|selbst bewertet
+2647|{n} réponses que l'élève a comptées justes|{n} respuestas que el estudiante dio por buenas|{n} selbst als richtig gewertete Antworten
+2648|1 réponse que l'élève a comptée juste|1 respuesta que el estudiante dio por buena|1 selbst als richtig gewertete Antwort
+2649|Plus de 60 jours, donc les mots ne sont pas affichés|Hace más de 60 días, así que no se muestran las palabras|Älter als 60 Tage, deshalb werden die Wörter nicht gezeigt
+2650|Ses propres mots restent privés|Sus propias palabras son privadas|Eigene Wörter bleiben privat
+2651|Tous les mots justes du premier coup|Todas las palabras bien a la primera|Jedes Wort auf Anhieb richtig
+2652|Où ça en est|Cómo va|Wie es läuft
+2653|Personne pour le faire encore. Invite tes élèves, et il les attendra|Todavía no hay nadie para hacerla. Invita a tus estudiantes y les estará esperando|Noch ist niemand da, der sie machen kann. Lade deine Lernenden ein, dann wartet sie auf sie
+2654|État|Estado|Status
+2655|Premier essai|Primer intento|Erster Versuch
+2656|Quand|Cuándo|Wann
+2657|Ta note : {x}|Tu nota: {x}|Deine Notiz: {x}
+2658|Les plus ratés dans celui-ci|Lo más fallado en esta|Hier am häufigsten falsch
+2660|Lien copié. Il s'ouvre pour les élèves de cette classe|Enlace copiado. Se abre para los estudiantes de esta clase|Link kopiert. Er öffnet sich für Lernende in dieser Klasse
+2661|Supprimer ce devoir|Eliminar esta tarea|Diese Hausaufgabe löschen
+2662|Supprimer {x} ? Ça disparaît des listes de tes élèves. Les résultats déjà envoyés restent|¿Eliminar {x}? Desaparece de las listas de tus estudiantes. Los resultados que ya te han enviado se quedan|{x} löschen? Es verschwindet aus den Listen deiner Lernenden. Schon geschickte Ergebnisse bleiben
+2663|Date limite|Fecha de entrega|Abgabedatum
+2664|Choisis une liste…|Elige una lista…|Liste wählen…
+2665|GCSE AQA|GCSE AQA|GCSE AQA
+2666|Voir les mots et en retirer|Ver las palabras y quitar algunas|Wörter ansehen und welche weglassen
+2667|{n} mots choisis|{n} palabras elegidas|{n} Wörter ausgewählt
+2668|1 mot choisi|1 palabra elegida|1 Wort ausgewählt
+2669|{x}, mots {n}–{y}{z}|{x}, palabras {n}–{y}{z}|{x}, Wörter {n}–{y}{z}
+2670|Mots {n}–{x}{y}, {z} → {w}|Palabras {n}–{x}{y}, {z} → {w}|Wörter {n}–{x}{y}, {z} → {w}
+2671|Tes propres mots ?|¿Tus propias palabras?|Deine eigenen Wörter?
+2672|. Colle-les, tape-les, ou importe un PDF ou un tableur. Ils seront ensuite ici, sous Tes propres listes|. Pégalas, escríbelas o sube un PDF o una hoja de cálculo. Luego estarán aquí, en Tus propias listas|. Füg sie ein, tipp sie oder lad ein PDF oder eine Tabelle hoch. Danach stehen sie hier unter Deine eigenen Listen
+2673|Choisis les mots, choisis comment, et ça apparaît sur les tableaux de bord de tes élèves|Elige las palabras, elige cómo, y aparece en los paneles de tus estudiantes|Wähl die Wörter, wähl die Art, und es erscheint in den Dashboards deiner Lernenden
+2674|2. Comment|2. Cómo|2. Wie
+2675|Jusqu'à 40 portes, une pour chaque mot. Tu vois combien ils en ont eu de justes|Hasta 40 puertas, una para cada palabra. Ves cuántas han acertado|Bis zu 40 Türen, eine für jedes Wort. Du siehst, wie viele richtig waren
+2676|Jusqu'à 50 mots. Chaque mot est tapé huit fois : le français, le pinyin et les caractères|Hasta 50 palabras. Cada palabra se escribe ocho veces: el español, el pinyin y los caracteres|Bis zu 50 Wörter. Jedes Wort wird achtmal getippt: Deutsch, Pinyin und Schriftzeichen
+2677|Ils continuent jusqu'à ce que tous les mots soient justes. Tu vois combien étaient justes du premier coup|Siguen hasta acertar todas las palabras. Ves cuántas acertaron a la primera|Es geht weiter, bis jedes Wort richtig ist. Du siehst, wie viele auf Anhieb gesessen haben
+2678|3. Qui et quand|3. Quién y cuándo|3. Wer und wann
+2679|Personne n'a encore rejoint. Il les attendra à leur arrivée|Todavía no ha entrado nadie. Les estará esperando cuando lleguen|Noch ist niemand beigetreten. Sie wartet dann schon
+2680|Pour {x}, et tous ceux qui rejoindront plus tard|Para {x} y quien entre más tarde|Für {x} und alle, die später dazukommen
+2681|Tout le monde|Todos|Alle
+2682|Choisir les élèves|Elegir estudiantes|Lernende auswählen
+2683|Date limite, s'il y en a une|Fecha de entrega, si la hay|Abgabedatum, falls es eins gibt
+2684|Ce n'est pas un devoir. Laisse-le là pour qu'ils s'entraînent quand ils veulent|No es tarea. Déjalo ahí para que practiquen cuando quieran|Es ist keine Hausaufgabe. Lass es einfach zum freien Üben da
+2685|4. Ce qu'ils verront|4. Lo que verán|4. Was sie sehen
+2686|Titre|Título|Titel
+2687|Une note, si tu veux|Una nota, si quieres|Eine Notiz, wenn du magst
+2688|Door Run a besoin d'au moins quatre mots, un pour chaque porte|Door Run necesita al menos cuatro palabras, una para cada puerta|Door Run braucht mindestens vier Wörter, eins für jede Tür
+2689|Ça fait {x} mots. Une feuille du Scribe en prend jusqu'à 50|Son {x} palabras. En una hoja del Scribe caben hasta 50|Das sind {x} Wörter. Auf ein Scribe-Blatt passen bis zu 50
+2690|Ça fait {x} mots. Un devoir en prend jusqu'à 500|Son {x} palabras. Una tarea admite hasta 500|Das sind {x} Wörter. Eine Hausaufgabe fasst bis zu 500
+2691|Donne-lui un titre|Ponle un título|Gib ihr einen Titel
+2692|Choisis au moins un élève|Elige al menos un estudiante|Wähl mindestens eine Person
+2693|Envoi…|Enviando…|Wird aufgegeben…
+2694|Cette classe a atteint 500 devoirs. Supprime d'abord quelques anciens|Esta clase ha llegado a 500 tareas. Elimina primero algunas antiguas|Diese Klasse hat 500 Hausaufgaben erreicht. Lösch erst ein paar alte
+2695|Devoir donné|Tarea puesta|Hausaufgabe aufgegeben
+2696|Il est maintenant sur le tableau de bord de {x}. Envoie aussi le lien si tu veux : il ouvre directement le devoir|Ya está en el panel de {x}. Manda también el enlace si quieres: abre directamente la tarea|Sie steht jetzt im Dashboard von {x}. Schick gern auch den Link: Er öffnet direkt die Hausaufgabe
+2697|Il est maintenant sur leur tableau de bord. Envoie aussi le lien si tu veux : il ouvre directement le devoir|Ya está en su panel. Manda también el enlace si quieres: abre directamente la tarea|Sie steht jetzt in ihrem Dashboard. Schick gern auch den Link: Er öffnet direkt die Hausaufgabe
+2698|Il attendra tes élèves à leur arrivée|Estará esperando cuando entren tus estudiantes|Sie wartet, bis deine Lernenden beitreten
+2699|Lien copié|Enlace copiado|Link kopiert
+2700|En donner un autre|Poner otra|Noch eine aufgeben
+2701|Retour à {x}|Volver a {x}|Zurück zu {x}
+2702|acheter|comprar|kaufen
+2703|vendre|vender|verkaufen
+2705|connaître, reconnaître|conocer, reconocer|kennen, erkennen
+2706|comprendre|entender|verstehen
+2711|côté droit|lado derecho|rechte Seite
+2712|côté gauche|lado izquierdo|linke Seite
+2718|dormir|dormir|schlafen

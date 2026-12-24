@@ -13,7 +13,7 @@ def take(rel):
     os.makedirs(os.path.dirname(b) or O,exist_ok=True); (shutil.copytree if os.path.isdir(a) else shutil.copyfile)(a,b); return True
 page=open(S+"/run.html",encoding="utf8").read(); files=[f for f in re.findall(r'(?:src|href)="([^":?#]+\.(?:js|css))(?:\?v=\d+)?"',page)]
 later=["stats.js","supabase.js","drill/modules.js","drill/vendor/qrcode.min.js","quiz.js","files.js","capitals.js","geo.js","outlines.js","money.js"]; got=[f for f in dict.fromkeys(files+later) if take(f)]
-for d in ("img/run","img/who","img/flags","fonts","quiz","drill/vendor/pdfjs"): take(d)
+for d in ("img/run","img/who","img/flags","fonts","quiz","drill/vendor/pdfjs","lang"): take(d)
 for f in ("img/dragon.png","img/og-door-run.jpg","drill/vendor/qrcode.LICENSE.txt"): take(f)
 v=re.search(r"\?v=(\d+)",page).group(1)
 # ---- the page
@@ -45,7 +45,7 @@ if LOGIN:
     open(O+"/account.html","w",encoding="utf8").write(a)
 # ---- what it is on somebody's phone, and what's kept for when they're offline
 json.dump({"id":"./","name":"Door Run","short_name":"Door Run","description":"Four doors, one English word and a hungry tiger","lang":"en","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#0a1a35","theme_color":"#143560","categories":["games","education"],"icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(O+"/manifest.webmanifest","w"),indent=1)
-sw=open(S+"/sw.js",encoding="utf8").read(); there=[os.path.relpath(p,O) for p in glob.glob(O+"/**/*",recursive=True) if os.path.isfile(p)]; no=re.compile(r"^(sw\.js|README|CNAME|404|robots|sitemap|quiz/|drill/vendor/pdfjs/|img/og-|img/c/|img/flags/|.*LICENSE)"); want=["./"]+["./"+p for p in sorted(there) if not no.match(p) and not (p.endswith(".html") and p[:-5] in PAGES)]+(["./account"] if LOGIN else [])
+sw=open(S+"/sw.js",encoding="utf8").read(); there=[os.path.relpath(p,O) for p in glob.glob(O+"/**/*",recursive=True) if os.path.isfile(p)]; no=re.compile(r"^(sw\.js|README|CNAME|404|robots|sitemap|quiz/|lang/|drill/vendor/pdfjs/|img/og-|img/c/|img/flags/|.*LICENSE)"); want=["./"]+["./"+p for p in sorted(there) if not no.match(p) and not (p.endswith(".html") and p[:-5] in PAGES)]+(["./account"] if LOGIN else [])
 sw=re.sub(r"const ASSETS = \[[\s\S]*?\n\];",lambda m:"const ASSETS = [\n"+",\n".join('  "'+w+'"' for w in want)+"\n];",sw,count=1); open(O+"/sw.js","w",encoding="utf8").write(sw)
 open(O+"/CNAME","w").write("doorrun.io\n"); open(O+"/.nojekyll","w").write(""); open(O+"/robots.txt","w").write("User-agent: *\nAllow: /\n\nSitemap: "+HERE+"sitemap.xml\n"); open(O+"/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+HERE+'</loc></url></urlset>\n')
 open(O+"/404.html","w",encoding="utf8").write('<!doctype html><html lang="en"><meta charset="utf-8"><title>Door Run</title><meta name="viewport" content="width=device-width,initial-scale=1"><script>location.replace("/" + location.search + location.hash)</script><p><a href="/">Door Run</a></p></html>\n')

@@ -1,0 +1,337 @@
+Marseille|Marseille|Marsella|Marseille
+Nice|Nice|Niza|Nizza
+Bordeaux|Bordeaux|Burdeos|Bordeaux
+Strasbourg|Strasbourg|Estrasburgo|Straßburg
+London|Londres|Londres|London
+Edinburgh|Édimbourg|Edimburgo|Edinburgh
+Manchester|Manchester|Mánchester|Manchester
+Rome|Rome|Roma|Rom
+Milan|Milan|Milán|Mailand
+Venice|Venise|Venecia|Venedig
+Florence|Florence|Florencia|Florenz
+Naples|Naples|Nápoles|Neapel
+Turin|Turin|Turín|Turin
+Berlin|Berlin|Berlín|Berlin
+Munich|Munich|Múnich|München
+Hamburg|Hambourg|Hamburgo|Hamburg
+Frankfurt|Francfort|Fráncfort|Frankfurt
+Cologne|Cologne|Colonia|Köln
+Barcelona|Barcelone|Barcelona|Barcelona
+Seville|Séville|Sevilla|Sevilla
+Valencia|Valence|Valencia|Valencia
+Malaga|Malaga|Málaga|Málaga
+Moscow|Moscou|Moscú|Moskau
+St Petersburg|Saint-Pétersbourg|San Petersburgo|Sankt Petersburg
+Vladivostok|Vladivostok|Vladivostok|Wladiwostok
+Kazan|Kazan|Kazán|Kasan
+Novosibirsk|Novossibirsk|Novosibirsk|Nowosibirsk
+Sochi|Sotchi|Sochi|Sotschi
+Washington DC|Washington|Washington D. C.|Washington, D.C.
+New York|New York|Nueva York|New York
+Philadelphia|Philadelphie|Filadelfia|Philadelphia
+Los Angeles|Los Angeles|Los Ángeles|Los Angeles
+Athens|Athènes|Atenas|Athen
+Thessaloniki|Thessalonique|Tesalónica|Thessaloniki
+Sparta|Sparte|Esparta|Sparta
+Heraklion|Héraklion|Heraclión|Heraklion
+Corinth|Corinthe|Corinto|Korinth
+Dublin|Dublin|Dublín|Dublin
+Tokyo|Tokyo|Tokio|Tokio
+Kyoto|Kyoto|Kioto|Kyoto
+Amsterdam|Amsterdam|Ámsterdam|Amsterdam
+The Hague|La Haye|La Haya|Den Haag
+Rotterdam|Rotterdam|Róterdam|Rotterdam
+Lisbon|Lisbonne|Lisboa|Lissabon
+Porto|Porto|Oporto|Porto
+Coimbra|Coimbra|Coímbra|Coimbra
+Tromso|Tromsø|Tromsø|Tromsø
+Brussels|Bruxelles|Bruselas|Brüssel
+Antwerp|Anvers|Amberes|Antwerpen
+Bruges|Bruges|Brujas|Brügge
+Ghent|Gand|Gante|Gent
+Liege|Liège|Lieja|Lüttich
+Leuven|Louvain|Lovaina|Löwen
+Vienna|Vienne|Viena|Wien
+Salzburg|Salzbourg|Salzburgo|Salzburg
+Kyiv|Kyiv|Kyiv|Kyjiw
+Lviv|Lviv|Leópolis|Lwiw
+Kharkiv|Kharkiv|Járkiv|Charkiw
+Poltava|Poltava|Poltava|Poltawa
+Beijing|Pékin|Pekín|Peking
+Shanghai|Shanghai|Shanghái|Shanghai
+Copenhagen|Copenhague|Copenhague|Kopenhagen
+Malmo|Malmö|Malmö|Malmö
+New Delhi|New Delhi|Nueva Delhi|Neu-Delhi
+Mumbai|Bombay|Bombay|Mumbai
+Kolkata|Calcutta|Calcuta|Kalkutta
+Warsaw|Varsovie|Varsovia|Warschau
+Krakow|Cracovie|Cracovia|Krakau
+Gdansk|Gdansk|Gdansk|Danzig
+Wroclaw|Wroclaw|Breslavia|Breslau
+Poznan|Poznan|Poznan|Posen
+Lodz|Łódź|Łódź|Łódź
+Bucharest|Bucarest|Bucarest|Bukarest
+Pecs|Pécs|Pécs|Pécs
+Prague|Prague|Praga|Prag
+Brno|Brno|Brno|Brünn
+Olomouc|Olomouc|Olomouc|Olmütz
+Stockholm|Stockholm|Estocolmo|Stockholm
+Gothenburg|Göteborg|Gotemburgo|Göteborg
+Uppsala|Uppsala|Upsala|Uppsala
+Linkoping|Linköping|Linköping|Linköping
+Brasilia|Brasilia|Brasilia|Brasília
+Rio de Janeiro|Rio de Janeiro|Río de Janeiro|Rio de Janeiro
+Sao Paulo|São Paulo|São Paulo|São Paulo
+Seoul|Séoul|Seúl|Seoul
+Pyongyang|Pyongyang|Pionyang|Pjöngjang
+Montreal|Montréal|Montreal|Montreal
+Quebec City|Québec|Ciudad de Quebec|Québec
+Sofia|Sofia|Sofía|Sofia
+Plovdiv|Plovdiv|Plovdiv|Plowdiw
+Varna|Varna|Varna|Warna
+Veliko Tarnovo|Veliko Tarnovo|Veliko Tarnovo|Weliko Tarnowo
+Skopje|Skopje|Skopie|Skopje
+Bern|Berne|Berna|Bern
+Zurich|Zurich|Zúrich|Zürich
+Geneva|Genève|Ginebra|Genf
+Basel|Bâle|Basilea|Basel
+Lausanne|Lausanne|Lausana|Lausanne
+Lucerne|Lucerne|Lucerna|Luzern
+Sydney|Sydney|Sídney|Sydney
+Adelaide|Adélaïde|Adelaida|Adelaide
+Reykjavik|Reykjavik|Reikiavik|Reykjavík
+Keflavik|Keflavík|Keflavík|Keflavík
+Kopavogur|Kópavogur|Kópavogur|Kópavogur
+Torshavn|Tórshavn|Tórshavn|Tórshavn
+Cordoba|Córdoba|Córdoba|Córdoba
+Cairo|Le Caire|El Cairo|Kairo
+Alexandria|Alexandrie|Alejandría|Alexandria
+Giza|Gizeh|Guiza|Gizeh
+Luxor|Louxor|Lúxor|Luxor
+Aswan|Assouan|Asuán|Assuan
+Port Said|Port-Saïd|Puerto Saíd|Port Said
+Brasov|Brașov|Brașov|Brașov
+Timisoara|Timișoara|Timișoara|Timișoara
+Constanta|Constanța|Constanza|Constanța
+Istanbul|Istanbul|Estambul|Istanbul
+Izmir|Izmir|Esmirna|Izmir
+Vitebsk|Vitebsk|Vítebsk|Witebsk
+Vilnius|Vilnius|Vilna|Vilnius
+Jakarta|Jakarta|Yakarta|Jakarta
+Cusco|Cuzco|Cusco|Cusco
+Durres|Durrës|Durrës|Durrës
+Vlore|Vlorë|Vlorë|Vlorë
+Shkoder|Shkodër|Shkodër|Shkodër
+Havana|La Havane|La Habana|Havanna
+Camaguey|Camagüey|Camagüey|Camagüey
+Tehran|Téhéran|Teherán|Teheran
+Isfahan|Ispahan|Isfahán|Isfahan
+Shiraz|Chiraz|Shiraz|Schiras
+Tabriz|Tabriz|Tabriz|Täbris
+Mashhad|Mechhed|Mashhad|Maschhad
+Baghdad|Bagdad|Bagdad|Bagdad
+Tallinn|Tallinn|Tallin|Tallinn
+Jurmala|Jūrmala|Jūrmala|Jūrmala
+Liepaja|Liepāja|Liepāja|Liepāja
+Abu Dhabi|Abou Dabi|Abu Dabi|Abu Dhabi
+Dubai|Dubaï|Dubái|Dubai
+Sharjah|Charjah|Sarja|Schardscha
+Ajman|Ajman|Ajmán|Adschman
+Muscat|Mascate|Mascate|Maskat
+Basra|Bassora|Basora|Basra
+Mosul|Mossoul|Mosul|Mossul
+Kirkuk|Kirkouk|Kirkuk|Kirkuk
+Kabul|Kaboul|Kabul|Kabul
+Herat|Hérat|Herat|Herat
+Mazar-i-Sharif|Mazar-e-Charif|Mazar-i-Sharif|Masar-e Scharif
+Jalalabad|Jalalabad|Jalalabad|Dschalalabad
+Belgrade|Belgrade|Belgrado|Belgrad
+Manila|Manille|Manila|Manila
+Cebu City|Cebu|Cebú|Cebu City
+Quezon City|Quezon City|Ciudad Quezón|Quezon City
+Johannesburg|Johannesbourg|Johannesburgo|Johannesburg
+Valparaiso|Valparaíso|Valparaíso|Valparaíso
+Concepcion|Concepción|Concepción|Concepción
+Nis|Niš|Niš|Niš
+Hanoi|Hanoï|Hanói|Hanoi
+Ho Chi Minh City|Hô-Chi-Minh-Ville|Ciudad Ho Chi Minh|Ho-Chi-Minh-Stadt
+Hue|Hué|Hué|Hue
+Bogota|Bogota|Bogotá|Bogotá
+Medellin|Medellín|Medellín|Medellín
+Cartagena|Carthagène|Cartagena|Cartagena
+Ocho Rios|Ocho Rios|Ocho Ríos|Ocho Rios
+Karachi|Karachi|Karachi|Karatschi
+Peshawar|Peshawar|Peshawar|Peschawar
+Kosice|Košice|Košice|Košice
+Zilina|Žilina|Žilina|Žilina
+Ljubljana|Ljubljana|Liubliana|Ljubljana
+Malacca|Malacca|Malaca|Malakka
+Baku|Bakou|Bakú|Baku
+Ganja|Gandja|Ganyá|Gandscha
+Sumqayit|Soumgaït|Sumqayit|Sumqayit
+Tbilisi|Tbilissi|Tiflis|Tiflis
+Yerevan|Erevan|Ereván|Jerewan
+Riyadh|Riyad|Riad|Riad
+Valletta|La Valette|La Valeta|Valletta
+Klaipeda|Klaipėda|Klaipėda|Klaipėda
+Siauliai|Šiauliai|Šiauliai|Šiauliai
+Beirut|Beyrouth|Beirut|Beirut
+Tripoli|Tripoli|Trípoli|Tripolis
+Sidon|Sidon|Sidón|Sidon
+Tyre|Tyr|Tiro|Tyros
+Zahle|Zahlé|Zahle|Zahlé
+Damascus|Damas|Damasco|Damaskus
+Aleppo|Alep|Alepo|Aleppo
+Latakia|Lattaquié|Latakia|Latakia
+Paysandu|Paysandú|Paysandú|Paysandú
+Asuncion|Asuncion|Asunción|Asunción
+Jeddah|Djeddah|Yeda|Dschidda
+Mecca|La Mecque|La Meca|Mekka
+Medina|Médine|Medina|Medina
+Taif|Taëf|Taif|Taif
+Dhaka|Dacca|Daca|Dhaka
+Potosi|Potosí|Potosí|Potosí
+Ulaanbaatar|Oulan-Bator|Ulán Bator|Ulaanbaatar
+Darkhan|Darkhan|Darjan|Darchan
+Astana|Astana|Astaná|Astana
+Nairobi|Nairobi|Nairobi|Nairobi
+Kathmandu|Katmandou|Katmandú|Kathmandu
+Thimphu|Thimphou|Timbu|Thimphu
+Batumi|Batoumi|Batumi|Batumi
+Kutaisi|Koutaïssi|Kutaisi|Kutaissi
+Amman|Amman|Amán|Amman
+Aqaba|Aqaba|Áqaba|Akaba
+Petra|Pétra|Petra|Petra
+Chisinau|Chisinau|Chisináu|Chișinău
+Balti|Bălți|Bălți|Bălți
+Nicosia|Nicosie|Nicosia|Nikosia
+Larnaca|Larnaca|Lárnaca|Larnaka
+Paphos|Paphos|Pafos|Paphos
+Famagusta|Famagouste|Famagusta|Famagusta
+Marrakesh|Marrakech|Marrakech|Marrakesch
+Fez|Fès|Fez|Fès
+Tangier|Tanger|Tánger|Tanger
+Shymkent|Chymkent|Shymkent|Schymkent
+Tashkent|Tachkent|Taskent|Taschkent
+Aktau|Aktaou|Aktau|Aqtau
+Port-au-Prince|Port-au-Prince|Puerto Príncipe|Port-au-Prince
+Port of Spain|Port-d'Espagne|Puerto España|Port of Spain
+Cap-Haitien|Cap-Haïtien|Cabo Haitiano|Cap-Haïtien
+Gonaives|Les Gonaïves|Gonaïves|Gonaïves
+Santo Domingo|Saint-Domingue|Santo Domingo|Santo Domingo
+Niksic|Nikšić|Nikšić|Nikšić
+San Jose|San José|San José|San José
+Gyumri|Gyumri|Guiumrí|Gjumri
+Vanadzor|Vanadzor|Vanadzor|Wanadsor
+Addis Ababa|Addis-Abeba|Adís Abeba|Addis Abeba
+Axum|Aksoum|Aksum|Aksum
+New Amsterdam|New Amsterdam|Nueva Ámsterdam|New Amsterdam
+Phnom Penh|Phnom Penh|Nom Pen|Phnom Penh
+Vientiane|Vientiane|Vientián|Vientiane
+Sana'a|Sanaa|Saná|Sanaa
+Hodeidah|Hodeïda|Hodeida|Hudaida
+Lome|Lomé|Lomé|Lomé
+Samarkand|Samarcande|Samarcanda|Samarkand
+Bukhara|Boukhara|Bujará|Buchara
+Khiva|Khiva|Jiva|Chiwa
+Bishkek|Bichkek|Biskek|Bischkek
+Encarnacion|Encarnación|Encarnación|Encarnación
+Thies|Thiès|Thiès|Thiès
+Benghazi|Benghazi|Bengasi|Bengasi
+Tobruk|Tobrouk|Tobruk|Tobruk
+Sirte|Syrte|Sirte|Sirte
+Tunis|Tunis|Túnez|Tunis
+Leon|León|León|León
+Granada|Granada|Granada|Granada
+Kuwait City|Koweït|Ciudad de Kuwait|Kuwait-Stadt
+Pakse|Paksé|Pakse|Pakse
+Conakry|Conakry|Conakri|Conakry
+Osh|Och|Osh|Osch
+Dushanbe|Douchanbé|Dusambé|Duschanbe
+Mogadishu|Mogadiscio|Mogadiscio|Mogadischu
+Cayenne|Cayenne|Cayena|Cayenne
+Ashgabat|Achgabat|Asjabad|Aschgabat
+Dashoguz|Dachoguz|Dashoguz|Daschogus
+Belmopan|Belmopan|Belmopán|Belmopan
+Belize City|Belize City|Ciudad de Belice|Belize City
+Port Vila|Port-Vila|Port Vila|Port Vila
+Khartoum|Khartoum|Jartum|Khartum
+Port Sudan|Port-Soudan|Puerto Sudán|Port Sudan
+Juba|Djouba|Yuba|Juba
+Khujand|Khodjent|Juyand|Chudschand
+Ouagadougou|Ouagadougou|Uagadugú|Ouagadougou
+St John's|Saint John's|Saint John's|St. John's
+St George's|Saint-Georges|Saint George|St. George's
+Luderitz|Lüderitz|Lüderitz|Lüderitz
+Naypyidaw|Naypyidaw|Naipyidó|Naypyidaw
+Yangon|Rangoun|Rangún|Rangun
+Yaounde|Yaoundé|Yaundé|Yaoundé
+Douala|Douala|Duala|Douala
+Buea|Buéa|Buea|Buea
+Lambarene|Lambaréné|Lambaréné|Lambaréné
+N'Djamena|N'Djaména|Yamena|N'Djamena
+Abeche|Abéché|Abéché|Abéché
+Massawa|Massaoua|Masaua|Massaua
+Soufriere|Soufrière|Soufrière|Soufrière
+Sokode|Sokodé|Sokodé|Sokodé
+Atakpame|Atakpamé|Atakpamé|Atakpamé
+Cotonou|Cotonou|Cotonú|Cotonou
+Timbuktu|Tombouctou|Tombuctú|Timbuktu
+Segou|Ségou|Ségou|Ségou
+Nzerekore|Nzérékoré|Nzérékoré|Nzérékoré
+Bissau|Bissau|Bisáu|Bissau
+Dar es Salaam|Dar es Salam|Dar es-Salam|Daressalam
+Zanzibar City|Zanzibar|Ciudad de Zanzíbar|Sansibar-Stadt
+Mahebourg|Mahébourg|Mahébourg|Mahébourg
+Berberati|Berbérati|Berbérati|Berbérati
+Noumea|Nouméa|Numea|Nouméa
+Yamoussoukro|Yamoussoukro|Yamusukro|Yamoussoukro
+Abidjan|Abidjan|Abiyán|Abidjan
+Bouake|Bouaké|Bouaké|Bouaké
+South Tarawa|Tarawa-Sud|Tarawa Sur|South Tarawa
+Nouakchott|Nouakchott|Nuakchot|Nouakchott
+Nouadhibou|Nouadhibou|Nuadibú|Nouadhibou
+Naoero (was Nauru)|Naoero (ex-Nauru)|Naoero (antes Nauru)|Naoero (früher Nauru)
+Boe|Boé|Boe|Boe
+Bujumbura|Bujumbura|Buyumbura|Bujumbura
+Hagatna|Hagåtña|Hagåtña|Hagåtña
+Ebebiyin|Ebebiyín|Ebebiyín|Ebebiyín
+America|États-Unis|Estados Unidos|USA
+United Kingdom|Royaume-Uni|Reino Unido|Großbritannien
+The Netherlands|Pays-Bas|Países Bajos|Niederlande
+DR Congo|RD Congo|RD del Congo|DR Kongo
+Democratic Republic of the Congo|République démocratique du Congo|República Democrática del Congo|Demokratische Republik Kongo
+Republic of the Congo|République du Congo|República del Congo|Republik Kongo
+East Timor|Timor oriental|Timor Oriental|Osttimor
+Eswatini|Eswatini|Esuatini|Eswatini
+Myanmar|Birmanie|Birmania|Myanmar
+Micronesia|Micronésie|Micronesia|Mikronesien
+St Vincent|Saint-Vincent|San Vicente|St. Vincent
+St Lucia|Sainte-Lucie|Santa Lucía|St. Lucia
+Scotland's|Celle de l'Écosse|La de Escocia|Die von Schottland
+Wales's|Celle du pays de Galles|La de Gales|Die von Wales
+Northern Ireland's|Celle de l'Irlande du Nord|La de Irlanda del Norte|Die von Nordirland
+Where the government sits|Là où siège le gouvernement|Donde está el gobierno|Hier sitzt die Regierung
+Where Congress sits|Là où siège le Congrès|Donde está el Congreso|Hier tagt der Kongress
+Faroe Islands|Îles Féroé|Islas Feroe|Färöer
+Greenland|Groenland|Groenlandia|Grönland
+Lebanon has one too|Le Liban en a une aussi|El Líbano también tiene una|Der Libanon hat auch eins
+The other Georgia's|Celle de l'autre Géorgie|La de la otra Georgia|Die vom anderen Georgia
+Puerto Rico|Porto Rico|Puerto Rico|Puerto Rico
+Costa Rica has one too|Le Costa Rica en a une aussi|Costa Rica también tiene una|Costa Rica hat auch eins
+Bermuda|Bermudes|Bermudas|Bermuda
+French Guiana|Guyane|Guayana Francesa|Französisch-Guayana
+Stood in 2023 to 2026|A servi de capitale de 2023 à 2026|Fue la capital de 2023 a 2026|War es von 2023 bis 2026
+Mayotte|Mayotte|Mayotte|Mayotte
+Dominica has one too|La Dominique en a une aussi|Dominica también tiene una|Dominica hat auch eins
+American Samoa|Samoa américaines|Samoa Americana|Amerikanisch-Samoa
+New Caledonia|Nouvelle-Calédonie|Nueva Caledonia|Neukaledonien
+Guam|Guam|Guam|Guam
+Used to be until 2026|L'était jusqu'en 2026|Lo fue hasta 2026|War es bis 2026
+Ivory Coast|Côte d'Ivoire|Costa de Marfil|Elfenbeinküste
+Cape Verde|Cap-Vert|Cabo Verde|Kap Verde
+Brunei|Brunei|Brunéi|Brunei
+St Vincent and the Grenadines|Saint-Vincent-et-les-Grenadines|San Vicente y las Granadinas|St. Vincent und die Grenadinen
+Moldova|Moldavie|Moldavia|Moldau
+Central African Republic|Centrafrique|República Centroafricana|Zentralafrikanische Rep.
+St Kitts and Nevis|Saint-Kitts-et-Nevis|San Cristóbal y Nieves|St. Kitts und Nevis

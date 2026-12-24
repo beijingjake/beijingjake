@@ -1,0 +1,20 @@
+Hello, teacher|Bonjour, prof|Hola, profe|Hallo, Lehrer
+Foundation tier|Niveau Foundation|Nivel Foundation|Niveau Foundation
+Higher tier|Niveau Higher|Nivel Higher|Niveau Higher
+Identity and culture|Identité et culture|Identidad y cultura|Identität und Kultur
+Local, national, international and global areas of interest|Centres d'intérêt locaux, nationaux, internationaux et mondiaux|Temas de interés local, nacional, internacional y mundial|Lokale, nationale, internationale und globale Themen
+Current and future study and employment|Études et travail, aujourd'hui et demain|Estudios y trabajo, ahora y en el futuro|Schule, Studium und Beruf, heute und morgen
+AQA GCSE Foundation: {x}|AQA GCSE Foundation : {x}|AQA GCSE Foundation: {x}|AQA GCSE Foundation: {x}
+AQA GCSE Higher: {x}|AQA GCSE Higher : {x}|AQA GCSE Higher: {x}|AQA GCSE Higher: {x}
+{n} characters|{n} caractères|{n} caracteres|{n} Schriftzeichen
+1 character|1 caractère|1 carácter|1 Schriftzeichen
+{n}, word {m}|{n}, mot {m}|{n}, palabra {m}|{n}, Wort {m}
+Page {n}|Page {n}|Página {n}|Seite {n}
+Preview, page {n}|Aperçu, page {n}|Vista previa, página {n}|Vorschau, Seite {n}
+SHEET|FEUILLE|HOJA|BLATT
+MODULE|MODULE|MÓDULO|MODUL
+CHUNK (ALPHABETICAL)|PARTIE (ALPHABÉTIQUE)|PARTE (ALFABÉTICA)|TEIL (ALPHABETISCH)
+LOVINGLY MADE BY|FAIT AVEC AMOUR PAR|HECHO CON CARIÑO POR|MIT LIEBE GEMACHT VON
+THE PAINSTAKING STUDY OF|L'ÉTUDE MINUTIEUSE DE|EL ESTUDIO MINUCIOSO DE|DAS MÜHSAME STUDIUM VON
+Question {n}|Question {n}|Pregunta {n}|Frage {n}
+AQA vocabulary|Vocabulaire AQA|Vocabulario de AQA|AQA-Wortschatz

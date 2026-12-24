@@ -125,7 +125,7 @@
   const by = (c) => c.mine ? "" : F.label(c), away = "I can't reach the room. Check your connection";
   async function open(k, from) {
     leave(); const r = await rpc("quiz_get", { p_code: k, p_who: F.me().who }); if (!r.ok) throw { say: r.off ? "You're offline. Quizzes need the internet" : "That didn't load. Try again in a minute" }; const c = r.d; if (!c) throw { say: "That quiz has gone. They last thirty days" }; if (c.hidden) throw { say: "Some people reported that quiz, so it's put away until I've had a look at it" };
-    c.code = k; c.geo = /^(Capitals|Outlines|Flags), level /.test(c.title) ? await H.geo().then(g => g.fromQuiz(c.title, c.qs)).catch(() => { throw { say: "That didn't load. Check your connection and try again" }; }) : null; if (c.geo) { c.n = c.qs.length / c.geo.rounds; c.k = c.geo.rounds; } N("vs-open", "run:quiz"); room(c, from);
+    if (window.BJLang && !/^(Capitals|Outlines|Flags), level /.test(c.title)) window.BJLang.leave([c.title].concat(...c.qs)); c.code = k; c.geo = /^(Capitals|Outlines|Flags), level /.test(c.title) ? await H.geo().then(g => g.fromQuiz(c.title, c.qs)).catch(() => { throw { say: "That didn't load. Check your connection and try again" }; }) : null; if (c.geo) { c.n = c.qs.length / c.geo.rounds; c.k = c.geo.rounds; } N("vs-open", "run:quiz"); room(c, from);
   }
   const OF = { caps: "countries", lines: "outlines", flags: "flags" }, gauge = (c) => c.geo ? "Seven " + OF[c.geo.id] + " a go, four doors each" : plural(c.n, "question");
   /* the flags for a round, before anybody needs them */
@@ -141,8 +141,8 @@
         const who = el("p", "qr-by"); who.append(H.face(c.animal), el("span", "", c.geo ? gauge(c) + ", with everybody at once. " + by(c) + " starts it" : by(c) + "'s quiz. " + plural(c.n, "question"))); b.append(who); if (!F.clean()) b.append(naming(() => beat(true))); B.go = btn("btn go big", "Run it now", solo); B.go.hidden = !!c.geo; b.append(B.msg, B.go, B.n, B.pens, B.board); if (!c.geo) b.append(telltale(c.code, c.title));
       }
     }, () => { if (R === my && !my.off) { leave(); H.bare(); } });
-    my.d = d; say("One moment"); beat(true);
-    function say(t) { if (B.msg.textContent !== t) B.msg.textContent = t; }
+    my.d = d; let said = ""; say("One moment"); beat(true);
+    function say(t) { if (said !== t) { said = t; B.msg.textContent = t; } }
     const go = async () => { B.go.disabled = true; const r = await fire(c, my.round, my.in); B.go.disabled = false; if (!r) { say(away); return; } off(r.round, r.left); };
     function off(round, left) { if (R !== my || my.off) return; my.off = true; clearTimeout(my.t); if (B.go) B.go.hidden = true; const t0 = performance.now() + left * 1000, tick = () => { if (R !== my) return; const s = (t0 - performance.now()) / 1000; if (s <= 3.1 || !d.open) { H.shut(true); if (my.in) { H.start(plan(c, round), null); if (c.geo) H.mob((my.rows || []).map(p => Object.assign({}, p, { done: 0, score: 0, ms: 0, end: false })), c.n); } else watch(c, round); return; } say("Starting in " + Math.ceil(s)); B.msg.classList.add("soon"); setTimeout(tick, 120); }; S.count(vol()); stock(c, round); tick(); }
     async function beat(now) {

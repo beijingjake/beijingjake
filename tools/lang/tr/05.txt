@@ -1,0 +1,332 @@
+1330|Tente maintenant le module entier d'une traite. Réussis tous les mots sans pause pour le terminer|Ahora intenta el módulo entero de una vez. Acierta todas las palabras sin pausas para completarlo|Versuch jetzt das ganze Modul am Stück. Mach jedes Wort ohne Pause richtig, dann ist es geschafft
+1331|chéng réussi|chéng logrado|chéng geschafft
+1332|Hourra, tu as terminé ce module|Bravo, has completado este módulo|Hurra, du hast dieses Modul geschafft
+1333|Réussi en {x}, {y}|Superado en {x}, {y}|Bestanden in {x}, {y}
+1334|Ton record : {x}|Tu mejor resultado: {x}|Dein bestes Ergebnis: {x}
+1335|S'entraîner encore|Practicar otra vez|Noch mal üben
+1336|Apprendre|Aprender|Lernen
+1337|Tu vois le chinois et le pinyin, tu choisis le sens|Ves el chino y el pinyin, eliges el significado|Chinesisch und Pinyin sehen, Bedeutung wählen
+1338|S'entraîner|Practicar|Üben
+1339|Tu choisis le pinyin, puis tu tapes la traduction|Eliges el pinyin y luego escribes la traducción|Pinyin wählen, dann die Übersetzung tippen
+1340|Tester|Test|Testen
+1341|Tu vois le français, tu tapes le chinois|Ves el español, escribes el chino|Deutsch sehen, Chinesisch tippen
+1342|Écouter|Escuchar|Hören
+1343|Tu écoutes, puis tu tapes le sens|Lo oyes y luego escribes el significado|Anhören, dann die Bedeutung tippen
+1344|choix multiple|opción múltiple|Multiple Choice
+1345|tu te corriges|te corriges tú|selbst bewertet
+1346|pinyin affiché|pinyin visible|Pinyin sichtbar
+1347|pinyin à choisir d'abord|primero elegir el pinyin|erst Pinyin wählen
+1348|pinyin caché|pinyin oculto|Pinyin versteckt
+1349|Comment veux-tu t'entraîner ?|¿Cómo quieres practicar?|Wie möchtest du üben?
+1350|Plus d'options|Más opciones|Mehr Optionen
+1351|Sens|Dirección|Richtung
+1352|Avec le pinyin sous les choix en chinois|Con pinyin bajo las opciones en chino|Mit Pinyin unter den chinesischen Antworten
+1353|L'afficher|Mostrarlo|Zeigen
+1354|Le choisir d'abord|Elegirlo primero|Erst wählen
+1355|Ton propre mélange : {x}|Tu propia combinación: {x}|Deine eigene Mischung: {x}
+1356|Étudie d'abord : imprime la liste, lis-la, puis cache un côté et teste-toi sur papier|Estudia primero: imprime la lista, léela, tapa un lado y ponte a prueba en papel|Erst lernen: Druck die Liste aus, lies sie durch, deck eine Seite ab und teste dich auf Papier
+1357|Imprimer la liste (PDF)|Imprimir la lista (PDF)|Liste drucken (PDF)
+1358|Reprends où tu en étais|Sigue donde lo dejaste|Mach da weiter, wo du aufgehört hast
+1359|{x} : encore {n} mots à réussir|{x}: {n} palabras aún por acertar|{x}: noch {n} Wörter zu schaffen
+1360|{x} : encore 1 mot à réussir|{x}: 1 palabra aún por acertar|{x}: noch 1 Wort zu schaffen
+1361|Tiré de ton code : {n} mots|De tu código: {n} palabras|Aus deinem Code: {n} Wörter
+1362|Tiré de ton code : 1 mot|De tu código: 1 palabra|Aus deinem Code: 1 Wort
+1363|Choisir les mots moi-même|Elegir yo las palabras|Wörter lieber selbst wählen
+1364|Reprends ceux que tu rates jusqu'à ce qu'il n'en reste plus|Repite las que falles hasta que no quede ninguna|Wiederhol die falschen, bis keins mehr übrig ist
+1365|Les {x} pires|Las {x} peores|Die {x} schlimmsten
+1366|Les {x}|Las {x}|Alle {x}
+1367|Un seul|Solo una|Nur das eine
+1368|Quels mots|Qué palabras|Welche Wörter
+1369|Dans l'ordre|En orden|Der Reihe nach
+1370|Au hasard|Al azar|Zufällig
+1371|{x} mots|{x} palabras|{x} Wörter
+1372|Fixe ton objectif de la semaine, disons 100 mots, puis découpe-le en zones de 50 ou 100 et fais-les une par une|Ponte una meta para la semana, por ejemplo 100 palabras, divídela en zonas de 50 o 100 y ve una por una|Setz dir ein Wochenziel, sagen wir 100 Wörter, teil es in Bereiche von 50 oder 100 und arbeite sie nacheinander ab
+1373|{x} faits sur {y}|{x} de {y} hechas|{x} von {y} geschafft
+1374|Personnalisé|Personalizado|Eigene Auswahl
+1375|Combien de mots|Cuántas palabras|Wie viele Wörter
+1376|Modifier|Cambiar|Ändern
+1377|{x}, par ordre alphabétique du pinyin. Reprends ceux que tu rates jusqu'à ce qu'il n'en reste plus, et la zone est cochée|{x}, en orden alfabético del pinyin. Repite las que falles hasta que no quede ninguna, y la zona queda marcada|{x}, alphabetisch nach Pinyin. Wiederhol die falschen, bis keins mehr übrig ist, dann ist der Bereich abgehakt
+1378|Étudie d'abord : imprime cette zone, lis-la, puis cache un côté et teste-toi sur papier|Estudia primero: imprime esta zona, léela, tapa un lado y ponte a prueba en papel|Erst lernen: Druck diesen Bereich aus, lies ihn durch, deck eine Seite ab und teste dich auf Papier
+1379|Imprimer cette zone (PDF)|Imprimir esta zona (PDF)|Diesen Bereich drucken (PDF)
+1380|Passe tous les mots, reprends ceux que tu rates jusqu'à ce qu'il n'en reste plus, puis tente le module entier d'une traite|Pasa por todas las palabras, repite las que falles hasta que no quede ninguna y luego intenta el módulo entero de una vez|Geh jedes Wort durch, wiederhol die falschen, bis keins mehr übrig ist, dann versuch das ganze Modul am Stück
+1381|Une série de {n} mots au hasard. Reprends ceux que tu rates jusqu'à ce qu'il n'en reste plus|Una serie al azar de {n} palabras. Repite las que falles hasta que no quede ninguna|Ein zufälliges Set mit {n} Wörtern. Wiederhol die falschen, bis keins mehr übrig ist
+1382|Une série de 1 mot au hasard. Reprends-le jusqu'à ce qu'il soit juste|Una serie al azar de 1 palabra. Repítela hasta que la aciertes|Ein zufälliges Set mit 1 Wort. Wiederhol es, bis es sitzt
+1383|Toute la liste|Lista entera|Ganze Liste
+1384|Devoirs|Tarea|Hausaufgaben
+1385|Un mot|Una palabra|Ein Wort
+1386|Tes {x} pires|Tus {x} peores|Deine {x} schlimmsten
+1387|Liste de mots|Lista de palabras|Wortliste
+1388|{x}, {y}, {n} mots|{x}, {y}, {n} palabras|{x}, {y}, {n} Wörter
+1389|{x}, {y}, 1 mot|{x}, {y}, 1 palabra|{x}, {y}, 1 Wort
+1390|Liste de mots : {x}|Lista de palabras: {x}|Wortliste: {x}
+1391|ces mots|estas palabras|diese Wörter
+1392|pinyin raté|pinyin fallado|Pinyin falsch
+1393|indice utilisé|usaste la pista|Tipp genutzt
+1394|Je vais chercher tes devoirs…|Buscando tu tarea…|Ich hole deine Hausaufgaben…
+1395|Pas de devoirs en ce moment|No hay tarea por ahora|Gerade keine Hausaufgaben
+1396|C'est un devoir que tu as donné. Il s'ouvre ici pour tes élèves|Esa la pusiste tú. Se abre aquí para tus alumnos|Die hast du aufgegeben. Für deine Schüler öffnet sie sich hier
+1397|Ce devoir n'est plus là|Esa tarea ya no está|Diese Hausaufgabe gibt es nicht mehr
+1398|Impossible de joindre ton compte pour l'instant|No he podido acceder a tu cuenta ahora mismo|Dein Konto ist gerade nicht erreichbar
+1399|Tu as choisi {x} {y}, {z}.|Elegiste {x} {y}, {z}.|Du hast {x} {y} gewählt, {z}.
+1400|Éliminé : {x}|Descartada: {x}|Ausgeschlossen: {x}
+1406|Ta définition|Tu definición|Deine Definition
+1407|La définition de ton prof|La definición de tu profe|Definition deiner Lehrkraft
+1408|Définition du HSK|Definición del HSK|HSK-Definition
+1409|Définition AQA|Definición de AQA|AQA-Definition
+1410|Définition Edexcel|Definición de Edexcel|Edexcel-Definition
+1411|Définition de Beijing Jake|Definición de Beijing Jake|Definition von Beijing Jake
+1412|Juste aussi. Cette carte était {x} {y}.|También vale. Esta tarjeta era {x} {y}.|Auch richtig. Diese Karte war {x} {y}.
+1413|Ça, c'est {x} {y}, {z}.|Eso es {x} {y}, {z}.|Das ist {x} {y}, {z}.
+1414|Bons sons, mauvais tons|Sonidos bien, tonos mal|Laute richtig, Töne falsch
+1415|Bons sons. Ajoute les tons avec des accents ou des chiffres, comme ni3 hao3|Sonidos bien. Añade los tonos con tildes o números, como ni3 hao3|Laute richtig. Ergänz die Töne mit Zeichen oder Zahlen, wie ni3 hao3
+1416|Je n'ai pas trouvé de voix chinoise masculine sur cet appareil, tu entendras donc celle par défaut|No he encontrado una voz china masculina en este dispositivo, así que oirás la predeterminada|Auf diesem Gerät gibt es keine männliche chinesische Stimme, du hörst also die Standardstimme
+1417|Je n'ai pas trouvé de voix chinoise féminine sur cet appareil, tu entendras donc celle par défaut|No he encontrado una voz china femenina en este dispositivo, así que oirás la predeterminada|Auf diesem Gerät gibt es keine weibliche chinesische Stimme, du hörst also die Standardstimme
+1418|Aucune voix chinoise n'est installée sur cet appareil. Tu peux en ajouter une dans les réglages vocaux|Este dispositivo no tiene ninguna voz china instalada. Puedes añadir una en los ajustes de voz|Auf diesem Gerät ist keine chinesische Stimme installiert. Du kannst in den Spracheinstellungen eine hinzufügen
+1419|Pas de son ? Vérifie le volume|¿No se oye? Revisa el volumen|Kein Ton? Prüf die Lautstärke
+1420|et que ton téléphone n'est pas en silencieux|y que el teléfono no esté en silencio|und ob dein Handy stummgeschaltet ist
+1421|. Aucune voix chinoise n'est installée sur cet appareil. Tu peux en ajouter une dans les réglages vocaux|. Este dispositivo no tiene ninguna voz china instalada. Puedes añadir una en los ajustes de voz|. Auf diesem Gerät ist keine chinesische Stimme installiert. Du kannst in den Spracheinstellungen eine hinzufügen
+1422|Pas d'enregistrement pour celui-ci : la note avec la réponse dit pourquoi|No hay grabación de esta: la nota de la respuesta explica por qué|Dafür gibt es keine Aufnahme: Der Hinweis bei der Antwort sagt, warum
+1423|Ce navigateur ne sait pas lire à voix haute. Essaie Chrome ou Safari|Este navegador no puede leer en voz alta. Prueba con Chrome o Safari|Dieser Browser kann nichts vorlesen. Versuch es mit Chrome oder Safari
+1424|la voix par défaut de ton appareil|la voz predeterminada de tu dispositivo|die Standardstimme deines Geräts
+1425|La voix n'a pas marché ({x}). {y}|La voz no ha sonado ({x}). {y}|Die Stimme wurde nicht abgespielt ({x}). {y}
+1430|Encore une fois, mot {n} sur {x}|Una vez más, palabra {n} de {x}|Noch mal, Wort {n} von {x}
+1431|Les dix du jour, mot {n} sur {x}|Las diez de hoy, palabra {n} de {x}|Die zehn von heute, Wort {n} von {x}
+1432|Manche {x}, reprise, mot {n} sur {y}|Ronda {x}, repetición, palabra {n} de {y}|Runde {x}, Wiederholung, Wort {n} von {y}
+1433|Juste|Correcto|Richtig
+1436|Faux|Incorrecto|Falsch
+1437|Non non non|No, no, no|Nein, nein, nein
+1438|Choisis le chinois|Elige el chino|Wähl das Chinesische
+1439|Choisis le sens|Elige el significado|Wähl die Bedeutung
+1440|Comment dit-on en chinois ?|¿Cómo se dice en chino?|Wie heißt das auf Chinesisch?
+1441|Caractères ou pinyin|Caracteres o pinyin|Schriftzeichen oder Pinyin
+1442|Tape le sens en français|Escribe el significado en español|Tipp die deutsche Bedeutung ein
+1443|Ta réponse en chinois|Tu respuesta en chino|Deine Antwort auf Chinesisch
+1444|Sens en français|Significado en español|Deutsche Bedeutung
+1445|Dis-le ou écris-le d'abord|Dilo o escríbelo primero|Sag oder schreib es zuerst
+1446|Indice : montrer le pinyin|Pista: mostrar el pinyin|Tipp: Pinyin zeigen
+1447|Indice : ce que ça dit mot à mot|Pista: qué dice literalmente|Tipp: was es wörtlich heißt
+1448|Indice : le voir dans une phrase|Pista: verla en una frase|Tipp: im Satz ansehen
+1449|Indice : combien de caractères ?|Pista: ¿cuántos caracteres?|Tipp: wie viele Zeichen?
+1450|Indice : le montrer dans une phrase|Pista: mostrarla en una frase|Tipp: im Satz zeigen
+1451|Indice : éliminer trois mauvaises réponses|Pista: descartar tres respuestas incorrectas|Tipp: drei falsche Antworten ausschließen
+1452|Juste aussi : c'est un des sens du dictionnaire CC-CEDICT|También vale: es uno de los significados del diccionario CC-CEDICT|Auch richtig: Das ist eine der Bedeutungen im Wörterbuch CC-CEDICT
+1453|Juste aussi|También vale|Auch richtig
+1454|Assez proche : c'est un synonyme du sens ci-dessous|Casi: es un sinónimo del significado de abajo|Nah dran: Das ist ein Synonym der Bedeutung unten
+1455|Tu le savais ?|¿La sabías?|Hast du es gewusst?
+1456|Compté comme juste|Contada como buena|Als richtig gezählt
+1457|Compté comme faux|Contada como mala|Als falsch gezählt
+1458|Noté comme acquis|Marcada como sabida|Als gewusst markiert
+1459|Noté comme pas encore acquis|Marcada como no sabida todavía|Als noch nicht gewusst markiert
+1460|Assez proche|Casi|Nah dran
+1461|Voici la réponse|Aquí está la respuesta|Hier ist die Antwort
+1462|Voir les résultats|Ver resultados|Ergebnisse ansehen
+1463|En fait, compte-le comme faux|En realidad, márcala como mala|Doch als falsch werten
+1464|J'ai mal cliqué. Compte-le comme juste|Me equivoqué al tocar. Cuéntala como buena|Vertippt. Zähl es als richtig
+1465|Je le savais en fait|En realidad lo sabía|Ich wusste es eigentlich
+1466|{x} d'affilée|{x} seguidas|{x} in Folge
+1467|Faux ({x})|Mal ({x})|Falsch ({x})
+1468|Juste ({x})|Bien ({x})|Richtig ({x})
+1469|Pinyin raté ({x})|Pinyin fallado ({x})|Pinyin falsch ({x})
+1470|corrigé par toi|lo corregiste tú|von dir geändert
+1471|ne savais pas|no lo sabía|nicht gewusst
+1472|{x} à apprendre|{x} por aprender|{x} zu lernen
+1473|Enregistré. Importe-le dans Pleco et les mots arrivent dans une catégorie appelée {x}|Guardado. Impórtalo en Pleco y las palabras irán a una categoría llamada {x}|Gespeichert. Importier es in Pleco, dann landen die Wörter in einer Kategorie namens {x}
+1475|Je prépare ton PDF…|Preparando tu PDF…|Ich erstelle dein PDF…
+1476|C'est fait. Regarde dans tes téléchargements|Hecho. Mira en tus descargas|Fertig. Schau in deine Downloads
+1477|Désolé, le PDF n'a pas marché dans ce navigateur|Lo siento, el PDF no ha funcionado en este navegador|Das PDF hat in diesem Browser leider nicht geklappt
+1478|Mots à apprendre|Palabras por aprender|Wörter zum Lernen
+1479|{x}, {y}, {n} mots, {z}|{x}, {y}, {n} palabras, {z}|{x}, {y}, {n} Wörter, {z}
+1480|{x}, {y}, 1 mot, {z}|{x}, {y}, 1 palabra, {z}|{x}, {y}, 1 Wort, {z}
+1481|Mots à apprendre : {x}|Palabras por aprender: {x}|Wörter zum Lernen: {x}
+1482|mots à apprendre|palabras por aprender|Wörter zum Lernen
+1483|{n} mots encore à reprendre après {m} manches|{n} palabras aún por repetir tras {m} rondas|{n} Wörter noch offen nach {m} Wiederholungsrunden
+1484|{n} mots encore à reprendre après 1 manche|{n} palabras aún por repetir tras 1 ronda|{n} Wörter noch offen nach 1 Wiederholungsrunde
+1485|1 mot encore à reprendre après {n} manches|1 palabra aún por repetir tras {n} rondas|1 Wort noch offen nach {n} Wiederholungsrunden
+1486|1 mot encore à reprendre après 1 manche|1 palabra aún por repetir tras 1 ronda|1 Wort noch offen nach 1 Wiederholungsrunde
+1487|Tout est fait après {n} manches de reprise|Todo superado tras {n} rondas de repetición|Alles geschafft nach {n} Wiederholungsrunden
+1488|Tout est fait après 1 manche de reprise|Todo superado tras 1 ronda de repetición|Alles geschafft nach 1 Wiederholungsrunde
+1489|Module terminé|Módulo completado|Modul geschafft
+1490|Tes résultats|Tus resultados|Deine Ergebnisse
+1491|{x} % du premier coup, {y}|{x} % a la primera, {y}|{x} % auf Anhieb richtig, {y}
+1492|{x} % du premier coup|{x} % a la primera|{x} % auf Anhieb richtig
+1493|Tes résultats : {x}|Tus resultados: {x}|Deine Ergebnisse: {x}
+1494|Faux : {x}|Mal: {x}|Falsch: {x}
+1495|Aucun. Tous les mots justes|Ninguna. Todas bien|Keine. Jedes Wort richtig
+1496|Juste : {x}|Bien: {x}|Richtig: {x}
+1497|Aucun cette fois|Ninguna esta vez|Diesmal keine
+1498|Résultats : {x}|Resultados: {x}|Ergebnisse: {x}
+1499|les mots que tu as ratés|las palabras que fallaste|deine falschen Wörter
+1500|résultats {x}|resultados {x}|Ergebnisse {x}
+1501|Ton code pour {x}|Tu código para {x}|Dein Code für {x}
+1502|Colle-le dans Tu as un code sur le premier écran du Word Driller, sur n'importe quel appareil, ou ouvre le lien|Pégalo en Tienes un código, en la primera pantalla del Word Driller, en cualquier dispositivo, o abre el enlace|Füg ihn auf dem ersten Bildschirm des Word Drillers bei Hast du einen Code ein, auf jedem Gerät, oder öffne den Link
+1504|Page {n} sur {x}|Página {n} de {x}|Seite {n} von {x}
+1526|Ce module : {x}|Este módulo: {x}|Dieses Modul: {x}
+1527|Réinitialiser un module|Restablecer un módulo|Ein Modul zurücksetzen
+1528|Ouvre un module pour le réinitialiser|Abre un módulo para restablecerlo|Öffne ein Modul, um es zurückzusetzen
+1529|Ce test garde les réglages du début, sur tous tes appareils. Change le pinyin ici pour ton prochain test|Este test conserva los ajustes con los que empezó, en todos los dispositivos. Cambia aquí el pinyin para el próximo|Dieser Test behält auf jedem Gerät die Einstellungen vom Anfang. Ändere das Pinyin hier für deinen nächsten Test
+1530|Ton propre mélange|Tu propia combinación|Deine eigene Mischung
+1531|{x} {y}, lent|{x} {y}, despacio|{x} {y}, langsam
+1532|{x} {y}, lent, coupé|{x} {y}, despacio, apagado|{x} {y}, langsam, aus
+1533|{x} {y}, coupé|{x} {y}, apagado|{x} {y}, aus
+1534|Un mélange, lent|Mezcla, despacio|Gemischt, langsam
+1535|Un mélange, lent, coupé|Mezcla, despacio, apagado|Gemischt, langsam, aus
+1536|Un mélange|Mezcla|Gemischt
+1537|Un mélange, coupé|Mezcla, apagado|Gemischt, aus
+1538|Activé|Activado|An
+1539|Activé, effets coupés|Activado, efectos apagados|An, Effekte aus
+1540|Musique coupée|Música apagada|Musik aus
+1541|Musique et effets coupés|Música y efectos apagados|Musik aus, Effekte aus
+1542|Activé, parce que tu es dans une classe de moins de 18 ans|Activado, porque estás en una clase para menores de 18|An, weil du in einer Klasse für unter 18-Jährige bist
+1543|Tu entendras les quatre, une différente à chaque fois|Oirás las cuatro, una distinta cada vez|Du hörst alle vier, jedes Mal eine andere
+1545|Lecture de {x}. Si tu as entendu 你好 nǐ hǎo, le son marche|Sonando {x}. Si has oído 你好 nǐ hǎo, el sonido funciona|{x} wird abgespielt. Wenn du 你好 nǐ hǎo gehört hast, geht der Ton
+1546|Commencer un nouveau test ?|¿Empezar un test nuevo?|Neuen Test starten?
+1547|Tu confirmes ?|¿Seguro?|Sicher?
+1548|Tu confirmes ? Les mots déjà réussis seront aussi remis à zéro|¿Seguro? Las palabras superadas también se restablecerán|Sicher? Auch geschaffte Wörter werden zurückgesetzt
+1549|Recommencer tout le module ?|¿Reiniciar el módulo entero?|Ganzes Modul neu starten?
+1550|Tu confirmes ? Tout le module repartira du début|¿Seguro? El módulo entero empezará otra vez|Sicher? Das ganze Modul beginnt von vorn
+1551|Recommencer tout le module|Reiniciar el módulo entero|Ganzes Modul neu starten
+1552|Recommencer cet essai ?|¿Reiniciar este intento?|Diesen Durchgang neu starten?
+1553|Recommencer cet essai|Reiniciar este intento|Diesen Durchgang neu starten
+1554|Littéralement : {x}|Literalmente: {x}|Wörtlich: {x}
+1555|{x}. Le pinyin commence par {y}|{x}. El pinyin empieza por {y}|{x}. Das Pinyin beginnt mit {y}
+1556|Pinyin compté comme juste|Pinyin contado como bueno|Pinyin als richtig gezählt
+1557|Touche le bouton Partager, puis Sur l'écran d'accueil|Toca el botón Compartir y luego Añadir a pantalla de inicio|Tipp auf Teilen, dann auf Zum Home-Bildschirm
+1558|Dans Safari, choisis Fichier dans la barre des menus, puis Ajouter au Dock|En Safari, elige Archivo en la barra de menús y luego Añadir al Dock|Wähl in Safari in der Menüleiste Ablage, dann Zum Dock hinzufügen
+1559|Firefox ne peut pas installer d'applis. Ouvre beijingjake.co.uk/drill dans Chrome, Edge ou Safari et installe-la de là|Firefox no puede instalar aplicaciones. Abre beijingjake.co.uk/drill en Chrome, Edge o Safari e instálala desde ahí|Firefox kann keine Apps installieren. Öffne beijingjake.co.uk/drill in Chrome, Edge oder Safari und installier sie dort
+1560|Clique sur l'icône d'installation à droite de la barre d'adresse. S'il n'y en a pas, l'appli est peut-être déjà installée : regarde dans ton dossier Applications ou le Launchpad|Haz clic en el icono de instalación a la derecha de la barra de direcciones. Si no hay, puede que ya esté instalada: mira en la carpeta Aplicaciones o en Launchpad|Klick auf das Installationssymbol rechts in der Adressleiste. Wenn keins da ist, ist die App vielleicht schon installiert: Schau in den Programme-Ordner oder ins Launchpad
+1561|Installée. Ouvre Word Driller depuis ton Dock, le Launchpad ou l'écran d'accueil|Instalada. Abre Word Driller desde el Dock, Launchpad o la pantalla de inicio|Installiert. Öffne Word Driller über Dock, Launchpad oder Startbildschirm
+1562|Pas de souci. Rappuie sur le bouton quand tu veux, ou utilise l'icône d'installation dans la barre d'adresse|No pasa nada. Vuelve a pulsar el botón cuando quieras, o usa el icono de instalación de la barra de direcciones|Kein Problem. Drück jederzeit wieder auf den Knopf oder nutz das Installationssymbol in der Adressleiste
+1563|Rien à enregistrer pour l'instant|Todavía no hay nada que guardar|Noch nichts zu speichern
+1564|Enregistré : {x}. C'est dans Sauvegardes, sur la page Modules|Guardado: {x}. Está en Partidas guardadas, en la página de Módulos|Gespeichert: {x}. Du findest es bei den Speicherständen auf der Seite Module
+1566|Enregistré sur cet appareil|Guardado en este dispositivo|Auf diesem Gerät gespeichert
+1567|On reprend là où tu en étais sur ton autre appareil|Has pasado a donde estabas en tu otro dispositivo|Weiter an der Stelle, die du auf dem anderen Gerät erreicht hast
+1568|Feuille A4|Hoja A4|A4-Blatt
+1569|Affiche A3|Póster A3|A3-Poster
+1570|Fond d'écran|Fondo de pantalla|Handyhintergrund
+1580|Module entier, {x} mots|Módulo entero, {x} palabras|Ganzes Modul, {x} Wörter
+1586|Fait avec amour par|Hecho con cariño por|Liebevoll gemacht von
+1587|L'étude minutieuse de|El estudio minucioso de|Das sorgfältige Studium von
+1588|Écrire le chinois avec les bons tons|Escribir chino con los tonos correctos|Chinesisch schreiben mit den richtigen Tönen
+1589|Feuille|Hoja|Blatt
+1590|Bloc (au hasard)|Bloque (al azar)|Block (zufällig)
+1591|Bloc (dans l'ordre)|Bloque (en orden)|Block (der Reihe nach)
+1592|Bloc (alphabétique)|Bloque (alfabético)|Block (alphabetisch)
+1593|Lis-les à voix haute|Léelas en voz alta|Lies sie laut vor
+1594|Écris la traduction|Escribe la traducción|Schreib die Übersetzung
+1595|Écris le pinyin|Escribe el pinyin|Schreib das Pinyin
+1596|Écris les hanzi et le pinyin|Escribe los hanzi y el pinyin|Schreib Hanzi und Pinyin
+1597|Écris la traduction et le pinyin|Escribe la traducción y el pinyin|Schreib Übersetzung und Pinyin
+1598|Écris les hanzi et la traduction|Escribe los hanzi y la traducción|Schreib Hanzi und Übersetzung
+1599|Hanzi|Hanzi|Hanzi
+1600|Suis le chemin pour maîtriser ces mots|Sigue el camino para dominar estas palabras|Folg dem Weg, bis diese Wörter sitzen
+1603|BEIJINGJAKE.CO.UK · LE SCRIBE DE BEIJING JAKE|BEIJINGJAKE.CO.UK · EL SCRIBE DE BEIJING JAKE|BEIJINGJAKE.CO.UK · DER SCRIBE VON BEIJING JAKE
+1604|beijingjake.co.uk · Le Scribe de Beijing Jake|beijingjake.co.uk · El Scribe de Beijing Jake|beijingjake.co.uk · Der Scribe von Beijing Jake
+1605|Page {n} sur {x}, {y}|Página {n} de {x}, {y}|Seite {n} von {x}, {y}
+1606|Aucun mot choisi|Ninguna palabra elegida|Keine Wörter ausgewählt
+1607|Choisis au moins un mot|Elige al menos una palabra|Wähl mindestens ein Wort
+1608|{x} sur {y} rentrent. Réduis les caractères, l'espacement ou la densité pour tous les faire tenir|Caben {x} de {y}. Reduce los caracteres, el espaciado o la densidad para que quepan todas|{x} von {y} passen drauf. Mach die Zeichen kleiner, den Abstand enger oder die Dichte geringer, damit alle passen
+1609|La plus grande taille a un peu baissé pour que chaque mot apparaisse en grand au moins une fois|El tamaño más grande ha bajado un poco para que cada palabra salga grande al menos una vez|Die größte Größe ist etwas geschrumpft, damit jedes Wort mindestens einmal groß draufpasst
+1610|Passé à {x} pour que tous les mots de cette page apparaissent|Subido a {x} para que salgan todas las palabras de esta página|Auf {x} erhöht, damit jedes Wort dieser Seite erscheint
+1611|À cette taille, {x} s'imprime en {y} pt, difficile à lire. Moins de mots par page, une plus grande Taille ou moins de lignes (Caractères seuls en contient le plus) aideront|Con este tamaño, {x} se imprime a {y} pt, difícil de leer. Ayudan menos palabras por página, un Tamaño mayor o menos líneas (Solo caracteres es lo que más cabe)|In dieser Größe wird {x} mit {y} pt gedruckt, das ist schwer zu lesen. Weniger Wörter pro Seite, eine größere Größe oder weniger Zeilen helfen (Nur Schriftzeichen passt am besten)
+1612|Ton bloc fait {x} mots, une page ne peut donc pas en contenir plus. Prends un bloc plus grand ou Module entier pour en mettre {y}|Tu bloque es de {x} palabras, así que en una página no caben más. Elige un bloque mayor o Módulo entero para poner {y}|Dein Block hat {x} Wörter, mehr passen also nicht auf eine Seite. Wähl einen größeren Block oder Ganzes Modul, um {y} unterzubringen
+1613|Télécharger cette page|Descargar esta página|Diese Seite herunterladen
+1614|Télécharger {n} feuilles + grilles|Descargar {n} hojas + cuadrículas|{n} Blätter + Raster herunterladen
+1615|Télécharger 1 feuille + grilles|Descargar 1 hoja + cuadrículas|1 Blatt + Raster herunterladen
+1616|Télécharger {x} pages|Descargar {x} páginas|{x} Seiten herunterladen
+1617|{n} mots, {x} par page, {m} pages|{n} palabras, {x} por página, {m} páginas|{n} Wörter, {x} pro Seite, {m} Seiten
+1618|{n} mots, {x} par page, 1 page|{n} palabras, {x} por página, 1 página|{n} Wörter, {x} pro Seite, 1 Seite
+1619|1 mot, {x} par page, {n} pages|1 palabra, {x} por página, {n} páginas|1 Wort, {x} pro Seite, {n} Seiten
+1620|1 mot, {x} par page, 1 page|1 palabra, {x} por página, 1 página|1 Wort, {x} pro Seite, 1 Seite
+1622|Aperçu de la page {n} sur {x} : {y}|Vista previa de la página {n} de {x}: {y}|Vorschau von Seite {n} von {x}: {y}
+1623|Aperçu de la page {n} sur {x} :|Vista previa de la página {n} de {x}:|Vorschau von Seite {n} von {x}:
+1624|Feuille vide : aucun mot choisi|Hoja vacía: ninguna palabra elegida|Leeres Blatt: keine Wörter ausgewählt
+1625|- page {n}|- página {n}|- Seite {n}
+1626|Scribe de Beijing Jake - {x} - {y} - {z}{w}|Scribe de Beijing Jake - {x} - {y} - {z}{w}|Scribe von Beijing Jake - {x} - {y} - {z}{w}
+1627|Je prépare ton fichier…|Preparando tu archivo…|Ich erstelle deine Datei…
+1628|Choisis Enregistrer l'image, puis mets-la en fond d'écran depuis tes photos|Elige Guardar imagen y ponla de fondo desde tus fotos|Wähl Bild sichern und stell es dann über deine Fotos als Hintergrund ein
+1629|Enregistré. Mets-la en fond d'écran depuis tes photos|Guardado. Ponlo de fondo desde tus fotos|Gespeichert. Stell es über deine Fotos als Hintergrund ein
+1630|Feuille {n} sur {x} en préparation…|Preparando la hoja {n} de {x}…|Blatt {n} von {x} wird erstellt…
+1631|Le Scribe de Beijing Jake : {x}|El Scribe de Beijing Jake: {x}|Der Scribe von Beijing Jake: {x}
+1632|C'est fait. {n} pages dans tes téléchargements, chaque feuille suivie de sa grille. Imprime recto verso|Hecho. {n} páginas en tus descargas, cada hoja seguida de su cuadrícula. Imprime a doble cara|Fertig. {n} Seiten in deinen Downloads, nach jedem Blatt folgt sein Übungsraster. Druck beidseitig
+1633|C'est fait. {n} pages dans tes téléchargements|Hecho. {n} páginas en tus descargas|Fertig. {n} Seiten in deinen Downloads
+1634|C'est fait. 1 page dans tes téléchargements, chaque feuille suivie de sa grille. Imprime recto verso|Hecho. 1 página en tus descargas, cada hoja seguida de su cuadrícula. Imprime a doble cara|Fertig. 1 Seite in deinen Downloads, nach jedem Blatt folgt sein Übungsraster. Druck beidseitig
+1635|C'est fait. 1 page dans tes téléchargements|Hecho. 1 página en tus descargas|Fertig. 1 Seite in deinen Downloads
+1636|Désolé, ça n'a pas marché dans ce navigateur|Lo siento, no ha funcionado en este navegador|Das hat in diesem Browser leider nicht geklappt
+1637|Scribe de Beijing Jake - {x}|Scribe de Beijing Jake - {x}|Scribe von Beijing Jake - {x}
+1638|Apprentissage est une feuille d'exercice pour A4 ou A3. En fond d'écran, elle montre chaque mot une fois|Aprendizaje es una hoja de trabajo para A4 o A3. Como fondo de pantalla muestra cada palabra una vez|Lernen ist ein Arbeitsblatt für A4 oder A3. Als Handyhintergrund zeigt es jedes Wort einmal
+1639|Suis le chemin pour maîtriser ces mots : six cases, de la lecture à voix haute à l'écriture de mémoire|Sigue el camino para dominar estas palabras: seis casillas, desde leerlas en voz alta hasta escribirlas de memoria|Folg dem Weg, bis die Wörter sitzen: sechs Felder, vom lauten Lesen bis zum Schreiben aus dem Gedächtnis
+1640|Chaque mot une seule fois, tous de la même taille, espacés régulièrement|Cada palabra solo una vez, todas del mismo tamaño y repartidas por igual|Jedes Wort nur einmal, alle gleich groß und gleichmäßig verteilt
+1641|Tous les mots éparpillés en différentes tailles, à repasser et à copier|Todas las palabras esparcidas en distintos tamaños, para repasar y copiar|Alle Wörter in verschiedenen Größen verstreut, zum Nachziehen und Abschreiben
+1642|Les PDF A4 et A3 sont livrés avec des grilles d'entraînement|Los PDF A4 y A3 incluyen cuadrículas de práctica|Zu den A4- und A3-PDFs gehören Übungsraster
+1643|Ajoute une page de cases d'écriture après chaque feuille, 6 en largeur et 8 en hauteur|Añade una página de casillas de escritura después de cada hoja, 6 de ancho y 8 de alto|Fügt nach jedem Blatt eine Seite mit Schreibkästchen ein, 6 nebeneinander und 8 untereinander
+1644|田字格 tiánzìgé : chaque case est divisée en quatre. Chaque feuille est suivie de sa grille : imprime recto verso et elle sera au dos|田字格 tiánzìgé: cada casilla dividida en cuatro. Cada hoja lleva una justo después: imprime a doble cara y queda detrás|田字格 tiánzìgé: jedes Kästchen in vier geteilt. Nach jedem Blatt kommt eins: Beim beidseitigen Druck ist es auf der Rückseite
+1645|米字格 mǐzìgé : chaque case est divisée en huit. Chaque feuille est suivie de sa grille : imprime recto verso et elle sera au dos|米字格 mǐzìgé: cada casilla dividida en ocho. Cada hoja lleva una justo después: imprime a doble cara y queda detrás|米字格 mǐzìgé: jedes Kästchen in acht geteilt. Nach jedem Blatt kommt eins: Beim beidseitigen Druck ist es auf der Rückseite
+1646|S'imprime en A4. Toutes les pages dans un seul PDF, prêtes pour le recto verso|Se imprime en A4. Todas las páginas en un PDF, listas para imprimir a doble cara|Druckt auf A4. Alle Seiten in einem PDF, bereit für beidseitigen Druck
+1647|La même feuille au format affiche. Toutes les pages dans un seul PDF A3|La misma hoja en tamaño póster. Todas las páginas en un PDF A3|Dasselbe Blatt im Posterformat. Alle Seiten in einem A3-PDF
+1648|À la taille de ton écran verrouillé, avec de la place pour l'heure. Enregistre la page que tu regardes|Del tamaño de tu pantalla de bloqueo, con sitio para la hora. Guarda la página que estás viendo|Passend für deinen Sperrbildschirm, mit Platz für die Uhr. Speichert die Seite, die du gerade siehst
+1649|Rien que pour toi|Solo para ti|Nur für dich
+1650|Plus de listes|Más listas|Mehr Listen
+1651|{x}, {n} mots (se connecter)|{x}, {n} palabras (iniciar sesión)|{x}, {n} Wörter (anmelden)
+1652|{x}, {n} mots|{x}, {n} palabras|{x}, {n} Wörter
+1653|{x}, 1 mot (se connecter)|{x}, 1 palabra (iniciar sesión)|{x}, 1 Wort (anmelden)
+1654|{x}, 1 mot|{x}, 1 palabra|{x}, 1 Wort
+1655|{x}, mélangés|{x}, mezcladas|{x}, gemischt
+1656|{x}, dans l'ordre|{x}, en orden|{x}, der Reihe nach
+1657|{x}, de A à Z|{x}, de la A a la Z|{x}, von A bis Z
+1658|Bloc {n} sur {x} : {y}…|Bloque {n} de {x}: {y}…|Block {n} von {x}: {y}…
+1659|Bloc {n} sur {x} : {y}|Bloque {n} de {x}: {y}|Block {n} von {x}: {y}
+1660|{x} : de {y} à {z}|{x}: de {y} a {z}|{x}: {y} bis {z}
+1661|{x} : jusqu'à {y}|{x}: hasta {y}|{x}: bis {y}
+1662|Écouter {x} {y}|Escuchar {x} {y}|{x} {y} anhören
+1664|Alphabétique|Alfabético|Alphabetisch
+1665|Serré|Apretado|Eng
+1666|Aéré|Amplio|Luftig
+1667|De la place pour annoter|Con sitio para anotar|Platz für Notizen
+1668|Légende seulement|Solo leyenda|Nur Legende
+1669|Sous chaque caractère|Debajo de cada carácter|Unter jedem Zeichen
+1670|Par défaut|Normal|Standard
+1671|Apprentissage|Aprendizaje|Lernen
+1672|Une seule fois|Solo una vez|Nur einmal
+1674|Celle du style|La del estilo|Passend zum Stil
+1675|Graphite|Grafito|Graphit
+1676|Vermillon|Bermellón|Zinnober
+1677|Cobalt|Cobalto|Kobalt
+1678|Teste-toi|Ponte a prueba|Teste dich
+1679|Le Scribe de Beijing Jake|El Scribe de Beijing Jake|Der Scribe von Beijing Jake
+1680|Donné par ton prof. Il voit ton score, les mots ratés et quand tu l'as fait|Puesta por tu profe. Ve tu puntuación, las palabras falladas y cuándo la hiciste|Von deiner Lehrkraft aufgegeben. Sie sieht deine Punkte, die falschen Wörter und wann du sie gemacht hast
+1682|Ce fichier est trop gros. Essaie avec un plus petit, ou copie-colle les mots|Ese archivo es demasiado grande. Prueba con uno más pequeño o copia y pega las palabras|Die Datei ist zu groß. Versuch eine kleinere oder kopier die Wörter hinein
+1683|Je ne sais pas lire les fichiers .{x}. Enregistre-le en PDF, Word (.docx), Excel (.xlsx) ou texte, ou copie-colle les mots|No puedo leer archivos .{x}. Guárdalo como PDF, Word (.docx), Excel (.xlsx) o texto, o copia y pega las palabras|.{x}-Dateien kann ich nicht lesen. Speicher sie als PDF, Word (.docx), Excel (.xlsx) oder Textdatei, oder kopier die Wörter hinein
+1684|C'est une image, et je ne sais pas encore lire les mots dans les images. Copie-colle plutôt le texte|Eso es una imagen, y todavía no puedo leer palabras en imágenes. Copia y pega el texto|Das ist ein Bild, und Wörter aus Bildern kann ich noch nicht lesen. Kopier stattdessen den Text hinein
+1685|Lecture du PDF…|Leyendo el PDF…|PDF wird gelesen…
+1686|Lecture du PDF : page {x} sur {y}…|Leyendo el PDF: página {x} de {y}…|PDF wird gelesen: Seite {x} von {y}…
+1687|Je n'ai pas réussi à lire ce PDF. Si c'est un scan ou une photo, il n'y a pas de texte à trouver : copie-colle plutôt les mots|No he podido leer ese PDF. Si es un escaneo o una foto, no hay texto que encontrar: copia y pega las palabras|Ich konnte das PDF nicht lesen. Bei einem Scan oder Foto gibt es keinen Text zu finden: Kopier die Wörter stattdessen hinein
+1688|Je n'ai pas réussi à ouvrir ce fichier. Enregistre-le à nouveau en .docx ou .xlsx, ou copie-colle les mots|No he podido abrir ese archivo. Guárdalo otra vez como .docx o .xlsx, o copia y pega las palabras|Ich konnte die Datei nicht öffnen. Speicher sie noch mal als .docx oder .xlsx, oder kopier die Wörter hinein
+1689|Ce navigateur ne peut pas ouvrir ce fichier. Copie-colle plutôt les mots, ou essaie un autre navigateur|Este navegador no puede abrir ese archivo. Copia y pega las palabras o prueba otro navegador|Dieser Browser kann die Datei nicht öffnen. Kopier die Wörter hinein oder versuch einen anderen Browser
+1690|Je ne sais pas lire ce type de fichier. Enregistre-le en PDF, Word, Excel ou texte, ou copie-colle les mots|No puedo leer ese tipo de archivo. Guárdalo como PDF, Word, Excel o texto, o copia y pega las palabras|Diese Art Datei kann ich nicht lesen. Speicher sie als PDF, Word, Excel oder Textdatei, oder kopier die Wörter hinein
+1693|Enregistré sur ton compte, sur tous les appareils où tu te connectes|Guardado en tu cuenta, en todos los dispositivos donde inicies sesión|In deinem Konto gespeichert, auf jedem Gerät, auf dem du dich anmeldest
+1694|Enregistré sur cet appareil. Je l'enregistrerai sur ton compte dès que tu seras de nouveau en ligne|Guardado en este dispositivo. Lo guardaré en tu cuenta cuando vuelvas a tener conexión|Auf diesem Gerät gespeichert. Sobald du wieder online bist, kommt es in dein Konto
+1695|Enregistré sur cet appareil pour l'instant. Ton compte n'a pas pu les prendre, tes autres appareils ne les ont donc pas encore|Guardado en este dispositivo por ahora. Tu cuenta no ha podido recibirlas, así que aún no están en los demás|Vorerst auf diesem Gerät gespeichert. Dein Konto konnte sie nicht aufnehmen, auf deinen anderen Geräten fehlen sie also noch
+1696|Enregistré sur cet appareil. Connecte-toi pour garder tes mots partout|Guardado en este dispositivo. Inicia sesión para tener tus palabras en todos|Auf diesem Gerät gespeichert. Melde dich an, um deine Wörter überall zu haben
+1697|{n} mots, fait|{n} palabras, hecho|{n} Wörter, fertig
+1698|1 mot, fait|1 palabra, hecho|1 Wort, fertig
+1699|Continue !|¡Sigue así!|Weiter so!
+1700|Envoyé pour relecture|Enviado para revisión|Zur Prüfung geschickt
+1701|Tu as atteint {x} listes. Supprimes-en une pour faire de la place|Has llegado a {x} listas. Elimina una para hacer sitio|Du hast {x} Listen erreicht. Lösch eine, um Platz zu schaffen
+1702|Connecte-toi pour ajouter tes propres mots ¦ Word Driller de Beijing Jake|Inicia sesión para subir tus propias palabras ¦ Word Driller de Beijing Jake|Zum Hochladen eigener Wörter anmelden ¦ Beijing Jakes Word Driller
+1703|Tes propres mots ¦ Word Driller de Beijing Jake|Tus propias palabras ¦ Word Driller de Beijing Jake|Deine eigenen Wörter ¦ Beijing Jakes Word Driller
+1704|Modifier {x} ¦ Word Driller de Beijing Jake|Editar {x} ¦ Word Driller de Beijing Jake|{x} bearbeiten ¦ Beijing Jakes Word Driller
+1705|Ajoute tes propres mots ¦ Word Driller de Beijing Jake|Sube tus propias palabras ¦ Word Driller de Beijing Jake|Lade deine eigenen Wörter hoch ¦ Beijing Jakes Word Driller
+1706|Ajouter d'autres mots|Añadir más palabras|Weitere Wörter hinzufügen
+1707|Ce mot est déjà dans ta liste|Esa palabra ya está en tu lista|Dieses Wort ist schon in deiner Liste
+1708|Facultatif|Opcional|Optional
+1709|Phrase d'exemple pour {x}|Frase de ejemplo para {x}|Beispielsatz für {x}
+1710|Traduction de {x}|Traducción de {x}|Übersetzung für {x}
+1711|Pinyin de {x}|Pinyin de {x}|Pinyin für {x}
+1712|Plusieurs lectures : choisis-en une|Más de una lectura: elige una|Mehrere Lesungen: Wähl eine
+1713|Du dictionnaire|Del diccionario|Aus dem Wörterbuch
+1714|Comme je l'enseigne|Como yo la enseño|So wie ich es unterrichte
+1715|Reconstitué à partir du dictionnaire : vérifie|Reconstruido con el diccionario: revísalo|Aus dem Wörterbuch zusammengesetzt: bitte prüfen
+1716|Reconstitué caractère par caractère : vérifie|Reconstruido carácter a carácter: revísalo|Aus den einzelnen Zeichen zusammengesetzt: bitte prüfen
+1717|Phrase|Frase|Satz
+1718|Ajoute la traduction de cette phrase|Añade la traducción de esta frase|Füg die Übersetzung dieses Satzes hinzu
+1719|Absent du dictionnaire : ajoute le pinyin et la traduction|No está en el diccionario: añade el pinyin y la traducción|Nicht im Wörterbuch: Füg Pinyin und Übersetzung hinzu

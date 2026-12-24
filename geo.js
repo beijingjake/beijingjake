@@ -57,7 +57,7 @@
   const both = (id, s) => deck(id, rows(s), c => c.c, c => ({ w: word(id, c.name, c.name, c.c), wrong: c.wrong.map(x => word(id, NAME.get(x), NAME.get(x), x)) }));
 
   const made = {}; let need = null;
-  async function get(id) { if (made[id]) return made[id]; if (id === "caps") { await need("capitals.js"); return made.caps = window.BJCaps; } if (id === "lines") await need("outlines.js"); return made[id] = both(id, id === "lines" ? LINES : FLAGS); }
+  async function get(id) { if (made[id]) return made[id]; if (window.BJLang) await window.BJLang.places(); if (id === "caps") { await need("capitals.js"); return made.caps = window.BJCaps; } if (id === "lines") await need("outlines.js"); return made[id] = both(id, id === "lines" ? LINES : FLAGS); }
 
   /* ================= pictures ================= */
   const src = (c) => "img/flags/" + c + ".webp", kept = new Map(), held = [];

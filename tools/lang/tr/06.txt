@@ -1,0 +1,368 @@
+1720|Accepté aussi :|También vale:|Auch richtig:
+1721|Retirer {x}|Quitar {x}|{x} entfernen
+1722|Il manque encore le pinyin ou la traduction de {n} mots|A {n} palabras les falta el pinyin o la traducción|Bei {n} Wörtern fehlt noch Pinyin oder Übersetzung
+1723|Il manque encore le pinyin ou la traduction de 1 mot|A 1 palabra le falta el pinyin o la traducción|Bei 1 Wort fehlt noch Pinyin oder Übersetzung
+1724|C'est plus que {x} : ça fera {y} listes|Son más de {x}: se guardará en {y} listas|Das sind mehr als {x}: Es werden {y} Listen
+1725|Tous les mots sont prêts|Todas las palabras listas|Alle Wörter fertig
+1726|Laisser de côté les {n} mots du HSK 1|Dejar fuera las {n} palabras de HSK 1|Die {n} HSK-1-Wörter weglassen
+1727|Laisser de côté le mot du HSK 1|Dejar fuera la palabra de HSK 1|Das eine HSK-1-Wort weglassen
+1728|Modifications non enregistrées : appuie sur Enregistrer la liste|Cambios sin guardar: pulsa Guardar lista|Nicht gespeicherte Änderungen: Drück auf Liste speichern
+1729|Aucun caractère chinois trouvé. Colle des mots, une chanson ou un article, ou dépose un fichier|No he encontrado caracteres chinos. Pega palabras, una canción o un artículo, o suelta un archivo|Keine chinesischen Schriftzeichen gefunden. Füg Wörter, ein Lied oder einen Artikel ein, oder leg eine Datei ab
+1730|Je cherche les mots…|Buscando las palabras…|Ich suche die Wörter…
+1731|Quelque chose a coincé à la lecture. Réessaie, ou colle un passage plus court|Algo ha fallado al leerlo. Inténtalo de nuevo o pega un trozo más corto|Beim Lesen ist etwas schiefgegangen. Versuch es noch mal oder füg ein kürzeres Stück ein
+1732|Aucun mot trouvé. Vérifie que c'est en caractères chinois|No he encontrado palabras. Comprueba que esté en caracteres chinos|Keine Wörter gefunden. Prüf, ob es chinesische Schriftzeichen sind
+1733|Lu comme un texte suivi, découpé en mots : {n} mots nouveaux|Leído como texto seguido, dividido en palabras: {n} palabras nuevas|Als fließender Text gelesen und in Wörter zerlegt: {n} neue Wörter
+1734|Lu comme un texte suivi, découpé en mots : 1 mot nouveau|Leído como texto seguido, dividido en palabras: 1 palabra nueva|Als fließender Text gelesen und in Wörter zerlegt: 1 neues Wort
+1735|Lu comme une liste de mots : {n} mots nouveaux|Leído como lista de palabras: {n} palabras nuevas|Als Wortliste gelesen: {n} neue Wörter
+1736|Lu comme une liste de mots : 1 mot nouveau|Leído como lista de palabras: 1 palabra nueva|Als Wortliste gelesen: 1 neues Wort
+1737|{n} phrases gardées entières|{n} frases conservadas enteras|{n} Sätze ganz gelassen
+1738|1 phrase gardée entière|1 frase conservada entera|1 Satz ganz gelassen
+1739|{n} phrases découpées mot par mot|{n} frases divididas palabra por palabra|{n} Sätze Wort für Wort zerlegt
+1740|1 phrase découpée mot par mot|1 frase dividida palabra por palabra|1 Satz Wort für Wort zerlegt
+1741|{n} mots déjà dans ta liste|{n} palabras ya en tu lista|{n} Wörter schon in deiner Liste
+1742|1 mot déjà dans ta liste|1 palabra ya en tu lista|1 Wort schon in deiner Liste
+1743|{n} répétitions laissées de côté|{n} repeticiones omitidas|{n} Wiederholungen weggelassen
+1744|1 répétition laissée de côté|1 repetición omitida|1 Wiederholung weggelassen
+1745|{n} lignes sans caractères ignorées|{n} líneas sin caracteres omitidas|{n} Zeilen ohne Schriftzeichen übersprungen
+1746|1 ligne sans caractères ignorée|1 línea sin caracteres omitida|1 Zeile ohne Schriftzeichen übersprungen
+1747|C'était une liste de mots ? Choisis Une liste de mots et appuie encore sur Trouver les mots|¿Era una lista de palabras? Elige Una lista de palabras y pulsa otra vez Buscar las palabras|War es eine Wortliste? Wähl Eine Wortliste und drück noch mal auf Wörter finden
+1748|C'était un texte suivi ? Choisis Un texte suivi et appuie encore sur Trouver les mots|¿Era un texto seguido? Elige Un texto seguido y pulsa otra vez Buscar las palabras|War es fließender Text? Wähl Fließender Text und drück noch mal auf Wörter finden
+1749|J'ai trouvé une phrase dans ta liste :|He encontrado una frase en tu lista:|Ich habe einen Satz in deiner Liste gefunden:
+1750|J'ai trouvé {x} phrases dans ta liste, comme celle-ci :|He encontrado {x} frases en tu lista, como esta:|Ich habe {x} Sätze in deiner Liste gefunden, zum Beispiel:
+1751|Garder les phrases|Dejarlas como frases|Als Sätze behalten
+1752|Lecture de {x}…|Leyendo {x}…|{x} wird gelesen…
+1753|Je n'ai trouvé aucun caractère chinois dans {x}. Si c'est un scan, copie-colle plutôt les mots|No he encontrado caracteres chinos en {x}. Si es un escaneo, copia y pega las palabras|In {x} habe ich keine chinesischen Schriftzeichen gefunden. Bei einem Scan kopier die Wörter stattdessen hinein
+1754|Je n'ai pas réussi à lire ce fichier. Copie-colle plutôt les mots|No he podido leer ese archivo. Copia y pega las palabras|Ich konnte die Datei nicht lesen. Kopier die Wörter stattdessen hinein
+1755|Donne un nom à ta liste|Ponle nombre a tu lista|Gib deiner Liste einen Namen
+1756|Ajoute d'abord des mots|Añade primero algunas palabras|Füg erst ein paar Wörter hinzu
+1757|Ajoute le pinyin et la traduction de {x} et de {y} autres. Ils sont en rouge|Añade el pinyin y la traducción de {x} y {y} más. Están marcadas en rojo|Ergänz Pinyin und Übersetzung für {x} und {y} weitere. Sie sind rot markiert
+1758|Ajoute le pinyin et la traduction de {x}. C'est en rouge|Añade el pinyin y la traducción de {x}. Están marcados en rojo|Ergänz Pinyin und Übersetzung für {x}. Rot markiert
+1759|Ça ferait plus de {x} listes. Supprimes-en une pour faire de la place|Serían más de {x} listas. Elimina una para hacer sitio|Das wären mehr als {x} Listen. Lösch eine, um Platz zu schaffen
+1760|{x} ({n} sur {y})|{x} ({n} de {y})|{x} ({n} von {y})
+1761|Enregistré en {x} listes de {y} mots maximum. C'est dans Tes propres mots, prêt pour l'entraînement et pour le Scribe. {z}|Guardado en {x} listas de hasta {y} palabras. Está en Tus propias palabras, listo para practicar y para el Scribe. {z}|Als {x} Listen mit je bis zu {y} Wörtern gespeichert. Du findest sie unter Deine eigenen Wörter, bereit zum Üben und für den Scribe. {z}
+1762|{n} mots. C'est dans Tes propres mots, prêt pour l'entraînement et pour le Scribe. {x}|{n} palabras. Está en Tus propias palabras, listo para practicar y para el Scribe. {x}|{n} Wörter. Du findest sie unter Deine eigenen Wörter, bereit zum Üben und für den Scribe. {x}
+1763|1 mot. C'est dans Tes propres mots, prêt pour l'entraînement et pour le Scribe. {x}|1 palabra. Está en Tus propias palabras, listo para practicar y para el Scribe. {x}|1 Wort. Du findest es unter Deine eigenen Wörter, bereit zum Üben und für den Scribe. {x}
+1764|Enregistré. Tu peux continuer à modifier : rappuie sur Enregistrer la liste quand tu as fini|Guardado. Puedes seguir editando: pulsa otra vez Guardar lista cuando termines|Gespeichert. Du kannst weiter bearbeiten: Drück danach noch mal auf Liste speichern
+1765|Supprimer cette liste ? Tes progrès restent, mais la liste disparaît de tous tes appareils|¿Eliminar esta lista? Tu progreso se queda, pero la lista desaparece de todos los dispositivos|Diese Liste löschen? Dein Fortschritt bleibt, aber die Liste verschwindet von jedem Gerät
+1766|« {x} » ({n} mots)|«{x}» ({n} palabras)|„{x}“ ({n} Wörter)
+1767|« {x} » (1 mot)|«{x}» (1 palabra)|„{x}“ (1 Wort)
+1768|Coche la case pour confirmer que tu as le droit de la partager|Marca la casilla para confirmar que puedes compartirla|Bitte setz das Häkchen, dass du sie teilen darfst
+1769|Cet e-mail n'a pas l'air correct|Ese correo no parece correcto|Diese E-Mail sieht nicht richtig aus
+1773|Envoyé. Merci ! Jake relit chaque liste à la main et t'écrira|Enviado. ¡Gracias! Jake revisa cada lista a mano y te escribirá|Geschickt. Danke! Jake sieht jede Liste von Hand durch und schreibt dir
+1774|Envoyé. Merci ! Jake relit chaque liste à la main|Enviado. ¡Gracias! Jake revisa cada lista a mano|Geschickt. Danke! Jake sieht jede Liste von Hand durch
+1775|L'envoi n'a pas marché. Vérifie ta connexion et réessaie|No se ha podido enviar. Revisa tu conexión e inténtalo de nuevo|Das Senden hat gerade nicht geklappt. Prüf deine Verbindung und versuch es noch mal
+1776|Tape d'abord les caractères|Escribe primero los caracteres|Gib erst die Schriftzeichen ein
+1777|{x} est déjà dans ta liste|{x} ya está en tu lista|{x} ist schon in deiner Liste
+1778|Ajouté : {x} {y}, {z}. Complète le pinyin et la traduction dans la liste ci-dessous. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x} {y}, {z}. Completa el pinyin y la traducción en la lista de abajo. Pulsa Guardar lista cuando termines|Hinzugefügt: {x} {y}, {z}. Ergänz Pinyin und Übersetzung unten in der Liste. Drück am Ende auf Liste speichern
+1779|Ajouté : {x} {y}, {z}. Complète le pinyin dans la liste ci-dessous. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x} {y}, {z}. Completa el pinyin en la lista de abajo. Pulsa Guardar lista cuando termines|Hinzugefügt: {x} {y}, {z}. Ergänz das Pinyin unten in der Liste. Drück am Ende auf Liste speichern
+1780|Ajouté : {x} {y}, {z}. Complète la traduction dans la liste ci-dessous. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x} {y}, {z}. Completa la traducción en la lista de abajo. Pulsa Guardar lista cuando termines|Hinzugefügt: {x} {y}, {z}. Ergänz die Übersetzung unten in der Liste. Drück am Ende auf Liste speichern
+1781|Ajouté : {x} {y}, {z}. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x} {y}, {z}. Pulsa Guardar lista cuando termines|Hinzugefügt: {x} {y}, {z}. Drück am Ende auf Liste speichern
+1782|Ajouté : {x} {y}. Complète le pinyin et la traduction dans la liste ci-dessous. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x} {y}. Completa el pinyin y la traducción en la lista de abajo. Pulsa Guardar lista cuando termines|Hinzugefügt: {x} {y}. Ergänz Pinyin und Übersetzung unten in der Liste. Drück am Ende auf Liste speichern
+1783|Ajouté : {x} {y}. Complète le pinyin dans la liste ci-dessous. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x} {y}. Completa el pinyin en la lista de abajo. Pulsa Guardar lista cuando termines|Hinzugefügt: {x} {y}. Ergänz das Pinyin unten in der Liste. Drück am Ende auf Liste speichern
+1784|Ajouté : {x} {y}. Complète la traduction dans la liste ci-dessous. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x} {y}. Completa la traducción en la lista de abajo. Pulsa Guardar lista cuando termines|Hinzugefügt: {x} {y}. Ergänz die Übersetzung unten in der Liste. Drück am Ende auf Liste speichern
+1785|Ajouté : {x} {y}. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x} {y}. Pulsa Guardar lista cuando termines|Hinzugefügt: {x} {y}. Drück am Ende auf Liste speichern
+1786|Ajouté : {x}, {y}. Complète le pinyin et la traduction dans la liste ci-dessous. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x}, {y}. Completa el pinyin y la traducción en la lista de abajo. Pulsa Guardar lista cuando termines|Hinzugefügt: {x}, {y}. Ergänz Pinyin und Übersetzung unten in der Liste. Drück am Ende auf Liste speichern
+1787|Ajouté : {x}, {y}. Complète le pinyin dans la liste ci-dessous. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x}, {y}. Completa el pinyin en la lista de abajo. Pulsa Guardar lista cuando termines|Hinzugefügt: {x}, {y}. Ergänz das Pinyin unten in der Liste. Drück am Ende auf Liste speichern
+1788|Ajouté : {x}, {y}. Complète la traduction dans la liste ci-dessous. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x}, {y}. Completa la traducción en la lista de abajo. Pulsa Guardar lista cuando termines|Hinzugefügt: {x}, {y}. Ergänz die Übersetzung unten in der Liste. Drück am Ende auf Liste speichern
+1789|Ajouté : {x}, {y}. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x}, {y}. Pulsa Guardar lista cuando termines|Hinzugefügt: {x}, {y}. Drück am Ende auf Liste speichern
+1790|Ajouté : {x}. Complète le pinyin et la traduction dans la liste ci-dessous. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x}. Completa el pinyin y la traducción en la lista de abajo. Pulsa Guardar lista cuando termines|Hinzugefügt: {x}. Ergänz Pinyin und Übersetzung unten in der Liste. Drück am Ende auf Liste speichern
+1791|Ajouté : {x}. Complète le pinyin dans la liste ci-dessous. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x}. Completa el pinyin en la lista de abajo. Pulsa Guardar lista cuando termines|Hinzugefügt: {x}. Ergänz das Pinyin unten in der Liste. Drück am Ende auf Liste speichern
+1792|Ajouté : {x}. Complète la traduction dans la liste ci-dessous. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x}. Completa la traducción en la lista de abajo. Pulsa Guardar lista cuando termines|Hinzugefügt: {x}. Ergänz die Übersetzung unten in der Liste. Drück am Ende auf Liste speichern
+1793|Ajouté : {x}. Appuie sur Enregistrer la liste quand tu as fini|Añadida: {x}. Pulsa Guardar lista cuando termines|Hinzugefügt: {x}. Drück am Ende auf Liste speichern
+1795|À jour avec ton compte. {x}|Al día con tu cuenta. {x}|Mit deinem Konto auf dem neuesten Stand. {x}
+1796|Mot {n} sur {x}|Palabra {n} de {x}|Wort {n} von {x}
+1797|Tout est fait|Todo hecho|Alles fertig
+1798|Le travailler|Practicarla|Üben
+1799|{x} à reprendre|{x} por repetir|{x} zu wiederholen
+1800|Connecte-toi ou crée un compte gratuit pour ouvrir {x}. Tes progrès te suivront sur tous tes appareils|Inicia sesión o crea una cuenta gratis para abrir {x}. Tu progreso te seguirá a cualquier dispositivo|Melde dich an oder erstell ein kostenloses Konto, um {x} zu öffnen. Dein Fortschritt folgt dir auf jedes Gerät
+1801|{n} zones|{n} zonas|{n} Bereiche
+1802|1 zone|1 zona|1 Bereich
+1803|Tous les mots d'une traite|Todas las palabras de una vez|Alle Wörter am Stück
+1804|Mots {x}–{y}|Palabras {x}–{y}|Wörter {x}–{y}
+1805|Bientôt|Próximamente|Kommt bald
+1806|Partage une de tes listes|Comparte una lista tuya|Teil eine eigene Liste
+1807|Rien pour l'instant. Fais n'importe quelle zone, et les mots que tu rates arrivent ici, jusqu'à {x}|Todavía nada. Haz cualquier zona y las palabras que falles caerán aquí, hasta {x}|Hier ist noch nichts. Mach irgendeinen Bereich, dann landen deine falschen Wörter hier, bis zu {x}
+1808|Les mots que tu as ratés, dans tous les tests et tous les jeux, les pires d'abord. Réussis-en un trois jours différents et il quitte la liste. Si ce n'était qu'une étourderie, retire-le toi-même|Las palabras que has fallado, en todos los tests y todos los juegos, las peores primero. Acierta una en tres días distintos y sale de la lista. Si solo fue un despiste, quítala tú|Die Wörter, die du falsch hattest, aus jedem Test und jedem Spiel, die schlimmsten zuerst. Hast du eins an drei verschiedenen Tagen richtig, verschwindet es. War es nur ein Versehen, nimm es selbst runter
+1809|Les travailler|Practicarlas|Üben
+1810|Jusqu'à ce que tout soit juste|Hasta acertarlas todas|Bis jedes sitzt
+1811|{x} à faire|{x} por hacer|{x} zu tun
+1812|{n} listes|{n} listas|{n} Listen
+1813|1 liste|1 lista|1 Liste
+1814|Les modifier ou les partager|Editarlas o compartirlas|Bearbeiten oder teilen
+1815|raté une fois|fallada una vez|einmal falsch
+1816|raté deux fois|fallada dos veces|zweimal falsch
+1817|raté {x} fois|fallada {x} veces|{x}-mal falsch
+1818|Écrire {x} {y}|Escribir {x} {y}|{x} {y} schreiben
+1819|Retirer {x} {y} de cette liste|Quitar {x} {y} de esta lista|{x} {y} von der Liste nehmen
+1820|Le retirer de cette liste|Quitarla de esta lista|Von der Liste nehmen
+1821|En afficher {x} de plus|Mostrar {x} más|{x} weitere anzeigen
+1822|En afficher 1 de plus|Mostrar 1 más|1 weiteres anzeigen
+1823|Afficher les {x} autres|Mostrar las otras {x}|Die anderen {x} anzeigen
+1824|Le remettre|Volver a ponerla|Zurückholen
+1825|{x} n'est plus dans la liste|{x} ya no está en la lista|{x} ist von der Liste runter
+1826|Voir le mot|Ver la palabra|Wort ansehen
+1827|Voir les {x} mots|Ver las {x} palabras|Die {x} Wörter ansehen
+1828|Continuer|Seguir|Weitermachen
+1831|Les mots que tu as ratés, dans tous les modules, les pires d'abord|Las palabras que has fallado, de todos los módulos, las peores primero|Deine falschen Wörter aus allen Modulen, die schlimmsten zuerst
+1832|Tu en es au mot {n} sur {x}|Vas por la palabra {n} de {x}|Du bist bei Wort {n} von {x}
+1833|Tu as tout vu ici. Choisis une autre liste ci-dessous|Ya has pasado por todo aquí. Elige otra lista abajo|Hier bist du mit allem durch. Such dir unten eine andere Liste aus
+1834|{x} à revoir|{x} para repasar|{x} zu wiederholen
+1835|{x} nouveaux de {y}|{x} nuevas de {y}|{x} neue aus {y}
+1836|{x} sur dix faits aujourd'hui|{x} de diez hechas hoy|{x} von zehn heute geschafft
+1837|Mots nouveaux tirés de|Palabras nuevas de|Neue Wörter aus
+1838|! Une petite fleur rouge pour aujourd'hui|! Una florecita roja por hoy|! Eine kleine rote Blume für heute
+1840|Ton nom est sur la liste d'or|Tu nombre está en la lista dorada|Dein Name steht auf der goldenen Liste
+1841|{x}. Tu connais {n} mots|{x}. Sabes {n} palabras|{x}. Du kannst {n} Wörter
+1842|{x}. Tu connais 1 mot|{x}. Sabes 1 palabra|{x}. Du kannst 1 Wort
+1843|Cinq jours cette semaine|Cinco días esta semana|Fünf Tage diese Woche
+1844|Voilà une grande fleur rouge, comme celles qu'on épingle aux travailleurs modèles. Prends ton week-end si tu veux|Eso es una gran flor roja, de las que les prenden a los trabajadores modelo. Tómate el fin de semana libre si quieres|Das ist eine große rote Blume, wie man sie Vorbildarbeitern ansteckt. Nimm dir das Wochenende frei, wenn du magst
+1845|Mot nouveau, {n} sur {x}|Palabra nueva, {n} de {x}|Neues Wort, {n} von {x}
+1846|Mot nouveau|Palabra nueva|Neues Wort
+1847|Suivant|Siguiente|Weiter
+1848|Interroge-moi|Pregúntame|Frag mich ab
+1849|Passer, interroge-moi directement|Saltar, pregúntame ya|Überspringen, frag mich gleich ab
+1853|Les traits n'ont pas chargé. Vérifie ta connexion et réessaie|Los trazos no se han cargado. Revisa tu conexión e inténtalo de nuevo|Die Striche haben nicht geladen. Prüf deine Verbindung und versuch es noch mal
+1854|Je n'ai pas encore les traits de celui-ci|Todavía no tengo los trazos de esta|Für dieses Zeichen habe ich noch keine Striche
+1855|Montre-moi|Enséñamelo|Zeig's mir
+1856|De mémoire|De memoria|Aus dem Gedächtnis
+1857|Écris {x}, {y} traits|Escribe {x}, {y} trazos|Schreib {x}, {y} Striche
+1858|Sans modèle cette fois|Esta vez sin contorno|Diesmal ohne Umriss
+1859|Repasse chaque trait, dans l'ordre|Repasa cada trazo, en orden|Zieh jeden Strich der Reihe nach nach
+1860|Regarde le bleu|Fíjate en el azul|Achte auf den blauen
+1861|Pas tout à fait. Refais le trait {n}|Casi. Prueba otra vez el trazo {n}|Nicht ganz. Versuch Strich {n} noch mal
+1862|Trait {n} sur {x}|Trazo {n} de {x}|Strich {n} von {x}
+1863|Regarde, puis essaie|Mira y luego prueba|Schau zu, dann bist du dran
+1864|Tous les traits sont justes !|¡Todos los trazos bien!|Jeder Strich richtig!
+1865|Une petite erreur. Très bien|Un desliz. Muy bien|Ein Ausrutscher. Sehr gut
+1866|Tu as réussi|Lo has conseguido|Geschafft
+1867|{n} mots écrits|{n} palabras escritas|{n} Wörter geschrieben
+1868|1 mot écrit|1 palabra escrita|1 Wort geschrieben
+1869|Tous les traits justes, du premier coup !|¡Todos los trazos bien, a la primera!|Jeder Strich richtig, auf Anhieb!
+1870|{x} sur {y} sans erreur|{x} de {y} sin fallos|{x} von {y} ohne Ausrutscher
+1871|Feuille du Scribe|Hoja del Scribe|Scribe-Blatt
+1872|Mot|Palabra|Wort
+1873|Choisis d'abord des mots|Elige primero algunas palabras|Wähl erst ein paar Wörter
+1874|Écris les caractères et le pinyin|Escribe los caracteres y el pinyin|Schreib Schriftzeichen und Pinyin
+1875|Écris les caractères et la traduction|Escribe los caracteres y la traducción|Schreib Schriftzeichen und Übersetzung
+1877|Une feuille du Scribe|Una hoja del Scribe|Ein Scribe-Blatt
+1878|Assez proche : {x}|Casi: {x}|Nah dran: {x}
+1879|Juste aussi : {x}|También vale: {x}|Auch richtig: {x}
+1880|Juste aussi. Ici, c'était {x}|También vale. Aquí era {x}|Auch richtig. Hier war es {x}
+1881|Ce blanc attend les caractères|Aquí van los caracteres|In diese Lücke gehören die Schriftzeichen
+1882|Ce blanc attend le pinyin|Aquí va el pinyin|In diese Lücke gehört das Pinyin
+1883|{x} ¦ Scribe de Beijing Jake|{x} ¦ Scribe de Beijing Jake|{x} ¦ Scribe von Beijing Jake
+1884|Cette feuille ne s'ouvre pas|Esta hoja no se abre|Dieses Blatt lässt sich nicht öffnen
+1885|Crée ta propre feuille|Haz tu propia hoja|Mach dein eigenes Blatt
+1886|Le lien a peut-être été coupé. Demande à la personne de te le renvoyer|Puede que el enlace esté cortado. Pide que te lo manden otra vez|Vielleicht wurde der Link abgeschnitten. Lass ihn dir noch mal schicken
+1887|{n} blancs à retenter|{n} huecos por reintentar|{n} Lücken noch mal versuchen
+1888|1 blanc à retenter|1 hueco por reintentar|1 Lücke noch mal versuchen
+1889|{n} blancs à remplir|{n} huecos por rellenar|{n} Lücken auszufüllen
+1890|1 blanc à remplir|1 hueco por rellenar|1 Lücke auszufüllen
+1891|Ton record jusqu'ici : {x} sur {y}|Tu mejor resultado hasta ahora: {x} de {y}|Dein bestes Ergebnis bisher: {x} von {y}
+1892|On t'a envoyé cette feuille|Alguien te ha mandado esta hoja|Jemand hat dir dieses Blatt geschickt
+1893|Apprends les mots. Imprime la feuille si tu aimes écrire à la main|Aprende las palabras. Imprime la hoja si te gusta escribir a mano|Lern die Wörter. Druck das Blatt aus, wenn du gern mit der Hand schreibst
+1894|Remplis les blancs à l'écran, une case à la fois|Rellena los huecos en la pantalla, una casilla cada vez|Füll die Lücken auf dem Bildschirm, Feld für Feld
+1895|Découvre ton score. Ton prof le voit aussi, avec ceux que tu as ratés|Mira tu puntuación. Tu profe también la ve, con las que has fallado|Hol dir deine Punkte. Deine Lehrkraft sieht sie auch, mit den falschen
+1896|Découvre ton score|Mira tu puntuación|Hol dir deine Punkte
+1897|Télécharger le PDF|Descargar el PDF|PDF herunterladen
+1898|Téléchargé. Suis le chemin de A à F|Descargado. Sigue el camino de la A a la F|Heruntergeladen. Folg dem Weg von A bis F
+1899|Ton navigateur n'a pas réussi à créer le PDF. Essaie Chrome ou Safari sur un ordinateur|Tu navegador no ha podido crear el PDF. Prueba con Chrome o Safari en un ordenador|Dein Browser konnte das PDF nicht erstellen. Versuch es mit Chrome oder Safari am Computer
+1900|Ceux que tu as ratés|Las que has fallado|Die falschen
+1901|Tu peux voir : {x}|Puedes ver: {x}|Du siehst: {x}
+1902|Prends ton temps. Ensuite ils seront cachés, petit à petit. Page {n} sur {x}|Tómate tu tiempo. Después se irán tapando poco a poco. Página {n} de {x}|Lass dir Zeit. Danach werden sie nach und nach verdeckt. Seite {n} von {x}
+1903|Prends ton temps. Ensuite ils seront cachés, petit à petit|Tómate tu tiempo. Después se irán tapando poco a poco|Lass dir Zeit. Danach werden sie nach und nach verdeckt
+1904|Les cacher|Taparlas|Verdecken
+1905|Corriger|Corregir|Bewerten
+1906|Les {x} justes|Las {x} bien|Alle {x} richtig
+1907|{x} justes sur {y}|{x} de {y} bien|{x} von {y} richtig
+1908|Tons : tape un chiffre après chaque syllabe, ou touches-en un. ni3 hao3 devient nǐ hǎo|Tonos: escribe un número después de cada sílaba o toca uno. ni3 hao3 se convierte en nǐ hǎo|Töne: Tipp nach jeder Silbe eine Zahl oder wähl einen aus. ni3 hao3 wird zu nǐ hǎo
+1909|Utiliser mon clavier|Usar mi teclado|Meine eigene Tastatur nutzen
+1910|Toucher plutôt les caractères|Tocar los caracteres|Schriftzeichen lieber antippen
+1911|Touche les caractères dans le bon ordre.|Toca los caracteres en el orden correcto.|Tipp die Schriftzeichen in der richtigen Reihenfolge an.
+1912|Pas de clavier chinois ?|¿No tienes teclado chino?|Keine chinesische Tastatur?
+1913|Écouter le mot {n}|Escuchar la palabra {n}|Wort {n} anhören
+1914|{x} du mot {n}|{x} de la palabra {n}|{x} für Wort {n}
+1916|Faux. La réponse est|Mal. La respuesta es|Falsch. Die Antwort ist
+1917|Ça veut dire la même chose. Compte-le comme juste|Significa lo mismo. Cuéntala como buena|Das heißt dasselbe. Zähl es als richtig
+1918|Rien n'est rempli. Rappuie sur Corriger pour corriger quand même|No hay nada relleno. Pulsa Corregir otra vez para corregir igualmente|Noch nichts ausgefüllt. Drück noch mal auf Bewerten, um trotzdem zu bewerten
+1919|Encore {n} blancs vides. Rappuie sur Corriger pour corriger quand même|Aún hay {n} huecos vacíos. Pulsa Corregir otra vez para corregir igualmente|Noch {n} leere Lücken. Drück noch mal auf Bewerten, um trotzdem zu bewerten
+1920|Encore 1 blanc vide. Rappuie sur Corriger pour corriger quand même|Aún hay 1 hueco vacío. Pulsa Corregir otra vez para corregir igualmente|Noch 1 leere Lücke. Drück noch mal auf Bewerten, um trotzdem zu bewerten
+1921|Feuille du Scribe, {x}|Hoja del Scribe, {x}|Scribe-Blatt, {x}
+1922|Une feuille reçue|Una hoja que recibió|Ein zugeschicktes Blatt
+1923|Parfait ! Tous les blancs sont justes|¡Perfecto! Todos los huecos bien|Perfekt! Jede Lücke richtig
+1924|Encore {n} blancs après {m} essais|Quedan {n} huecos tras {m} intentos|Noch {n} Lücken nach {m} Versuchen
+1925|Encore {n} blancs après 1 essai|Quedan {n} huecos tras 1 intento|Noch {n} Lücken nach 1 Versuch
+1926|Encore 1 blanc après {n} essais|Queda 1 hueco tras {n} intentos|Noch 1 Lücke nach {n} Versuchen
+1927|Encore 1 blanc après 1 essai|Queda 1 hueco tras 1 intento|Noch 1 Lücke nach 1 Versuch
+1928|Tout est juste après {n} essais|Todos bien tras {n} intentos|Alle richtig nach {n} Versuchen
+1929|Tout est juste après 1 essai|Todos bien tras 1 intento|Alle richtig nach 1 Versuch
+1930|Devoir fait. {x} voit ton score et ceux que tu as ratés|Tarea hecha. {x} ve tu puntuación y las que has fallado|Hausaufgabe erledigt. {x} sieht deine Punkte und die falschen
+1931|Devoir fait. Ton prof voit ton score et ceux que tu as ratés|Tarea hecha. Tu profe ve tu puntuación y las que has fallado|Hausaufgabe erledigt. Deine Lehrkraft sieht deine Punkte und die falschen
+1932|Ton score est enregistré sur cet appareil.|Tu puntuación se guarda en este dispositivo.|Deine Punkte sind auf diesem Gerät gespeichert.
+1933|pour le garder sur tous|para tenerla en todos|um sie auf allen zu haben
+1934|Enregistré sur ton tableau de bord|Guardado en tu panel|In deinem Dashboard gespeichert
+1935|Refaire toute la feuille|Hacer otra vez la hoja entera|Das ganze Blatt noch mal machen
+1936|L'envoyer à quelqu'un|Mandársela a alguien|Jemandem schicken
+1937|Tu as mis|Pusiste|Deine Antwort
+1938|Réponse|Respuesta|Antwort
+1939|Laissé vide|En blanco|Leer gelassen
+1940|Tons|Tonos|Töne
+1941|Ton {x}|Tono {x}|Ton {x}
+1942|Caractères à toucher|Caracteres para tocar|Schriftzeichen zum Antippen
+1943|Annuler|Deshacer|Rückgängig
+1944|Choisis d'abord 50 mots ou moins|Elige primero 50 palabras o menos|Wähl erst höchstens 50 Wörter
+1945|Remplis les blancs et obtiens un score : {x}|Rellena los huecos y saca una puntuación: {x}|Füll die Lücken und hol dir Punkte: {x}
+1946|Envoyé|Enviado|Gesendet
+1947|Lien copié. Envoie-le à n'importe qui : pas besoin de se connecter|Enlace copiado. Mándaselo a cualquiera: no hace falta iniciar sesión|Link kopiert. Schick ihn an wen du willst: Es geht ohne Anmeldung
+1948|Lien vers cette feuille|Enlace a esta hoja|Link zu diesem Blatt
+1949|Copie ce lien :|Copia este enlace:|Kopier diesen Link:
+1950|Continuer à taper|Seguir escribiendo|Weitertippen
+1951|Ça fait {x} mots. Choisis-en 50 ou moins pour te tester dessus|Son {x} palabras. Elige 50 o menos para ponerte a prueba|Das sind {x} Wörter. Wähl höchstens 50, um dich damit zu testen
+1952|Tu as commencé celle-ci : la case {x} est la prochaine|Ya empezaste esta: sigue la casilla {x}|Dieses hast du angefangen: Feld {x} kommt als Nächstes
+1953|Teste-toi : {n} mots, {x} blancs à remplir, en français, pinyin et caractères. Ton score va sur ton tableau de bord|Ponte a prueba: {n} palabras, {x} huecos por rellenar, en español, pinyin y caracteres. Tu puntuación va a tu panel|Teste dich: {n} Wörter, {x} Lücken, auf Deutsch, in Pinyin und Schriftzeichen. Deine Punkte kommen in dein Dashboard
+1954|Teste-toi : {n} mots, {x} blancs à remplir, en français, pinyin et caractères|Ponte a prueba: {n} palabras, {x} huecos por rellenar, en español, pinyin y caracteres|Teste dich: {n} Wörter, {x} Lücken, auf Deutsch, in Pinyin und Schriftzeichen
+1955|Teste-toi : 1 mot, {x} blancs à remplir, en français, pinyin et caractères. Ton score va sur ton tableau de bord|Ponte a prueba: 1 palabra, {x} huecos por rellenar, en español, pinyin y caracteres. Tu puntuación va a tu panel|Teste dich: 1 Wort, {x} Lücken, auf Deutsch, in Pinyin und Schriftzeichen. Deine Punkte kommen in dein Dashboard
+1956|Teste-toi : 1 mot, {x} blancs à remplir, en français, pinyin et caractères|Ponte a prueba: 1 palabra, {x} huecos por rellenar, en español, pinyin y caracteres|Teste dich: 1 Wort, {x} Lücken, auf Deutsch, in Pinyin und Schriftzeichen
+1967|Lundi|Lunes|Montag
+1968|Mardi|Martes|Dienstag
+1969|Mercredi|Miércoles|Mittwoch
+1970|Jeudi|Jueves|Donnerstag
+1971|Vendredi|Viernes|Freitag
+1972|Samedi|Sábado|Samstag
+1973|Dimanche|Domingo|Sonntag
+1974|{x} : une fleur|{x}: una flor|{x}: eine Blume
+1975|{x} : {n} réponses|{x}: {n} respuestas|{x}: {n} Antworten
+1976|{x} : 1 réponse|{x}: 1 respuesta|{x}: 1 Antwort
+1977|{x} : à venir|{x}: por llegar|{x}: kommt noch
+1978|{x} : rien|{x}: nada|{x}: nichts
+1979|Une grande fleur rouge cette semaine,|Una gran flor roja esta semana,|Eine große rote Blume diese Woche,
+1980|{n} fleurs cette semaine.|{n} flores esta semana.|{n} Blumen diese Woche.
+1981|1 fleur cette semaine.|1 flor esta semana.|1 Blume diese Woche.
+1982|Dix réponses par jour font une fleur,|Diez respuestas al día son una flor,|Zehn Antworten am Tag sind eine Blume,
+1983|Encore {x} pour la grande|{x} más para la grande|Noch {x} bis zur großen
+1984|. Cinq dans la semaine en font une grande|. Cinco en una semana hacen una grande|. Fünf in einer Woche ergeben eine große
+1985|{n} mots acquis. Encore {x} avant|{n} palabras aprendidas. {x} más para|{n} Wörter gelernt. Noch {x} bis
+1986|{n} mots acquis.|{n} palabras aprendidas.|{n} Wörter gelernt.
+1987|1 mot acquis. Encore {x} avant|1 palabra aprendida. {x} más para|1 Wort gelernt. Noch {x} bis
+1988|1 mot acquis.|1 palabra aprendida.|1 Wort gelernt.
+1989|Le début|El comienzo|Der Anfang
+1991|Un chengyu au hasard|Un chengyu al azar|Ein zufälliges Chengyu
+1992|Au hasard, un|Al azar, un|Zufällig, ein
+1994|Écouter|Escuchar|Anhören
+1995|Sens|Significado|Bedeutung
+1996|Travaille les {x} dans le Word Driller|Practica las {x} en el Word Driller|Üb alle {x} im Word Driller
+1997|Je te cherche une expression…|Buscándote una frase…|Ich suche dir eine Redewendung…
+1998|Pas moyen de trouver une expression. Vérifie ta connexion et réessaie|No he podido traer ninguna frase. Revisa tu conexión e inténtalo de nuevo|Gerade ließ sich keine Redewendung holen. Prüf deine Verbindung und versuch es noch mal
+1999|Ce fichier est trop gros. Essaie avec un plus petit, ou copie-colle le texte|Ese archivo es demasiado grande. Prueba con uno más pequeño o copia y pega el texto|Die Datei ist zu groß. Versuch eine kleinere oder kopier den Text hinein
+2000|Je ne sais pas lire les fichiers .{x}. Enregistre-le en PDF, Word (.docx), Excel (.xlsx) ou texte, ou copie-colle le texte|No puedo leer archivos .{x}. Guárdalo como PDF, Word (.docx), Excel (.xlsx) o texto, o copia y pega el texto|.{x}-Dateien kann ich nicht lesen. Speicher sie als PDF, Word (.docx), Excel (.xlsx) oder Textdatei, oder kopier den Text hinein
+2001|C'est une image, et je ne sais pas encore lire les images. Copie-colle plutôt le texte|Eso es una imagen, y todavía no puedo leer imágenes. Copia y pega el texto|Das ist ein Bild, und Bilder kann ich noch nicht lesen. Kopier stattdessen den Text hinein
+2002|Je n'ai pas réussi à lire ce PDF. Si c'est un scan ou une photo, il n'y a pas de texte à trouver : copie-colle plutôt le texte|No he podido leer ese PDF. Si es un escaneo o una foto, no hay texto que encontrar: copia y pega el texto|Ich konnte das PDF nicht lesen. Bei einem Scan oder Foto gibt es keinen Text zu finden: Kopier ihn stattdessen hinein
+2003|Je n'ai pas réussi à ouvrir ce fichier. Enregistre-le à nouveau en .docx ou .xlsx, ou copie-colle le texte|No he podido abrir ese archivo. Guárdalo otra vez como .docx o .xlsx, o copia y pega el texto|Ich konnte die Datei nicht öffnen. Speicher sie noch mal als .docx oder .xlsx, oder kopier den Text hinein
+2004|Ce navigateur ne peut pas ouvrir ce fichier. Copie-colle plutôt le texte, ou essaie un autre navigateur|Este navegador no puede abrir ese archivo. Copia y pega el texto o prueba otro navegador|Dieser Browser kann die Datei nicht öffnen. Kopier den Text hinein oder versuch einen anderen Browser
+2005|Je ne sais pas lire ce type de fichier. Enregistre-le en PDF, Word, Excel ou texte, ou copie-colle le texte|No puedo leer ese tipo de archivo. Guárdalo como PDF, Word, Excel o texto, o copia y pega el texto|Diese Art Datei kann ich nicht lesen. Speicher sie als PDF, Word, Excel oder Textdatei, oder kopier den Text hinein
+2010|le lien d'un ami|el enlace de un amigo|der Link eines Freundes
+2011|le lien d'un prof|el enlace de un profe|der Link einer Lehrkraft
+2012|autres réseaux|otras redes|andere soziale Netzwerke
+2013|un autre site|otra web|eine andere Seite
+2014|Me compter à nouveau|Volver a contarme|Mich wieder mitzählen
+2015|Ne pas me compter|No contarme|Mich nicht mitzählen
+2016|Tu n'es pas compté|No se te cuenta|Du wirst nicht mitgezählt
+2017|Je compte combien de personnes utilisent le site, jamais qui|Cuento cuánta gente usa la web, nunca quién|Ich zähle, wie viele die Seite nutzen, nie wer
+2018|Ton compte ¦ Beijing Jake|Tu cuenta ¦ Beijing Jake|Dein Konto ¦ Beijing Jake
+2019|Tableau de bord|Panel|Dashboard
+2020|Enseigner|Enseñar|Unterrichten
+2021|Ton compte|Tu cuenta|Dein Konto
+2022|Connecte-toi et tes progrès te suivent sur tous tes appareils. C'est gratuit|Inicia sesión y tu progreso te sigue a cualquier dispositivo. Es gratis|Melde dich an, und dein Fortschritt folgt dir auf jedes Gerät. Kostet nichts
+2023|Un instant…|Un momento…|Einen Moment…
+2024|Confirme ton e-mail|Confirma tu correo|Bestätige deine E-Mail
+2025|Appuie sur le bouton pour confirmer ton e-mail et te connecter sur cet appareil|Pulsa el botón para confirmar tu correo e iniciar sesión en este dispositivo|Drück auf den Knopf, um deine E-Mail zu bestätigen und dich auf diesem Gerät anzumelden
+2026|Confirmer et se connecter|Confirmar e iniciar sesión|Bestätigen und anmelden
+2027|Ton e-mail|Tu correo|Deine E-Mail
+2028|M'envoyer un nouveau lien|Enviarme un enlace nuevo|Neuen Link schicken
+2029|Aller à la connexion|Ir a iniciar sesión|Zur Anmeldung
+2030|Mot de passe|Contraseña|Passwort
+2031|Mot de passe oublié ?|¿Olvidaste tu contraseña?|Passwort vergessen?
+2032|Renvoyer l'e-mail de bienvenue|Volver a enviar el correo de bienvenida|Willkommensmail noch mal schicken
+2033|Première visite ?|¿Es tu primera vez?|Neu hier?
+2034|Créer un compte|Crear una cuenta|Konto erstellen
+2035|Je viens pour|Vengo a|Ich möchte
+2036|M'entraîner, voir mes stats, faire mes devoirs|Practicar, ver mis estadísticas, hacer la tarea|Üben, meine Statistik sehen, Hausaufgaben machen
+2037|Enseigner|Enseñar|Unterrichten
+2038|Donner des devoirs, suivre mes élèves|Poner tarea, ver cómo van los alumnos|Hausaufgaben aufgeben, Schüler begleiten
+2039|Pour les profs dont les élèves ont 18 ans ou plus. Tu enseignes à des enfants, ou dans une école ?|Para profes con alumnos de 18 años o más. ¿Das clase a niños, o en un colegio?|Für Lehrkräfte mit Lernenden ab 18. Du unterrichtest Kinder oder an einer Schule?
+2040|Écris à nihao@beijingjake.uk|Escribe a nihao@beijingjake.uk|Schreib an nihao@beijingjake.uk
+2041|et je te préviendrai à l'ouverture|y te aviso cuando se abra|und ich sag dir Bescheid, wenn es losgeht
+2042|Choisis un mot de passe|Elige una contraseña|Wähl ein Passwort
+2043|Au moins 8 caractères, avec des lettres et des chiffres|Al menos 8 caracteres, con letras y números|Mindestens 8 Zeichen, mit Buchstaben und Zahlen
+2044|Créer le compte|Crear cuenta|Konto erstellen
+2045|Je garde ton adresse e-mail, ton mot de passe (brouillé, donc illisible) et tes progrès. Moins de 13 ans ? Demande d'abord à un parent ou à un prof.|Guardo tu correo, tu contraseña (cifrada, para que nadie pueda leerla) y tu progreso. ¿Tienes menos de 13 años? Pregunta antes a tus padres o a un profe.|Ich speichere deine E-Mail-Adresse, dein Passwort (verschlüsselt, niemand kann es lesen) und deinen Fortschritt. Unter 13? Frag vorher deine Eltern oder eine Lehrkraft.
+2046|Comment je prends soin de tes données|Cómo cuido tus datos|Wie ich mit deinen Daten umgehe
+2047|Tu as déjà un compte ?|¿Ya tienes una cuenta?|Schon ein Konto?
+2048|Regarde tes e-mails|Mira tu correo|Schau in deine E-Mails
+2049|J'ai envoyé un e-mail de bienvenue à|He enviado un correo de bienvenida a|Ich habe eine Willkommensmail geschickt an
+2050|. Appuie sur le bouton qu'il contient pour confirmer ton adresse, puis connecte-toi avec ton mot de passe sur n'importe quel appareil|. Pulsa el botón que lleva para confirmar tu dirección y luego inicia sesión con tu contraseña en cualquier dispositivo|. Drück auf den Knopf darin, um deine Adresse zu bestätigen, und melde dich dann auf einem beliebigen Gerät mit deinem Passwort an
+2051|C'est confirmé, me connecter|Ya la he confirmado, iniciar sesión|Bestätigt, jetzt anmelden
+2052|Rien après quelques minutes ? Regarde tes spams, ou|¿Nada después de unos minutos? Mira en la carpeta de spam, o|Nach ein paar Minuten nichts da? Schau in den Spam-Ordner oder
+2053|renvoie-le|vuelve a enviarlo|schick sie noch mal
+2054|. Tu as déjà un compte avec cet e-mail ?|. ¿Ya tienes una cuenta con este correo?|. Hast du mit dieser E-Mail schon ein Konto?
+2056|Réinitialiser ton mot de passe|Restablecer tu contraseña|Passwort zurücksetzen
+2057|Envoyer le lien|Enviar enlace|Link schicken
+2058|Retour à la connexion|Volver a iniciar sesión|Zurück zur Anmeldung
+2059|Choisis un nouveau mot de passe|Elige una contraseña nueva|Wähl ein neues Passwort
+2060|Nouveau mot de passe|Contraseña nueva|Neues Passwort
+2061|Enregistrer le mot de passe|Guardar contraseña|Passwort speichern
+2062|Progrès sur cet appareil|Progreso en este dispositivo|Fortschritt auf diesem Gerät
+2063|Cet appareil contient des progrès du Word Driller d'avant ta connexion. Les ajouter à ton compte ?|Este dispositivo tiene progreso del Word Driller de antes de iniciar sesión. ¿Lo añado a tu cuenta?|Auf diesem Gerät gibt es Word-Driller-Fortschritt von vor deiner Anmeldung. Soll er in dein Konto?
+2064|Oui, les ajouter|Sí, añádelo|Ja, hinzufügen
+2065|Non, garder seulement mon compte|No, usar solo mi cuenta|Nein, nur mein Konto nutzen
+2066|Si tu choisis Non, ils sont retirés de cet appareil|Si eliges No, se borra de este dispositivo|Bei Nein wird er von diesem Gerät entfernt
+2067|Connexion réussie|Has iniciado sesión|Du bist angemeldet
+2068|Compte :|Sesión iniciada como|Angemeldet als
+2069|. Tes progrès s'enregistrent sur ton compte et te suivent sur tous les appareils où tu te connectes|. Tu progreso se guarda en tu cuenta y te sigue a cualquier dispositivo donde inicies sesión|. Dein Fortschritt wird in deinem Konto gespeichert und folgt dir auf jedes Gerät, auf dem du dich anmeldest
+2070|Mon tableau de bord|Mi panel|Mein Dashboard
+2071|Se déconnecter|Cerrar sesión|Abmelden
+2072|La déconnexion retire tes progrès de cet appareil. Ils restent en sécurité sur ton compte pour la prochaine fois|Al cerrar sesión, tu progreso se quita de este dispositivo. Queda a salvo en tu cuenta para la próxima vez|Beim Abmelden wird dein Fortschritt von diesem Gerät entfernt. In deinem Konto bleibt er sicher für das nächste Mal
+2073|Changer ton mot de passe|Cambiar tu contraseña|Dein Passwort ändern
+2074|Changer le mot de passe|Cambiar contraseña|Passwort ändern
+2075|Tes données|Tus datos|Deine Daten
+2076|Télécharge une copie de tout ce que je garde sur toi, ou supprime ton compte|Descarga una copia de todo lo que guardo sobre ti, o elimina tu cuenta|Lade eine Kopie von allem herunter, was ich über dich speichere, oder lösch dein Konto
+2077|Télécharger mes données|Descargar mis datos|Meine Daten herunterladen
+2078|Supprimer mon compte|Eliminar mi cuenta|Mein Konto löschen
+2079|Supprimer ton compte ?|¿Eliminar tu cuenta?|Dein Konto löschen?
+2080|Ton adresse e-mail, ton mot de passe et tes progrès seront supprimés définitivement, de mes serveurs et de cet appareil. Si tu enseignes, tes classes et tes devoirs partent aussi. C'est irréversible|Esto elimina para siempre tu correo, tu contraseña y el progreso guardado, de mis servidores y de este dispositivo. Si das clase, tus clases y tareas también. No se puede deshacer|Damit werden deine E-Mail-Adresse, dein Passwort und dein gespeicherter Fortschritt endgültig gelöscht, von meinen Servern und von diesem Gerät. Wenn du unterrichtest, auch deine Klassen und Hausaufgaben. Das lässt sich nicht rückgängig machen
+2081|Oui, le supprimer|Sí, eliminarla|Ja, löschen
+2082|Garder mon compte|Conservar mi cuenta|Mein Konto behalten
+2083|La page de connexion n'a pas chargé. Vérifie ta connexion internet et actualise la page|La página de inicio de sesión no se ha cargado. Revisa tu internet y recarga la página|Die Anmeldeseite hat nicht geladen. Prüf dein Internet und lad die Seite neu
+2084|Masquer|Ocultar|Ausblenden
+2085|Vérification de ton compte…|Comprobando tu cuenta…|Dein Konto wird geprüft…
+2086|Tes progrès sont enregistrés|Tu progreso está guardado|Dein Fortschritt ist gespeichert
+2087|Tu es hors ligne. Les progrès de cet appareil seront envoyés à ton retour|Estás sin conexión. El progreso de este dispositivo se sincronizará cuando vuelvas|Du bist offline. Der Fortschritt auf diesem Gerät wird abgeglichen, sobald du wieder online bist
+2088|Impossible de joindre ton compte pour l'instant. Je continue d'essayer|No he podido acceder a tu cuenta ahora mismo. Seguiré intentándolo|Dein Konto ist gerade nicht erreichbar. Ich versuch's weiter
+2089|Ton compte n'a pas accepté l'enregistrement, tes autres appareils ne le verront donc pas encore. Tes progrès sont en sécurité sur cet appareil|Tu cuenta no ha aceptado el guardado, así que tus otros dispositivos aún no lo verán. Tu progreso está a salvo en este|Dein Konto hat das Speichern nicht angenommen, deine anderen Geräte sehen es also noch nicht. Auf diesem Gerät ist dein Fortschritt sicher
+2090|Connexion en cours…|Iniciando sesión…|Du wirst angemeldet…
+2091|C'est bon. J'ouvre ton tableau de bord…|Ya estás dentro. Abriendo tu panel…|Du bist drin. Dein Dashboard wird geöffnet…
+2092|Donne des devoirs, vois les scores et sache quoi revoir ensuite|Pon tarea, mira las puntuaciones y descubre qué repasar después|Gib Hausaufgaben auf, sieh die Punkte und weiß, was als Nächstes dran ist
+2093|Ton prof t'a invité. Inscris-toi ou connecte-toi, et tu iras droit à sa classe|Tu profe te ha invitado. Regístrate o inicia sesión y entrarás directamente en su clase|Deine Lehrkraft hat dich eingeladen. Registrier dich oder melde dich an, dann kommst du direkt in ihre Klasse
+2094|Cette adresse e-mail n'a pas l'air correcte. Vérifie-la et réessaie|Ese correo no parece correcto. Revísalo e inténtalo de nuevo|Diese E-Mail-Adresse sieht nicht richtig aus. Prüf sie und versuch es noch mal
+2095|Tape ton mot de passe|Escribe tu contraseña|Gib dein Passwort ein
+2096|Connexion…|Iniciando sesión…|Anmeldung läuft…
+2097|Choisis un mot de passe plus solide : au moins 8 caractères, avec des lettres et des chiffres|Elige una contraseña más segura: al menos 8 caracteres, con letras y números|Bitte wähl ein stärkeres Passwort: mindestens 8 Zeichen, mit Buchstaben und Zahlen
+2098|Création de ton compte…|Creando tu cuenta…|Dein Konto wird erstellt…
+2099|Renvoyé. Ça peut prendre une minute ou deux|Enviado otra vez. Puede tardar un minuto o dos|Noch mal geschickt. Es kann ein, zwei Minuten dauern
+2100|S'il y a un compte à cette adresse, un lien est en route. Prends l'e-mail le plus récent : chaque nouvelle demande annule les anciens liens. Regarde aussi tes spams|Si hay una cuenta con ese correo, el enlace va de camino. Usa el correo más reciente: pedirlo otra vez anula los anteriores. Mira también en spam|Falls es zu dieser E-Mail ein Konto gibt, ist ein Link unterwegs. Nimm die neueste E-Mail: Jede neue Anfrage macht ältere Links ungültig. Schau auch in den Spam-Ordner
+2101|Redemande dans {x} s|Vuelve a pedirlo en {x} s|Neu anfordern in {x} s
+2102|Appuie sur le bouton pour choisir un nouveau mot de passe|Pulsa el botón para elegir una contraseña nueva|Drück auf den Knopf, um ein neues Passwort zu wählen
+2103|Ce lien a déjà servi, ou un plus récent a été envoyé. Seul le dernier e-mail marche, demande donc un nouveau lien ici|Este enlace ya se ha usado, o se envió uno más nuevo. Solo funciona el último correo, así que pide otro aquí|Dieser Link wurde schon benutzt, oder es gibt einen neueren. Nur die letzte E-Mail funktioniert, hol dir also hier einen neuen
+2104|Ce lien a déjà servi, ou un plus récent a été envoyé. Demandes-en un nouveau ici|Este enlace ya se ha usado, o se envió uno más nuevo. Pide otro aquí|Dieser Link wurde schon benutzt, oder es gibt einen neueren. Hol dir hier einen neuen
+2105|M'envoyer un nouveau lien de réinitialisation|Enviarme otro enlace para restablecerla|Neuen Link zum Zurücksetzen schicken
+2106|Envoyé. Ouvre l'e-mail le plus récent et appuie sur son bouton. Regarde aussi tes spams|Enviado. Abre el correo más reciente y pulsa el botón. Mira también en spam|Geschickt. Öffne die neueste E-Mail und drück auf den Knopf. Schau auch in den Spam-Ordner
+2107|Mot de passe changé. Ton compte est ouvert|Contraseña cambiada. Has iniciado sesión|Passwort geändert. Du bist angemeldet
+2108|Mot de passe changé|Contraseña cambiada|Passwort geändert
+2109|Déconnexion…|Cerrando sesión…|Abmeldung läuft…
+2110|Déconnexion réussie. Tes progrès sont en sécurité sur ton compte|Has cerrado sesión. Tu progreso está a salvo en tu cuenta|Du bist abgemeldet. Dein Fortschritt ist sicher in deinem Konto
+2111|Je rassemble tes données…|Reuniendo tus datos…|Deine Daten werden geholt…
+2113|Ton compte et tes progrès ont été supprimés|Tu cuenta y tu progreso se han eliminado|Dein Konto und dein Fortschritt wurden gelöscht
+2116|Une vérification rapide que tu es humain|Una comprobación rápida de que eres humano|Eine kurze Prüfung, ob du ein Mensch bist
+2117|La vérification rapide n'a pas chargé. Un bloqueur de pub, un VPN ou une mauvaise connexion peut la gêner. Essaie un autre réseau, ou désactive le bloqueur pour ce site|La comprobación rápida no se ha cargado. Puede que la impida un bloqueador de anuncios, una VPN o una mala conexión. Prueba otra red o desactiva el bloqueador en esta web|Die kurze Prüfung konnte nicht laden. Vielleicht liegt es an einem Werbeblocker, einem VPN oder einer schwachen Verbindung. Versuch ein anderes Netz oder schalte den Blocker für diese Seite aus
+2118|La vérification n'est pas encore activée pour cette adresse ({x}). Dis-le à Beijing Jake (erreur {y})|La comprobación aún no está activada para esta dirección ({x}). Avisa a Beijing Jake (error {y})|Die Prüfung ist für diese Webadresse ({x}) noch nicht aktiviert. Bitte sag Beijing Jake Bescheid (Fehler {y})
+2119|La vérification rapide a échoué (erreur {x}). Recharge la page et réessaie, ou essaie un autre navigateur|La comprobación rápida ha fallado (error {x}). Recarga la página e inténtalo de nuevo, o prueba otro navegador|Die kurze Prüfung ist fehlgeschlagen (Fehler {x}). Lad die Seite neu und versuch es noch mal oder nimm einen anderen Browser

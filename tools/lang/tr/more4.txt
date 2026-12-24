@@ -1,0 +1,105 @@
+Waiting for them to have their go|On attend qu'ils courent à leur tour|Esperando a que corran|Warten, bis sie gelaufen sind
+Their score turns up here. If you've gone by then, it's on the first screen next time you're in|Leur score s'affichera ici. Si tu es déjà parti, il t'attendra sur le premier écran|Su puntuación aparecerá aquí. Si ya te has ido, la verás en la primera pantalla cuando vuelvas|Das Ergebnis erscheint hier. Bist du dann schon weg, steht es beim nächsten Mal auf dem ersten Bildschirm
+You're {x} of {y}|Tu es {x} sur {y}|Vas {x} de {y}|Du bist {x} von {y}
+flags|drapeaux|banderas|Flaggen
+capital cities|capitales|capitales|Hauptstädte
+countries by their outline|silhouettes de pays|siluetas de países|Länderumrisse
+I challenge you to today's Door Run|Je te défie au Door Run du jour|Te reto al Door Run de hoy|Ich fordere dich zum heutigen Door Run heraus
+I challenge you to a race in Chinese|Je te défie à la course, en chinois|Te reto a una carrera en chino|Ich fordere dich zu einem Rennen auf Chinesisch heraus
+I challenge you to a race about {x}, level {y}|Je te défie à la course : {x}, niveau {y}|Te reto a una carrera: {x}, nivel {y}|Ich fordere dich zum Rennen heraus: {x}, Level {y}
+I challenge you to a race about {x}|Je te défie à la course : {x}|Te reto a una carrera: {x}|Ich fordere dich zum Rennen heraus: {x}
+I challenge you to a race about Chinese: {x}{y}|Je te défie à la course en chinois : {x}{y}|Te reto a una carrera en chino: {x}{y}|Ich fordere dich zum Rennen auf Chinesisch heraus: {x}{y}
+I challenge you to a race about Chinese: {x}|Je te défie à la course en chinois : {x}|Te reto a una carrera en chino: {x}|Ich fordere dich zum Rennen auf Chinesisch heraus: {x}
+I challenge you to my quiz|Je te défie sur mon quiz|Te reto con mi quiz|Ich fordere dich mit meinem Quiz heraus
+I challenge you to beat it|Je te défie de faire mieux|Te reto a superarlo|Versuch, das zu schlagen
+I got {x} in today's Door Run. I challenge you to beat it|J'ai fait {x} au Door Run du jour. Je te défie de faire mieux|He sacado {x} en el Door Run de hoy. Te reto a superarlo|Ich habe {x} im heutigen Door Run. Versuch, das zu schlagen
+{x} went first. Can you beat them?|{x} ont couru en premier. Tu peux les battre ?|{x} han corrido primero. ¿Puedes ganarles?|{x} waren zuerst dran. Kannst du sie schlagen?
+{x} went first. Can you beat it?|{x} a couru en premier. Tu peux faire mieux ?|{x} ha corrido primero. ¿Puedes superarlo?|{x} war zuerst dran. Kannst du das schlagen?
+Go now|Y aller maintenant|Correr ya|Jetzt laufen
+I'll show you how they did when they've had their go|Je te montrerai leur score quand ils auront couru|Te enseñaré su resultado cuando hayan corrido|Ich zeige dir ihr Ergebnis, sobald sie gelaufen sind
+{x}. I'm waiting for you|{x}. Je t'attends|{x}. Te estoy esperando|{x}. Ich warte auf dich
+{x} has had a go|{x} a couru|{x} ha corrido|{x} ist gelaufen
+{x}. Your turn|{x}. À toi|{x}. Te toca|{x}. Du bist dran
+Your turn|À toi|Te toca|Du bist dran
+{x}. It starts when we're all in|{x}. Ça commence quand tout le monde est là|{x}. Empieza cuando estemos todos|{x}. Los geht's, wenn alle da sind
+I challenge you to my quiz: {x}|Je te défie sur mon quiz : {x}|Te reto con mi quiz: {x}|Ich fordere dich mit meinem Quiz heraus: {x}
+{x}: I got {y} out of 1,000 with a tiger behind me. I challenge you to beat it|{x} : j'ai fait {y} sur 1 000 avec un tigre aux trousses. Je te défie de faire mieux|{x}: he sacado {y} de 1000 con un tigre detrás. Te reto a superarlo|{x}: {y} von 1.000 mit einem Tiger im Nacken. Versuch, das zu schlagen
+I got {x} out of {y} right first time on {z}. I challenge you to beat it|J'ai eu {x} sur {y} du premier coup : {z}. Je te défie de faire mieux|He acertado {x} de {y} a la primera: {z}. Te reto a superarlo|Ich hatte {x} von {y} auf Anhieb richtig: {z}. Versuch, das zu schlagen
+I challenge you to a test on {x}|Je te défie à un test : {x}|Te reto a un test: {x}|Ich fordere dich zu einem Test heraus: {x}
+Enter your email and I'll send you a link to choose a new password|Tape ton e-mail et je t'enverrai un lien pour choisir un nouveau mot de passe|Escribe tu correo y te mandaré un enlace para elegir una contraseña nueva|Gib deine E-Mail ein, dann schicke ich dir einen Link für ein neues Passwort
+Escape the tiger|Échappe au tigre|Escapa del tigre|Entkomm dem Tiger
+{x} trial|{x}, essai|{x}, prueba|{x}, zum Testen
+1–3 trial|1–3, essai|1–3, prueba|1–3, zum Testen
+Door Run|Door Run|Door Run|Door Run
+Word Driller|Word Driller|Word Driller|Word Driller
+Beijing Jake|Beijing Jake|Beijing Jake|Beijing Jake
+Scribe|Scribe|Scribe|Scribe
+WhatsApp|WhatsApp|WhatsApp|WhatsApp
+Pleco|Pleco|Pleco|Pleco
+Hello, {r}|Bonjour, {r}|Hola, {r}|Hallo, {r}
+AQA GCSE Foundation, {x}|AQA GCSE Foundation, {x}|AQA GCSE Foundation, {x}|AQA GCSE Foundation, {x}
+AQA GCSE Higher, {x}|AQA GCSE Higher, {x}|AQA GCSE Higher, {x}|AQA GCSE Higher, {x}
+AQA GCSE, {x}|AQA GCSE, {x}|AQA GCSE, {x}|AQA GCSE, {x}
+Everyday Chinese, {x}|Chinois du quotidien, {x}|Chino cotidiano, {x}|Alltagschinesisch, {x}
+Everyday Chinese: {x}|Chinois du quotidien : {x}|Chino cotidiano: {x}|Alltagschinesisch: {x}
+typing|au clavier|escribiendo|Tippen
+{n} to {m}|{n} à {m}|{n} a {m}|{n} zu {m}
+{r}, blue-green landscape|{r}, paysage bleu-vert|{r}, paisaje azul y verde|{r}, blaugrüne Landschaft
+{r}, carp|{r}, carpe|{r}, carpa|{r}, Karpfen
+{r}, blue and white|{r}, bleu et blanc|{r}, azul y blanco|{r}, Blauweiß
+{r}, imperial yellow|{r}, jaune impérial|{r}, amarillo imperial|{r}, Kaisergelb
+{r}, plain line drawing|{r}, dessin au trait|{r}, dibujo de línea|{r}, reine Linienzeichnung
+{r}, peacock blue|{r}, bleu paon|{r}, azul pavo real|{r}, Pfauenblau
+{r}, changed in the kiln|{r}, transformé au four|{r}, transformado en el horno|{r}, im Ofen verwandelt
+{r}, cloisonné|{r}, émail cloisonné|{r}, esmalte alveolado|{r}, Zellenschmelz
+Chinese to English, {x}|Du chinois au français, {x}|Del chino al español, {x}|Chinesisch nach Deutsch, {x}
+English to Chinese, {x}|Du français au chinois, {x}|Del español al chino, {x}|Deutsch nach Chinesisch, {x}
+Chinese to English|Du chinois au français|Del chino al español|Chinesisch nach Deutsch
+English to Chinese|Du français au chinois|Del español al chino|Deutsch nach Chinesisch
+{n}, {x}|{n}, {x}|{n}, {x}|{n}, {x}
+You're {x}|Tu es {x}|Vas {x}|Du bist {x}
+that|cela|eso|das
+convenient|pratique|práctico|praktisch
+tomorrow|demain|mañana|morgen
+cheap|bon marché|barato|billig
+dumplings|raviolis|empanadillas|Teigtaschen
+blind|aveugle|ciego|blind
+often|souvent|a menudo|oft
+full|plein|lleno|voll
+today|aujourd'hui|hoy|heute
+yesterday|hier|ayer|gestern
+on lundi|lundi|on lundi|on lundi
+Due lundi|Pour lundi|Due lundi|Due lundi
+Was due lundi|C'était pour lundi|Was due lundi|Was due lundi
+Ends lundi|Se termine lundi|Ends lundi|Ends lundi
+{n} words. It ends on lundi|{n} mots. Ça se termine lundi|{n} words. It ends on lundi|{n} words. It ends on lundi
+on mardi|mardi|on mardi|on mardi
+Due mardi|Pour mardi|Due mardi|Due mardi
+Was due mardi|C'était pour mardi|Was due mardi|Was due mardi
+Ends mardi|Se termine mardi|Ends mardi|Ends mardi
+{n} words. It ends on mardi|{n} mots. Ça se termine mardi|{n} words. It ends on mardi|{n} words. It ends on mardi
+on mercredi|mercredi|on mercredi|on mercredi
+Due mercredi|Pour mercredi|Due mercredi|Due mercredi
+Was due mercredi|C'était pour mercredi|Was due mercredi|Was due mercredi
+Ends mercredi|Se termine mercredi|Ends mercredi|Ends mercredi
+{n} words. It ends on mercredi|{n} mots. Ça se termine mercredi|{n} words. It ends on mercredi|{n} words. It ends on mercredi
+on jeudi|jeudi|on jeudi|on jeudi
+Due jeudi|Pour jeudi|Due jeudi|Due jeudi
+Was due jeudi|C'était pour jeudi|Was due jeudi|Was due jeudi
+Ends jeudi|Se termine jeudi|Ends jeudi|Ends jeudi
+{n} words. It ends on jeudi|{n} mots. Ça se termine jeudi|{n} words. It ends on jeudi|{n} words. It ends on jeudi
+on vendredi|vendredi|on vendredi|on vendredi
+Due vendredi|Pour vendredi|Due vendredi|Due vendredi
+Was due vendredi|C'était pour vendredi|Was due vendredi|Was due vendredi
+Ends vendredi|Se termine vendredi|Ends vendredi|Ends vendredi
+{n} words. It ends on vendredi|{n} mots. Ça se termine vendredi|{n} words. It ends on vendredi|{n} words. It ends on vendredi
+on samedi|samedi|on samedi|on samedi
+Due samedi|Pour samedi|Due samedi|Due samedi
+Was due samedi|C'était pour samedi|Was due samedi|Was due samedi
+Ends samedi|Se termine samedi|Ends samedi|Ends samedi
+{n} words. It ends on samedi|{n} mots. Ça se termine samedi|{n} words. It ends on samedi|{n} words. It ends on samedi
+on dimanche|dimanche|on dimanche|on dimanche
+Due dimanche|Pour dimanche|Due dimanche|Due dimanche
+Was due dimanche|C'était pour dimanche|Was due dimanche|Was due dimanche
+Ends dimanche|Se termine dimanche|Ends dimanche|Ends dimanche
+{n} words. It ends on dimanche|{n} mots. Ça se termine dimanche|{n} words. It ends on dimanche|{n} words. It ends on dimanche

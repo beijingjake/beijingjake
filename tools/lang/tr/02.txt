@@ -1,0 +1,285 @@
+342|Échauffement|Calentando motores|Zum Aufwärmen
+343|Ça se corse|La cosa se complica|Jetzt wird's kniffliger
+344|Soirée quiz|Noche de trivia|Kneipenquiz
+345|Prof de géo|Profe de geografía|Erdkundelehrer
+346|Personne ne sait ça|Esto no lo sabe nadie|Das weiß kein Mensch
+347|Un pays et quatre villes|Un país y cuatro ciudades|Ein Land und vier Städte
+348|On te donne un pays, et tu fonces vers sa capitale|Te doy un país y corres hacia su capital|Du bekommst ein Land und rennst zu seiner Hauptstadt
+349|Fonce vers sa capitale|Corre hacia su capital|Renn zur Hauptstadt
+350|Les capitales|Las capitales|Die Hauptstädte
+351|sur les capitales du monde|en capitales del mundo|bei den Hauptstädten der Welt
+352|La forme d'un pays|La forma de un país|Die Form eines Landes
+353|On te montre la forme d'un pays, et tu fonces vers son nom|Te enseño la forma de un país y corres hacia su nombre|Du siehst die Form eines Landes und rennst zu seinem Namen
+354|Quel pays est-ce ?|¿Qué país es?|Welches Land ist es?
+355|Les pays|Los países|Die Länder
+356|sur les pays et leurs contours|en países por su silueta|bei den Ländern nach Umriss
+357|Un drapeau et quatre pays|Una bandera y cuatro países|Eine Flagge und vier Länder
+358|On te montre un drapeau, et tu fonces vers son pays|Te enseño una bandera y corres hacia su país|Du siehst eine Flagge und rennst zu ihrem Land
+359|C'est le drapeau de qui ?|¿De quién es la bandera?|Wessen Flagge ist es?
+360|Les drapeaux|Las banderas|Die Flaggen
+361|sur les drapeaux du monde|en banderas del mundo|bei den Flaggen der Welt
+368|La capitale : {x}|La capital: {x}|Die Hauptstadt: {x}
+369|Autre chose|Otra cosa|Etwas anderes
+370|Quel est son nom ?|¿Cómo se llama?|Wie heißt es?
+371|Modifier|Cambiarlo|Ändern
+372|règles du jeu|normas de la casa|Hausregeln
+373|Ton quiz|Tu quiz|Dein Quiz
+374|Importer un fichier Excel ou Word|Subir un Excel o Word|Excel oder Word hochladen
+375|L'enterrement de vie de garçon de Max|La despedida de soltero de Max|Max' Junggesellenabschied
+376|Lecture de {x}|Leyendo {x}|Ich lese {x}
+377|Je n'arrive pas à lire ce fichier. Enregistre-le à nouveau en .xlsx ou .docx|No he podido leer ese archivo. Prueba a guardarlo otra vez como .xlsx o .docx|Ich konnte die Datei nicht lesen. Speicher sie noch mal als .xlsx oder .docx
+378|Je n'y ai trouvé aucune question. Chaque ligne doit avoir une question, la bonne réponse, puis trois mauvaises|No he encontrado preguntas ahí. Cada fila necesita una pregunta, la respuesta correcta y luego tres incorrectas|Ich habe darin keine Fragen gefunden. Jede Zeile braucht eine Frage, die richtige Antwort und dann drei falsche
+379|{n} questions dans {x}. Quarante, c'est le maximum, je me suis donc arrêté là. J'ai emprunté de mauvaises portes pour {y} d'entre elles, jette un œil|{n} preguntas de {x}. Cuarenta es el máximo, así que paré ahí. He prestado puertas falsas para {y} de ellas, échales un vistazo|{n} Fragen aus {x}. Mehr als vierzig geht nicht, also habe ich da aufgehört. Für {y} davon habe ich falsche Türen geborgt, schau mal drüber
+380|{n} questions dans {x}. Quarante, c'est le maximum, je me suis donc arrêté là|{n} preguntas de {x}. Cuarenta es el máximo, así que paré ahí|{n} Fragen aus {x}. Mehr als vierzig geht nicht, also habe ich da aufgehört
+381|{n} questions dans {x}. J'ai emprunté de mauvaises portes pour {y} d'entre elles, jette un œil|{n} preguntas de {x}. He prestado puertas falsas para {y} de ellas, échales un vistazo|{n} Fragen aus {x}. Für {y} davon habe ich falsche Türen geborgt, schau mal drüber
+382|{n} questions dans {x}|{n} preguntas de {x}|{n} Fragen aus {x}
+383|{n} questions. Quarante, c'est le maximum, je me suis donc arrêté là. J'ai emprunté de mauvaises portes pour {x} d'entre elles, jette un œil|{n} preguntas. Cuarenta es el máximo, así que paré ahí. He prestado puertas falsas para {x} de ellas, échales un vistazo|{n} Fragen. Mehr als vierzig geht nicht, also habe ich da aufgehört. Für {x} davon habe ich falsche Türen geborgt, schau mal drüber
+384|{n} questions. Quarante, c'est le maximum, je me suis donc arrêté là|{n} preguntas. Cuarenta es el máximo, así que paré ahí|{n} Fragen. Mehr als vierzig geht nicht, also habe ich da aufgehört
+385|{n} questions. J'ai emprunté de mauvaises portes pour {x} d'entre elles, jette un œil|{n} preguntas. He prestado puertas falsas para {x} de ellas, échales un vistazo|{n} Fragen. Für {x} davon habe ich falsche Türen geborgt, schau mal drüber
+386|{n} questions|{n} preguntas|{n} Fragen
+387|1 question dans {x}. Quarante, c'est le maximum, je me suis donc arrêté là. J'ai emprunté de mauvaises portes, jette un œil|1 pregunta de {x}. Cuarenta es el máximo, así que paré ahí. Le he prestado puertas falsas, échale un vistazo|1 Frage aus {x}. Mehr als vierzig geht nicht, also habe ich da aufgehört. Ich habe falsche Türen geborgt, schau mal drüber
+388|1 question dans {x}. Quarante, c'est le maximum, je me suis donc arrêté là|1 pregunta de {x}. Cuarenta es el máximo, así que paré ahí|1 Frage aus {x}. Mehr als vierzig geht nicht, also habe ich da aufgehört
+389|1 question dans {x}. J'ai emprunté de mauvaises portes, jette un œil|1 pregunta de {x}. Le he prestado puertas falsas, échale un vistazo|1 Frage aus {x}. Ich habe falsche Türen geborgt, schau mal drüber
+390|1 question dans {x}|1 pregunta de {x}|1 Frage aus {x}
+391|1 question. Quarante, c'est le maximum, je me suis donc arrêté là. J'ai emprunté de mauvaises portes, jette un œil|1 pregunta. Cuarenta es el máximo, así que paré ahí. Le he prestado puertas falsas, échale un vistazo|1 Frage. Mehr als vierzig geht nicht, also habe ich da aufgehört. Ich habe falsche Türen geborgt, schau mal drüber
+392|1 question. Quarante, c'est le maximum, je me suis donc arrêté là|1 pregunta. Cuarenta es el máximo, así que paré ahí|1 Frage. Mehr als vierzig geht nicht, also habe ich da aufgehört
+393|1 question. J'ai emprunté de mauvaises portes, jette un œil|1 pregunta. Le he prestado puertas falsas, échale un vistazo|1 Frage. Ich habe falsche Türen geborgt, schau mal drüber
+394|1 question|1 pregunta|1 Frage
+395|Quarante, c'est le maximum|Cuarenta es el máximo|Mehr als vierzig geht nicht
+396|Ajouter une question|Añadir una pregunta|Frage hinzufügen
+397|Y jouer avec des amis|Jugarlo con amigos|Mit Freunden spielen
+398|Essayer en solo|Probarlo yo|Selbst ausprobieren
+399|Certain ? Touche encore une fois|¿Seguro? Toca otra vez|Sicher? Tipp noch mal
+400|Jeter ce quiz|Tirar este quiz|Dieses Quiz wegwerfen
+401|Cinq erreurs et le tigre passe à table|Cinco fallos y el tigre cena|Fünf Fehler und der Tiger hat Abendessen
+402|{n} questions prêtes. Il en faut au moins trois|{n} preguntas listas. Hacen falta al menos tres|{n} Fragen fertig. Es müssen mindestens drei sein
+403|{n} questions prêtes|{n} preguntas listas|{n} Fragen fertig
+404|1 question prête. Il en faut au moins trois|1 pregunta lista. Hacen falta al menos tres|1 Frage fertig. Es müssen mindestens drei sein
+405|1 question prête|1 pregunta lista|1 Frage fertig
+406|Pas encore de question|Todavía sin pregunta|Noch keine Frage
+407|Question {n} : {x}. Modifier|Pregunta {n}: {x}. Cambiarla|Frage {n}: {x}. Ändern
+408|Question {n} : vide. Modifier|Pregunta {n}: vacía. Cambiarla|Frage {n}: leer. Ändern
+409|Retirer la question {n}|Quitar la pregunta {n}|Frage {n} entfernen
+410|Question {n}|Pregunta {n}|Frage {n}
+411|La question|La pregunta|Die Frage
+412|La question suivante|La siguiente pregunta|Die nächste Frage
+413|Où Max a-t-il perdu son passeport ?|¿Dónde perdió Max el pasaporte?|Wo hat Max seinen Pass verloren?
+414|La bonne réponse|La respuesta correcta|Die richtige Antwort
+415|Mauvaise porte 1|Puerta falsa 1|Falsche Tür 1
+416|Mauvaise porte|Puerta falsa|Falsche Tür
+417|Mauvaise porte 2|Puerta falsa 2|Falsche Tür 2
+418|Mauvaise porte 3|Puerta falsa 3|Falsche Tür 3
+419|Un quiz|Un quiz|Ein Quiz
+420|Il manque la question|A esta le falta la pregunta|Hier fehlt die Frage
+421|Il manque la bonne réponse|A esta le falta la respuesta correcta|Hier fehlt die richtige Antwort
+422|Il faut trois mauvaises portes, toutes différentes|Esta necesita tres puertas falsas, todas distintas|Hier braucht es drei falsche Türen, alle verschieden
+423|Trois questions, c'est le minimum|Tres preguntas es lo mínimo|Drei Fragen sind das Minimum
+424|Donne-lui d'abord un nom|Ponle nombre primero|Gib ihm erst einen Namen
+425|Il y a une adresse web dans le nom, et ce n'est pas permis dans un quiz|El nombre lleva una dirección web, y en los quiz no se permiten|Im Namen steht eine Webadresse, das geht bei einem Quiz nicht
+426|Il y a une adresse web là-dedans, et ce n'est pas permis dans un quiz. Si ce n'en est pas une, mets une espace après le point|Esta lleva una dirección web, y en los quiz no se permiten. Si no lo es, pon un espacio después del punto|Hier steht eine Webadresse drin, das geht bei einem Quiz nicht. Wenn es keine ist, setz ein Leerzeichen hinter den Punkt
+427|Ce n'est pas passé|No ha llegado|Das ist nicht durchgekommen
+428|Une ligne par question : la question, la bonne réponse, puis trois mauvaises.|Una fila por pregunta: la pregunta, la respuesta correcta y luego tres incorrectas.|Eine Zeile pro Frage: die Frage, die richtige Antwort, dann drei falsche.
+429|Excel à remplir|Excel para rellenar|Excel zum Ausfüllen
+430|Word à remplir|Word para rellenar|Word zum Ausfüllen
+431|Reste sympa. Voici les|Con buen rollo. Aquí están las|Bleib nett. Hier sind die
+432|Mes quiz|Mis quiz|Meine Quizze
+433|Pas encore de nom|Todavía sin nombre|Noch kein Name
+434|En créer un|Crear uno nuevo|Ein neues erstellen
+435|pour les avoir sur tous tes appareils|para tenerlos en todos tus dispositivos|damit du sie auf allen Geräten hast
+436|Je n'arrive pas à joindre la salle. Vérifie ta connexion|No consigo llegar a la sala. Revisa tu conexión|Ich erreiche den Raum nicht. Prüf deine Verbindung
+437|Tu es hors ligne. Il faut internet pour les quiz|Estás sin conexión. Los quiz necesitan internet|Du bist offline. Für ein Quiz brauchst du Internet
+438|Ce quiz n'existe plus. Ils durent trente jours|Ese quiz ya no existe. Duran treinta días|Dieses Quiz gibt es nicht mehr. Sie halten dreißig Tage
+439|Ce quiz a été signalé, je l'ai donc mis de côté le temps d'y jeter un œil|Varias personas han denunciado ese quiz, así que está guardado hasta que lo mire|Dieses Quiz wurde gemeldet, deshalb ist es weggelegt, bis ich es mir angeschaut habe
+440|Sept {x} par partie, quatre portes à chaque fois|Siete {x} por partida, cuatro puertas cada vez|Sieben {x} pro Runde, jeweils vier Türen
+441|Y jouer en solo|Correrlo a solas|Allein laufen
+442|Je cours aussi|Yo también corro|Ich laufe mit
+443|{x}. {y}, et un tigre|{x}. {y}, y un tigre|{x}. {y}, und ein Tiger
+444|{x}. {n} questions, quatre portes à chaque fois, et un tigre|{x}. {n} preguntas, cuatro puertas cada vez, y un tigre|{x}. {n} Fragen, jeweils vier Türen, und ein Tiger
+445|{x}. 1 question, quatre portes et un tigre|{x}. 1 pregunta, cuatro puertas y un tigre|{x}. 1 Frage, vier Türen und ein Tiger
+446|{x}, tout le monde en même temps. {y} donne le départ|{x}, todo el mundo a la vez. {y} da la salida|{x}, alle gleichzeitig. {y} startet
+447|Le quiz de {x}. {n} questions|El quiz de {x}. {n} preguntas|Quiz von {x}. {n} Fragen
+448|Le quiz de {x}. 1 question|El quiz de {x}. 1 pregunta|Quiz von {x}. 1 Frage
+449|Départ dans {x}|Empieza en {x}|Los geht's in {x}
+450|Lancer, {n} coureurs|Empezar, {n} corredores|Starten, {n} Läufer
+451|Lancer, 1 coureur|Empezar, 1 corredor|Starten, 1 Läufer
+452|On les attend. Ça démarre quand tout le monde est là|Esperándolos. Empieza cuando lleguen|Warten auf die anderen. Es geht los, wenn sie da sind
+453|Envoie-leur le lien, puis attends-les ici|Mándales el enlace y espéralos aquí|Schick ihnen den Link und warte hier auf sie
+454|Déjà cent coureurs. Tu es dans la prochaine si quelqu'un part|Ya hay cien corredores. Entras en la siguiente si alguien se va|Schon hundert Läufer. Du bist beim nächsten dabei, wenn jemand geht
+455|C'est bon, tu y es. On attend que {x} lance la course|Ya estás dentro. Esperando a que {x} empiece|Du bist drin. Warten, bis {x} startet
+456|On attend {x}. Ça démarre à son arrivée|Esperando a {x}. Empieza cuando llegue|Warten auf {x}. Es geht los, sobald alle da sind
+457|Relancer|Otra vez|Noch mal starten
+458|Déjà cent coureurs. Tu peux quand même courir en solo|Ya hay cien corredores. Aun así puedes correrlo a solas|Schon hundert Läufer. Du kannst trotzdem allein laufen
+459|{x} n'est pas là pour l'instant. Lance-toi, et compare ton score à celui des autres|{x} no está ahora mismo. Córrelo y mira cómo te fue frente a los demás|{x} ist gerade nicht da. Lauf los und schau, wie du gegen alle anderen abschneidest
+460|{n} coureurs. C'est tout ce que je peux caser|{n} corredores. No me cabe nadie más|{n} Läufer. Mehr passen nicht rein
+461|{n} coureurs|{n} corredores|{n} Läufer
+462|1 coureur. C'est tout ce que je peux caser|1 corredor. No me cabe nadie más|1 Läufer. Mehr passen nicht rein
+463|1 coureur|1 corredor|1 Läufer
+464|Ce quiz n'est plus là|Ese quiz ya no está|Dieses Quiz gibt es nicht mehr
+465|La salle est occupée. Je réessaie|La sala está llena de lío. Probando otra vez|Im Raum ist viel los. Ich versuch's noch mal
+466|Comment doit-on t'appeler ? Un surnom, pas ton nom complet|¿Cómo quieres que te llamen? Un apodo, no tu nombre completo|Wie sollen sie dich nennen? Ein Spitzname, nicht dein voller Name
+467|C'est moi|Soy yo|Das bin ich
+468|Bonjour {x}|Hola, {x}|Hallo {x}
+469|Signaler ce quiz|Denunciar este quiz|Dieses Quiz melden
+470|Qu'est-ce qui ne va pas ?|¿Qué le pasa?|Was stimmt damit nicht?
+471|Il parle de quelqu'un à qui ça ne plairait pas|Va de alguien a quien no le haría gracia|Es geht um jemanden, dem das nicht gefallen würde
+472|Il est haineux ou effrayant|Es ofensivo o da miedo|Es ist hasserfüllt oder beängstigend
+473|Un quiz a été signalé|Alguien ha denunciado un quiz|Ein Quiz wurde gemeldet
+474|Merci. Je vais y jeter un œil|Gracias. Le echaré un vistazo|Danke. Ich schau's mir an
+475|{x} gagne !|¡Gana {x}!|{x} gewinnt!
+476|Retour à la salle|Volver a la sala|Zurück in den Raum
+477|{x} courent encore|{x} aún corriendo|{x} laufen noch
+478|On attend leur départ|Esperando a que salgan|Warten, bis sie loslaufen
+479|Tout le monde est là|Ya están todos|Das sind alle
+480|sur 1 000. {x} sur {y} justes, en {z}|de 1000. {x} de {y} bien, en {z}|von 1.000. {x} von {y} richtig, in {z}
+481|Plus de géographie|Más geografía|Mehr Geografie
+482|Crée ton propre quiz|Haz tu propio quiz|Mach dein eigenes Quiz
+483|Retour à mon quiz|Volver a mi quiz|Zurück zu meinem Quiz
+484|{x} : j'ai fait {y} sur 1 000 avec un tigre aux trousses. À toi|{x}: he sacado {y} de 1000 con un tigre detrás. Te toca|{x}: Ich habe {y} von 1.000 geholt, mit einem Tiger im Nacken. Du bist dran
+485|On recommence dans {x}|Otra vez en {x}|Noch mal in {x}
+486|Les réponses|Las respuestas|Die Antworten
+487|Trop lent|Demasiado lento|Zu langsam
+488|E-mail|Correo|E-Mail
+489|Copier|Copiar|Kopieren
+490|Copié|Copiado|Kopiert
+491|Copier le lien|Copiar el enlace|Link kopieren
+492|QR code|Código QR|QR-Code
+493|Un QR code pour {x}|Un código QR para {x}|Ein QR-Code für {x}
+494|Appuie longuement sur le lien pour le copier|Mantén pulsado el enlace para copiarlo|Halt den Link gedrückt, um ihn zu kopieren
+496|Le lien est copié. Colle-le dans un message sur Instagram|El enlace está copiado. Pégalo en un mensaje de Instagram|Der Link ist kopiert. Füg ihn in eine Nachricht auf Instagram ein
+497|Messages|Mensajes|Nachrichten
+498|Vise-le avec l'appareil photo d'un téléphone|Apúntale con la cámara de un teléfono|Halt die Handykamera drauf
+499|Il faut internet pour le QR code. Copie le lien en attendant|El código QR necesita internet. De momento, copia el enlace|Für den QR-Code brauchst du Internet. Kopier so lange den Link
+500|Plus|Más|Mehr
+501|Ajoute tes propres mots|Sube tus propias palabras|Lade deine eigenen Wörter hoch
+502|Mes mots|Mis palabras|Meine Wörter
+503|Trompe-toi d'abord sur quelques mots. Ils t'attendront ici|Primero falla unas cuantas palabras. Luego te esperarán aquí|Mach erst ein paar Wörter falsch. Dann warten sie hier auf dich
+504|Cette liste n'est pas sur cet appareil|Esa lista no está en este dispositivo|Diese Liste ist nicht auf diesem Gerät
+505|Il faut au moins quatre mots dans la liste|Esa lista necesita al menos cuatro palabras|Die Liste braucht mindestens vier Wörter
+506|{x}, mots {y}|{x}, palabras {y}|{x}, Wörter {y}
+507|Cette liste n'est plus là|Esa lista ya no está|Diese Liste gibt es nicht mehr
+508|Choisir mes propres mots|Elegir mis propias palabras|Meine eigenen Wörter aussuchen
+509|Continuer avec {x}|Seguir con {x}|Mit {x} weitermachen
+510|pour avoir tes listes sur ton téléphone et ton ordinateur|para tener tus listas en el teléfono y en el ordenador|damit du deine Listen auf Handy und Laptop hast
+511|Des mots du Word Driller|Palabras del Word Driller|Wörter aus dem Word Driller
+512|Ceux que tu rates le plus|Las que más fallas|Die du am häufigsten falsch machst
+513|Je pars de zéro|Empiezo desde cero|Ich fange bei null an
+514|Je ne suis pas né de la dernière pluie|No nací ayer|Ich bin nicht von gestern
+515|Choisir mes propres mots. La dernière fois : {x}|Elegir mis propias palabras. La última vez: {x}|Meine eigenen Wörter aussuchen. Letztes Mal: {x}
+516|Très bien !|¡Muy bien!|Sehr gut!
+517|Le roi ou la reine du vocabulaire chinois !|¡Rey o reina del vocabulario chino!|König oder Königin der chinesischen Wörter!
+518|Superstar des langues !|¡Superestrella de los idiomas!|Sprach-Superstar!
+519|Parfait !|¡Perfecto!|Perfekt!
+521|Génie !|¡Qué genio!|Genial!
+522|Tu gères !|¡Tú puedes!|Läuft bei dir!
+523|Coupé|Apagado|Aus
+527|Écouter {x}|Escuchar {x}|{x} anhören
+528|Volume|Volumen|Lautstärke
+531|N'a encore rien réussi. Tout le monde commence ici|Todavía no ha aprobado nada. Todo el mundo empieza aquí|Hat noch nichts bestanden. Hier fangen alle an
+533|A réussi l'examen local|Ha aprobado el examen local|Hat die örtliche Prüfung bestanden
+534|A réussi l'examen provincial. Des parents perdus de vue commencent à passer|Ha aprobado el examen provincial. Empiezan a visitarle parientes olvidados|Hat die Provinzprüfung bestanden. Längst vergessene Verwandte kommen plötzlich zu Besuch
+536|A réussi l'examen de la capitale|Ha aprobado el examen de la capital|Hat die Prüfung in der Hauptstadt bestanden
+538|A réussi l'examen du palais, devant l'empereur|Ha aprobado el examen del palacio, ante el emperador|Hat die Palastprüfung bestanden, vor dem Kaiser
+540|Troisième de tout l'empire|Tercer puesto de todo el imperio|Dritter Platz im ganzen Reich
+542|Deuxième de tout l'empire. Si près du but|Segundo puesto de todo el imperio. Por los pelos|Zweiter Platz im ganzen Reich. So knapp
+544|Premier de tout l'empire|Primer puesto de todo el imperio|Erster Platz im ganzen Reich
+545|Moins d'une minute|Menos de un minuto|Unter einer Minute
+547|{x} min|{x} min|{x} Min.
+548|{x} h {y} min|{x} h {y} min|{x} Std. {y} Min.
+549|Légers|Bajos|Niedrig
+550|Granuleux, comme une photocopie. Rien ne bouge|Con grano, como una fotocopia. No se mueve nada|Körnig, wie eine Fotokopie. Nichts bewegt sich
+551|Moyens|Medios|Mittel
+552|En couleur, avec du mouvement seulement quand ça aide|En color, con movimiento solo cuando ayuda|In Farbe, Bewegung nur, wenn sie hilft
+553|Complets|Altos|Hoch
+554|Tout bouge|Se mueve todo|Alles bewegt sich
+561|Des expressions chinoises en quatre caractères, expliquées simplement, avec leurs histoires. Sème le tigre dans Door Run, révise les mots du HSK et imprime des feuilles d'écriture.|Modismos chinos de cuatro caracteres, explicados de forma sencilla, con las historias que esconden. Escapa del tigre en Door Run, practica las palabras del HSK e imprime hojas de escritura.|Chinesische Redewendungen aus vier Zeichen, einfach erklärt, mit den Geschichten dahinter. Lauf in Door Run dem Tiger davon, üb HSK-Wörter und druck dir Schreibblätter aus.
+562|Beijing Jake : expressions, culture et langue chinoises|Beijing Jake: modismos, cultura e idioma chinos|Beijing Jake: chinesische Redewendungen, Kultur und Sprache
+563|Site|Sitio|Seite
+564|Les quatre caractères du jour|Los cuatro caracteres de hoy|Die vier Zeichen des Tages
+565|Cinq étoiles|Cinco estrellas|Fünf Sterne
+566|Ce que tu peux faire ici|Lo que puedes hacer aquí|Was du hier machen kannst
+567|Passer|Saltar|Überspringen
+568|bêta|beta|Beta
+570|À propos|Acerca de|Über mich
+571|Travailler avec moi|Trabaja conmigo|Mit mir arbeiten
+572|Liens utiles|Enlaces útiles|Nützliche Links
+573|Contact|Contacto|Kontakt
+574|Se connecter / S'inscrire|Iniciar sesión / Registrarse|Anmelden / Registrieren
+575|Tes scores, tes mots et tes devoirs|Tus puntuaciones, tus palabras y tu tarea|Deine Punkte, deine Wörter und deine Hausaufgaben
+576|Ouvrir|Abrir|Öffnen
+577|Des expressions chinoises en quatre caractères, expliquées simplement, avec leurs histoires|Modismos chinos de cuatro caracteres, explicados de forma sencilla, con las historias que esconden|Chinesische Redewendungen aus vier Zeichen, einfach erklärt, mit den Geschichten dahinter
+578|Demande-moi une expression au hasard|Pídeme una frase al azar|Frag mich nach einer zufälligen Redewendung
+579|Alors, qu'est-ce que ça veut dire ?|¿Y qué significa?|Und was heißt das?
+580|画蛇添足 huà shé tiān zú. Dessiner un serpent et lui ajouter des pattes : gâcher quelque chose en en faisant trop|画蛇添足 huà shé tiān zú. Dibujar una serpiente y ponerle patas: estropear algo por pasarse|画蛇添足 huà shé tiān zú. Eine Schlange malen und ihr Füße verpassen: etwas verderben, weil man es übertreibt
+581|Comme si Kahoot rencontrait Temple Run|Como si Kahoot se cruzara con Temple Run|Als hätten Kahoot und Temple Run sich getroffen
+582|Le Chengde Morning Post, un journal que j'ai inventé|El Chengde Morning Post, un periódico que me inventé|Die Chengde Morning Post, eine Zeitung, die ich erfunden habe
+583|Les plus rapides aujourd'hui|Los más rápidos de hoy|Die Schnellsten heute
+584|, calendrier|, calendario|, Kalender
+585|Huit nouvelles aujourd'hui|Ocho nuevas hoy|Heute acht neue
+587|, carnet de mots|, cuaderno de palabras|, Vokabelheft
+589|pomme|manzana|Apfel
+590|Révise tes mots, chaton|Dale a esas palabras, crack|Ran an die Wörter, Schatz
+591|, cahier d'écriture|, cuaderno de caligrafía|, Schreibheft
+592|Entraîne-toi à écrire ici|Practica la escritura aquí|Hier Schreiben üben
+593|Tes propres mots|Tus propias palabras|Deine eigenen Wörter
+594|, carnet|, libreta|, Notizbuch
+595|N'importe quelle liste de mots, chanson ou PDF|Cualquier lista de palabras, canción o PDF|Jede Wortliste, jedes Lied, jedes PDF
+596|Voir les vidéos|Ver los vídeos|Zu den Videos
+597|Tu enseignes le chinois ?|¿Enseñas chino?|Du unterrichtest Chinesisch?
+598|Donne des devoirs et suis les progrès de tes élèves|Pon tarea y mira cómo van tus alumnos|Gib Hausaufgaben auf und sieh, wie es bei deinen Schülern läuft
+599|Copyright © 2026 Beijing Jake. Tous droits réservés|Copyright © 2026 Beijing Jake. Todos los derechos reservados|Copyright © 2026 Beijing Jake. Alle Rechte vorbehalten
+600|Jouer à Door Run|Jugar a Door Run|Door Run spielen
+601|Une autre|Otra más|Noch eine
+602|Très bien ! Encore !|¡Muy bien! ¡Otra vez!|Sehr gut! Noch mal!
+603|Pas tout à fait|Casi|Nicht ganz
+604|{x} en {y} s|{x} en {y} s|{x} in {y} s
+605|1 devoir à faire|1 tarea pendiente|1 Hausaufgabe zu erledigen
+606|{x} devoirs à faire|{x} tareas pendientes|{x} Hausaufgaben zu erledigen
+607|{x} mot acquis|{x} palabra aprendida|{x} Wort gelernt
+608|{x} mots acquis|{x} palabras aprendidas|{x} Wörter gelernt
+609|1 jour cette semaine|1 día esta semana|1 Tag diese Woche
+610|{x} jours cette semaine|{x} días esta semana|{x} Tage diese Woche
+611|Beijing Jake a enseigné et conçu des cours de langue et de culture dans une université de Pékin. Il fait maintenant découvrir la langue et la culture chinoises aux apprenants occidentaux.|Beijing Jake dio clase y diseñó cursos de lengua y cultura en una universidad de Pekín. Ahora acerca la lengua y la cultura chinas a estudiantes occidentales.|Beijing Jake hat an einer Universität in Peking Sprach- und Kulturkurse unterrichtet und entwickelt. Jetzt bringt er westlichen Lernenden chinesische Sprache und Kultur näher.
+612|À propos ¦ Beijing Jake|Acerca de ¦ Beijing Jake|Über mich ¦ Beijing Jake
+613|Beijing Jake, accueil|Beijing Jake, inicio|Beijing Jake, Startseite
+614|Beijing Jake a commencé par une page TikTok qui enseignait un mot chinois par jour. Une vidéo sur un chengyu (une expression chinoise en quatre caractères) a beaucoup intéressé le public, et son créateur aussi. Depuis, la chaîne en explore d'autres.|Beijing Jake empezó como una página de TikTok que enseñaba una palabra china al día. Una publicación sobre un chengyu (una expresión china de cuatro caracteres) despertó mucho interés, tanto en el público como en su creador. Desde entonces el canal ha explorado más.|Beijing Jake begann als TikTok-Seite mit einem chinesischen Wort am Tag. Ein Beitrag über ein Chengyu (eine chinesische Redewendung aus vier Zeichen) stieß auf großes Interesse, beim Publikum wie beim Macher selbst. Seitdem dreht sich der Kanal immer mehr darum.
+615|Son créateur, Beijing Jake, a enseigné et conçu des cours de langue et de culture dans une université de Pékin. Après des années à explorer la culture occidentale avec des apprenants chinois, il s'attache maintenant à faire découvrir la langue et la culture chinoises aux apprenants occidentaux. Diplômé de lettres classiques, avec des années de langues et de linguistique derrière lui, il veut rendre l'apprentissage des langues et la culture du monde accessibles à un plus large public.|Su creador, Beijing Jake, dio clase y diseñó cursos de lengua y cultura en una universidad de Pekín. Tras años explorando la cultura occidental con estudiantes chinos, ahora se dedica a acercar la lengua y la cultura chinas a estudiantes occidentales. Licenciado en filología clásica y con años de idiomas y lingüística a sus espaldas, quiere que aprender idiomas y conocer la cultura del mundo esté al alcance de más gente.|Der Macher, Beijing Jake, hat an einer Universität in Peking Sprach- und Kulturkurse unterrichtet und entwickelt. Nachdem er jahrelang mit chinesischen Lernenden die westliche Kultur erkundet hat, bringt er nun westlichen Lernenden chinesische Sprache und Kultur näher. Er hat Altphilologie studiert, beschäftigt sich seit Jahren mit Sprachen und Linguistik und möchte Sprachenlernen und Weltkultur mehr Menschen zugänglich machen.
+616|Sur ce site, tu peux utiliser le|En la web puedes usar el|Auf der Website kannst du den
+617|de Beijing Jake, un outil pour tester son vocabulaire, avec des modules pour les examens et pour le plaisir. Il est né d'années passées à aider des élèves à communiquer avec plus d'assurance.|de Beijing Jake, un probador de vocabulario con módulos para exámenes y por gusto. Nace de años ayudando a estudiantes a comunicarse con más confianza.|von Beijing Jake nutzen, einen Vokabeltrainer mit Modulen für Prüfungen und zum Spaß. Dahinter stecken Jahre, in denen er Lernenden geholfen hat, sich sicherer auszudrücken.
+618|En plus de la chaîne, Beijing Jake propose :|Además del canal, Beijing Jake ofrece:|Neben dem Kanal bietet Beijing Jake an:
+619|des événements en personne|eventos presenciales|Veranstaltungen vor Ort
+620|des services de voix off|servicios de locución|Sprecherdienste
+621|des partenariats de marque|colaboraciones con marcas|Markenpartnerschaften
+622|Ateliers interculturels, concerts, voix off et partenariats de marque avec Beijing Jake.|Talleres interculturales, actuaciones musicales, locución y colaboraciones con marcas con Beijing Jake.|Interkulturelle Workshops, Musikauftritte, Sprecherarbeit und Markenpartnerschaften mit Beijing Jake.
+623|Travailler avec moi ¦ Beijing Jake|Trabaja conmigo ¦ Beijing Jake|Mit mir arbeiten ¦ Beijing Jake
+624|Ateliers interculturels|Talleres interculturales|Interkulturelle Workshops
+625|En personne, sur la langue et la culture chinoises|Presenciales, sobre lengua y cultura chinas|Vor Ort, zu chinesischer Sprache und Kultur
+626|Concerts|Actuaciones musicales|Musikauftritte
+627|Des chansons chinoises très aimées, en direct|Eventos en vivo con canciones chinas muy queridas|Live-Auftritte mit beliebten chinesischen Liedern
+628|Voix off|Locución|Sprecherarbeit
+629|Partenariats de marque|Colaboraciones con marcas|Markenpartnerschaften
+630|Pour réserver ou poser une question, écris-moi|Para reservar o preguntar por cualquiera de ellos, escríbeme|Zum Buchen oder bei Fragen schreib mir
+631|Un avis, un partenariat, une collaboration ou autre chose. Écris à nihao@beijingjake.uk ou envoie un message ici.|Opiniones, colaboraciones o cualquier otra cosa. Escribe a nihao@beijingjake.uk o manda un mensaje aquí.|Feedback, Partnerschaft, Zusammenarbeit oder etwas anderes. Schreib an nihao@beijingjake.uk oder schick hier eine Nachricht.
+632|Contact ¦ Beijing Jake|Contacto ¦ Beijing Jake|Kontakt ¦ Beijing Jake
+633|J'aimerais beaucoup te lire|Me encantaría saber de ti|Ich freue mich, von dir zu hören
+634|Avis|Opiniones|Feedback
+635|Commentaires, suggestions, critiques|Comentarios, sugerencias, críticas|Kommentare, Vorschläge, Kritik
+636|Partenariat et collaboration|Colaboraciones|Partnerschaft und Zusammenarbeit
+637|Ou autre chose|O cualquier otra cosa|Oder etwas anderes
+639|Envoie un message ici|Manda un mensaje aquí|Schick hier eine Nachricht
+640|Nom|Nombre|Name
+641|Message|Mensaje|Nachricht
+642|Envoyer|Enviar|Senden
+643|Ton message arrive directement à nihao@beijingjake.uk, et tes coordonnées ne servent qu'à te répondre.|Tu mensaje llega directamente a nihao@beijingjake.uk, y tus datos solo se usan para responderte.|Deine Nachricht geht direkt an nihao@beijingjake.uk, und deine Daten werden nur für die Antwort verwendet.
+644|En savoir plus sur la confidentialité|Más sobre privacidad|Mehr zum Datenschutz
+645|Envoi…|Enviando…|Wird gesendet…
+646|Merci, ton message est parti.|Gracias, tu mensaje se ha enviado.|Danke, deine Nachricht ist unterwegs.
+647|Désolé, ça n'est pas parti. Écris plutôt à nihao@beijingjake.uk.|Lo siento, no se ha enviado. Escribe mejor a nihao@beijingjake.uk.|Das hat leider nicht geklappt. Schreib bitte an nihao@beijingjake.uk.
+648|Les applis, sites et programmes que Beijing Jake utilise et recommande pour apprendre le chinois.|Aplicaciones, webs y programas que Beijing Jake usa y recomienda para aprender chino.|Apps, Websites und Programme, die Beijing Jake zum Chinesischlernen nutzt und empfiehlt.
+649|Liens utiles ¦ Beijing Jake|Enlaces útiles ¦ Beijing Jake|Nützliche Links ¦ Beijing Jake
+650|Les applis, sites et programmes que j'utilise et recommande pour apprendre le chinois|Aplicaciones, webs y programas que uso y recomiendo para aprender chino|Apps, Websites und Programme, die ich zum Chinesischlernen nutze und empfehle
+651|Les 258 mots et phrases de Beijing Jake pour ton premier jour en Chine (PDF, en anglais). Entraîne-toi dans le|Las 258 palabras y frases de Beijing Jake para tu primer día en China (PDF, en inglés). Practícalas en el|Beijing Jakes 258 Wörter und Sätze für deinen ersten Tag in China (PDF, auf Englisch). Üb sie im
+653|LE dictionnaire chinois-anglais en appli|LA app de diccionario chino-inglés|DIE App für Chinesisch-Englisch
+655|Minuit, chrétiens|Oh noche santa|O heilige Nacht
+656|Les chengyu des vidéos|Chengyu de los vídeos|Chengyu aus den Videos
+658|Listes de la communauté|Listas de la comunidad|Listen aus der Community
+659|Le chant de Noël en chinois, 圣善夜 Shèng shàn yè. Apprends le premier couplet et le refrain vers par vers, puis mot par mot|El villancico en chino, 圣善夜 Shèng shàn yè. Aprende la primera estrofa y el estribillo verso a verso, y luego palabra por palabra|Das Weihnachtslied auf Chinesisch, 圣善夜 Shèng shàn yè. Lern die erste Strophe und den Refrain Zeile für Zeile, dann Wort für Wort

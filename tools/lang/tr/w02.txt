@@ -1,0 +1,470 @@
+470|aller au cinéma|ir al cine|ins Kino gehen
+471|chanter|cantar|singen
+472|danser|bailar|tanzen
+473|s'il te plaît; inviter|por favor; invitar|bitte; einladen
+474|chanson pop|canción pop|Popsong
+475|programme télé|programa de televisión|Fernsehsendung
+476|série télé|serie de televisión|Fernsehserie
+477|dessin animé|dibujos animados|Zeichentrickfilm
+478|informations, nouvelles|noticias|Nachrichten
+479|centre commercial|centro comercial|Einkaufszentrum
+480|courses de chevaux|carreras de caballos|Pferderennen
+481|personne célèbre, célébrité|famoso, celebridad|Promi, berühmte Person
+482|dépenser de l'argent|gastar dinero|Geld ausgeben
+483|prendre une photo|hacer una foto|fotografieren
+484|photo|foto|Foto
+485|cybercafé|cibercafé|Internetcafé
+486|avoir du temps libre|tener tiempo libre|Zeit haben
+487|compétition, match|competición, partido|Wettkampf, Spiel
+488|membre de l'équipe|miembro del equipo|Teammitglied
+489|acheter un billet|comprar una entrada|eine Karte kaufen
+490|magazine|revista|Zeitschrift
+491|livre|libro|Buch
+492|thé|té|Tee
+493|café|café|Kaffee
+494|lait|leche|Milch
+495|eau|agua|Wasser
+496|soda, boisson gazeuse|refresco con gas|Limonade, Sprudelgetränk
+497|jus de fruits|zumo de fruta|Fruchtsaft
+498|alcool, vin|alcohol, vino|Alkohol, Wein
+499|soupe|sopa|Suppe
+500|riz (cuit)|arroz (cocido)|(gekochter) Reis
+501|nouilles|fideos|Nudeln
+502|pain|pan|Brot
+503|viande de bœuf|carne de vaca, ternera|Rindfleisch
+504|viande de porc|carne de cerdo|Schweinefleisch
+505|viande de poulet|carne de pollo|Hühnerfleisch
+506|poisson|pescado, pez|Fisch
+507|fruits de mer|marisco|Meeresfrüchte
+508|raviolis chinois|empanadillas chinas, jiaozi|chinesische Teigtaschen
+509|œuf|huevo|Ei
+510|viande|carne|Fleisch
+511|viande de canard|carne de pato|Entenfleisch
+512|rôtir, griller, cuire au four|asar, hornear, tostar|braten, grillen, backen
+513|légumes|verduras|Gemüse
+514|gâteau|tarta, pastel|Kuchen
+515|fruit|fruta|Obst
+516|petit-déjeuner|desayuno|Frühstück
+517|déjeuner|almuerzo, comida|Mittagessen
+518|dîner|cena|Abendessen
+519|en-cas, dim sum|tentempié, dim sum|Snack, Dim Sum
+520|menu, carte|carta, menú|Speisekarte
+521|café (salon de thé)|cafetería|Café
+522|cuisiner|cocinar|kochen
+523|baguettes|palillos|Essstäbchen
+524|Nouvel An chinois|Año Nuevo chino|chinesisches Neujahr
+525|enveloppe rouge|sobre rojo|roter Umschlag
+526|danse du lion|danza del león|Löwentanz
+527|danse du dragon|danza del dragón|Drachentanz
+528|fête de la mi-automne|Fiesta del Medio Otoño|Mondfest, Mittherbstfest
+529|gâteau de lune|pastel de luna|Mondkuchen
+530|Noël|Navidad|Weihnachten
+531|remercier|agradecer|danken, sich bedanken
+532|inviter; invitation|invitar; invitación|einladen; Einladung
+533|offrir un cadeau|hacer un regalo|ein Geschenk machen
+534|fête|fiesta, festividad|Fest, Feiertag
+535|cadeau|regalo|Geschenk
+536|salle à manger|comedor|Esszimmer
+537|salon|salón, sala de estar|Wohnzimmer
+538|bureau (pièce)|estudio (habitación)|Arbeitszimmer
+539|chambre à coucher|dormitorio|Schlafzimmer
+540|cuisine|cocina|Küche
+541|toilettes|baño, aseo|Toilette
+542|salle de bains|cuarto de baño|Badezimmer
+543|jardin|jardín|Garten
+544|table, bureau|mesa|Tisch
+545|chaise|silla|Stuhl
+546|lit|cama|Bett
+547|télévision|televisión|Fernseher
+548|téléphone, appel|teléfono, llamada|Telefon, Anruf
+549|porte|puerta|Tür, Tor
+550|lampe, lumière|lámpara, luz|Lampe, Licht
+551|étagère, bibliothèque (meuble)|estantería|Bücherregal
+552|réfrigérateur|nevera, frigorífico|Kühlschrank
+553|machine à laver|lavadora|Waschmaschine
+554|cuisinière, réchaud|cocina (aparato), hornillo|Herd, Ofen
+555|climatisation|aire acondicionado|Klimaanlage
+556|horloge|reloj|Uhr (an der Wand)
+557|banque|banco (de dinero)|Bank (Geldinstitut)
+558|bureau de poste|oficina de correos|Postamt
+559|arrêt de bus|parada de autobús|Bushaltestelle
+560|parc|parque|Park
+561|gymnase, salle de sport|pabellón deportivo|Sporthalle
+562|école|colegio, escuela|Schule
+563|musée d'art, galerie d'art|galería de arte|Kunstmuseum, Kunstgalerie
+564|zoo|zoo|Zoo
+565|carte postale|postal|Postkarte
+566|ville|ciudad|Stadt
+567|bord de mer|orilla del mar, playa|Strand, Meer
+568|campagne|campo, zona rural|Land, Dorf
+569|région montagneuse|zona montañosa|Bergregion
+570|arbre|árbol|Baum
+571|air|aire|Luft
+572|lac|lago|See
+573|rivière, fleuve|río|Fluss
+574|pomme|manzana|Apfel
+575|orange (fruit)|naranja (fruta)|Orange, Mandarine
+576|vêtements|ropa|Kleidung
+577|veste, manteau|chaqueta, abrigo|Jacke, Mantel
+578|chemise|camisa|Hemd
+579|pantalon|pantalones|Hose
+580|cravate|corbata|Krawatte
+581|jupe|falda|Rock
+582|pull|jersey|Pullover
+583|ceinture (en cuir)|cinturón|Gürtel
+584|chaussettes|calcetines|Socken
+585|chaussures|zapatos|Schuhe
+586|chapeau, casquette|sombrero, gorra|Hut, Mütze
+587|couleur|color|Farbe
+588|noir|negro|schwarz
+589|blanc; (en vain)|blanco; (en vano)|weiß; (umsonst)
+590|rouge|rojo|rot
+591|jaune|amarillo|gelb
+592|bleu|azul|blau
+593|vert|verde|grün
+594|orange (couleur)|naranja (color)|orange (Farbe)
+595|violet|morado, violeta|lila, violett
+596|rose|rosa|rosa
+597|gris; (cendre)|gris; (ceniza)|grau; (Asche)
+598|marron|marrón|braun
+599|fumer|fumar|rauchen
+600|cigarette; fumée|cigarrillo; humo|Zigarette; Rauch
+601|en bonne santé; santé|sano; salud|gesund; Gesundheit
+602|petit ami|novio|fester Freund
+603|petite amie|novia|feste Freundin
+604|aimer (d'amour)|amar, querer|lieben
+605|hôpital|hospital|Krankenhaus
+606|maladie; être malade|enfermedad; estar enfermo|Krankheit; krank sein
+607|médicament|medicina, medicamento|Medikament, Arznei
+608|avoir mal, douloureux|doler, dolorido|wehtun, schmerzhaft
+609|jeune|joven|jung
+610|rencontres en ligne|citas por internet|Online-Dating
+611|déchets, ordures|basura|Müll, Abfall
+612|gaspiller|desperdiciar, malgastar|verschwenden
+613|être au chômage|estar en paro, quedarse sin trabajo|arbeitslos sein
+614|pauvre|pobre|arm
+615|riche|rico (con dinero)|reich
+616|population|población|Bevölkerung
+617|augmenter|aumentar|zunehmen, erhöhen
+618|logement|vivienda|Wohnraum, Unterkunft
+619|voleur|ladrón|Dieb
+620|société|sociedad|Gesellschaft
+621|vie; vivre|vida; vivir|Leben; leben
+622|nocif, nuisible|dañino, perjudicial|schädlich
+623|crime|crimen, delito|Verbrechen
+624|circulation, transports|tráfico, transporte|Verkehr
+625|le ciel est couvert|está nublado|es ist bewölkt
+626|il y a du brouillard|hay niebla|es ist neblig
+627|neiger|nevar|schneien
+628|neiger beaucoup|nevar mucho|stark schneien
+629|pleuvoir|llover|regnen
+630|pleuvoir un peu|llover un poco, lloviznar|leicht regnen
+631|il y a du vent|hace viento|es ist windig
+632|il y a des nuages|hay nubes|es ist wolkig
+633|frais (temps)|fresco (tiempo)|kühl
+634|chaud|caliente, caluroso|heiß
+635|doux, tiède; réchauffer|templado, cálido; calentar|warm; aufwärmen
+636|froid|frío|kalt
+637|il fait beau|hace sol, está despejado|es ist sonnig
+638|étoile|estrella|Stern
+639|lune|luna|Mond
+640|climat|clima|Klima
+641|météo, prévisions météo|pronóstico del tiempo|Wettervorhersage
+642|équipement|equipo, equipamiento|Ausrüstung, Geräte
+643|chambre simple|habitación individual|Einzelzimmer
+644|chambre double|habitación doble|Doppelzimmer
+645|billet aller simple|billete de ida|einfache Fahrkarte
+646|billet aller-retour|billete de ida y vuelta|Hin- und Rückfahrkarte
+647|passer des vacances|ir de vacaciones|Urlaub machen
+648|voyager|viajar|reisen
+649|acheter des souvenirs|comprar recuerdos|Souvenirs kaufen
+650|prendre le soleil, bronzer|tomar el sol|sich sonnen
+651|tourner à droite|girar a la derecha|rechts abbiegen
+652|tourner à gauche|girar a la izquierda|links abbiegen
+653|aller tout droit|seguir recto|geradeaus gehen
+654|excusez-moi, puis-je demander …|disculpe, ¿puedo preguntar …?|Entschuldigung, darf ich fragen …?
+655|comment aller à … ?|¿cómo se va a …?|wie komme ich nach …?
+656|à côté|al lado|daneben
+657|voiture|coche|Auto
+658|autobus, bus public|autobús (público)|Linienbus
+659|autocar|autocar|Reisebus
+660|avion|avión|Flugzeug
+661|train|tren|Zug
+662|métro|metro (tren)|U-Bahn
+663|bateau|barco|Schiff, Boot
+664|taxi|taxi|Taxi
+665|vélo|bicicleta|Fahrrad
+666|conduire|conducir|Auto fahren
+667|route|carretera|Landstraße
+668|carrefour|cruce, intersección|Kreuzung
+669|feu de circulation|semáforo|Ampel
+670|se rencontrer, se voir|quedar, verse|sich treffen
+671|attendre; et cetera|esperar (a alguien); etcétera|warten; und so weiter
+672|Royaume-Uni, Angleterre|Reino Unido, Inglaterra|Großbritannien, England
+673|Chine|China|China
+674|France|Francia|Frankreich
+675|Allemagne|Alemania|Deutschland
+676|États-Unis|Estados Unidos|USA, Amerika
+677|Taïwan|Taiwán|Taiwan
+678|Hong Kong|Hong Kong|Hongkong
+679|Singapour|Singapur|Singapur
+680|sac de voyage|bolsa de viaje|Reisetasche
+681|ceinture de sécurité|cinturón de seguridad|Sicherheitsgurt
+682|Cité interdite|Ciudad Prohibida|Verbotene Stadt
+683|Nid d'oiseau (stade)|Nido de Pájaro (estadio)|Vogelnest (Stadion)
+684|place Tian'anmen|Tiananmén|Tiananmen
+685|temple du Ciel|Templo del Cielo|Himmelstempel
+686|Grande Muraille|Gran Muralla|Große Mauer
+687|professeur|profesor|Lehrer
+688|élève, étudiant|estudiante, alumno|Schüler, Student
+689|matière (scolaire)|asignatura|Schulfach
+690|devoirs|deberes|Hausaufgaben
+691|enseigner|enseñar|unterrichten
+692|cours, leçon|clase, lección|Unterricht, Lektion
+693|anglais|inglés|Englisch
+694|chinois (langue)|chino (idioma)|Chinesisch
+695|français|francés|Französisch
+696|italien|italiano|Italienisch
+697|mathématiques|matemáticas|Mathematik
+698|science|ciencia|Wissenschaft, Naturwissenschaft
+699|arts plastiques|arte, bellas artes|Kunst
+700|histoire|historia|Geschichte
+701|sport, éducation physique|educación física, deporte|Sport
+702|musique|música|Musik
+703|géographie|geografía|Geografie, Erdkunde
+704|travaux manuels|manualidades|Werken
+705|classificateur pour les cours; fête|clasificador para clases; fiesta|Zählwort für Unterrichtsstunden; Fest
+706|salle des fêtes, auditorium|salón de actos|Aula
+707|cantine|cantina, comedor escolar|Kantine, Mensa
+708|cour de récréation, terrain de sport|patio, campo de deportes|Sportplatz, Schulhof
+709|couloir|pasillo|Flur, Korridor
+710|bibliothèque|biblioteca|Bibliothek
+711|toilettes|baños, aseos|Toiletten
+712|se reposer; pause|descansar; descanso|sich ausruhen; Pause
+713|aller à l'école|ir al colegio|zur Schule gehen
+714|sortir de l'école, finir les cours|salir del colegio|Schulschluss haben
+715|école primaire|escuela primaria|Grundschule
+716|collège, lycée|escuela secundaria, instituto|weiterführende Schule
+717|uniforme scolaire|uniforme escolar|Schuluniform
+718|stylo, crayon|bolígrafo, lápiz|Stift
+719|pinceau chinois|pincel chino|chinesischer Pinsel
+720|règle|regla|Lineal
+721|gomme|goma de borrar|Radiergummi
+722|étudiant (à l'université)|estudiante universitario|Student
+723|université|universidad|Universität
+724|obtenir son diplôme|graduarse|einen Abschluss machen
+725|travail; travailler|trabajo; trabajar|Arbeit; arbeiten
+726|stage, expérience de terrain|prácticas|Praktikum
+727|demander, poser sa candidature|solicitar|beantragen, sich bewerben
+728|croire; lettre|creer; carta|glauben; Brief
+729|semestre|semestre, trimestre|Semester, Schulhalbjahr
+730|capacité, compétence|capacidad, habilidad|Fähigkeit
+731|carte de visite|tarjeta de visita|Visitenkarte
+732|collègue|colega, compañero de trabajo|Kollege
+733|publicité|anuncio, publicidad|Werbung, Anzeige
+734|contacter|contactar|Kontakt aufnehmen, kontaktieren
+735|salaire|sueldo, salario|Gehalt, Lohn
+736|idéal, rêve|ideal, sueño|Ideal, Traum; ideal
+737|gagner de l'argent|ganar dinero|Geld verdienen
+738|but, objectif|objetivo, meta|Ziel
+739|femme au foyer|ama de casa|Hausfrau
+740|cuisinier|cocinero|Koch
+741|infirmier|enfermero|Krankenpfleger, Krankenschwester
+742|médecin|médico, doctor|Arzt
+743|chauffeur, conducteur|conductor|Fahrer
+744|scientifique|científico|Wissenschaftler
+745|écrivain|escritor|Schriftsteller
+746|vendeur|dependiente, vendedor|Verkäufer
+747|ingénieur|ingeniero|Ingenieur
+748|serveur|camarero|Kellner
+749|acteur|actor|Schauspieler
+750|parent, membre de la famille|pariente|Verwandter
+751|célibataire, non marié|soltero|unverheiratet
+752|divorcer|divorciarse|sich scheiden lassen
+753|mariage (cérémonie)|boda|Hochzeit
+754|sérieux|serio|ernst
+755|strict|estricto|streng
+756|poli|educado, cortés|höflich
+757|carte d'identité|carné de identidad|Personalausweis
+758|enfant unique|hijo único|Einzelkind
+759|adulte|adulto|Erwachsener
+760|date de naissance|fecha de nacimiento|Geburtsdatum
+761|lieu de naissance|lugar de nacimiento|Geburtsort
+762|sexe, genre|sexo, género|Geschlecht
+763|blog|blog|Blog
+764|télécharger|descargar|herunterladen
+765|mettre en ligne|subir (a internet)|hochladen
+766|copier|copiar|kopieren
+767|supprimer, effacer|borrar, eliminar|löschen
+768|inconvénient|desventaja|Nachteil
+769|avantage|ventaja, beneficio|Vorteil
+770|perdre son temps|perder el tiempo|Zeit verschwenden
+771|faire de la gymnastique|hacer gimnasia|turnen, Gymnastik machen
+772|aller à la salle de sport|ir al gimnasio|ins Fitnessstudio gehen
+773|visiter un musée|visitar un museo|ein Museum besuchen
+774|skier|esquiar|Ski fahren
+775|faire du patin à glace|patinar sobre hielo|Schlittschuh laufen
+776|jouer du piano|tocar el piano|Klavier spielen
+777|instrument de musique|instrumento musical|Musikinstrument
+778|course automobile|carrera de coches|Autorennen
+779|écrire son journal intime|escribir un diario|Tagebuch schreiben
+780|gagner une médaille|ganar una medalla|eine Medaille gewinnen
+781|se produire en spectacle; spectacle|actuar; actuación|auftreten; Vorstellung
+782|réussir; réussi|tener éxito; exitoso|Erfolg haben; erfolgreich
+783|cinéphile|aficionado al cine|Filmfan
+784|pétards|petardos|Feuerwerkskörper, Böller
+785|lanterne|farolillo|Laterne
+786|fête des bateaux-dragons|Fiesta del Bote del Dragón|Drachenbootfest
+787|bateau-dragon|bote dragón|Drachenboot
+788|zongzi, riz gluant en feuille|zongzi, arroz en hoja de bambú|Zongzi, Klebreis im Blatt
+789|Pâques|Pascua|Ostern
+790|musée|museo|Museum
+791|station de métro|estación de metro|U-Bahn-Station
+792|salle d'exposition|sala de exposiciones|Ausstellungshalle
+793|banlieue|afueras, suburbio|Vorort, Stadtrand
+794|petite ville, bourg|pueblo|kleine Stadt
+795|animé, plein de vie|animado, bullicioso|lebhaft, belebt
+796|bruyant; se disputer|ruidoso; discutir|laut; streiten
+797|clair (couleur); peu profond|claro (color); poco profundo|hell (Farbe); flach (Wasser)
+798|profond; foncé (couleur)|profundo; oscuro (color)|tief; dunkel (Farbe)
+799|arrêter de fumer|dejar de fumar|mit dem Rauchen aufhören
+800|habitudes alimentaires|hábitos alimenticios|Essgewohnheiten
+801|maigrir, perdre du poids|adelgazar, perder peso|abnehmen
+802|en surpoids|con sobrepeso|übergewichtig
+803|acupuncture|acupuntura|Akupunktur
+804|médicament traditionnel chinois|medicina china|chinesische Arznei
+805|médicament occidental|medicina occidental|westliche Medizin
+806|devenir accro|engancharse, ser adicto|süchtig werden
+807|drogue|drogas|Drogen
+808|sortir ensemble, être en couple|salir con alguien|eine Beziehung haben, daten
+809|risque|riesgo|Risiko
+810|pollution; polluer|contaminación; contaminar|Verschmutzung; verschmutzen
+811|inondation|inundación|Überschwemmung, Hochwasser
+812|mendiant|mendigo|Bettler
+813|guerre|guerra|Krieg
+814|la faim|hambre|Hunger
+815|réchauffement climatique|calentamiento global|globale Erwärmung
+816|changement climatique|cambio climático|Klimawandel
+817|économiser de l'argent; économique|ahorrar dinero; económico|Geld sparen; sparsam
+818|pratique, commode|cómodo, práctico|praktisch, bequem
+819|pénible; déranger; ennui|molesto; molestar; problema|lästig; stören; Umstände
+820|réserver un billet d'avion|reservar un billete de avión|einen Flug buchen
+821|formulaire d'inscription|formulario de inscripción|Anmeldeformular
+822|vacances d'été|vacaciones de verano|Sommerferien
+823|vacances d'hiver|vacaciones de invierno|Winterferien
+824|quai|andén|Bahnsteig
+825|destination|destino (de un viaje)|Reiseziel
+826|partir, se mettre en route|salir, partir|aufbrechen, losfahren
+827|arriver à destination|llegar a destino|ankommen, eintreffen
+828|perdre; jeter|perder; tirar|verlieren; wegwerfen
+829|Europe|Europa|Europa
+830|Asie|Asia|Asien
+831|Afrique|África|Afrika
+832|Amérique du Nord|América del Norte|Nordamerika
+833|Amérique du Sud|América del Sur|Südamerika
+834|carte de crédit|tarjeta de crédito|Kreditkarte
+835|se perdre|perderse|sich verlaufen
+836|biologie; être vivant|biología; ser vivo|Biologie; Lebewesen
+837|physique|física|Physik
+838|chimie|química|Chemie
+839|économie; économique|economía; económico|Wirtschaft; wirtschaftlich
+840|gaokao, examen d'entrée à l'université|gaokao, examen de acceso a la universidad|Gaokao, Hochschulaufnahmeprüfung
+841|pression, stress|presión, estrés|Druck, Stress
+842|travail à temps partiel, petit boulot|trabajo a tiempo parcial|Nebenjob, Teilzeitjob
+843|bénévolat, bénévole|voluntariado, voluntario|Ehrenamt, Freiwilliger
+844|CV|currículum|Lebenslauf
+845|courant, fluide (en parlant)|fluido (al hablar)|fließend (sprechen)
+846|arrière-plan, contexte|fondo, trasfondo|Hintergrund
+847|entretien (d'embauche)|entrevista (de trabajo)|Vorstellungsgespräch
+848|discuter face à face|hablar cara a cara|persönlich besprechen
+849|expérience|experiencia|Erfahrung
+850|métier, profession|profesión, oficio|Beruf
+851|policier, police|policía|Polizist, Polizei
+852|huit|ocho|acht
+853|particule de suggestion ou de doute|partícula de sugerencia o duda|Partikel für Vorschlag oder Vermutung
+854|cent|cien|hundert
+855|petit pain farci à la vapeur|panecillo relleno al vapor|gefülltes Dampfbrötchen
+856|tasse, verre|taza, vaso|Tasse, Becher
+857|côté, bord|lado, borde|Seite, Rand
+858|de rien|de nada|gern geschehen
+859|ne … pas (interdiction); ne pas vouloir|no (prohibición); no querer|nicht (tun); nicht wollen
+860|légume; plat|verdura; plato|Gemüse; Gericht
+861|chanter|cantar|singen
+862|voiture, véhicule|coche, vehículo|Auto, Fahrzeug
+863|grand|grande|groß
+864|tout le monde|todos, todo el mundo|alle
+865|arriver; jusqu'à|llegar; hasta|ankommen; bis
+866|particule de possession|partícula de posesión|Partikel für Besitz
+867|préfixe des nombres ordinaux|prefijo de los números ordinales|Präfix für Ordnungszahlen
+868|magasin, boutique|tienda|Laden, Geschäft
+869|film|película|Film
+870|chose, objet|cosa, objeto|Ding, Sache
+871|tous, tout|todos, todo|alle, alles
+872|juste, correct; envers, à|correcto; hacia, a|richtig; gegenüber, zu
+873|pardon, désolé|lo siento, perdón|Entschuldigung, tut mir leid
+874|combien|cuánto, cuántos|wie viel, wie viele
+875|deux (en comptant)|dos (al contar)|zwei (beim Zählen)
+876|riz cuit, repas|arroz cocido, comida|gekochter Reis, Mahlzeit
+877|extrêmement, vraiment très|sumamente, muy muy|äußerst, überaus
+878|minute; diviser, séparer|minuto; dividir, separar|Minute; teilen, trennen
+879|chanson|canción|Lied
+880|donner; à, pour|dar; a, para|geben; für, an
+881|entreprise, société|empresa, compañía|Firma, Unternehmen
+882|pays|país|Land, Staat
+883|encore, aussi|todavía, además|noch, auch noch
+884|caractère chinois|carácter chino|chinesisches Schriftzeichen
+885|beau, joli à voir|bonito, bueno de ver|gut aussehend, schön
+886|agréable à écouter|agradable de oír|schön klingend
+887|amusant|divertido|lustig, macht Spaß
+888|numéro; jour du mois|número; día del mes|Nummer; Tag im Monat
+889|et, avec|y, con|und, mit
+890|très|muy|sehr
+891|savoir (faire); réunion|saber (hacer); reunión|können (gelernt); Besprechung
+892|combien (peu); quelques|cuántos (pocos); unos cuantos|wie viele (wenige); ein paar
+893|membres de la famille|familiares, familia|Familienangehörige
+894|voir, rencontrer|ver, encontrarse|sehen, treffen
+895|cette année|este año|dieses Jahr
+896|neuf (9)|nueve|neun
+897|regarder; lire|mirar; leer|schauen, ansehen; lesen
+898|voir, apercevoir|ver (percibir)|sehen, erblicken
+899|pouvoir, avoir le droit|poder, estar permitido|dürfen, können
+900|particule d'action accomplie ou de changement|partícula de acción completada o cambio|Partikel für Abgeschlossenes oder Veränderung
+901|deux (quantité)|dos (cantidad)|zwei (Menge)
+902|zéro|cero|null
+903|six|seis|sechs
+904|particule interrogative|partícula interrogativa|Fragepartikel
+905|ce n'est pas grave|no importa|macht nichts
+906|ce n'est rien; ne rien avoir à faire|no pasa nada; no tener nada que hacer|schon gut; nichts zu tun haben
+907|suffixe du pluriel (personnes)|sufijo de plural (personas)|Pluralsuffix (Personen)
+908|nouilles|fideos|Nudeln
+909|l'année prochaine|el año que viene|nächstes Jahr
+910|nom, prénom|nombre|Name
+911|lequel|cuál|welcher
+912|où|dónde|wo
+913|lesquels|cuáles|welche (mehrere)
+914|ce …-là; (alors)|ese, aquel; (entonces)|der da, jener; (dann)
+915|là-bas, de ce côté-là|allá, por ese lado|dort drüben
+916|celui-là|ese, aquel|das da, jenes
+917|là|ahí, allí|da, dort
+918|ceux-là|esos, aquellos|jene (mehrere)
+919|homme, masculin|hombre, masculino|männlich
+920|et … ?, particule de question|¿y …?, partícula de pregunta|und …?, Fragepartikel
+921|pouvoir, être capable de|poder, ser capaz de|können, imstande sein
+922|vous (poli)|usted|Sie (höflich)
+923|femme, féminin|mujer, femenino|weiblich
+924|fille (enfant de)|hija|Tochter
+925|madame, dame|señora|Dame, Frau (Anrede)
+926|sept|siete|sieben
+927|se lever|levantarse|aufstehen
+928|mille|mil|tausend
+929|argent|dinero|Geld
+930|puis-je demander|¿puedo preguntar?|darf ich fragen
+931|personne, être humain|persona|Mensch, Person
+932|jour; soleil|día; sol|Tag; Sonne
+933|trois|tres|drei
+934|aller au travail|ir a trabajar|zur Arbeit gehen
+935|aller en cours|ir a clase|zum Unterricht gehen
+936|qui|quién|wer
+937|tomber malade|ponerse enfermo|krank werden
+938|dix|diez|zehn
+939|moment, temps|momento, tiempo|Zeitpunkt, Zeit

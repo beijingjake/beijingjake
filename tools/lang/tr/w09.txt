@@ -1,0 +1,420 @@
+3820|ce dernier, celui-ci (de deux)|este último|Letzterer
+3821|négliger, passer outre|pasar por alto, desatender|außer Acht lassen, übersehen
+3822|théière, bouilloire|tetera, jarra|Kanne, Kessel
+3823|barbe, moustache|barba, bigote|Bart
+3824|classificateur pour les foyers|clasificador para hogares|Zählwort für Haushalte
+3825|entraide|ayuda mutua|gegenseitige Hilfe
+3826|fleur|flor|Blüte
+3827|cacahuète|cacahuete|Erdnuss
+3828|glisser, rouler (avion)|deslizarse, rodar (avión)|gleiten, rollen (Flugzeug)
+3829|tracer (une ligne), délimiter|trazar (una línea), delimitar|(eine Linie) ziehen, abgrenzen
+3830|diviser, délimiter|dividir, delimitar|aufteilen, abgrenzen
+3831|fossile|fósil|Fossil
+3832|micro|micrófono|Mikrofon
+3833|se maquiller|maquillarse|sich schminken
+3834|poitrine, giron; nourrir (un sentiment)|pecho, regazo; albergar (un sentimiento)|Brust, Schoß; (Gefühl) hegen
+3835|se souvenir avec nostalgie|recordar con nostalgia|sich sehnsüchtig erinnern
+3836|être enceinte|estar embarazada|schwanger sein
+3837|joyeux, gai|alegre, gozoso|heiter, freudig
+3838|anneau; entourer|anillo, aro; rodear|Ring; umgeben
+3839|restaurer, rétablir|restaurar, restituir|wiederherstellen, zurücksetzen
+3840|souffrir de, contracter (une maladie)|padecer, contraer (una enfermedad)|(an einer Krankheit) leiden, erkranken
+3841|fantasme, illusion; s'imaginer|fantasía, ilusión; fantasear|Fantasie, Illusion; sich ausmalen
+3842|patient, malade|paciente|Patient
+3843|empereur|emperador|Kaiser
+3844|poussière|polvo|Staub
+3845|découragé|desanimado, desalentado|entmutigt
+3846|rendre (un bienfait); récompense|corresponder, devolver; recompensa|vergelten; Lohn, Ertrag
+3847|faire une rétrospective|repasar, mirar atrás|zurückblicken
+3848|se retourner; plus tard|volver la cabeza; más tarde|sich umdrehen; später
+3849|virer (de l'argent); converger|transferir (dinero); confluir|(Geld) überweisen; zusammenfließen
+3850|rendre compte; rapport|rendir cuentas; informe|Bericht erstatten; Bericht
+3851|peinture, dessin|pintura, dibujo|Malerei
+3852|rencontrer (officiellement)|entrevistarse, reunirse (oficialmente)|(offiziell) treffen
+3853|virement; virer de l'argent|transferencia; hacer una transferencia|Überweisung; Geld überweisen
+3854|mariage (vie conjugale)|matrimonio (vida conyugal)|Ehe
+3855|mélanger; traîner (sans but)|mezclar; ir tirando|mischen; sich durchschlagen
+3856|mélanger; mixte|mezclar; mixto|vermischen; gemischt
+3857|chaotique, confus|caótico, confuso|chaotisch, durcheinander
+3858|vitalité, énergie|vitalidad, energía|Vitalität, Lebenskraft
+3859|actif, animé; dynamiser|activo, dinámico; animar|aktiv, rege; beleben
+3860|allumette|cerilla|Streichholz
+3861|incendie|incendio|Brand
+3862|monnaie, devise|moneda, divisa|Währung
+3863|camion, fourgon|camión, furgón|Lastwagen, Güterwagen
+3864|battre, vaincre|derrotar, vencer|besiegen, schlagen
+3865|base (militaire, de production)|base (militar, de producción)|Stützpunkt, Basis
+3866|véhicule à moteur|vehículo de motor|Kraftfahrzeug
+3867|affamé; la faim|hambriento; hambre|hungrig; Hunger
+3868|susciter, stimuler|despertar, estimular|wecken, anregen
+3869|fonds (financier)|fondo (financiero)|Fonds, Stiftung
+3870|motiver, encourager|motivar, incentivar|motivieren, anspornen
+3871|passion, ardeur|pasión, ardor|Leidenschaft
+3872|machine, mécanique|máquina, mecánico|Maschine, mechanisch
+3873|gène|gen|Gen
+3874|opportunité, chance|oportunidad (favorable)|(günstige) Gelegenheit, Chance
+3875|mécanisme|mecanismo|Mechanismus
+3876|même si|aunque, incluso si|selbst wenn, auch wenn
+3877|extrême; extrêmement|extremo; extremadamente|extrem; Extrem
+3878|premiers secours|primeros auxilios|Erste Hilfe
+3879|pressé, impatient|ansioso, impaciente|sehnlich, ungeduldig
+3880|groupe (d'entreprises)|grupo (de empresas)|Konzern
+3881|extrêmement|sumamente|äußerst
+3882|de bon augure, qui porte bonheur|de buen augurio|glückverheißend
+3883|hériter; perpétuer|heredar; continuar|erben; fortführen
+3884|troisième place|tercer puesto|dritter Platz
+3885|discipline|disciplina|Disziplin
+3886|seul, qui s'ennuie|solitario, solo|einsam
+3887|technique, savoir-faire|técnica, truco|Technik, Kniff
+3888|savoir-faire, talent artisanal|maestría, destreza artesanal|Kunstfertigkeit, Handwerkskunst
+3889|pincer, serrer entre; pince|coger con pinzas, apretar; pinza|einklemmen, greifen; Klammer
+3890|doubler; doublement|duplicar; el doble|verdoppeln; doppelt
+3891|le quotidien, de tous les jours|vida cotidiana, casero|Alltägliches, Hausmanns-
+3892|chaque foyer, toutes les familles|cada hogar, todas las familias|jeder Haushalt
+3893|s'aggraver, s'intensifier|agravarse, intensificarse|sich verschärfen
+3894|maison, intérieur|hogar, del hogar|Wohnen, Wohn-
+3895|membres de la famille, proches|familiares, allegados|Angehörige
+3896|appliquer, procéder à; de plus|aplicar, proceder a; además|anwenden, (einer Sache) unterziehen; zudem
+3897|foyer, patrie|hogar, patria|Zuhause, Heimat
+3898|alourdir, aggraver|hacer más pesado, agravar|erschweren, verschlimmern
+3899|supposer; hypothèse|suponer; hipótesis|annehmen; Hypothese
+3900|se marier (pour une femme)|casarse (una mujer)|heiraten (als Frau)
+3901|pointu; pointe|puntiagudo; punta|spitz; Spitze
+3902|épaule|hombro|Schulter
+3903|surveiller, contrôler (données)|monitorizar, hacer seguimiento|überwachen (Messwerte)
+3904|ferme, résolu; affermir|firme, resuelto; afianzar|standfest, entschieden; festigen
+3905|superviser; supervision|supervisar; supervisión|beaufsichtigen; Aufsicht
+3906|solide, robuste|sólido, resistente|stabil, robust
+3907|résolument, déterminé|decidido, rotundo|entschlossen, energisch
+3908|difficile, laborieux|difícil, arduo|schwierig, mühevoll
+3909|pénible, plein d'épreuves|penoso, duro|beschwerlich
+3910|dur (matière)|duro (material)|hart (Material)
+3911|tester, dépister; dépistage|analizar, detectar; prueba|prüfen, nachweisen; Test
+3912|simplifier|simplificar|vereinfachen
+3913|brève présentation|breve presentación|Kurzvorstellung
+3914|faiblir, s'affaiblir|debilitarse, amainar|nachlassen, schwächer werden
+3915|évacuer le stress|reducir el estrés|Stress abbauen
+3916|vérifier, inspecter|comprobar, inspeccionar|überprüfen, untersuchen
+3917|épée|espada|Schwert
+3918|flèche|flecha|Pfeil
+3919|expertiser; expertise|peritar, tasar; peritaje|begutachten; Gutachten
+3920|intervalle, espacement|intervalo, espacio|Abstand, Zwischenraum
+3921|indirect|indirecto|indirekt
+3922|sain, complet; perfectionner|sano, completo; perfeccionar|gesund, intakt; vervollkommnen
+3923|bâtiment, édifice|edificio, construcción|Gebäude, Bauwerk
+3924|général (armée)|general (militar)|General
+3925|expliquer, commenter|explicar, comentar|erläutern, erklären
+3926|médaille|medalla|Medaille
+3927|prix, lot|premio (objeto)|Preis, Gewinn (Sache)
+3928|sauce, pâte|salsa, pasta|Soße, Paste
+3929|sauce soja|salsa de soja|Sojasoße
+3930|ruban adhésif, scotch|cinta adhesiva|Klebeband
+3931|point central, foyer|foco, centro de atención|Brennpunkt, Mittelpunkt
+3932|relations sociales|trato social|gesellschaftlicher Umgang
+3933|anxieux; anxiété|ansioso; ansiedad|ängstlich besorgt; Angstgefühl
+3934|colle|pegamento|Klebstoff
+3935|converser, s'entretenir|conversar|sich unterhalten
+3936|campagne proche de la ville|afueras, extrarradio|Umland, vor der Stadt
+3937|coin, recoin|rincón, esquina|Ecke, Winkel
+3938|empreinte de pas|huella (de pisada)|Fußabdruck
+3939|relativement, assez|relativamente|vergleichsweise, relativ
+3940|leçon (de l'expérience); réprimander|lección (de la experiencia); reprender|Lehre (aus Erfahrung); zurechtweisen
+3941|donner (des fruits)|dar (frutos)|(Früchte) tragen
+3942|porter des fruits|dar fruto|Früchte tragen
+3943|coup sur coup, d'affilée|uno tras otro, seguidamente|hintereinander, immer wieder
+3944|solide, costaud|robusto, resistente|kräftig, haltbar
+3945|la rue, au coin de la rue|la calle, en la calle|auf der Straße, Straßen-
+3946|éminent, exceptionnel|eminente, excepcional|herausragend
+3947|économiser l'énergie|ahorrar energía|Energie sparen
+3948|fin, conclusion (d'un texte)|final, cierre (de un texto)|Schluss, Ende (eines Textes)
+3949|jusqu'à (telle date)|hasta (una fecha)|bis (zu einem Datum), Stand
+3950|prendre fin, être clôturé|finalizar, cerrarse (el plazo)|enden, ablaufen (Frist)
+3951|rythme|ritmo|Rhythmus
+3952|détacher, dénouer; résoudre|desatar; resolver|lösen, aufbinden
+3953|répondre, résoudre (un exercice)|responder, resolver (una pregunta)|beantworten, lösen (Aufgabe)
+3954|interpréter, décrypter|interpretar|deuten, interpretieren
+3955|libérer; libération|liberar; liberación|befreien; Befreiung
+3956|commenter, expliquer oralement|comentar, narrar|kommentieren, erläutern
+3957|s'inspirer de, tirer des leçons de|inspirarse en, aprender de|sich ein Beispiel nehmen an, lernen aus
+3958|bague|anillo (joya)|Ring (Schmuck)
+3959|s'aider de, au moyen de|valerse de|mithilfe von, sich bedienen
+3960|montant, somme|importe, cantidad de dinero|Betrag, Geldsumme
+3961|médaille d'or|medalla de oro|Goldmedaille
+3962|argent|dinero|Geld
+3963|finance|finanzas|Finanzwesen
+3964|métal|metal|Metall
+3965|or|oro|Gold
+3966|épuiser, faire tout son possible|agotar, hacer todo lo posible|ausschöpfen, bis zum Äußersten
+3967|puis, et par la suite|y luego, para después|und dann, um sodann
+3968|avancement, rythme (d'un travail)|avance, ritmo (de un trabajo)|Arbeitsstand, Fortschritt
+3969|évolution|evolución|Evolution
+3970|ces derniers temps|últimamente, recientemente|in letzter Zeit, neulich
+3971|myope|miope|kurzsichtig
+3972|progrès, avancée|avance, progreso|Fortschritt, Fortgang
+3973|exquis, magnifique (objet)|exquisito, precioso (objeto)|erlesen, wunderschön (Gegenstand)
+3974|exact, précis|exacto, preciso|exakt, präzise
+3975|stupéfiant|asombroso|erstaunlich, verblüffend
+3976|faire du commerce|dedicarse a los negocios|Handel treiben
+3977|maîtriser parfaitement|dominar a la perfección|perfekt beherrschen
+3978|avec grand soin|con esmero|mit großer Sorgfalt
+3979|surpris, étonné|sorprendido, asombrado|überrascht, verwundert
+3980|raffiné, délicat|refinado, delicado|fein, raffiniert
+3981|d'une grande précision|muy preciso, certero|punktgenau, treffsicher
+3982|puits|pozo|Brunnen (Schacht)
+3983|avertir; avertissement|advertir; advertencia|warnen; Warnung
+3984|paysage, panorama|paisaje, panorama|Landschaft, Anblick
+3985|tableau, spectacle|escena, imagen|Bild, Szenerie
+3986|vertèbres cervicales|vértebras cervicales|Halswirbel
+3987|propre, net; seulement|limpio, neto; solo|sauber, netto; nur
+3988|concours, compétition|concurso, competición|Wettbewerb
+3989|objectif (d'appareil), plan (de film)|objetivo (de cámara), plano (de cine)|Objektiv, Kameraeinstellung
+3990|litige, différend|disputa, litigio|Streitfall, Streitigkeit
+3991|corriger, rectifier|corregir, rectificar|korrigieren, berichtigen
+3992|alcool (chimique)|alcohol (químico)|Alkohol (chemisch)
+3993|boissons (alcoolisées ou non)|bebidas (con o sin alcohol)|Getränke (auch alkoholische)
+3994|être scolarisé, faire ses études|cursar estudios, estar escolarizado|zur Schule gehen, studieren (an)
+3995|oncle (frère de la mère)|tío (hermano de la madre)|Onkel (Bruder der Mutter)
+3996|au secours !; sauver une vie|¡socorro!; salvar una vida|Hilfe!; Leben retten
+3997|même si|aunque sea, incluso si|selbst wenn
+3998|secourir; secours|rescatar; rescate|zu Hilfe kommen; Rettungseinsatz
+3999|aide aux sinistrés|ayuda en catástrofes|Katastrophenhilfe leisten
+4000|secourir, venir en aide|socorrer, auxiliar|helfen, beistehen
+4001|partie (jeu); bureau, administration|partida (juego); oficina, departamento|Partie (Spiel); Amt, Büro
+4002|chrysanthème|crisantemo|Chrysantheme
+4003|situation, état des choses|situación, panorama|Lage, Situation
+4004|limiter; limite|limitar; limitación|begrenzen; Beschränkung
+4005|geste, acte|gesto, acto|Handlung, Geste
+4006|scénario, script|guion|Drehbuch
+4007|se rassembler, se regrouper|reunirse, congregarse|sich versammeln, zusammenströmen
+4008|club|club|Klub, Verein
+4009|violent, intense|violento, intenso|heftig, stark
+4010|faire un don d'argent; don|donar dinero; donación|Geld spenden; Geldspende
+4011|faire don de, offrir|donar, regalar|stiften, spenden
+4012|rouler, enrouler; rouleau, volume|enrollar; rollo, tomo|rollen, wickeln; Rolle, Band
+4013|décision (stratégique); décider|decisión (estratégica); decidir|(strategische) Entscheidung; beschließen
+4014|désespérer; désespéré|desesperar; desesperado|verzweifeln; verzweifelt
+4015|armée|ejército|Armee
+4016|militaire, soldat|militar, soldado|Soldat, Militärangehöriger
+4017|régulier, uniforme|uniforme, homogéneo|gleichmäßig
+4018|carte (papier, de vœux)|tarjeta, ficha|Karte, Kärtchen
+4019|inaugurer, ouvrir la voie à|iniciar, abrir (una era)|begründen, bahnbrechend beginnen
+4020|interrupteur|interruptor|Schalter (elektrisch)
+4021|ouvrir, activer, lancer|abrir, activar, iniciar|öffnen, aktivieren, einleiten
+4022|ouvrir, proposer (un cours)|abrir, ofrecer (un curso)|eröffnen, (Kurs) einrichten
+4023|début; commencer|principio, comienzo; empezar|Anfang; beginnen
+4024|couper à la hache, abattre|cortar con hacha, talar|hacken, fällen
+4025|mépriser, regarder de haut|menospreciar|verachten, herabsehen auf
+4026|considérer, voir (une question)|ver, considerar (un asunto)|betrachten, sehen (eine Sache)
+4027|avoir de l'estime pour|tener en buena estima|eine hohe Meinung haben von
+4028|croire en, voir d'un bon œil|ver con buenas perspectivas|gute Chancen einräumen, optimistisch sein
+4029|en apparence, on dirait|en apariencia, parece|scheinbar
+4030|avoir un coup de cœur pour|echarle el ojo a, encapricharse de|ein Auge werfen auf
+4031|attacher de l'importance à|valorar, dar importancia a|schätzen, wichtig nehmen
+4032|se rétablir, guérir|recuperarse, sanar|genesen
+4033|inspecter, enquêter sur place|inspeccionar, investigar sobre el terreno|vor Ort untersuchen
+4034|archéologie|arqueología|Archäologie
+4035|évaluer (des compétences); évaluation|evaluar (competencias); evaluación|(Leistung) prüfen, beurteilen
+4036|mettre à l'épreuve; épreuve|poner a prueba; prueba|auf die Probe stellen; Bewährungsprobe
+4037|matière, discipline, service (hôpital)|materia, disciplina, sección (hospital)|Fach, Fachgebiet, Abteilung
+4038|science-fiction|ciencia ficción|Science-Fiction
+4039|vulgarisation scientifique|divulgación científica|Populärwissenschaft
+4040|savoureux, bon|sabroso, rico|schmackhaft
+4041|pauvre, pitoyable; plaindre|pobrecito, digno de lástima; compadecer|bemitleidenswert; Mitleid haben
+4042|aspirer à, désirer ardemment|anhelar, ansiar|sich sehnen nach
+4043|faisable, réalisable|viable, factible|machbar, durchführbar
+4044|car, train de voyageurs|autocar, tren de pasajeros|Bus, Personenzug
+4045|sujet de recherche|tema de investigación|Forschungsthema
+4046|vouloir bien, consentir à|estar dispuesto a, acceder a|bereit sein, einwilligen
+4047|terrifié; peur, terreur|aterrado; miedo, terror|voller Angst; Furcht
+4048|terrain vague, espace libre|descampado, espacio libre|freie Fläche, Brachland
+4049|libre, oisif; temps libre|libre, ocioso; ratos libres|frei, unbeschäftigt; freie Zeit
+4050|texture, sensation en bouche|textura, sensación en boca|Mundgefühl
+4051|slogan|eslogan|Slogan, Parole
+4052|cavité buccale|cavidad bucal|Mundhöhle
+4053|oral, verbal|oral, verbal|mündlich
+4054|bouton; boutonner; déduire|botón; abrochar; descontar|Knopf; zuknöpfen; abziehen
+4055|aride, ennuyeux|árido, aburrido|trocken, öde
+4056|cool, stylé|guay, molón|cool, lässig
+4057|vanter; se vanter|elogiar; presumir|loben; prahlen
+4058|faire l'éloge de, complimenter|elogiar, halagar|loben, Komplimente machen
+4059|exagéré|exagerado|übertrieben
+4060|comptable, comptabilité|contable, contabilidad|Buchhalter, Buchhaltung
+4061|rapide et facile|rápido y ágil|schnell und unkompliziert
+4062|somme d'argent; modèle (d'un produit)|suma de dinero; modelo (de un producto)|Geldsumme; Modell (eines Produkts)
+4063|style, modèle (vêtement)|estilo, modelo (de ropa)|Stil, Schnitt
+4064|perdre de l'argent; pertes|tener pérdidas; pérdidas|Verluste machen; Verlust
+4065|tourmenter, perturber; souci|agobiar, inquietar; problema|plagen, belasten; Problem
+4066|étendre, développer|ampliar, extender|ausweiten, erweitern
+4067|oublier, laisser derrière soi|dejarse, olvidar|liegen lassen, zurückbleiben
+4068|piment|chile, guindilla|Chili, Peperoni
+4069|particule exclamative (了 + 啊)|partícula exclamativa (了 + 啊)|Ausrufepartikel (了 + 啊)
+4070|arriver, approcher (moment)|llegar, acercarse (un momento)|nahen, bevorstehen
+4071|aller et venir; se fréquenter|ir y venir; tener trato|hin- und hergehen; Umgang pflegen
+4072|dépendre de; rejeter la faute|depender de; echar la culpa|sich verlassen auf; die Schuld zuschieben
+4073|barrer, arrêter|cortar el paso, detener|den Weg versperren, aufhalten
+4074|barrière; rubrique, colonne|barandilla; sección, columna|Geländer; Rubrik, Spalte
+4075|orchidée|orquídea|Orchidee
+4076|pourri, abîmé; très mou|podrido, gastado; muy blando|verfault, zerlumpt; sehr weich
+4077|loup|lobo|Wolf
+4078|lire à voix haute|leer en voz alta|laut vorlesen
+4079|solide, ferme; prison|firme, sólido; cárcel|fest, stabil; Gefängnis
+4080|main-d'œuvre|fuerza laboral|Arbeitskräfte
+4081|honnête, sage|honrado, formal|ehrlich, brav
+4082|souris, rat|ratón, rata|Maus, Ratte
+4083|vieille dame|anciana, señora mayor|alte Dame
+4084|se faire un plaisir de|estar encantado de|gerne tun
+4085|tonnerre|trueno|Donner
+4086|catégorie|categoría|Kategorie
+4087|raison, logique; prêter attention à|razón, lógica; hacer caso|Vernunft, Logik; beachten
+4088|gérer son argent|administrar el dinero|Geld anlegen, Finanzen verwalten
+4089|matières scientifiques|ciencias (asignaturas)|naturwissenschaftliche Fächer
+4090|conception, philosophie|filosofía, concepción|Leitgedanke, Grundidee
+4091|rationnel; raison|racional; razón|rational; Vernunft
+4092|se tenir debout; établir|estar de pie; establecer|stehen; errichten
+4093|grain (classificateur)|grano (clasificador)|Korn (Zählwort)
+4094|position, point de vue|postura, posición|Standpunkt, Haltung
+4095|intensité, vigueur|intensidad, energía|Stärke, Nachdruck
+4096|traverser, passer par (des épreuves)|atravesar, pasar por (dificultades)|durchlaufen, durchmachen
+4097|au fil des ans, les années passées|a lo largo de los años|über die Jahre, alle bisherigen Jahre
+4098|exception; faire exception|excepción; ser una excepción|Ausnahme; eine Ausnahme sein
+4099|intérêts (bancaires)|intereses (bancarios)|Zinsen
+4100|Nations unies|Naciones Unidas|Vereinte Nationen
+4101|se connecter au réseau|conectarse a la red|ans Netz anschließen, online gehen
+4102|associer (des idées); association d'idées|asociar (ideas); asociación de ideas|assoziieren; Assoziation
+4103|lien (internet)|enlace, vínculo|Link
+4104|les deux rives|ambas orillas|beide Ufer
+4105|les deux pôles|los dos polos|die beiden Pole
+4106|faire sécher, étendre (le linge)|tender, secar al aire|zum Trocknen aufhängen
+4107|matière, matériau; prévoir|material; prever|Material; voraussehen
+4108|arroser, tremper|empapar, mojar|begießen, durchnässen
+4109|très tôt le matin, avant l'aube|madrugada|früher Morgen, vor Tagesanbruch
+4110|processus, procédure|proceso, flujo|Ablauf, Prozess
+4111|couler, circuler|fluir, circular|fließen, strömen
+4112|navigateur (internet)|navegador (de internet)|Browser
+4113|trafic, données (mobiles), débit|tráfico, datos (móviles), caudal|Datenvolumen, Verkehr, Durchfluss
+4114|affluer dans, se jeter dans|fluir hacia, desembocar en|hineinfließen
+4115|circuler (monnaie, marchandises)|circular (dinero, mercancías)|zirkulieren, im Umlauf sein
+4116|couloir d'immeuble|pasillo, rellano|Hausflur
+4117|dévoiler, laisser voir; rosée|mostrar, dejar ver; rocío|zeigen, enthüllen; Tau
+4118|faille, fuite|laguna, fallo, fuga|Lücke, Leck
+4119|trajet, distance|trayecto, distancia|Strecke, Weg
+4120|état de la route, trafic|estado de la carretera|Straßenlage, Verkehrslage
+4121|chaussée|calzada, firme|Fahrbahnoberfläche
+4122|vidéo; filmer|vídeo; grabar en vídeo|Videoaufnahme; aufzeichnen
+4123|embaucher, recruter|contratar|einstellen (Personal)
+4124|enregistrer (une émission)|grabar (un programa)|aufzeichnen (Sendung)
+4125|voyage, trajet|viaje, trayecto|Reise
+4126|en voyage, trajet|durante el viaje|unterwegs, Reiseweg
+4127|remplir, honorer (un engagement)|cumplir (un compromiso)|(Pflicht) erfüllen
+4128|taux (suffixe)|tasa, índice (sufijo)|-quote, -rate (Suffix)
+4129|végétaliser, planter des arbres|reforestar, crear zonas verdes|begrünen
+4130|roue; tour, manche|rueda; ronda, turno|Rad; Runde, an der Reihe sein
+4131|bateau à vapeur, paquebot|barco de vapor, buque|Dampfer, Schiff
+4132|à tour de rôle|por turnos|abwechselnd, reihum
+4133|fauteuil roulant|silla de ruedas|Rollstuhl
+4134|roue|rueda|Rad
+4135|forum|foro|Forum
+4136|toucher le sol, se poser; du sol au plafond|tocar tierra; hasta el suelo|auf dem Boden aufkommen; bodentief
+4137|en retard, arriéré; être distancé|atrasado; quedarse atrás|rückständig; zurückliegen
+4138|négligent, bâclé|descuidado, chapucero|schlampig, nachlässig
+4139|quai (port), embarcadère|muelle, embarcadero|Kai, Anlegestelle
+4140|fourmi|hormiga|Ameise
+4141|particule d'évidence|partícula de obviedad|Partikel für Selbstverständliches
+4142|enterrer|enterrar|begraben, vergraben
+4143|faire un pas, enjamber|dar un paso, avanzar|schreiten, einen Schritt machen
+4144|micro|micrófono|Mikrofon
+4145|interminable, très long|interminable, larguísimo|endlos, sehr lang
+4146|bande dessinée, manga|cómic, manga|Comic, Manga
+4147|personne aveugle|persona ciega|blinder Mensch
+4148|émettre, dégager; braver|echar, despedir; arriesgar|ausstoßen, aufsteigen; riskieren
+4149|prendre un risque; aventure|arriesgarse; aventura|ein Risiko eingehen; Abenteuer
+4150|commerce (international)|comercio (internacional)|(internationaler) Handel
+4151|charbon|carbón|Kohle
+4152|fleur de prunier|flor de ciruelo|Pflaumenblüte
+4153|sourcil|ceja|Augenbraue
+4154|esthétique, joli à voir|estético, vistoso|ansehnlich, ästhetisch
+4155|compenser, combler|compensar, subsanar|wettmachen, ausgleichen
+4156|charmant, fascinant|encantador, fascinante|bezaubernd, faszinierend
+4157|dense, serré|denso, tupido|dicht
+4158|densité|densidad|Dichte
+4159|abeille|abeja|Biene
+4160|intensif, concentré|intensivo, concentrado|dicht gedrängt, intensiv
+4161|coton|algodón|Baumwolle
+4162|exempter de, éviter|eximir de, evitar|befreien von, ersparen
+4163|à contrecœur, tant bien que mal; forcer|a regañadientes, a duras penas; forzar|widerwillig, mit Mühe; drängen
+4164|hors taxes|libre de impuestos|zollfrei, steuerfrei
+4165|immunité; être immunisé|inmunidad; ser inmune|Immunität; immun sein
+4166|visage (partie du corps)|rostro, facial|Gesicht, Gesichts-
+4167|farine|harina|Mehl
+4168|la face, honneur|la cara, prestigio|Gesicht (Ansehen)
+4169|dépeindre|retratar, pintar (con palabras)|schildern, ausmalen
+4170|décrire (dans un texte)|describir (en un texto)|(literarisch) beschreiben
+4171|merveilleux, ingénieux|maravilloso, ingenioso|wunderbar, raffiniert
+4172|éteindre, anéantir|apagar, extinguir|löschen, vernichten
+4173|chant populaire|canción popular|Volkslied
+4174|populaire, folklorique|popular, del pueblo|volkstümlich, im Volk
+4175|traditions populaires|costumbres populares|Volksbräuche
+4176|maison d'hôtes, chambre chez l'habitant|alojamiento rural, casa de huéspedes|Privatunterkunft, Gästehaus
+4177|la population, les citoyens|la población, la ciudadanía|die Bevölkerung, die Bürger
+4178|démocratie; démocratique|democracia; democrático|Demokratie; demokratisch
+4179|quota, nombre de places|cupo, número de plazas|Kontingent, Zahl der Plätze
+4180|lumineux, clair|luminoso, claro|hell, licht
+4181|manifestement, pourtant bien|claramente, a todas luces|offensichtlich, doch eindeutig
+4182|renommée, notoriété|fama, renombre|Ruhm, Bekanntheit
+4183|site célèbre|lugar famoso|berühmte Sehenswürdigkeit
+4184|ordre; ordonner|orden; ordenar|Befehl; befehlen
+4185|nommer, baptiser|nombrar, bautizar|benennen
+4186|imiter|imitar|nachahmen
+4187|simuler; simulation|simular; simulación|simulieren; Simulation
+4188|mannequin (métier)|modelo (de moda)|Model
+4189|moto|moto|Motorrad
+4190|maquette, modèle réduit|maqueta, modelo a escala|Modell (Nachbildung)
+4191|en silence|en silencio|schweigend, still
+4192|apparence, allure|aspecto, apariencia|Aussehen, Erscheinung
+4193|mère; femelle|madre; hembra|Mutter; weiblich (Tier)
+4194|langue maternelle|lengua materna|Muttersprache
+4195|bois (de construction)|madera (de construcción)|Bauholz, Holz
+4196|catalogue, table des matières|catálogo, índice|Katalog, Inhaltsverzeichnis
+4197|lait en poudre|leche en polvo|Milchpulver
+4198|point difficile|punto difícil|schwieriger Punkt
+4199|Antarctique|Antártida|Antarktis
+4200|inévitable, on n'y échappe pas|inevitable, difícil de evitar|unvermeidlich, kaum zu vermeiden
+4201|tête (familier)|cabeza (coloquial)|Kopf (umgangssprachlich)
+4202|cerveau, tête (intelligence)|cerebro, cabeza (inteligencia)|Hirn, Köpfchen
+4203|sens profond, richesse intérieure|contenido profundo, riqueza interior|tieferer Gehalt, innere Werte
+4204|médecine interne|medicina interna|Innere Medizin
+4205|à l'intérieur et à l'extérieur|dentro y fuera|innen und außen
+4206|sous-vêtements|ropa interior|Unterwäsche
+4207|énergie (force)|energía (fuerza)|Energie (Kraft)
+4208|sources d'énergie|recursos energéticos|Energiequellen
+4209|boue|barro|Schlamm
+4210|année (exercice), annuel|año (ejercicio), anual|Jahr (Geschäftsjahr), jährlich
+4211|fin d'année|fin de año|Jahresende
+4212|étudier, aller à l'école|estudiar, ir a la escuela|lernen, zur Schule gehen
+4213|tordre, tourner|torcer, girar|drehen, verdrehen
+4214|produit agricole|producto agrícola|landwirtschaftliches Erzeugnis
+4215|fort, prononcé (ambiance, intérêt)|intenso, marcado (ambiente, interés)|stark, ausgeprägt (Stimmung, Interesse)
+4216|terres agricoles|tierras de cultivo|Ackerland
+4217|chaud, doux; réchauffer|cálido; calentar|warm; wärmen
+4218|chauffage|calefacción|Heizung
+4219|idole|ídolo|Idol
+4220|exclure, éliminer|excluir, descartar|ausschließen, beseitigen
+4221|émettre, rejeter (gaz, eaux usées)|emitir, verter (gases, residuos)|ausstoßen, ableiten (Abgase, Abwasser)
+4222|répéter (un spectacle)|ensayar|proben (Aufführung)
+4223|classement; se classer|clasificación, puesto; clasificarse|Rangliste; einen Rang belegen
+4224|assiette, plateau; enrouler|plato, bandeja; enroscar|Teller, Platte; aufwickeln
+4225|attendre avec impatience, espérer|esperar con ansia|herbeisehnen
+4226|énorme, colossal|enorme, colosal|riesig, kolossal
+4227|lancer, jeter|lanzar, arrojar|werfen, schleudern
+4228|bulle; infuser, tremper|burbuja; infusionar, remojar|Blase; ziehen lassen, einweichen
+4229|indemniser; indemnisation|indemnizar; indemnización|Schadenersatz leisten; Schadenersatz
+4230|accompagner (officiellement)|acompañar (oficialmente)|begleiten (offiziell)
+4231|cultiver, éduquer|cultivar, criar|züchten, heranziehen
+4232|équiper; équipement|equipar; equipamiento|ausstatten; Ausstattung
+4233|admirer|admirar|bewundern
+4234|assorti, complémentaire|a juego, complementario|zusammengehörig, dazu passend
+4235|vaporiser, jaillir|rociar, salir a chorro|sprühen, spritzen
+4236|tenir à deux mains; encenser|sostener con ambas manos; ensalzar|mit beiden Händen halten; hochjubeln
+4237|entrer en collision; choc|chocar, colisionar; choque|zusammenstoßen; Zusammenprall
+4238|poser sur ses épaules|echarse sobre los hombros|sich umhängen
+4239|peau, cuir; espiègle|piel, cuero; travieso|Haut, Leder; frech

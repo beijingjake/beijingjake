@@ -1,0 +1,32 @@
+pig|le cochon|el cerdo|Schwein|돼지
+rooster|le coq|el gallo|Hahn|닭
+goat|la chèvre|la cabra|Ziege|염소
+rabbit|le lapin|el conejo|Hase|토끼
+ox|le bœuf|el buey|Ochse|소
+rat|le rat|la rata|Ratte|쥐
+dog|le chien|el perro|Hund|개
+monkey|le singe|el mono|Affe|원숭이
+horse|le cheval|el caballo|Pferd|말
+snake|le serpent|la serpiente|Schlange|뱀
+tiger|le tigre|el tigre|Tiger|호랑이
+dragon|le dragon|el dragón|Drache|용
+Dragon|Dragon|Dragón|Drache|용
+Pig {n}|Cochon {n}|Cerdo {n}|Schwein {n}|돼지 {n}
+Rooster {n}|Coq {n}|Gallo {n}|Hahn {n}|닭 {n}
+Goat {n}|Chèvre {n}|Cabra {n}|Ziege {n}|염소 {n}
+Rabbit {n}|Lapin {n}|Conejo {n}|Hase {n}|토끼 {n}
+Ox {n}|Bœuf {n}|Buey {n}|Ochse {n}|소 {n}
+Rat {n}|Rat {n}|Rata {n}|Ratte {n}|쥐 {n}
+Dog {n}|Chien {n}|Perro {n}|Hund {n}|개 {n}
+Monkey {n}|Singe {n}|Mono {n}|Affe {n}|원숭이 {n}
+Horse {n}|Cheval {n}|Caballo {n}|Pferd {n}|말 {n}
+Snake {n}|Serpent {n}|Serpiente {n}|Schlange {n}|뱀 {n}
+Tiger {n}|Tigre {n}|Tigre {n}|Tiger {n}|호랑이 {n}
+Dragon {n}|Dragon {n}|Dragón {n}|Drache {n}|용 {n}
+you|toi|tú|du|나
+right|juste|bien|richtig|맞음
+wrong|faux|mal|falsch|틀림
+{n}st|{n}er|{n}.º|{n}.|{n}위
+{n}nd|{n}e|{n}.º|{n}.|{n}위
+{n}rd|{n}e|{n}.º|{n}.|{n}위
+{n}th|{n}e|{n}.º|{n}.|{n}위
