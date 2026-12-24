@@ -6,8 +6,8 @@
    BJFriends.add(board, r)      a score: { score, good, ms }. The first go is the one that counts. A day's score stays here if you've switched the leaderboard off, or it's child-friendly. board: "d20261223" for a day, "c" + code for a challenge
    BJFriends.see(board)         { rows: [{ place, name, tag, animal, score, good, ms, me }], total }, best first, or null if it can't be reached.   see("week") for this week
    BJFriends.create(c)          { title, day, doors } → its code       BJFriends.open(code) → the challenge, or null if there's no such thing
-   BJFriends.room(code, mine, on)   everybody who's got the challenge open right now. on("people" | "go" | "step" | "end" | "next", data)
-                                → { id, people(), send(event, data), leave() } */
+   BJFriends.room(code, mine, on)   everybody who's got the challenge open right now. on("people" | "go" | "step" | "end" | "next" | "ready" | "sync" | "back", data)
+                                → { id, people(), send(event, data), be({ name }), busy(true), leave() }. busy: in the middle of a race */
 (function () {
   "use strict";
   if (window.BJFriends) return;
@@ -56,15 +56,18 @@
 
   /* ================= live: Supabase's own message service. Nothing said here is kept ================= */
   async function room(k, mine, on) {
-    const db = await window.BJSync.db(), id = code(10), at = Date.now(); let people = [], gone = false;
+    const db = await window.BJSync.db(), id = code(10), at = Date.now(); let people = [], gone = false, hid = 0;
     const ch = db.channel("door-" + k, { config: { broadcast: { self: false, ack: false }, presence: { key: id } } });
-    const read = () => { const s = ch.presenceState(); people = Object.keys(s).map(p => { const v = s[p][0] || {}; return { id: p, me: p === id, name: tidy(v.name), tag: num(v.tag, 0, 999), animal: known(v.animal), host: !!v.host, at: +v.at || 0, busy: !!v.busy }; }).sort((a, b) => b.host - a.host || a.at - b.at || (a.id < b.id ? -1 : 1)); on("people", people); };
-    ch.on("presence", { event: "sync" }, read); ["go", "step", "end", "next"].forEach(e => ch.on("broadcast", { event: e }, (m) => { if (!gone && m && m.payload && typeof m.payload === "object") on(e, m.payload); }));
-    const card = Object.assign({ at, name: "", tag: 0, animal: "pig", host: false, busy: false }, mine), track = () => ch.track(card).catch(() => {}); let first = true;
-    /* a phone drops the line when you go off to WhatsApp to send the link. When it's back, say hello again */
-    await new Promise((ok, no) => { const t = setTimeout(() => no(new Error("live")), 9000); ch.subscribe((s) => { if (s === "SUBSCRIBED") { clearTimeout(t); if (first) { first = false; ok(); } else if (!gone) track(); } else if (!first) return; else if (s === "CHANNEL_ERROR" || s === "TIMED_OUT") { clearTimeout(t); no(new Error("live")); } }); }).catch(e => { try { db.removeChannel(ch); } catch (x) {} throw e; });
+    const read = () => { const s = ch.presenceState(); people = Object.keys(s).map(p => { const v = s[p].reduce((a, b) => (+b.v || 0) >= (+a.v || 0) ? b : a, {}); return { id: p, me: p === id, name: tidy(v.name), tag: num(v.tag, 0, 999), animal: known(v.animal), host: !!v.host, at: +v.at || 0, busy: !!v.busy }; }).sort((a, b) => b.host - a.host || a.at - b.at || (a.id < b.id ? -1 : 1)); on("people", people); };
+    ch.on("presence", { event: "sync" }, read); ["go", "step", "end", "next", "ready", "sync"].forEach(e => ch.on("broadcast", { event: e }, (m) => { if (!gone && m && m.payload && typeof m.payload === "object") on(e, m.payload); }));
+    const card = Object.assign({ at, name: "", tag: 0, animal: "pig", host: false, busy: false, v: 0 }, mine), track = () => { card.v++; return ch.track(card).catch(() => {}); }; let first = true;
+    /* a phone drops the line when you go off to WhatsApp to send the link. When it's back, say hello again, and find out what's been missed ("back").
+       Sometimes it looks as if the line's still there when it isn't, so ask for an answer. If there isn't one in two seconds, the second asking starts a new line */
+    const beat = () => { if (!gone) try { db.realtime.sendHeartbeat(); } catch (x) {} }, awake = () => { if (document.hidden) { hid = Date.now(); return; } if (hid && Date.now() - hid > 2500) { beat(); setTimeout(beat, 2000); } hid = 0; }, online = () => { beat(); setTimeout(beat, 2000); }; document.addEventListener("visibilitychange", awake); addEventListener("online", online);
+    const off = () => { document.removeEventListener("visibilitychange", awake); removeEventListener("online", online); };
+    await new Promise((ok, no) => { const t = setTimeout(() => no(new Error("live")), 9000); ch.subscribe((s) => { if (s === "SUBSCRIBED") { clearTimeout(t); if (first) { first = false; ok(); } else if (!gone) { track(); on("back"); } } else if (first && (s === "CHANNEL_ERROR" || s === "TIMED_OUT")) setTimeout(() => { if (first) { clearTimeout(t); no(new Error("live")); } }, 3500); }); }).catch(e => { gone = true; off(); try { db.removeChannel(ch); } catch (x) {} throw e; });
     await track();
-    return { id, people: () => people, busy: (b) => { card.busy = !!b; track(); }, send: (e, d) => { try { const p = ch.send({ type: "broadcast", event: e, payload: Object.assign({ id }, d) }); if (p && p.catch) p.catch(() => {}); } catch (x) {} }, leave: () => { if (gone) return; gone = true; try { ch.untrack(); db.removeChannel(ch); } catch (x) {} } };
+    return { id, people: () => people, be: (o) => { Object.assign(card, o); track(); }, busy: (b) => { if (card.busy === !!b) return; card.busy = !!b; track(); }, send: (e, d) => { try { const p = ch.send({ type: "broadcast", event: e, payload: Object.assign({ id }, d) }); if (p && p.catch) p.catch(() => {}); } catch (x) {} }, leave: () => { if (gone) return; gone = true; off(); try { ch.untrack(); db.removeChannel(ch); } catch (x) {} } };
   }
 
   window.BJFriends = { linky, holding: () => !!held, wants, hold, release, announce, told: () => told, me, listed, label, rename, add, resend, see, create, open, room, tidy, clean };

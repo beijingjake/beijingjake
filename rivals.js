@@ -3,7 +3,8 @@
 
    BJRivals.log({ code, title, kind, rows })   after a race. kind: "c" a challenge, "q" a quiz. rows as they come from the leaderboard
    BJRivals.fresh()                            asks how the last few went since you looked: somebody may have run yours in the night. → the newest one you haven't seen
-   BJRivals.people()                           [{ name, tag, animal, won, lost, level, last, games: [{ code, title, at, me, them }] }], newest first */
+   BJRivals.people()                           [{ name, tag, animal, won, lost, level, last, games: [{ code, title, at, me, them }] }], newest first
+   BJRivals.vs(tag, name)                      one of them: whoever's in the room with you now, or null if you've never raced */
 (function () {
   "use strict";
   if (window.BJRivals) return;
@@ -22,6 +23,7 @@
     rows.forEach(({ k, r }) => r[5].forEach(t => { const same = by.get(t[1]) || [], name = t[0]; let p = same.find(x => x.name === name) || same.find(x => !x.name || !name); if (!p) { p = { name, tag: t[1], animal: t[2], won: 0, lost: 0, level: 0, last: 0, games: [] }; same.push(p); by.set(t[1], same); } if (name) p.name = name; p.animal = t[2]; const w = beat(r[3], r[4], t[3], t[4]); if (w > 0) p.won++; else if (w < 0) p.lost++; else p.level++; p.last = Math.max(p.last, r[0]); p.games.unshift({ code: k.slice(1), kind: r[1], title: r[2], at: r[0], me: r[3], them: t[3], w }); }));
     return [].concat(...by.values()).sort((a, b) => b.last - a.last);
   }
+  const vs = (tag, name) => { const l = people().filter(p => p.tag === tag); return l.find(p => p.name === name) || l.find(p => !p.name || !name) || null; };
   /* your challenges from the last month, in case somebody's run one since */
   let asked = 0;
   async function fresh(now) {
@@ -33,5 +35,5 @@
   const saw = (n) => { const s = get(SEEN, {}); s[n.code] = (s[n.code] || []).concat(n.tag); const k = Object.keys(s); if (k.length > 60) delete s[k[0]]; put(SEEN, s); };
   /* the ones you've sent, so a friend's first go at one turns up even if you've never raced before: [code, title, when] */
   const OUT = "bj-rivals-out", mineOut = () => { const l = get(OUT, []); return Array.isArray(l) ? l.filter(x => Array.isArray(x) && Date.now() - x[2] < 30 * DAY) : []; }, sent = (code, title) => put(OUT, [[code, String(title || "").slice(0, 60), Date.now()]].concat(mineOut().filter(x => x[0] !== code)).slice(0, 30));
-  window.BJRivals = { log, people, fresh, saw, sent, beat };
+  window.BJRivals = { log, people, vs, fresh, saw, sent, beat };
 })();

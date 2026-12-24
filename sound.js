@@ -2,7 +2,7 @@
    pluck(step)   a plucked string, like a guzheng (古筝 gǔzhēng), on the five-note scale. Steps climb, so a run of right answers climbs too
    gong()        moving up a rank     flower()  a little red flower     drum()  a wrong answer in the game
    leap() splash() tap() river(vol)   the carp in Dragon Gate, and the water behind him (river(0) turns it off)
-   rip() thud() boing() splat() step(n) crowd(big) whistle()   Door Run: through the paper, into the wall, off the panda, in the mud
+   rip() thud() boing() splat() step(n) crowd(big) whistle()   Door Run: through the paper, into the wall, off the panda, into the blossom
    growl() roar() swipe() beat()   the tiger, and a heart going faster than it should      count(last) unlock()   3, 2, 1, and somebody new to run as
    tune(vol, speed)   the music while he runs, played on the same strings (tune(0) stops it)
    smash()   a porcelain door going     phrase(n)   the nth line of the running tune on china bowls, 瓯乐 ōuyuè: eight right doors play all of it
@@ -49,7 +49,7 @@
   const rip = (vol) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime; noise(o, t, .13, v * .55, 6200, 2600, .5, "highpass"); noise(o, t + .04, .3, v * .42, 3800, 900, .7); for (let i = 0; i < 5; i++) noise(o, t + .09 + Math.random() * .34, .04, v * .2, 5200, 3400, 1.4); };
   const thud = (vol) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime; sweep(o, "sine", t, .34, v * .95, [[0, 150], [.4, 52], [1, 38]]); noise(o, t, .1, v * .5, 900, 180, .6, "lowpass"); sweep(o, "triangle", t + .02, .5, v * .1, [[0, 312], [1, 296]]); };
   const boing = (vol) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime; sweep(o, "triangle", t, .62, v * .5, [[0, 120], [.12, 470], [.3, 210], [.46, 380], [.62, 230], [.8, 320], [1, 250]]); sweep(o, "sine", t, .3, v * .5, [[0, 110], [1, 60]]); };
-  const splat = (vol) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime; noise(o, t, .26, v * .8, 1500, 240, .7, "lowpass"); [0, .07, .15, .24, .36].forEach(d => { const f = 170 + Math.random() * 210; sweep(o, "sine", t + d, .1, v * .28, [[0, f], [1, f * 2.3]]); }); };
+  const splat = (vol) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime; noise(o, t, .4, v * .5, 900, 3000, .6, "bandpass"); sweep(o, "sine", t, .16, v * .5, [[0, 150], [1, 70]]); [.08, .17, .28].forEach((d, i) => sweep(o, "sine", t + d, .12, v * .1, [[0, 1250 + i * 240], [1, 1500 + i * 240]])); };
   const step = (vol, n) => { const o = out(), v = curve(vol); if (o && v) noise(o, o.c.currentTime, .05, v * .1, n % 2 ? 620 : 520, 210, 1.1); };
   const whistle = (vol) => { const o = out(), v = curve(vol); if (!o || !v) return; const t = o.c.currentTime; [[0, .1], [.15, .42]].forEach(([d, l]) => { const s = o.c.createOscillator(), m = o.c.createOscillator(), k = o.c.createGain(), g = o.c.createGain(); s.frequency.value = 2350; m.frequency.value = 38; k.gain.value = 130; m.connect(k); k.connect(s.frequency); g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(v * .13, t + d + .015); g.gain.setValueAtTime(v * .13, t + d + l - .04); g.gain.linearRampToValueAtTime(0, t + d + l); s.connect(g); g.connect(o.to); [s, m].forEach(x => { x.start(t + d); x.stop(t + d + l + .02); }); }); };
   /* a crowd of children: a lot of hiss with a few voices in it */

@@ -1,10 +1,7 @@
-/* Door Run: capitals of the world. The countries, their capitals and the wrong doors. run.js fetches it the first time somebody wants it.
-     BJCaps.NAMES            what the ten levels are called
-     BJCaps.size(level)      how many countries are in it
-     BJCaps.doors(level)     eight of them, picked at random: [{ w, doors, right, how }], the same shape as every other door in the game
-     BJCaps.word(text, note) an answer in English. note goes under it once the door's been tried: the country it's in, or "Used to be"
+/* Door Run: capitals of the world. The countries, their capitals and the wrong doors. geo.js fetches it the first time somebody wants it, and does the rest: the five levels, and picking seven at a time.
 
-   The order comes from JetPunk's World Capitals quiz (played five million times): the ones people get right most are level 1, the ones hardly anybody gets are level 10.
+   The countries are in order, and the levels are that list cut into five: the capitals most people know are level 1, the ones hardly anybody knows are level 5.
+   The order comes from JetPunk's World Capitals quiz (played five million times). Put a new one where it belongs and the levels even themselves out.
    It's the 193 members of the United Nations, less the ones whose name gives the game away (Mexico City, Singapore, Tunis) and Israel, because countries don't agree on its capital.
 
    One line each:  country: capital: wrong, wrong, wrong, wrong, wrong
@@ -16,8 +13,7 @@
 (function () {
   "use strict";
   if (window.BJCaps) return;
-  const NAMES = ["Dead easy", "Still easy", "Warming up", "Getting trickier", "Pub quiz", "Harder than it looks", "Geography teacher", "Ambassador", "Spy", "Nobody knows these"];
-  const L = [`
+  const LIST = `
 France: Paris: Lyon, Marseille, Nice, Bordeaux, Toulouse, Strasbourg
 United Kingdom: London: Edinburgh|Scotland's, Cardiff|Wales's, Manchester, Birmingham, Liverpool
 Italy: Rome: Milan, Venice, Florence*, Naples, Turin*
@@ -36,7 +32,6 @@ Austria: Vienna: Salzburg, Graz, Innsbruck, Linz, Klagenfurt
 Ukraine: Kyiv: Odesa, Lviv, Kharkiv*, Dnipro, Poltava
 China: Beijing: Shanghai, Guangzhou, Nanjing*, Xi'an*, Shenzhen, Chengdu
 Denmark: Copenhagen: Aarhus, Odense, Aalborg, Roskilde*, Malmo|Sweden
-`, `
 India: New Delhi: Mumbai, Kolkata*, Bangalore, Chennai, Hyderabad, Jaipur
 Poland: Warsaw: Krakow*, Gdansk, Wroclaw, Poznan, Lodz
 Hungary: Budapest: Bucharest, Debrecen, Szeged, Pecs, Miskolc
@@ -55,7 +50,6 @@ Egypt: Cairo: Alexandria*, Giza, Luxor, Aswan, Port Said
 Croatia: Zagreb: Split, Dubrovnik, Zadar, Rijeka, Pula
 Thailand: Bangkok: Chiang Mai, Phuket, Pattaya, Ayutthaya*, Hat Yai
 Romania: Bucharest: Budapest, Cluj-Napoca, Brasov, Timisoara, Constanta
-`, `
 Turkey: Ankara: Istanbul*, Izmir, Antalya, Bursa, Adana
 Belarus: Minsk: Brest, Vitebsk, Gomel, Grodno, Vilnius
 Indonesia: Jakarta: Surabaya, Bandung, Denpasar, Yogyakarta*, Medan
@@ -74,7 +68,6 @@ South Africa: Pretoria: Johannesburg, Durban, Stellenbosch, Soweto, Kimberley
 Chile: Santiago: Valparaiso|Where Congress sits, Concepcion, Antofagasta, Punta Arenas, Buenos Aires
 Estonia: Tallinn: Tartu, Narva, Riga, Vilnius, Helsinki
 Serbia: Belgrade: Novi Sad, Nis, Kragujevac*, Sarajevo, Zagreb
-`, `
 New Zealand: Wellington: Auckland*, Christchurch, Queenstown, Dunedin, Hamilton, Canberra
 Vietnam: Hanoi: Ho Chi Minh City, Da Nang, Hue*, Hoi An, Haiphong
 Colombia: Bogota: Medellin, Cali, Cartagena, Barranquilla, Quito
@@ -93,7 +86,6 @@ Syria: Damascus: Aleppo, Homs, Latakia, Hama, Beirut
 Uruguay: Montevideo: Punta del Este, Salto, Paysandu, Maldonado, Asuncion
 Saudi Arabia: Riyadh: Jeddah, Mecca, Medina, Dammam, Taif
 Bangladesh: Dhaka: Chittagong, Sylhet, Khulna, Rajshahi, Kolkata|India
-`, `
 Bolivia: Sucre: Santa Cruz, Cochabamba, Potosi, Oruro, Tarija
 Mongolia: Ulaanbaatar: Erdenet, Darkhan, Kharkhorin*, Choibalsan, Astana
 Kenya: Nairobi: Mombasa*, Kisumu, Nakuru, Eldoret, Kampala
@@ -112,7 +104,6 @@ Montenegro: Podgorica: Kotor, Budva, Cetinje*, Niksic, Tirana
 Costa Rica: San Jose: San Juan|Puerto Rico, San Salvador, Cartago*, Liberia|Costa Rica has one too, Alajuela
 Armenia: Yerevan: Gyumri, Vanadzor, Tbilisi, Baku, Kapan
 Ethiopia: Addis Ababa: Gondar*, Axum*, Dire Dawa, Bahir Dar, Asmara
-`, `
 Guyana: Georgetown: Bridgetown, Linden, New Amsterdam, Paramaribo, Kingstown
 Oman: Muscat: Salalah, Nizwa, Sohar, Sur, Manama
 Cambodia: Phnom Penh: Siem Reap, Battambang, Sihanoukville, Vientiane, Kampot
@@ -131,7 +122,6 @@ Nicaragua: Managua: Granada*, Leon*, Masaya, Matagalpa, Tegucigalpa
 Bahrain: Manama: Muharraq*, Riffa, Doha, Kuwait City, Managua
 Laos: Vientiane: Luang Prabang*, Pakse, Savannakhet, Vang Vieng, Phnom Penh
 Nigeria: Abuja: Lagos*, Kano, Ibadan, Port Harcourt, Kaduna, Accra
-`, `
 Sierra Leone: Freetown: Bo, Kenema, Makeni, Monrovia, Conakry
 Trinidad and Tobago: Port of Spain: San Fernando, Chaguanas, Scarborough, Port-au-Prince, Port Louis
 Kyrgyzstan: Bishkek: Osh, Karakol, Dushanbe, Tashkent, Almaty|Kazakhstan
@@ -150,7 +140,6 @@ Sudan: Khartoum: Port Sudan|Stood in 2023 to 2026, Kassala, Wad Madani, El Obeid
 Brunei: Bandar Seri Begawan: Kuala Belait, Seria, Kota Kinabalu|Malaysia, Banda Aceh|Indonesia, Bandar Lampung|Indonesia
 Tajikistan: Dushanbe: Khujand, Kulob, Bishkek, Ashgabat, Samarkand|Uzbekistan
 Zimbabwe: Harare: Bulawayo, Mutare, Gweru, Victoria Falls, Lusaka
-`, `
 Burkina Faso: Ouagadougou: Bobo-Dioulasso, Koudougou, Ouahigouya, Bamako, Niamey
 Antigua and Barbuda: St John's: St George's, Codrington, Basseterre, Castries, Roseau
 Fiji: Suva: Nadi, Lautoka, Levuka*, Labasa, Apia
@@ -169,7 +158,6 @@ Eritrea: Asmara: Massawa*, Keren, Assab, Djibouti, Addis Ababa
 Botswana: Gaborone: Francistown, Maun, Kasane, Lobatse, Windhoek
 Dominica: Roseau: Portsmouth|Dominica has one too, Santo Domingo, Marigot, Castries, Basseterre
 St Lucia: Castries: Soufriere*, Vieux Fort, Gros Islet, Roseau, Kingstown
-`, `
 Togo: Lome: Sokode, Kara, Atakpame, Accra, Porto-Novo
 Zambia: Lusaka: Livingstone*, Ndola, Kitwe, Harare, Lilongwe
 Mozambique: Maputo: Beira, Nampula, Matola, Quelimane, Mbabane
@@ -188,7 +176,6 @@ Vanuatu: Port Vila: Luganville, Port Moresby, Honiara, Suva, Noumea|New Caledoni
 Ivory Coast: Yamoussoukro: Abidjan*, Bouake, Grand-Bassam*, San-Pedro, Korhogo
 The Gambia: Banjul: Serekunda, Brikama, Bakau, Bangui, Dakar
 Malawi: Lilongwe: Blantyre, Zomba*, Mzuzu, Mangochi, Lusaka
-`, `
 Tuvalu: Funafuti: South Tarawa, Majuro, Yaren, Nuku'alofa, Palikir
 Comoros: Moroni: Mutsamudu, Domoni, Fomboni, Mamoudzou|Mayotte, Victoria
 Eswatini: Mbabane: Manzini*, Big Bend, Siteki, Nhlangano, Maseru
@@ -204,17 +191,12 @@ Palau: Ngerulmud: Koror*, Airai, Palikir, Majuro, Hagatna|Guam
 Micronesia: Palikir: Kolonia*, Weno, Tofol, Majuro, Koror|Palau
 Equatorial Guinea: Ciudad de la Paz: Malabo|Used to be until 2026, Bata, Ebebiyin, Mongomo, Libreville
 Sri Lanka: Kotte: Kandy*, Galle, Jaffna, Trincomalee, Anuradhapura*
-`];
+`;
   /* capitals that turn up as wrong answers, but aren't asked about */
   const ELSE = { Tunis: "Tunisia", Bissau: "Guinea-Bissau", "Kuwait City": "Kuwait", "San Salvador": "El Salvador", Djibouti: "Djibouti" };
-  const row = (s) => { const [country, capital, wrong] = s.split(/:\s*/); return { country, capital, wrong: wrong.split(/,\s*/) }; }, LEVELS = L.map(t => t.trim().split("\n").map(row));
-  const HOME = new Map(Object.entries(ELSE)); LEVELS.flat().forEach(c => HOME.set(c.capital, c.country));
-  const word = (text, note) => ({ key: "", zh: text, tr: "", han: [], py: "", syl: null, en: note, full: note, sen: [], v: -1, own: true, text });
+  const row = (s) => { const [country, capital, wrong] = s.split(/:\s*/); return { country, capital, wrong: wrong.split(/,\s*/) }; }, ALL = LIST.trim().split("\n").map(row);
+  const HOME = new Map(Object.entries(ELSE)), word = (text, note) => window.BJGeo.word("caps", text, note); ALL.forEach(c => HOME.set(c.capital, c.country));
   /* "Bonn*" → Bonn, Used to be.   "Atlanta|The other Georgia's" → what it says.   "Vilnius" → Lithuania.   Anything else is in the country it's asking about */
   const wrong = (s, c) => { const [t, note] = s.split("|"), was = /\*$/.test(t), city = t.replace(/\*$/, ""); return word(city, note || (was ? "Used to be" : HOME.get(city) || c.country)); };
-  const HOWS = ["wall", "wall", "panda", "mud"], shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  /* the right answer's never behind the same door three times running */
-  function door(w, others, was) { let i = Math.floor(Math.random() * 4); if (was && was.length > 1 && was[0] === i && was[1] === i) i = (i + 1 + Math.floor(Math.random() * 3)) % 4; if (was) was.unshift(i); const doors = shuffle(others); doors.splice(i, 0, w); return { w, doors, right: i, how: HOWS[Math.floor(Math.random() * 4)] }; }
-  const doors = (level) => { const was = []; return shuffle(LEVELS[level - 1]).slice(0, 8).map(c => door(word(c.capital, c.country), shuffle(c.wrong).slice(0, 3).map(s => wrong(s, c)), was)); };
-  window.BJCaps = { NAMES, LEVELS, word, wrong, doors, size: (level) => LEVELS[level - 1].length, again: (q) => door(q.w, q.doors.filter(x => x !== q.w)) };
+  window.BJCaps = window.BJGeo.deck("caps", ALL, c => c.country, c => ({ w: word(c.capital, c.country), wrong: c.wrong.map(s => wrong(s, c)) }));
 })();
