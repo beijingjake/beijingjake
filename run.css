@@ -240,3 +240,61 @@ html:not([data-fx="low"]) .dish .pet { transform-box: view-box; transform-origin
 html[data-lang="ko"] { --font-ui: "BJ Text", "BJ Kai", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; --font-head: "BJ Display", "BJ Ko", "BJ Kai", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif; word-break: keep-all; overflow-wrap: break-word; }
 /* ================= or go now, and find out how they did ================= */
 .now, .land { display: grid; gap: 7px; } .now[hidden] { display: none; } .now .fine { margin: 0; text-align: center; text-wrap: balance; } .land { margin: 2px 0 14px; } .land .fine { margin: 0; } .land .send { margin-top: 5px; } .land:empty { display: none; }
+/* Arabic reads the other way. What's flipped is worked out by tools/lang/rtl.js (the end of this file). These stay as they are: Chinese, pinyin, pictures and the game */
+html[dir="rtl"] :is(canvas, svg, .river, .racers, .rrs, .hud, .tzg, .zh, .py, .zp, .ex-zh, .ex-py, .d-char, .char, .send-url, .code, .or-code) { direction: ltr; } html[dir="rtl"] :is(.zh, .py, .ex-zh, .ex-py, .zp) { unicode-bidi: isolate; } html[dir="rtl"] :is(.goback, .sh-top .ib:first-child) svg { transform: scaleX(-1); } html[dir="rtl"] * { letter-spacing: 0 !important; } html[dir="rtl"] :has(> .tzg) { direction: ltr; } html[data-lang="ru"] :is(h1, h2, h3, .btn, summary) { overflow-wrap: break-word; hyphens: auto; } @media (max-width: 480px) { html[data-lang="ru"] h1 { font-size: min(1em, 9.6vw); } }
+/* right to left: made by tools/lang/rtl.js, so change it there */
+[dir="rtl"] .menu-b { left: auto; right: max(14px, env(safe-area-inset-right, 0px)) }
+[dir="rtl"] .ibs { right: auto; left: max(14px, env(safe-area-inset-left, 0px)) }
+[dir="rtl"] .hd { right: 0; left: 0 }
+[dir="rtl"] .wd { transform: rotate(1.5deg) }
+[dir="rtl"] .tagl { right: auto; left: -4px; transform: rotate(3deg) }
+[dir="rtl"] .pt.dragon.sad { background-position: 91% 98% }
+[dir="rtl"] .sh-top { padding: 14px 20px 12px 16px }
+[dir="rtl"] .sw { text-align: right }
+[dir="rtl"] .sw i::after { left: auto; right: 2px }
+[dir="rtl"] .sw[aria-checked="true"] i::after { transform: translateX(-26px) }
+[dir="rtl"] .more summary, [dir="rtl"] .more .row { text-align: right }
+[dir="rtl"] .more .row { padding-left: 0; padding-right: 20px }
+[dir="rtl"] .code b { margin-right: 0; margin-left: -.12em }
+[dir="rtl"] .send-url { padding: 9px 13px 9px 9px }
+[dir="rtl"] .bd li { padding: 5px 8px 5px 12px }
+[dir="rtl"] .bd i { text-align: left }
+[dir="rtl"] .bd span { text-align: left }
+[dir="rtl"] .pips .slow { background: linear-gradient(-90deg, #3aa576 50%, var(--tiger) 50%) }
+[dir="rtl"] .clock i { transform-origin: 100% 50% }
+[dir="rtl"] .panel { right: 0; left: 0 }
+[dir="rtl"] .trail .mended { background: linear-gradient(-180deg, var(--tiger) 34%, #3aa576 34%) }
+[dir="rtl"] .trail .slow { background: linear-gradient(-90deg, #3aa576 50%, var(--tiger) 50%) }
+[dir="rtl"] .trail .wrong { background: repeating-linear-gradient(-115deg, var(--tiger) 0 5px, #14234a 5px 7.500px) }
+[dir="rtl"] .panel .fold summary { padding: 4px 0 4px 8px }
+@media (min-width: 900px) { [dir="rtl"] .panel, [dir="rtl"] .panel.first { right: auto; left: 0; border-left: 0; border-right: 3px solid #14234a } }
+@media (max-height: 520px) and (min-width: 560px) and (max-width: 899px) { [dir="rtl"] .pips { margin-right: 0; margin-left: 0 }
+[dir="rtl"] .panel { left: auto; right: 45%; border-left: 0; border-right: 3px solid #14234a }
+[dir="rtl"] .panel.first { left: auto; right: 0 } }
+[dir="rtl"] .gos::before { left: auto; right: 50%; transform: translateX(50%) }
+[dir="rtl"] .tagl { right: auto; left: -3px }
+[dir="rtl"] .sw i::after { left: auto; right: 3px }
+[dir="rtl"] .pts { transform-origin: 0% 50% }
+[dir="rtl"] .pips .slow { background: linear-gradient(-90deg, #2f9c74 50%, var(--gold) 50%) }
+[dir="rtl"] .pips .wrong { background: repeating-linear-gradient(-115deg, var(--tiger) 0 5px, #14234a 5px 7.500px) }
+@media (min-width: 900px) { [dir="rtl"] .panel, [dir="rtl"] .panel.first { border-left: 0; border-right: 0; box-shadow: 3px 0 0 #2c55a6, 8px 0 0 var(--paper), 10px 0 0 #b9cde8 } }
+@media (max-height: 520px) and (min-width: 560px) and (max-width: 899px) { [dir="rtl"] .panel { border-left: 0; border-right: 0 } }
+[dir="rtl"] .card1 { border-left: 0; border-right: 2px solid var(--grid); padding-left: 0; padding-right: 14px }
+[dir="rtl"] .card1.up { left: auto; right: 50%; transform: translateX(50%) }
+[dir="rtl"] .qf > svg { left: auto; right: 13px }
+[dir="rtl"] .qf:not(.ask) .in { padding-left: 0; padding-right: 44px }
+[dir="rtl"] .riv button { padding: 8px 12px 9px 16px }
+[dir="rtl"] .news { padding: 5px 11px 6px 20px }
+[dir="rtl"] .nick.ask { text-align: right }
+[dir="rtl"] .cp { padding: 6px 12px 8px 14px }
+[dir="rtl"] .cp em { text-align: left }
+[dir="rtl"] .goback { margin-right: 0; margin-left: -4px }
+[dir="rtl"] .gt { padding: 12px 18px 14px 16px }
+@media (max-width: 359px) { [dir="rtl"] .gt { padding-left: 0; padding-right: 14px } }
+[dir="rtl"] .dots { margin-left: 0; margin-right: 7px }
+[dir="rtl"] .or-code b { margin-right: 0; margin-left: -.13em }
+[dir="rtl"] .ds .slow { background: linear-gradient(-90deg, #2f9c74 50%, var(--gold) 50%) }
+[dir="rtl"] .ds .wrong { background: repeating-linear-gradient(-115deg, var(--tiger) 0 3px, #14234a 3px 5px) }
+[dir="rtl"] .lang-offer { right: 8px; left: 8px; padding: 12px 14px 12px 52px }
+[dir="rtl"] .lang-offer .x { right: auto; left: 6px }
+/* end of right to left */

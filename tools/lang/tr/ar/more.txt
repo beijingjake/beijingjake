@@ -143,3 +143,53 @@ Set homework with your own words or mine: HSK, everyday Chinese and chengyu|كل
 When somebody tells us about a mistake, it sends us what they typed, the word it was about and the language they were using, not who they are.|عندما يخبرنا أحدهم بخطأ ترسل إلينا ما كتبه والكلمة المقصودة واللغة التي كان يستخدمها، لا من هو.
 Drill those words bb. Learn Chinese words ten a day: HSK, chengyu, Everyday Chinese or your own words. Free|راجع كلماتك يا عسل. تعلّم عشر كلمات صينية كل يوم: HSK والتشنغيو والصينية اليومية أو كلماتك أنت. مجانًا
 Google Calendar|تقويم Google
+Door Run|Door Run
+Word Driller|Word Driller
+Beijing Jake|Beijing Jake
+Scribe|Scribe
+WhatsApp|WhatsApp
+Pleco|Pleco
+0 min|0 د
+{n}, {x}|{n}، {x}
+on lunedì|lunedì
+Due lunedì|الموعد: lunedì
+Was due lunedì|كان موعده: lunedì
+Ends lunedì|تنتهي: lunedì
+{n} words. It ends on lunedì|الكلمات: {n}. تنتهي في lunedì
+1 word. It ends on lunedì|كلمة واحدة. تنتهي في lunedì
+on martedì|martedì
+Due martedì|الموعد: martedì
+Was due martedì|كان موعده: martedì
+Ends martedì|تنتهي: martedì
+{n} words. It ends on martedì|الكلمات: {n}. تنتهي في martedì
+1 word. It ends on martedì|كلمة واحدة. تنتهي في martedì
+on mercoledì|mercoledì
+Due mercoledì|الموعد: mercoledì
+Was due mercoledì|كان موعده: mercoledì
+Ends mercoledì|تنتهي: mercoledì
+{n} words. It ends on mercoledì|الكلمات: {n}. تنتهي في mercoledì
+1 word. It ends on mercoledì|كلمة واحدة. تنتهي في mercoledì
+on giovedì|giovedì
+Due giovedì|الموعد: giovedì
+Was due giovedì|كان موعده: giovedì
+Ends giovedì|تنتهي: giovedì
+{n} words. It ends on giovedì|الكلمات: {n}. تنتهي في giovedì
+1 word. It ends on giovedì|كلمة واحدة. تنتهي في giovedì
+on venerdì|venerdì
+Due venerdì|الموعد: venerdì
+Was due venerdì|كان موعده: venerdì
+Ends venerdì|تنتهي: venerdì
+{n} words. It ends on venerdì|الكلمات: {n}. تنتهي في venerdì
+1 word. It ends on venerdì|كلمة واحدة. تنتهي في venerdì
+on sabato|sabato
+Due sabato|الموعد: sabato
+Was due sabato|كان موعده: sabato
+Ends sabato|تنتهي: sabato
+{n} words. It ends on sabato|الكلمات: {n}. تنتهي في sabato
+1 word. It ends on sabato|كلمة واحدة. تنتهي في sabato
+on domenica|domenica
+Due domenica|الموعد: domenica
+Was due domenica|كان موعده: domenica
+Ends domenica|تنتهي: domenica
+{n} words. It ends on domenica|الكلمات: {n}. تنتهي في domenica
+1 word. It ends on domenica|كلمة واحدة. تنتهي في domenica

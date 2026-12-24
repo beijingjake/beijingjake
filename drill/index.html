@@ -2533,10 +2533,14 @@ const WAYS = {
   fr: { stop: "le la les l un une des du de d au aux a en se s etre est sont on qqn qqch quelqu quelque chose mon ma mes ton ta tes son sa ses ce cette", lead: /^(?:(?:le|la|les|un|une|des|du|se|etre) |(?:l|s|d)')/, end: /(?:ees|ee|es|er|e|s|x)$/ },
   es: { stop: "el la los las un una unos unas de del al a en se ser estar es algo alguien mi tu su lo", lead: /^(el|la|los|las|un|una|unos|unas|ser|estar) /, end: /(?:arse|erse|irse|os|as|es|o|a|s)$/ },
   de: { stop: "der die das den dem ein eine einen einem zu zum zur sich sein ist sind etw etwas jmd jemand jemanden mein dein von im in am an", lead: /^(der|die|das|den|dem|ein|eine|einen|sich|zu) /, end: /(?:en|er|es|em|e|n|s)$/ },
+  it: { stop: "il lo la i gli le l un uno una di del della dello dei degli delle d a al alla in da per e si essere stare qn qc qualcuno qualcosa mio mia tuo tua suo sua che", lead: /^(?:(?:il|lo|la|i|gli|le|un|uno|una|essere|stare) |(?:l|un|d)')/, end: /(?:arsi|ersi|irsi|are|ere|ire|hi|he|i|e|o|a)$/ },
+  ru: { stop: "в на и с со к о об у а быть это кто что чеи мои твои свои его ее их", lead: /^(?:быть) /, end: /(?:ться|тся|ыми|ими|ого|его|ому|ему|ами|ями|ить|ать|ять|еть|уть|ыть|ыи|ии|ои|еи|ая|яя|ое|ее|ые|ие|ым|им|ых|их|ую|юю|ам|ям|ах|ях|ом|ем|ов|ев|ть|ти|а|я|ы|и|о|е|у|ю|ь)$/ },
+  ar: { stop: "في من علي الي عن مع او و شيء شخص ما ان هو هي", lead: /^(?:ان |[يتا](?=\p{L}{3}))/u, end: /(?:ات|ون|ين|ان|وا|ها|ه|ي|ا)$/ },
   ko: { stop: "하다 것 좀", lead: /^$/, end: /(?:을|를|은|는|의|에)$/ }
-}, WAY = WAYS[BJLang.id] || WAYS.en, FOREIGN = BJLang.id !== "en", KO = BJLang.id === "ko";
+}, WAY = WAYS[BJLang.id] || WAYS.en, FOREIGN = BJLang.id !== "en", KO = BJLang.id === "ko", AR = BJLang.id === "ar";
 const STOP = new Set(WAY.stop.split(" ").filter(Boolean));
-const plainer = (s) => KO ? s : s.replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+/* Arabic: the marks over and under, the little hamzas, ة and ه, ى and ي, and "the" on the front, none of them matter */
+const plainer = (s) => KO ? s : AR ? s.normalize("NFD").replace(/[\u0610-\u061a\u064b-\u065f\u0670\u0640]/g, "").replace(/ٱ/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/(^|[^\p{L}])ال(?=\p{L}{2})/gu, "$1") : s.replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const norm = (s) => FOREIGN ? plainer(s.toLowerCase().normalize("NFC").replace(/[’‘]/g, "'")).replace(/[^\p{L}\p{N}' ]+/gu, " ").replace(/\s+/g, " ").trim() : s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
 const stripLead = (s) => s.replace(WAY.lead, "");
 const stem = (w) => { const s = FOREIGN ? w.replace(WAY.end, "") : w.replace(/'s$/, "").replace(/(ing|ed|es|s)$/, ""); return s.length >= (KO ? 1 : 3) ? s : w; };
@@ -2580,10 +2584,10 @@ function glosses(en) {
   const out = [];
   /* split on ; and / and also on commas outside brackets: "college, academy, institute" accepts each one */
   const pieces = [];
-  en.split(/;|\//).map(s => s.trim()).filter(Boolean).forEach(p => {
+  en.split(/;|؛|\//).map(s => s.trim()).filter(Boolean).forEach(p => {
     pieces.push(p);
-    if (/measure word|particle|used (after|before|to|for|in|with)|indicating|prefix|suffix|unit of|classificateur|particule|préfixe|suffixe|clasificador|partícula|prefijo|sufijo|Zählwort|Partikel|Vorsilbe|Nachsilbe|양사|조사\)|접두사|접미사/i.test(p)) return;   // "measure word for paintings, photos" stays whole
-    const bits = p.split(/,(?![^(]*\))/).map(x => x.trim()).filter(Boolean);
+    if (/measure word|particle|used (after|before|to|for|in|with)|indicating|prefix|suffix|unit of|classificateur|particule|préfixe|suffixe|clasificador|partícula|prefijo|sufijo|Zählwort|Partikel|Vorsilbe|Nachsilbe|양사|조사\)|접두사|접미사|classificatore|particella|prefisso|suffisso|счётное слово|частица|приставка|суффикс|كلمة عدّ|أداة|بادئة|لاحقة/i.test(p)) return;   // "measure word for paintings, photos" stays whole
+    const bits = p.split(/[,،](?![^(]*\))/).map(x => x.trim()).filter(Boolean);
     if (bits.length > 1) pieces.push(...bits);
   });
   pieces.forEach(p => {
@@ -2597,7 +2601,7 @@ function glosses(en) {
 }
 const contentWords = (s) => s.split(" ").filter(w => w && !STOP.has(w)).map(stem);
 function judgeEnglish(typed, en) {
-  const parts = typed.split(/[;,\/]| or /i).map(x => stripLead(norm(x))).filter(Boolean);
+  const parts = typed.split(/[;,\/،؛]| or /i).map(x => stripLead(norm(x))).filter(Boolean);
   const gs = glosses(en);
   for (const tp of parts) {
     for (const g of gs) {
@@ -2618,7 +2622,7 @@ try { if (!FOREIGN) fetch("meanings.json").then(r => r.ok ? r.json() : null).the
 const LIGHT = new Set("to a an the be sth sb someone something one one's oneself".split(" "));
 const lightWords = (x) => x.split(" ").filter(w => w && !LIGHT.has(w)).map(stem);
 function judgeStrict(typed, en) {   // dictionary meanings: the whole meaning must match, word for word, not just part of it
-  const parts = typed.split(/[;,\/]| or /i).map(x => stripLead(norm(x))).filter(Boolean);
+  const parts = typed.split(/[;,\/،؛]| or /i).map(x => stripLead(norm(x))).filter(Boolean);
   const gs = glosses(en);
   return parts.some(tp => gs.some(g => {
     if (close(tp, g)) return true;
@@ -2642,7 +2646,7 @@ function judgeMore(typed, w) {
   if (x[0] && judgeStrict(typed, x[0])) return "dict";
   if (x[2] && judgeStrict(typed, x[2])) return "also";
   if (x[1]) {
-    const parts = typed.split(/[;,\/]| or /i).map(t => stripLead(norm(t))).filter(Boolean);
+    const parts = typed.split(/[;,\/،؛]| or /i).map(t => stripLead(norm(t))).filter(Boolean);
     if (parts.some(tp => x[1].some(sy => close(tp, sy)))) return "close";
   }
   return null;

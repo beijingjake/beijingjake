@@ -143,3 +143,53 @@ Set homework with your own words or mine: HSK, everyday Chinese and chengyu|Asse
 When somebody tells us about a mistake, it sends us what they typed, the word it was about and the language they were using, not who they are.|Quando qualcuno ci segnala un errore, ci manda quello che ha scritto, la parola di cui parla e la lingua che stava usando, non chi è.
 Drill those words bb. Learn Chinese words ten a day: HSK, chengyu, Everyday Chinese or your own words. Free|Allena quelle parole, tesoro. Impara dieci parole cinesi al giorno: HSK, chengyu, cinese di tutti i giorni o le tue parole. Gratis
 Google Calendar|Google Calendar
+Door Run|Door Run
+Word Driller|Word Driller
+Beijing Jake|Beijing Jake
+Scribe|Scribe
+WhatsApp|WhatsApp
+Pleco|Pleco
+0 min|0 min
+{n}, {x}|{n}, {x}
+on lunedì|lunedì
+Due lunedì|Per lunedì
+Was due lunedì|Era per lunedì
+Ends lunedì|Finisce lunedì
+{n} words. It ends on lunedì|{n} parole. Finisce lunedì
+1 word. It ends on lunedì|1 parola. Finisce lunedì
+on martedì|martedì
+Due martedì|Per martedì
+Was due martedì|Era per martedì
+Ends martedì|Finisce martedì
+{n} words. It ends on martedì|{n} parole. Finisce martedì
+1 word. It ends on martedì|1 parola. Finisce martedì
+on mercoledì|mercoledì
+Due mercoledì|Per mercoledì
+Was due mercoledì|Era per mercoledì
+Ends mercoledì|Finisce mercoledì
+{n} words. It ends on mercoledì|{n} parole. Finisce mercoledì
+1 word. It ends on mercoledì|1 parola. Finisce mercoledì
+on giovedì|giovedì
+Due giovedì|Per giovedì
+Was due giovedì|Era per giovedì
+Ends giovedì|Finisce giovedì
+{n} words. It ends on giovedì|{n} parole. Finisce giovedì
+1 word. It ends on giovedì|1 parola. Finisce giovedì
+on venerdì|venerdì
+Due venerdì|Per venerdì
+Was due venerdì|Era per venerdì
+Ends venerdì|Finisce venerdì
+{n} words. It ends on venerdì|{n} parole. Finisce venerdì
+1 word. It ends on venerdì|1 parola. Finisce venerdì
+on sabato|sabato
+Due sabato|Per sabato
+Was due sabato|Era per sabato
+Ends sabato|Finisce sabato
+{n} words. It ends on sabato|{n} parole. Finisce sabato
+1 word. It ends on sabato|1 parola. Finisce sabato
+on domenica|domenica
+Due domenica|Per domenica
+Was due domenica|Era per domenica
+Ends domenica|Finisce domenica
+{n} words. It ends on domenica|{n} parole. Finisce domenica
+1 word. It ends on domenica|1 parola. Finisce domenica

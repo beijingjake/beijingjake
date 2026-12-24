@@ -143,3 +143,53 @@ Set homework with your own words or mine: HSK, everyday Chinese and chengyu|За
 When somebody tells us about a mistake, it sends us what they typed, the word it was about and the language they were using, not who they are.|Когда кто-то сообщает нам об ошибке, сервис присылает, что он написал, о каком слове речь и какой был язык, но не кто это.
 Drill those words bb. Learn Chinese words ten a day: HSK, chengyu, Everyday Chinese or your own words. Free|Учи слова, детка. Десять китайских слов в день: HSK, чэнъюй, повседневный китайский или свои слова. Бесплатно
 Google Calendar|Google Календарь
+Door Run|Door Run
+Word Driller|Word Driller
+Beijing Jake|Beijing Jake
+Scribe|Scribe
+WhatsApp|WhatsApp
+Pleco|Pleco
+0 min|0 мин
+{n}, {x}|{n}, {x}
+on lunedì|lunedì
+Due lunedì|Срок: lunedì
+Was due lunedì|Срок был: lunedì
+Ends lunedì|Заканчивается: lunedì
+{n} words. It ends on lunedì|Слов: {n}. Закончится: lunedì
+1 word. It ends on lunedì|1 слово. Закончится: lunedì
+on martedì|martedì
+Due martedì|Срок: martedì
+Was due martedì|Срок был: martedì
+Ends martedì|Заканчивается: martedì
+{n} words. It ends on martedì|Слов: {n}. Закончится: martedì
+1 word. It ends on martedì|1 слово. Закончится: martedì
+on mercoledì|mercoledì
+Due mercoledì|Срок: mercoledì
+Was due mercoledì|Срок был: mercoledì
+Ends mercoledì|Заканчивается: mercoledì
+{n} words. It ends on mercoledì|Слов: {n}. Закончится: mercoledì
+1 word. It ends on mercoledì|1 слово. Закончится: mercoledì
+on giovedì|giovedì
+Due giovedì|Срок: giovedì
+Was due giovedì|Срок был: giovedì
+Ends giovedì|Заканчивается: giovedì
+{n} words. It ends on giovedì|Слов: {n}. Закончится: giovedì
+1 word. It ends on giovedì|1 слово. Закончится: giovedì
+on venerdì|venerdì
+Due venerdì|Срок: venerdì
+Was due venerdì|Срок был: venerdì
+Ends venerdì|Заканчивается: venerdì
+{n} words. It ends on venerdì|Слов: {n}. Закончится: venerdì
+1 word. It ends on venerdì|1 слово. Закончится: venerdì
+on sabato|sabato
+Due sabato|Срок: sabato
+Was due sabato|Срок был: sabato
+Ends sabato|Заканчивается: sabato
+{n} words. It ends on sabato|Слов: {n}. Закончится: sabato
+1 word. It ends on sabato|1 слово. Закончится: sabato
+on domenica|domenica
+Due domenica|Срок: domenica
+Was due domenica|Срок был: domenica
+Ends domenica|Заканчивается: domenica
+{n} words. It ends on domenica|Слов: {n}. Закончится: domenica
+1 word. It ends on domenica|1 слово. Закончится: domenica

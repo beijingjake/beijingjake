@@ -229,3 +229,82 @@ html.clean .foot-support, html.clean .support-nudge { display: none; }
 .tucked { display: none !important; }
 .card ul:is(.words, .week-f, .sv-rows, .share-rows) { padding-left: 0; }
 .dlg-head .icon-btn { font: 400 32px/1 var(--font-ui); } .wr { width: 100%; } @media (max-width: 480px) { .dlg { padding-inline: 18px; } }
+/* right to left: made by tools/lang/rtl.js, so change it there */
+@media (max-width: 640px) { [dir="rtl"] #scr-intro .intro-dragon { text-align: right } }
+[dir="rtl"] .ten { padding: 0 0 1.5px 1.5px }
+[dir="rtl"] .continue-btn { text-align: right }
+[dir="rtl"] .mods-dd > summary .chev { margin-right: 0; margin-left: 10px }
+[dir="rtl"] .ways-in .spine { background: linear-gradient(-90deg, var(--c2) 0 7px, transparent 7px), var(--c) }
+[dir="rtl"] .ways-in .spine::after { right: 14px; left: 6px }
+[dir="rtl"] .ways-in a:hover .spine { transform: rotate(5deg) translateY(-3px) }
+[dir="rtl"] .tree-d > summary, [dir="rtl"] .tree-row { padding: 14px 6px 13px 4px }
+[dir="rtl"] .tree .n { text-align: left }
+[dir="rtl"] .tree .n .chev { margin-right: 0; margin-left: 6px }
+[dir="rtl"] .tree-d > .fold-body { padding: 0 18px 0 0; border-left: 0; border-right: 6px solid var(--sheet-2) }
+[dir="rtl"] .areas { padding: 0 0 1.5px 1.5px }
+[dir="rtl"] .area { margin: 0 0 -1.5px -1.5px }
+[dir="rtl"] .area.done { padding-right: 0; padding-left: 46px }
+[dir="rtl"] .area.done .pen { right: auto; left: 8px }
+@media (max-width: 520px) { [dir="rtl"] .tree-d > .fold-body { padding-left: 0; padding-right: 10px; border-right-width: 4px } }
+[dir="rtl"] .mc-side { text-align: left }
+[dir="rtl"] .modes { padding: 0 0 1.5px 1.5px }
+[dir="rtl"] .modes label { margin: 0 0 -1.5px -1.5px }
+[dir="rtl"] .more-opts > summary { padding: 4px 0 6px 8px }
+[dir="rtl"] .chunk-grid { padding: 3px 3px 4.5px 4.5px }
+[dir="rtl"] .chunk-grid label { margin: 0 0 -1.5px -1.5px }
+[dir="rtl"] .see-words > summary { padding: 15px 0 14px 8px }
+[dir="rtl"] .topbar .count { margin-right: 0; margin-left: auto }
+[dir="rtl"] .phone-menu { right: auto; left: 0 }
+[dir="rtl"] .pm-item { text-align: right }
+[dir="rtl"] .stats b { margin-left: 0; margin-right: 3px }
+[dir="rtl"] .opts { padding: 0 0 2px 2px }
+[dir="rtl"] .opt { text-align: right; margin: 0 0 -2px -2px }
+[dir="rtl"] .opt .pen-tick { right: auto; left: 5px }
+[dir="rtl"] .opt .pen-cross { right: auto; left: 12px }
+[dir="rtl"] .verdict-title { padding-right: 0; padding-left: 112px }
+[dir="rtl"] .v-dragon { right: auto; left: 8px }
+@media (max-width: 640px) { [dir="rtl"] #scr-drill .topbar .count { padding-right: 0; padding-left: 100px }
+[dir="rtl"] #verdict { right: 0; left: 0 }
+[dir="rtl"] .v-dragon { right: auto; left: 10px }
+[dir="rtl"] .verdict-title { padding-right: 0; padding-left: 92px }
+[dir="rtl"] #mean-override { margin-left: 0; margin-right: auto } }
+[dir="rtl"] .result-big .pen-double { left: auto; right: 14% }
+[dir="rtl"] .seal { transform: rotate(4deg) }
+[dir="rtl"] th, [dir="rtl"] td { text-align: right }
+[dir="rtl"] .chip { margin-left: 0; margin-right: 8px }
+[dir="rtl"] .support-nudge { padding: 16px 18px 16px 48px }
+[dir="rtl"] .nudge-x, [dir="rtl"] .ask-x { right: auto; left: 5px }
+[dir="rtl"] .faq ol { padding-left: 0; padding-right: 22px }
+[dir="rtl"] .set-row > summary { padding: 15px 0 14px 8px }
+[dir="rtl"] .set-row > summary::after { border-right: 0; border-left: 3px solid currentColor; transform: translateY(-3px) rotate(-45deg) }
+[dir="rtl"] .set-row[open] > summary::after { transform: translateY(3px) rotate(-225deg) }
+[dir="rtl"] .set-now { text-align: left }
+[dir="rtl"] label.vol output { margin-left: 0; margin-right: 6px }
+[dir="rtl"] .restart-menu { left: auto; right: 0 }
+[dir="rtl"] .ask-bar { padding: 13px 16px 13px 48px }
+[dir="rtl"] .nudge { right: auto; left: 18px; padding: 18px 20px 18px 48px }
+@media (max-width: 640px) { [dir="rtl"] .nudge { right: 10px; left: 10px } }
+[dir="rtl"] .tiles { padding: 0 0 1.5px 1.5px }
+[dir="rtl"] .tile { margin: 0 0 -1.5px -1.5px }
+[dir="rtl"] .sc-select select { padding: 13px 14px 12px 44px }
+[dir="rtl"] .sc-select::after { right: auto; left: 18px; border-right: 0; border-left: 3px solid var(--ink); transform: translateY(-75%) rotate(-45deg) }
+[dir="rtl"] .sc-seg { padding: 0 0 1.5px 1.5px }
+[dir="rtl"] .sc-seg label, [dir="rtl"] .sc-tick { margin: 0 0 -1.5px -1.5px }
+[dir="rtl"] .sc-words { padding: 0 0 1.5px 1.5px }
+[dir="rtl"] .sc-word { margin: 0 0 -1.5px -1.5px }
+[dir="rtl"] .sc-wp { padding-right: 0; padding-left: 30px }
+[dir="rtl"] .sc-say { right: auto; left: 6px }
+[dir="rtl"] .sc-tpls { padding: 0 0 1.5px 1.5px }
+[dir="rtl"] .sc-tpls label { margin: 0 0 -1.5px -1.5px }
+[dir="rtl"] #sc-next::before { transform: rotate(135deg) }
+[dir="rtl"] .sc-notes ul { padding-left: 0; padding-right: 22px }
+[dir="rtl"] .st-gap .pen { right: auto; left: 6px }
+[dir="rtl"] .st-gap .pen-cross { right: auto; left: 11px }
+[dir="rtl"] .st-mark button { text-align: right }
+[dir="rtl"] .st-bank { padding: 6px 0 2px 2px }
+[dir="rtl"] .st-bank button { margin: 0 0 -1.5px -1.5px }
+[dir="rtl"] .st-how { padding-left: 0; padding-right: 24px }
+[dir="rtl"] .st-score .pen-double { left: auto; right: 12% }
+[dir="rtl"] .picked button { margin-left: 0; margin-right: auto }
+[dir="rtl"] .card ul:is(.words, .week-f, .sv-rows, .share-rows) { padding-left: 0; padding-right: 0 }
+/* end of right to left */
