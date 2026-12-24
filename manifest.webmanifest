@@ -2,7 +2,7 @@
   "id": "./drill/",
   "name": "Beijing Jake's Word Driller",
   "short_name": "Word Driller",
-  "description": "Ten Chinese words a day, tests for HSK, GCSE and chengyu, and a game. Works offline",
+  "description": "Ten Chinese words a day, tests for HSK and chengyu, and a game. Works offline",
   "lang": "en",
   "start_url": "./drill/",
   "scope": "./",

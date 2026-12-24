@@ -2,7 +2,6 @@
 
    Everything is shut until you open it, and what you open stays open, on this device, until you shut it.
      HSK → HSK 2 → its areas (Words 1–50, 51–100…)
-     GCSE → AQA → General vocabulary, Foundation tier, Higher tier → their areas
    #hsk-2/51-100 opens HSK 2 with that area picked.
 
    Loaded before the Word Driller's main script and only used once that has started, so it can use its functions. */
@@ -71,7 +70,7 @@
       const own = mods.filter(m => !m.hw), some = own.filter(isLocked).length; if (some && some === own.length) b.append(login("these"));
       const secs = new Map(); own.filter(m => !m.all).forEach(m => { const [a, c] = String(m.section || "").split(" · "); if (!secs.has(a)) secs.set(a, new Map()); const s = secs.get(a); if (!s.has(c || "")) s.set(c || "", []); s.get(c || "").push(m); });
       const whole = own.filter(m => m.all);
-      if (secs.size > 1) {   /* AQA: a drop-down for each tier */
+      if (secs.size > 1) {   /* a list in tiers: a drop-down for each */
         if (whole.length) b.append(tiles(whole));
         secs.forEach((s, name) => { const all = [...s.values()].flat(), k = all.filter(done).length; b.append(fold(g.id + "#" + name, name, k ? k + " done" : "", plural(all.length, "area"), (bb) => s.forEach((ms, sub) => { if (sub) bb.append(el("p", "sec-t", sub)); bb.append(tiles(ms)); }))); });
       } else {

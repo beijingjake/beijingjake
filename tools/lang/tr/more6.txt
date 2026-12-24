@@ -1,0 +1,16 @@
+Remind me tomorrow|Rappelle-le-moi demain|Recuérdamelo mañana|Erinnere mich morgen
+Remind me every day|Un rappel chaque jour|Un recordatorio cada día|Jeden Tag erinnern
+It goes in your own calendar, so there's nothing to log in to|C'est dans ton propre calendrier, donc pas besoin de te connecter|Va en tu propio calendario, así que no hace falta iniciar sesión|Das kommt in deinen eigenen Kalender, also brauchst du kein Konto
+This app can't open your calendar. Copy the link, then open it in Safari or Chrome|Cette appli ne peut pas ouvrir ton calendrier. Copie le lien, puis ouvre-le dans Safari ou Chrome|Esta app no puede abrir tu calendario. Copia el enlace y ábrelo en Safari o Chrome|Diese App kann deinen Kalender nicht öffnen. Kopiere den Link und öffne ihn in Safari oder Chrome
+What time?|À quelle heure ?|¿A qué hora?|Um wie viel Uhr?
+Add to my calendar|Ajouter à mon calendrier|Añadir a mi calendario|Zu meinem Kalender hinzufügen
+A different calendar|Un autre calendrier|Otro calendario|Ein anderer Kalender
+Google Calendar|Google Agenda|Google Calendar|Google Kalender
+Add to Google Calendar|Ajouter à Google Agenda|Añadir a Google Calendar|Zu Google Kalender hinzufügen
+Save it there and you're done. Delete it there when you've had enough|Enregistre-le là-bas et c'est fait. Supprime-le là-bas quand tu en as assez|Guárdalo allí y listo. Bórralo allí cuando te canses|Dort speichern, fertig. Lösch es dort, wenn du genug hast
+Today's Door Run|Le Door Run du jour|El Door Run de hoy|Der Door Run von heute
+Spotted a mistake?|Tu as vu une erreur ?|¿Has visto un error?|Einen Fehler entdeckt?
+A wrong meaning, a wrong translation, a wrong sound|Un mauvais sens, une mauvaise traduction, un mauvais son|Un significado, una traducción o un sonido que está mal|Falsche Bedeutung, falsche Übersetzung, falscher Ton
+Set homework with your own words or mine: HSK, everyday Chinese and chengyu|Donne des devoirs avec tes mots ou les miens : HSK, chinois du quotidien et chengyu|Pon tarea con tus palabras o las mías: HSK, chino cotidiano y chengyu|Gib Hausaufgaben mit deinen eigenen Wörtern oder meinen auf: HSK, Alltagschinesisch und Chengyu
+When somebody tells us about a mistake, it sends us what they typed, the word it was about and the language they were using, not who they are.|Quand quelqu'un nous signale une erreur, ce service nous envoie ce qu'il a écrit, le mot concerné et la langue utilisée, mais pas qui il est.|Cuando alguien nos avisa de un error, este servicio nos envía lo que ha escrito, la palabra de la que habla y el idioma que estaba usando, pero no quién es.|Wenn uns jemand einen Fehler meldet, schickt uns dieser Dienst, was geschrieben wurde, um welches Wort es ging und welche Sprache eingestellt war, aber nicht, wer es war.
+Drill those words bb. Learn Chinese words ten a day: HSK, chengyu, Everyday Chinese or your own words. Free|Révise tes mots, chaton. Apprends dix mots chinois par jour : HSK, chengyu, chinois du quotidien ou tes propres mots. Gratuit|Dale a esas palabras, crack. Aprende diez palabras chinas al día: HSK, chengyu, chino cotidiano o tus propias palabras. Gratis|Ran an die Wörter, Schatz. Lern zehn chinesische Wörter am Tag: HSK, Chengyu, Alltagschinesisch oder deine eigenen Wörter. Kostenlos
