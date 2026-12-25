@@ -17,6 +17,6 @@ const flip = (css) => {
   return out.toString().replace(/\s*\n\s*/g, " ").replace(/\}\s*(?=@media|\[dir|html\[dir)/g, "}\n").trim();
 };
 const done = (css) => { const i = css.indexOf(A), base = (i < 0 ? css : css.slice(0, i)).replace(/\s+$/, ""), r = flip(base); return base + "\n" + (r ? A + "\n" + r + "\n" + Z + "\n" : ""); };
-let n = 0; for (const f of ["style.css", "run.css", "drill/drill.css"]) { const p = path.join(S, f), s = fs.readFileSync(p, "utf8"), t = done(s); if (t !== s) fs.writeFileSync(p, t); n += t.length - (t.indexOf(A) < 0 ? t.length : t.indexOf(A)); }
+let n = 0; for (const f of ["style.css", "run.css", "dash.css", "drill/drill.css"]) { const p = path.join(S, f), s = fs.readFileSync(p, "utf8"), t = done(s); if (t !== s) fs.writeFileSync(p, t); n += t.length - (t.indexOf(A) < 0 ? t.length : t.indexOf(A)); }
 for (const f of fs.readdirSync(S).filter(f => /\.html$/.test(f) && f !== "numbers.html" && f !== "play.html")) { const p = path.join(S, f), s = fs.readFileSync(p, "utf8"), t = s.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (_, a, css, z) => a + done(css) + z); if (t !== s) { fs.writeFileSync(p, t); console.log(f); } }
-console.log(Math.round(n / 1024 * 10) / 10 + " KB in the three style files");
+console.log(Math.round(n / 1024 * 10) / 10 + " KB in the style files");

@@ -29,7 +29,7 @@ To add a language
   Korean's little words change with the letter before, so they're written both ways round, 은(는) 이(가) 을(를) 과(와) (으)로, and josa in lang.js picks one. Its verbs change too, so drill/index.html knows their endings (koForms).
 
 Arabic reads right to left
-  AFTER CHANGING ANY CSS: npm i --no-save postcss rtlcss, then node tools/lang/rtl.js. It turns every left into a right and writes that at the end of style.css, run.css, drill/drill.css and each page's own styles. Never edit that part by hand.
+  AFTER CHANGING ANY CSS: npm i --no-save postcss rtlcss, then node tools/lang/rtl.js. It turns every left into a right and writes that at the end of style.css, run.css, dash.css, drill/drill.css and each page's own styles. Never edit that part by hand.
   What has to stay left to right (Chinese, pinyin, the game, codes and links) is in the rules just before it, which are written by hand.
   On a canvas, draw() in lang.js keeps Arabic the right way round, and Arabic is never spaced out letter by letter (scSpaced in drill/index.html), because the letters join.
   Fonts: cyr- and ar- in fonts/ are only fetched when somebody picks Russian or Arabic.

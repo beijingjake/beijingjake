@@ -68,3 +68,33 @@ html[data-fx="low"] .vs-row.them i::before { background: repeating-linear-gradie
 html:not([data-fx="low"]) .carry.gate.run, html:not([data-fx="low"]) .carry.gate.run:hover { background: #c8321f; } html[data-fx="low"] .carry.gate.run { background: #4a4a47; }
 /* a quiz somebody's reported */
 .rep { padding: 16px 0 18px; border-top: 1px solid var(--line, #d9d4c8); } .rep h3 { margin: 0 0 2px; } .rep .btns { margin-top: 12px; } .rep ol { margin: 0; padding-left: 1.3em; } .rep li { margin: 0 0 8px; }
+/* right to left: made by tools/lang/rtl.js, so change it there */
+[dir="rtl"] .ladder li { padding: 5px 0 4px 10px }
+[dir="rtl"] .ladder .zh { margin-right: 0; margin-left: 6px }
+[dir="rtl"] .ladder svg { margin-left: 0; margin-right: 6px }
+[dir="rtl"] .tiles4 { padding: 0 0 1.5px 1.5px }
+[dir="rtl"] .tile1 { margin: 0 0 -1.5px -1.5px }
+[dir="rtl"] .bars-y { text-align: left }
+[dir="rtl"] .bars-cols { background: linear-gradient(var(--grid), var(--grid)) 0 0 / 100% 1.5px no-repeat, repeating-linear-gradient(-90deg, var(--grid) 0 6px, transparent 6px 11px) 0 50% / 100% 1px no-repeat, linear-gradient(var(--grid), var(--grid)) 0 100% / 100% 1.5px no-repeat }
+[dir="rtl"] .bars-x { margin-left: 0; margin-right: 44px }
+[dir="rtl"] .bars-x span { transform: translateX(50%) }
+[dir="rtl"] .bars-x .first { left: auto !important; right: 0 !important }
+[dir="rtl"] .bars-x .last { right: auto !important; left: 0 }
+[dir="rtl"] .meters i span { transform-origin: 100% 50% }
+[dir="rtl"] .tb caption { text-align: right }
+[dir="rtl"] .tb th { text-align: right }
+[dir="rtl"] .tb .num { text-align: left }
+[dir="rtl"] .go-row, [dir="rtl"] .mod { text-align: right }
+[dir="rtl"] .go-row .side { text-align: left }
+[dir="rtl"] .flag { margin-left: 0; margin-right: 9px }
+[dir="rtl"] .ways5 { padding: 0 0 1.5px 1.5px }
+[dir="rtl"] .ways5 label, [dir="rtl"] .contact-form .who label { margin: 0 0 -1.5px -1.5px }
+[dir="rtl"] .who { padding: 0 0 1.5px 1.5px }
+[dir="rtl"] .see { padding-left: 0; padding-right: 22px }
+[dir="rtl"] .pw input { padding-right: 0 !important; padding-left: 78px !important }
+[dir="rtl"] .pw .show { right: auto; left: 6px }
+[dir="rtl"] .bj-captcha { left: auto; right: 50%; transform: translateX(50%) }
+html[dir="rtl"][data-fx="low"] .vs-row.them i::before { background: repeating-linear-gradient(-45deg, #8d8d88 0 4px, #cfcfc9 4px 8px) }
+[dir="rtl"] .door-pic { transform: rotate(4deg) }
+[dir="rtl"] .rep ol { padding-left: 0; padding-right: 1.3em }
+/* end of right to left */
