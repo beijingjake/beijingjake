@@ -2535,12 +2535,12 @@ const WAYS = {
   de: { stop: "der die das den dem ein eine einen einem zu zum zur sich sein ist sind etw etwas jmd jemand jemanden mein dein von im in am an", lead: /^(der|die|das|den|dem|ein|eine|einen|sich|zu) /, end: /(?:en|er|es|em|e|n|s)$/ },
   it: { stop: "il lo la i gli le l un uno una di del della dello dei degli delle d a al alla in da per e si essere stare qn qc qualcuno qualcosa mio mia tuo tua suo sua che", lead: /^(?:(?:il|lo|la|i|gli|le|un|uno|una|essere|stare) |(?:l|un|d)')/, end: /(?:arsi|ersi|irsi|are|ere|ire|hi|he|i|e|o|a)$/ },
   ru: { stop: "в на и с со к о об у а быть это кто что чеи мои твои свои его ее их", lead: /^(?:быть) /, end: /(?:ться|тся|ыми|ими|ого|его|ому|ему|ами|ями|ить|ать|ять|еть|уть|ыть|ыи|ии|ои|еи|ая|яя|ое|ее|ые|ие|ым|им|ых|их|ую|юю|ам|ям|ах|ях|ом|ем|ов|ев|ть|ти|а|я|ы|и|о|е|у|ю|ь)$/ },
-  ar: { stop: "في من علي الي عن مع او و شيء شخص ما ان هو هي", lead: /^(?:ان |[يتا](?=\p{L}{3}))/u, end: /(?:ات|ون|ين|ان|وا|ها|ه|ي|ا)$/ },
+  ar: { stop: "في من علي الي عن مع او و شيء شخص ما ان هو هي", lead: /^(?:ان |[يتا](?=\p{L}{3}))/u, end: /(?:ات|ون|ين|وا|ها)$/ },
   ko: { stop: "하다 것 좀", lead: /^$/, end: /(?:을|를|은|는|의|에)$/ }
 }, WAY = WAYS[BJLang.id] || WAYS.en, FOREIGN = BJLang.id !== "en", KO = BJLang.id === "ko", AR = BJLang.id === "ar";
 const STOP = new Set(WAY.stop.split(" ").filter(Boolean));
 /* Arabic: the marks over and under, the little hamzas, ة and ه, ى and ي, and "the" on the front, none of them matter */
-const plainer = (s) => KO ? s : AR ? s.normalize("NFD").replace(/[\u0610-\u061a\u064b-\u065f\u0670\u0640]/g, "").replace(/ٱ/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/(^|[^\p{L}])ال(?=\p{L}{2})/gu, "$1") : s.replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const plainer = (s) => KO ? s : AR ? s.normalize("NFD").replace(/[\u0610-\u061a\u064b-\u065f\u0670\u0640]/g, "").replace(/ٱ/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/(^|[^\p{L}])ال(?=\p{L}{2})/gu, "$1") : s.replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const norm = (s) => FOREIGN ? plainer(s.toLowerCase().normalize("NFC").replace(/[’‘]/g, "'")).replace(/[^\p{L}\p{N}' ]+/gu, " ").replace(/\s+/g, " ").trim() : s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
 const stripLead = (s) => s.replace(WAY.lead, "");
 const stem = (w) => { const s = FOREIGN ? w.replace(WAY.end, "") : w.replace(/'s$/, "").replace(/(ing|ed|es|s)$/, ""); return s.length >= (KO ? 1 : 3) ? s : w; };
@@ -2578,6 +2578,7 @@ function close(a, b) {
   if (a === b) return true;
   if (KO) return koBits(a).some(x => koBits(b).some(y => koOne(x, y)));
   const L = Math.max(a.length, b.length);
+  if (AR) return lev(a, b) <= (L <= 5 ? 0 : L <= 9 ? 1 : 2);   // Arabic words are short, and one letter makes another word: مكتب an office, مكتبة a library
   return lev(a, b) <= (L <= 4 ? 0 : L <= 6 ? 1 : L <= 10 ? 2 : 3);
 }
 function glosses(en) {
@@ -3296,20 +3297,21 @@ async function tablePdf(o) {
     const c = cv.getContext("2d");
     c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
     c.textBaseline = "alphabetic";
+    const put = (t, x, y) => { if (AR) { c.textAlign = "right"; x = W - x; } c.fillText(t, x, y); };   // Arabic: the whole page the other way round
     let yy;
     if (p === 0) {
-      c.fillStyle = cobalt; c.font = "400 30px " + HEAD; c.fillText("Beijing Jake's Word Driller", MX, MTOP);
-      c.fillStyle = ink; c.font = "400 72px " + HEAD; c.fillText(o.heading, MX, MTOP + 88);
-      c.fillStyle = muted; c.font = "400 32px " + UI; subLines.forEach((t, i) => c.fillText(t, MX, MTOP + 145 + i * 42));
+      c.fillStyle = cobalt; c.font = "400 30px " + HEAD; put("Beijing Jake's Word Driller", MX, MTOP);
+      c.fillStyle = ink; c.font = "400 72px " + HEAD; put(o.heading, MX, MTOP + 88);
+      c.fillStyle = muted; c.font = "400 32px " + UI; subLines.forEach((t, i) => put(t, MX, MTOP + 145 + i * 42));
       if (o.score) {
         const top = MTOP + 145 + (subLines.length - 1) * 42 + 40;
-        c.fillStyle = ink; c.font = "400 100px " + HEAD; c.fillText(o.score.big, MX, top + 92);
-        c.fillStyle = cobalt; c.font = "600 32px " + UI; c.fillText(o.score.line, MX, top + 142);
-        if (o.score.after) { c.fillStyle = muted; c.font = "400 30px " + UI; c.fillText(o.score.after, MX, top + 186); }
+        c.fillStyle = ink; c.font = "400 100px " + HEAD; put(o.score.big, MX, top + 92);
+        c.fillStyle = cobalt; c.font = "600 32px " + UI; put(o.score.line, MX, top + 142);
+        if (o.score.after) { c.fillStyle = muted; c.font = "400 30px " + UI; put(o.score.after, MX, top + 186); }
       }
       yy = firstTop;
     } else {
-      c.fillStyle = muted; c.font = "600 26px " + UI; c.fillText(wrap(o.running, "600 26px " + UI, cw)[0], MX, MTOP);
+      c.fillStyle = muted; c.font = "600 26px " + UI; put(wrap(o.running, "600 26px " + UI, cw)[0], MX, MTOP);
       yy = otherTop;
     }
     pages[p].forEach(b => {
@@ -3317,39 +3319,39 @@ async function tablePdf(o) {
         let labelsY = yy + 16;
         if (b.title) {
           const ty = yy + b.h - 74;
-          c.fillStyle = /^Wrong/.test(b.title) ? bad : /^Right/.test(b.title) ? good : ink; c.font = "400 42px " + HEAD; c.fillText(b.title, MX, ty);
+          c.fillStyle = /^Wrong/.test(b.title) ? bad : /^Right/.test(b.title) ? good : ink; c.font = "400 42px " + HEAD; put(b.title, MX, ty);
           labelsY = yy + b.h - 24;
         }
         c.fillStyle = muted; c.font = "700 22px " + UI;
-        c.fillText("Chinese", MX, labelsY); c.fillText("Pinyin", MX + colZh, labelsY); c.fillText("English", MX + colZh + colPy, labelsY);
+        put("Chinese", MX, labelsY); put("Pinyin", MX + colZh, labelsY); put("English", MX + colZh + colPy, labelsY);
         c.fillStyle = ink; c.fillRect(MX, labelsY + 13, cw, 3);
       } else if (b.type === "code") {
         /* the heading and words are drawn here; the code and link go in as real text so they can be copied */
         c.fillStyle = "#eef6f1"; c.fillRect(MX, yy + 40, cw, b.h - 60);
-        c.fillStyle = ink; c.font = "700 34px " + UI; c.fillText("Your code for " + o.codeWhat, MX + 36, yy + 100);
+        c.fillStyle = ink; c.font = "700 34px " + UI; put("Your code for " + o.codeWhat, MX + 36, yy + 100);
         c.fillStyle = muted; c.font = "400 26px " + UI;
-        c.fillText("Paste it into Got a code on the Word Driller's first screen, on any device, or open the link", MX + 36, yy + 290);
+        put("Paste it into Got a code on the Word Driller's first screen, on any device, or open the link", MX + 36, yy + 290);
         const toPt = (v) => v / S;
-        const url = codeLink(o.code);
+        const url = codeLink(o.code), from = (t, f) => { if (!AR) return toPt(MX + 36); meas.font = f; return toPt(W - MX - 36) - meas.measureText(t).width; };
         overlays.push({ page: p, items: [
-          { x: toPt(MX + 36), y: PH - toPt(yy + 175), size: 22, bold: true, text: o.code, color: "0.075 0.129 0.247" },
-          { x: toPt(MX + 36), y: PH - toPt(yy + 232), size: 9.5, bold: false, text: url, color: "0.114 0.310 0.639", link: url }
+          { x: from(o.code, "700 22px Helvetica, Arial, sans-serif"), y: PH - toPt(yy + 175), size: 22, bold: true, text: o.code, color: "0.075 0.129 0.247" },
+          { x: from(url, "400 9.5px Helvetica, Arial, sans-serif"), y: PH - toPt(yy + 232), size: 9.5, bold: false, text: url, color: "0.114 0.310 0.639", link: url }
         ] });
       } else if (b.type === "empty") {
-        c.fillStyle = muted; c.font = "400 30px " + UI; c.fillText(b.text, MX, yy + 50);
+        c.fillStyle = muted; c.font = "400 30px " + UI; put(b.text, MX, yy + 50);
         c.fillStyle = line; c.fillRect(MX, yy + b.h - 1, cw, 2);
       } else {
-        c.fillStyle = ink; c.font = F.zh; b.zh.forEach((t, i) => c.fillText(t, MX, yy + PAD + 44 + i * LH.zh));
-        c.fillStyle = cobalt; c.font = F.py; b.py.forEach((t, i) => c.fillText(t, MX + colZh, yy + PAD + 38 + i * LH.py));
-        c.fillStyle = ink; c.font = F.en; b.en.forEach((t, i) => c.fillText(t, MX + colZh + colPy, yy + PAD + 38 + i * LH.en));
+        c.fillStyle = ink; c.font = F.zh; b.zh.forEach((t, i) => put(t, MX, yy + PAD + 44 + i * LH.zh));
+        c.fillStyle = cobalt; c.font = F.py; b.py.forEach((t, i) => put(t, MX + colZh, yy + PAD + 38 + i * LH.py));
+        c.fillStyle = ink; c.font = F.en; b.en.forEach((t, i) => put(t, MX + colZh + colPy, yy + PAD + 38 + i * LH.en));
         c.fillStyle = line; c.fillRect(MX, yy + b.h - 1, cw, 2);
       }
       yy += b.h;
     });
     c.fillStyle = muted; c.font = "400 24px " + UI;
-    c.fillText("© 2026 Beijing Jake, beijingjake.co.uk", MX, H - 80);
+    put("© 2026 Beijing Jake, beijingjake.co.uk", MX, H - 80);
     const pn = "Page " + (p + 1) + " of " + pages.length;
-    c.fillText(pn, W - MX - c.measureText(pn).width, H - 80);
+    put(pn, W - MX - c.measureText(pn).width, H - 80);
     const blob = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error("toBlob")), "image/jpeg", 0.9));
     images.push(new Uint8Array(await blob.arrayBuffer()));
     cv.width = cv.height = 0;

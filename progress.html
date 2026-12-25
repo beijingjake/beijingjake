@@ -371,7 +371,7 @@ details.attempt { border-top: 1.5px solid var(--grid); } details.attempt > summa
   const reducedMotion = () => !BJFx.moves();
   const dragonSeen = new Set();   /* each message types itself out once per page view; a re-render after syncing shows it straight away */
   function dragonBox(n, total, key) {
-    const [lvl, pose, line] = DRAGON[dragonStep(n, total)];
+    const [lvl, pose, en] = DRAGON[dragonStep(n, total)], line = window.BJLang ? BJLang.t(en) : en;   /* put into the reader's language first, so he types it out in that */
     const box = el("div", "dragon-say lvl" + lvl);
     const body = el("span", "ds-body");
     let d = null;
@@ -379,7 +379,7 @@ details.attempt { border-top: 1.5px solid var(--grid); } details.attempt > summa
     if (lvl === 5) { const hat = el("span", "ds-hat"); hat.setAttribute("aria-hidden", "true"); hat.innerHTML = '<svg viewBox="0 0 60 44"><ellipse cx="30" cy="38" rx="28" ry="5" fill="#1b2433"/><path d="M13 38V8q0-5 5-5h24q5 0 5 5v30z" fill="#1b2433"/><rect x="13" y="27" width="34" height="6" fill="#c8372d"/></svg>'; body.appendChild(hat); }
     box.appendChild(body);
     const say = el("div", "say"), shown = el("span", "", ""), full = el("span", "vh", line);
-    shown.setAttribute("aria-hidden", "true");
+    shown.setAttribute("aria-hidden", "true"); shown.setAttribute("translate", "no");
     say.append(shown, full); box.appendChild(say);
     const finish = () => {
       shown.textContent = line;
