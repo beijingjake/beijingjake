@@ -24,7 +24,7 @@
   var go = function () { location.replace("{{to}}" + (q ? "?" + q : "") + (location.hash || "{{hash}}")); }, see = function () { if (document.visibilityState === "visible") requestAnimationFrame(function () { requestAnimationFrame(go); }); }; document.addEventListener("visibilitychange", see); see(); })();
 </script>
 </head>
-<body style="font:600 20px/1.4 system-ui,sans-serif;text-align:center;padding:18vh 20px;color:#14234a">
+<body dir="auto" style="font:600 20px/1.4 system-ui,sans-serif;text-align:center;padding:18vh 20px;color:#14234a">
 <p>{{title}}</p>
 <p><a href="{{to}}?lang={{lang}}{{hash}}">{{start}}</a></p>
 </body>

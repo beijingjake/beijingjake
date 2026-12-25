@@ -3771,7 +3771,7 @@ function scPages() {   /* split into pages: 50 words at 9 a page makes five page
   return out;
 }
 function scGloss(en) {   /* "to like; to be fond of" → "like" */
-  let s = String(en || "").split(/[;；,，/]/)[0].replace(/\([^)]*\)|（[^）]*）|\[[^\]]*\]/g, "").trim();
+  let s = String(en || "").split(/^(it|ru|ar)$/.test(BJLang.id) ? /[;；؛/]/ : /[;；,，/]/)[0].replace(/\([^)]*\)|（[^）]*）|\[[^\]]*\]/g, "").trim();   // in Italian, Russian and Arabic a comma is part of the sentence
   s = s.replace(/^to\s+/i, "").replace(/^(a|an)\s+/i, "").trim();
   if (s.length > 14) s = s.replace(/\s+(for|indicating|used|expressing|denoting|marking|showing|of|that|which)\b.*$/i, "").trim() || s;   // "measure word for books" → "measure word"
   return s || String(en || "").trim();
@@ -3790,7 +3790,7 @@ function scType() {
 const scZh = (s) => { const t = SC_TPL[SC.tpl]; return t.wt + " " + s.toFixed(2) + "px " + (settings.script === "trad" && t.zhT ? t.zhT : t.zh); };
 const scMeas = document.createElement("canvas").getContext("2d");
 function scW(text, font, tr) { scMeas.font = font; return scMeas.measureText(text).width + (tr || 0) * Math.max(0, [...text].length - 1); }
-function scSpaced(c, text, x, y, tr) { if (!tr) { c.fillText(text, x, y); return; } for (const ch of text) { c.fillText(ch, x, y); x += c.measureText(ch).width + tr; } }
+function scSpaced(c, text, x, y, tr) { if (!tr || /[\u0600-\u06ff]/.test(text)) {   /* Arabic letters join up, so they can't be spaced out one by one */ c.fillText(text, x, y); return; } for (const ch of text) { c.fillText(ch, x, y); x += c.measureText(ch).width + tr; } }
 function scFit(text, font, tr, max) {   /* cut at a whole word if possible */
   if (scW(text, font, tr) <= max) return text;
   const parts = text.split(" ");
