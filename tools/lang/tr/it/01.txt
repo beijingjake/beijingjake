@@ -126,10 +126,14 @@
 132|Un attimo
 133|Dalla prossima corsa torni a essere {x}
 134|Door Run {x}: {y} su 1.000
+135|{x} {n} giorni di fila
+136|{x} 1 giorno di fila
 137|Door Run: {x}
 138|{x} su 1.000
 139|Door Run: {x} su 1.000
 140|Door Run, le mie parole: {x}
+141|{x} {n} livelli di vantaggio sulla tigre
+142|{x} 1 livello di vantaggio sulla tigre
 143|Door Run, {x}: {y}
 144|Non ha funzionato. Controlla la connessione e riprova
 145|Porte del giorno {x}

@@ -1,6 +1,6 @@
 THE SITE IN OTHER LANGUAGES
 
-What people see is in lang/ (fr.js, es.js, de.js, ko.js and the -words, -idioms and -places files that go with them). It's made from here, so never edit it by hand.
+What people see is in lang/ (fr, es, de, ko, it, ru and ar .js, and the -words, -idioms and -places files that go with them). It's made from here, so never edit it by hand.
 lang.js, in the main folder, does the translating on the page. The note at the top of it says how.
 
 To change how something's said
@@ -12,9 +12,11 @@ To change how something's said
   ex.txt lit.txt tip.txt  example sentences, literal meanings and memory tips, by their place in other-frozen.json
   idioms.txt          what each character of the daily idioms means, by its place in idioms.json
   places.txt          cities, and any country that isn't called what Node calls it
-  Every other language has a folder of its own, tr/ko/, with the same files and one language in them: number|Korean, or English|Korean in more.txt and places.txt
+  Every other language has a folder of its own, tr/ko/, tr/it/, tr/ru/ and tr/ar/, with the same files and one language in them: number|Korean, or English|Korean in more.txt and places.txt
   {x} {y} are filled in as the page goes, {n} {m} are numbers, {r} is left alone. ¦ stands for | inside a line
   French spaces before ! ? : ; are put in for you
+  Russian and Arabic words change with the number in front of them. In Russian it's {n} [n:день/дня/дней], the word for 1, 2 and 5. In Arabic it's [n:one/two/3 to 10/11 to 99/hundreds], and # is the number
+  In Italian, Russian and Arabic ; (؛) keeps a word's meanings apart, and a comma is just part of the sentence, so nothing's ever cut at one (NOCOMMA in words.js, scGloss in drill/index.html)
   Where a line could be read two ways, the one with the most letters in it is tried first, then the one with the most commas and colons
 
 After changing any English on the site
@@ -25,6 +27,15 @@ To add a language
   Then its name in ALL (and LOCALE, OFFER and picker) in lang.js, tidy and the header in build.js, its typed answers in WAYS in drill/index.html, and "Log in" and "Account" at the end of the login-pill line in style.css.
   Then the titles and pictures under shared links: a block in tools/cards/say.js, its two letters in PAGED in lang.js, and tools/cards/make.js (its README says how).
   Korean's little words change with the letter before, so they're written both ways round, 은(는) 이(가) 을(를) 과(와) (으)로, and josa in lang.js picks one. Its verbs change too, so drill/index.html knows their endings (koForms).
+
+Arabic reads right to left
+  AFTER CHANGING ANY CSS: npm i --no-save postcss rtlcss, then node tools/lang/rtl.js. It turns every left into a right and writes that at the end of style.css, run.css, drill/drill.css and each page's own styles. Never edit that part by hand.
+  What has to stay left to right (Chinese, pinyin, the game, codes and links) is in the rules just before it, which are written by hand.
+  On a canvas, draw() in lang.js keeps Arabic the right way round, and Arabic is never spaced out letter by letter (scSpaced in drill/index.html), because the letters join.
+  Fonts: cyr- and ar- in fonts/ are only fetched when somebody picks Russian or Arabic.
+
+need.js also lists about 115 lines for Italian, Russian and Arabic that aren't on the site any more (the AQA lists and old wording). todo.js is the one that knows what's really missing.
+Nobody who grew up speaking any of the seven has read them yet.
 
 How it's kept fair: a race, a quiz or homework is always kept in English and put into each person's language on their own phone, so a French phone and an English one get the same doors in the same places.
 People's own lists, quizzes and names are never translated.
