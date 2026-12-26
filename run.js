@@ -2,7 +2,7 @@
 
    An English word, four doors with Chinese on them, and a tiger. One tap and he sprints at that door.
    Eight doors to a round, and five hearts to last the whole run. A wrong door costs a heart, a slow one half a heart. No hearts, and the tiger gets his dinner.
-   Finish a round and there's a heart back, two for a perfect one. Every other round's the other way round: Chinese on the banner, English on the doors.
+   Finish a round and there's a heart back, two for a perfect one. With "Swap languages every round" on in Settings, every other round's the other way round: Chinese on the banner, English on the doors.
    A door's worth 75, and up to 50 more for being quick, so eight perfect doors are 1,000. Geography comes in sevens, so each one's worth a bit more and it still adds up to 1,000.
    #new        the I'm new course: Everyday Chinese, eight words at a time                 #new-3   that level
    #today      eight doors from HSK 1 to 4, the same for everybody, one go a day. Coming back every day unlocks the runners
@@ -21,7 +21,7 @@
   const { HOME, ACCOUNT, el, btn, zhEl, plural, cap, sleep, dayKey, seeded, shuffle, readAll, answer, vol, unlock, say, clip, hush, hear, SPEAKER, OFF, trad, shown, fixed, setTo } = K, { W, loggedIn } = Wd, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), nf = (n) => n.toLocaleString("en-GB");
   const VER = (/\?v=\d+$/.exec((document.currentScript || {}).src || "") || [""])[0], N = (a, b) => { try { if (window.BJCount) window.BJCount(a, b); } catch (e) {} }, SETS = "bj-run-settings", ALLIN = "bj-door-all", TODAY = "bj-door-day", SITE = location.hostname === "beijingjake.co.uk" ? "https://doorrun.io/" : window.BJ_HOME ? location.origin + "/" : location.origin + location.pathname.replace(/\.html$/, "");
   const store = { get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, put: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-  const old = store.get(SETS, {}) || {}, sets = { py: old.py !== false, slow: old.slow === true, board: old.board !== false, who: CAST.some(c => c[0] === old.who) ? old.who : "pig" }, keep = () => store.put(SETS, sets);
+  const old = store.get(SETS, {}) || {}, sets = { py: old.py !== false, slow: old.slow === true, swap: old.swap === true, board: old.board !== false, who: CAST.some(c => c[0] === old.who) ? old.who : "pig" }, keep = () => store.put(SETS, sets);
   /* the parts that are only fetched when somebody wants them */
   const got = new Map(), need = (src) => { if (!got.has(src)) got.set(src, new Promise((ok, no) => { const t = el("script"); t.src = src + VER; t.onload = ok; t.onerror = () => { t.remove(); got.delete(src); no(new Error("offline")); }; document.head.appendChild(t); })); return got.get(src); };
   let G = K.gameOf(readAll(), "run"); const save = (fn) => { G = K.save("run", fn); };
@@ -130,8 +130,8 @@
   /* how long before the tiger's on him: the same for everybody in the daily doors and in a race */
   const secs = (p, q, lv) => q.ask && !q.w.geo ? clamp(5.5 + (q.ask.length + q.doors.reduce((n, d) => n + d.text.length, 0)) / 15, 8, 20) : (p.kind === "new" ? Math.max(6.5, 11 - p.level * .25) : p.fair || p.safe ? 8.5 : Math.max(3.4, 8.5 * Math.pow(.93, lv - 1))) + READ(q);
   const worth = (q) => 75 + Math.round(50 * clamp(1 - (q.t - 1.2) / (q.T0 - 1.2), 0, 1));
-  /* Languages take turns: in every other round the Chinese goes up on the banner, out loud, and the doors are in English. The daily doors, races and class matches are the same for everybody, so they stay one way round */
-  const TURNS = /^(mod|saved|hw|new)$/, turnedRound = (p, lv) => TURNS.test(p.kind) && !p.quiz && (p.kind === "new" ? p.level : lv) % 2 === 0, inShort = (w) => w.first || (w.en.length > 14 && /[;；]/.test(w.en) ? w.en.split(/\s*[;；]\s*/)[0] : w.en), onDoor = (q, w) => q.back ? inShort(w) : w.text;
+  /* Languages can take turns, if it's switched on in Settings: in every other round the Chinese goes up on the banner, out loud, and the doors are in English. Off, the doors are always in Chinese (Jake, 26 Dec). The daily doors, races and class matches are the same for everybody, so they stay one way round */
+  const TURNS = /^(mod|saved|hw|new)$/, turnedRound = (p, lv) => sets.swap && TURNS.test(p.kind) && !p.quiz && (p.kind === "new" ? p.level : lv) % 2 === 0, inShort = (w) => w.first || (w.en.length > 14 && /[;；]/.test(w.en) ? w.en.split(/\s*[;；]\s*/)[0] : w.en), onDoor = (q, w) => q.back ? inShort(w) : w.text;
   const show = (w, q) => { if (w.text || q && q.back) return { text: q && q.back ? inShort(w) : w.text, zh: "" }; const z = shown(w), han = [...z].filter(c => K.HAN.test(c)).join(""); return plan.py ? { zh: w.syl ? han : z, syl: w.syl, py: w.syl ? "" : w.py } : { zh: han || z }; };
 
   const CARRY = "bj-run-carry", heartsIn = (hp) => hp % 2 ? hp < 2 ? "Half a heart" : Math.floor(hp / 2) + " and a half hearts" : plural(hp / 2, "heart");   /* in the I'm new course, the hearts you've got left go with you into the next level, today at least. Lose and you start again with five */
@@ -581,7 +581,7 @@
   function settings() {
     sheet("Settings", (b) => {
       const sw = (name, get, set) => { const x = btn("sw", null, () => { set(!get()); x.setAttribute("aria-checked", String(!!get())); }); x.setAttribute("role", "switch"); x.setAttribute("aria-checked", String(!!get())); x.append(el("span", "", name), el("i")); b.appendChild(x); };
-      b.appendChild(K.sliders(mutes)); const f = el("div", "gfx"), s = el("span"); s.setAttribute("data-fx-control", ""); f.append(el("h3", "", "Graphics"), looks(), s); b.appendChild(f); X.control(s); if (window.BJLang) b.appendChild(window.BJLang.picker()); sw("Traditional characters", trad, (v) => { setTo("script", v ? "trad" : "simp"); if (idle) { idle.reset(); idle.showOff(demo()); idle.pause(true); } }); sw("Pinyin on the doors", () => sets.py, (v) => { sets.py = v; keep(); }); sw("Slower tiger", () => sets.slow, (v) => { sets.slow = v; keep(); }); sw("Show me on the leaderboard", () => sets.board, (v) => { sets.board = v; keep(); }); sw("Child-friendly words", () => localStorage.getItem("bj-clean") === "1", (v) => { try { v ? localStorage.setItem("bj-clean", "1") : localStorage.removeItem("bj-clean"); } catch (e) {} document.documentElement.classList.toggle("clean", v); });
+      b.appendChild(K.sliders(mutes)); const f = el("div", "gfx"), s = el("span"); s.setAttribute("data-fx-control", ""); f.append(el("h3", "", "Graphics"), looks(), s); b.appendChild(f); X.control(s); if (window.BJLang) b.appendChild(window.BJLang.picker()); sw("Traditional characters", trad, (v) => { setTo("script", v ? "trad" : "simp"); if (idle) { idle.reset(); idle.showOff(demo()); idle.pause(true); } }); sw("Pinyin on the doors", () => sets.py, (v) => { sets.py = v; keep(); }); sw("Swap languages every round", () => sets.swap, (v) => { sets.swap = v; keep(); }); sw("Slower tiger", () => sets.slow, (v) => { sets.slow = v; keep(); }); sw("Show me on the leaderboard", () => sets.board, (v) => { sets.board = v; keep(); }); sw("Child-friendly words", () => localStorage.getItem("bj-clean") === "1", (v) => { try { v ? localStorage.setItem("bj-clean", "1") : localStorage.removeItem("bj-clean"); } catch (e) {} document.documentElement.classList.toggle("clean", v); });
     });
   }
   const wear = (id) => { sets.who = id; keep(); if (idle) idle.who(id); if (scene) scene.who(id); render(); };
