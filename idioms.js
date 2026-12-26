@@ -45,7 +45,7 @@ window.BJ_IDIOMS = {
   "铁杵磨成针": ["An iron rod ground down into a needle","Persistence will get anything done"],
   "亡羊补牢": ["The sheep are lost, so mend the pen","Fix a problem after a loss so it does not happen again. Better late than never"],
   "望洋兴叹": ["Gaze at the ocean and sigh","Feel powerless before a task far beyond you"],
-  "望梅止渴": ["Think of plums to quench thirst","Console yourself with false hopes"],
+  "望梅止渴": ["Gaze at plums to quench thirst","Console yourself with false hopes"],
   "病入膏肓": ["The illness has reached between the heart and the diaphragm","Beyond cure. A situation past saving"],
   "同舟共济": ["In the same boat, crossing the river together","Pull together in hard times"],
   "岁岁平安": ["Year after year, peace and safety","A blessing for safety every year, often said at New Year"],
