@@ -11,7 +11,7 @@ html[data-look] { color-scheme: light; }
 .dr .btn.ghost { color: #151515; }
 .ht path { stroke: #151515; stroke-linejoin: miter; } .hearts { background: #ffffff; box-shadow: 0 0 0 5px #ffffff, 0 0 0 7.5px #151515; margin-left: 3px; } @media (max-width: 359px) { .hearts { box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px #151515; margin-left: 0; } } .ht .off { fill: #ffffff; }
 .pips i, .trail i, .ds i { border: 2px solid #151515; background: #ffffff; } .pips { gap: 0; } .pips i + i { border-left-width: 0; } .pips i { height: 16px; } .pips .now { background: #f8cd17; animation: none; } .pips .door, .pips .mended, .ds .door { background: #1f52ad; } .pips .slow, .ds .slow { background: linear-gradient(90deg, #1f52ad 50%, #f8cd17 50%); } .pips .wrong, .ds .wrong { background: #d92b1e; }
-.clock { height: 9px; background: #151515; } .clock i { background: #f8cd17; } .late .clock i { background: #ffffff; } .banner .q-l { color: #ffffff; } .q-by, .banner .q-l small { color: #ffe88a; }
+.clock { height: 9px; background: #151515; } .clock i { background: #f8cd17; } .late .clock i { background: #ffffff; } .banner .q-l, .q-y { color: #ffffff; } .lucky .q-by::before { color: #ffffff; } .bt-w b { background: #1f52ad; } .bt-w b + b { background: #f8cd17; color: #151515; } .q-by, .banner .q-l small { color: #ffe88a; }
 .pts { color: #151515; } .sg-py { color: #1f52ad; } .sign.on .sg-py { color: #151515; } #ropes path { stroke: #151515; stroke-width: 3; }
 .pen { stroke-linecap: butt; stroke-linejoin: miter; stroke-width: 7; } .pen-tick { stroke: #1f52ad; } .pen-cross { stroke: #d92b1e; }
 .claw path { stroke: #151515; stroke-linecap: butt; filter: drop-shadow(3px 0 0 #ffffff); }
