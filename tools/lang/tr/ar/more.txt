@@ -299,8 +299,8 @@ Run them in Door Run|اركضها في Door Run
 Log in to keep it|سجّل الدخول كي لا تفقده
 The ones you've saved for later, from any test|ما حفظته لوقت لاحق من أي اختبار
 Nothing saved yet. Tap Save this for later on any answer, here or in Door Run, and it lands here|لا شيء محفوظ بعد. المس «احفظ هذا لوقت لاحق» عند أي إجابة، هنا أو في Door Run، فتظهر هنا
-{n} more questions in Door Run, from Geography or a quiz|وفي Door Run [n:سؤال واحد آخر/سؤالان آخران/# أسئلة أخرى/# سؤالًا آخر/# سؤال آخر]، من الجغرافيا أو من مسابقة
-1 more question in Door Run, from Geography or a quiz|وفي Door Run سؤال واحد آخر، من الجغرافيا أو من مسابقة
+{n} more questions in Door Run, from Geography or a quiz|[n:سؤال واحد آخر/سؤالان آخران/# أسئلة أخرى/# سؤالًا آخر/# سؤال آخر] في Door Run، من الجغرافيا أو من مسابقة
+1 more question in Door Run, from Geography or a quiz|سؤال واحد آخر في Door Run، من الجغرافيا أو من مسابقة
 Last updated 26 December 2026|آخر تحديث 26 ديسمبر 2026
 If you save questions for later, those too, including any from your own lists or from somebody's quiz.|وإن حفظت أسئلة لوقت لاحق فنحتفظ بها أيضًا، ومنها ما جاء من قوائمك أو من مسابقة شخص آخر.
 When several people write a quiz together, we keep each person's questions and the nickname they chose. Only the person who invited them can see those questions before the game. Once it's made, they're part of the quiz, with the writer's nickname on them. We delete whatever's left after 30 days.|عندما يكتب عدة أشخاص مسابقة معًا نحتفظ بأسئلة كل واحد منهم وباللقب الذي اختاره. قبل اللعبة لا يرى تلك الأسئلة إلا صاحب الدعوة. وبعد إنشائها تصبح جزءًا من المسابقة ومعها لقب كاتبها. ونحذف ما يتبقى بعد 30 يومًا.

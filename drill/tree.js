@@ -144,8 +144,8 @@
         if (!noVoice(m, key)) { const s = el("button", "icon-btn"); s.type = "button"; s.innerHTML = SAY; s.setAttribute("aria-label", "Hear " + z + " " + w[1]); s.addEventListener("click", () => speak(w[0])); bt.append(s); }
         if (window.BJWrite && /[\u3400-\u9fff]/.test(z)) { const p = el("button", "icon-btn"); p.type = "button"; p.innerHTML = PEN; p.setAttribute("aria-label", "Write " + z + " " + w[1]); p.addEventListener("click", () => BJWrite.open([w])); bt.append(p); }
         if (o.off && i) { const x = el("button", "icon-btn off"); x.type = "button"; x.innerHTML = CROSS; x.setAttribute("aria-label", "Take " + z + " " + w[1] + " off this list"); x.title = "Take it off this list"; x.addEventListener("click", () => takeOff(li, key, z, w[1])); bt.append(x); }
-        if (o.keep) bt.append(window.BJSaved.button("icon-btn", window.BJSaved.zh(w[0], w[1]), [w[2], 0, ""], z, (yes) => li.classList.toggle("off", !yes)));
-        li.append(c, t, bt); ul.append(li);
+        if (o.keep) bt.append(window.BJSaved.button("icon-btn", window.BJSaved.zh(w[0], w[1]), [w[2], 0, ""], z, (yes) => li.classList.toggle("out", !yes)));
+        if (bt.childElementCount > 2 && [...z].length > 2) li.className = "roomy"; li.append(c, t, bt); ul.append(li);
       });
       n += k; const left = keys.length - n; more.hidden = left <= 0; more.textContent = left > step ? "Show " + step + " more" : left === 1 ? "Show 1 more" : "Show the other " + left;
     };

@@ -158,7 +158,7 @@
         st.row = 0; bite = p.pals ? 0 : 2; const over = st.hp <= 2 && !p.safe; if (over) scene.caught(); pips(); tell((q.lane < 0 ? "Too slow. " : "Wrong door. ") + (q.w.text ? "It was " + q.w.zh : shown(q.w) + " " + q.w.py + " is " + q.w.en) + spot()); setTimeout(() => { if (me === turn && (!p.quiz || p.geo)) { reveal(q); if (!q.w.text) say(q.w); } }, q.lane < 0 ? 120 : 380);
         if (p.pals) { const g = scene.go(false, "bonk", q.right); pop("+" + brief(BANG), "slow"); await g; if (me !== turn) return false; $("signs").hidden = $("ropes").hidden = $("banner").hidden = true; continue; }
         const g = scene.go(false, q.lane < 0 ? "slow" : q.how, q.right); if (over) { await g; return false; } await study(q, p, g); if (me !== turn) return false; await g; if (me !== turn) return false; if (scene.pace) scene.pace(1);
-        if (p.again && me === turn) { const d = q.w.geo ? (await window.BJGeo.get(q.w.geo)).again(q) : q.w.text ? turned(q) : door(q.w, q.w.pool || p.o.pool, Math.random); if (me !== turn) return false; queue.push(Object.assign(d, { i: q.i, again: true })); }
+        if (p.again && me === turn) { const d = q.w.geo ? (await window.BJGeo.get(q.w.geo)).again(q) : q.w.text ? turned(q) : door(q.w, q.w.pool || p.o.pool, Math.random); if (me !== turn) return false; queue.push(Object.assign(d, q.ask ? { ask: q.ask } : null, { i: q.i, again: true })); }
       }
       if (me !== turn) return false; if (st.hp <= 0 && p.safe) { st.hp = 0; } $("signs").hidden = $("ropes").hidden = $("banner").hidden = true;
     }
