@@ -70,7 +70,7 @@
     });
     if (!words.length) return null;
     const title = text(o.t, 90) || "A Scribe sheet";
-    return sheet({ key: "l|" + fnv(data), m: { id: "sheets", title, words, cite: {}, extra }, words, per: o.b, title, label: "", from: "link", custom: true });
+    return sheet({ key: "l|" + fnv(data), m: { id: "sheets", title, words, cite: {}, extra }, words, per: o.b, title, label: "", from: "link", custom: true, game: !!o.g });
   }
 
   /* ================= marking ================= */
@@ -215,7 +215,7 @@
       p.append(el("p", "st-lead", [S.hw.tutor ? "Set by " + S.hw.tutor : "Set by your tutor", due].filter(Boolean).join(", ")));
       if (S.hw.note) p.append(el("p", "st-note", S.hw.note));
       if (was.best) p.append(el("p", "st-note", "Your best so far: " + was.best.right + " of " + was.best.total));
-    } else p.append(el("p", "st-lead", "Someone sent you this sheet"));
+    } else p.append(el("p", "st-lead", S.game ? "The words from your round of Door Run" : "Someone sent you this sheet"));
     const how = el("ol", "st-how");
     ["Learn the words. Print the sheet if you like writing by hand", "Fill in the gaps on screen, one box at a time", "Get your score" + (S.hw ? ". Your tutor sees it too, with the ones you missed" : "")].forEach(t => how.appendChild(el("li", "", t)));
     const acts = el("div", "st-acts"), msg = el("p", "st-tip"); msg.setAttribute("role", "status");

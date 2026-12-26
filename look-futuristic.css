@@ -283,6 +283,13 @@ html[data-fx="low"] :is(#home, .game, .sh) { filter: grayscale(1) contrast(1.04)
 .bm { fill: none; stroke: currentColor; }
 [aria-pressed="true"] > .bm { fill: #ff7b9c; stroke: #eaf6ff; }
 @media (max-height: 520px) and (min-width: 560px) { .sd-rest li:first-child { border-top: 0; } }
+.bt-w b { color: #ffffff; background: #17c98a; }
+.bt-w b + b { background: #1f6fd6; }
+.bt-c .bt-n { color: #6fdcff; }
+.bt-f { background: rgba(12, 22, 52, .85); }
+.cards .missed::after { color: var(--red); }
+.q-y { color: #fff0a6; }
+.lucky .q-by::before { color: #ffb3c6; }
 .tags span { color: #eaf6ff; background: rgba(12, 22, 52, .92); border: 1.5px solid #35a6ff; }
 .wl .icon-btn[aria-pressed="true"] .bm { fill: #ff7b9c; stroke: var(--ink); }
 .wl li.did::before { color: var(--jade); }
@@ -306,6 +313,7 @@ li:not(.ok) > .qs b { color: #ff7b9c; }
 .qf.yes .in { border-image-source: var(--x-sign-ok); border-image-slice: 14 fill; color: #eaf6ff; }
 .qf.yes .in::placeholder { color: #5dffb0; }
 .in.twin { text-decoration-color: #ff7b9c; }
+.qm .lab small { color: var(--ink-2); }
 .banner .q-l { color: #ffffff; }
 .banner .q-l small { color: #fff0a6; }
 .qr-msg { color: var(--red); }
@@ -465,7 +473,7 @@ html[data-fx="low"] .hero::after { content: none; }
 .ht path { stroke: #ffc4da; } .ht .off { fill: rgba(10, 18, 48, .8); stroke: #ff6fa0; }
 .pips i, .trail i { border: 1.5px solid #35d6ff; border-radius: 0; background: rgba(10, 18, 48, .8); transform: skewX(-22deg); } .pips .now { background: #ffe14d; border-color: #fff6c4; animation: none; box-shadow: 0 0 9px #ffe14d; } .pips .door, .pips .mended, .ds .door { background: #3dffa5; border-color: #c3ffe3; } .pips .slow, .ds .slow { background: linear-gradient(90deg, #3dffa5 50%, #ffe14d 50%); } .pips .wrong, .ds .wrong { background: #ff3f7e; border-color: #ffb3c6; } .ds i { border-radius: 0; }
 .clock { height: 6px; border-radius: 0; background: rgba(5, 10, 28, .7); } .clock i { border-radius: 0; background: linear-gradient(90deg, #35d6ff, #d3f8ff); } .late .clock i { background: linear-gradient(90deg, #ff3f7e, #ffb3c6); }
-.banner { text-shadow: 0 0 16px rgba(255, 63, 164, .75); } .banner.yes { text-shadow: 0 0 16px rgba(61, 255, 165, .75); } .banner.no { text-shadow: 0 0 16px rgba(255, 90, 125, .75); } .banner .q-l { color: #d9e6ff; } .q-by, .banner .q-l small { color: #ffe14d; }
+.banner { text-shadow: 0 0 16px rgba(255, 63, 164, .75); } .banner.yes { text-shadow: 0 0 16px rgba(61, 255, 165, .75); } .banner.no { text-shadow: 0 0 16px rgba(255, 90, 125, .75); } .banner .q-l { color: #d9e6ff; } .q-y { color: #6fe4ff; } .lucky .q-by::before { color: #ff3f7e; } .bt-w b { border-radius: 0; color: #050a1c; background: #3dffa5; } .bt-w b + b { background: #ffe14d; } .bt-n { color: #6fe4ff; } .bt-f { border-radius: 0; background: #ffffff; } .q-by, .banner .q-l small { color: #ffe14d; }
 .pts { color: #ffe14d; text-shadow: 0 0 12px rgba(255, 225, 77, .7); }
 .sg-py { color: #6fe4ff; } .sign.on .sg-py { color: #fff0a6; } .sign.right .sg-py { color: #a8ffd4; } .sign kbd { color: #6f8cc4; } #ropes path { stroke: #35d6ff; stroke-width: 1.5; stroke-dasharray: 3 4; }
 .pen-tick { stroke: #3dffa5; } .pen-cross { stroke: #ff3f7e; } .pen { filter: drop-shadow(0 0 3px rgba(0, 0, 0, .8)); }
