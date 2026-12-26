@@ -288,6 +288,7 @@ html[data-fx="low"] :is(#home, .game, .sh) { filter: grayscale(1) contrast(1.04)
 .bt-w b + b { background: #1f52ad; }
 .bt-c .bt-n { color: #1f52ad; }
 .bt-f { background: rgba(255, 255, 255, .85); border-radius: 0; }
+.panel.first .btns { background: linear-gradient(transparent, var(--paper) 14px); }
 .cards .missed::after { color: var(--red); }
 .q-y { color: #151515; }
 .lucky .q-by::before { color: #c4261a; }
