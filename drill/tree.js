@@ -92,6 +92,16 @@
     });
     return d;
   }
+  /* the ones put by with "Save this for later", here and in Door Run. Only the Chinese ones can be drilled here. The rest are in Door Run */
+  function savedFold() {
+    const S = window.BJSaved, m = modById("saved"), all = S.list(), ks = m ? m.words.filter(w => S.has(S.zh(w[0], w[1]))).map(w => w[0]) : [], n = ks.length, more = all.length - n;
+    return fold("saved", "My saved collection", "", !loggedIn() ? "" : n ? plural(n, "word") : more ? plural(more, "question") : "", (b) => {
+      if (!loggedIn()) { b.append(login("your saved collection")); return; }
+      if (!all.length) { b.append(el("p", "d", "Nothing saved yet. Tap Save this for later on any answer, here or in Door Run, and it lands here")); return; }
+      b.append(el("p", "d", "Whatever you've saved, here and in Door Run. Once you know one, tap its bookmark and it's off the list")); const box = el("div", "areas"); if (n) box.append(area("#saved", n === 1 ? "Drill it" : "Drill them", "Until you get every one right", "", true)); box.append(area("../run#saved", "Run them in Door Run", plural(all.length, "question"), "")); b.append(box);
+      if (n) b.append(words(m, { keys: ks, first: 10, keep: true })); if (more) b.append(el("p", "d", plural(more, "more question") + " in Door Run, from Geography or a quiz"));
+    });
+  }
   function homeworkFold() {
     const list = MODULES.filter(m => m.hw), todo = hwToDo().length;
     return fold("homework", "Homework", todo ? "" : "All done", todo ? todo + " to do" : "", (b) => { const C = window.BJClass, rank = (m) => HW_RANK[C.progressOf(m.hw, progress).s] || 0; list.slice().sort((x, y) => rank(x) - rank(y) || (C.dueTime(x.hw) || 9e15) - (C.dueTime(y.hw) || 9e15)).forEach(m => b.append(hwCard(m))); });
@@ -107,7 +117,7 @@
 
   function render(host) {
     if (!host) return; const was = document.activeElement, id = was && host.contains(was) && was.closest("[data-id]") ? was.closest("[data-id]").dataset.id : "";
-    host.textContent = ""; host.classList.add("tree"); host.append(trickyFold());
+    host.textContent = ""; host.classList.add("tree"); host.append(trickyFold()); if (window.BJSaved) host.append(savedFold());
     if (MODULES.some(m => m.hw)) host.append(homeworkFold());
     host.append(mineFold());
     childGroups("").filter(g => g.id !== "homework" && g.id !== "lists").forEach(g => host.append(groupFold(g)));
@@ -134,7 +144,8 @@
         if (!noVoice(m, key)) { const s = el("button", "icon-btn"); s.type = "button"; s.innerHTML = SAY; s.setAttribute("aria-label", "Hear " + z + " " + w[1]); s.addEventListener("click", () => speak(w[0])); bt.append(s); }
         if (window.BJWrite && /[\u3400-\u9fff]/.test(z)) { const p = el("button", "icon-btn"); p.type = "button"; p.innerHTML = PEN; p.setAttribute("aria-label", "Write " + z + " " + w[1]); p.addEventListener("click", () => BJWrite.open([w])); bt.append(p); }
         if (o.off && i) { const x = el("button", "icon-btn off"); x.type = "button"; x.innerHTML = CROSS; x.setAttribute("aria-label", "Take " + z + " " + w[1] + " off this list"); x.title = "Take it off this list"; x.addEventListener("click", () => takeOff(li, key, z, w[1])); bt.append(x); }
-        li.append(c, t, bt); ul.append(li);
+        if (o.keep) bt.append(window.BJSaved.button("icon-btn", window.BJSaved.zh(w[0], w[1]), [w[2], 0, ""], z, (yes) => li.classList.toggle("out", !yes)));
+        if (bt.childElementCount > 2 && [...z].length > 2) li.className = "roomy"; li.append(c, t, bt); ul.append(li);
       });
       n += k; const left = keys.length - n; more.hidden = left <= 0; more.textContent = left > step ? "Show " + step + " more" : left === 1 ? "Show 1 more" : "Show the other " + left;
     };
@@ -148,7 +159,7 @@
   }
   function seeWords(m) {
     const d = el("details", "see-words fold"), s = el("summary"), c = el("i", "chev"), b = el("div", "fold-body"); c.setAttribute("aria-hidden", "true"); s.append("See the " + (m.words.length === 1 ? "word" : m.words.length + " words"), c); d.append(s, b);
-    d.bjFill = () => { d.bjFill = null; b.append(words(m, m.id === "tricky" ? { off: true } : null)); }; X.fold(d); d.addEventListener("toggle", () => { if (d.open && d.bjFill) d.bjFill(); }); return d;
+    d.bjFill = () => { d.bjFill = null; b.append(words(m, m.id === "tricky" ? { off: true } : m.id === "saved" ? { keep: true } : null)); }; X.fold(d); d.addEventListener("toggle", () => { if (d.open && d.bjFill) d.bjFill(); }); return d;
   }
 
   /* ---------- characters in writing boxes ---------- */

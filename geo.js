@@ -7,7 +7,7 @@
           .LEVELS                  its list cut into five, a fifth of the countries in each
           .doors(level, n)         seven of them, or n: [{ w, doors, right, how }], the same shape as every other door in Door Run.
                                    Picked at random from the ones you haven't had, so nothing comes round twice until you've had the whole level. After that, from the ones you had longest ago
-          .had(w)                  you've just been asked this one (remembered on this device)       .again(q)   the same one, with the doors changed round
+          .had(w)                  you've just been asked this one (remembered on this device)       .again(q)   the same one, with the doors changed round       .one("Chad" or "td")   that one, by itself
      BJGeo.word(id, text, note, pic)    an answer. note goes under it once the door's been tried. pic: the country's two letters, if it has a picture
      BJGeo.pic(w, wide, tall)      its picture, as big as will fit: a flag, or an outline         BJGeo.ready(doors)   fetches the flags before anybody needs them
      BJGeo.soft(name)              the same name, with a place to break it if it's too long for its door
@@ -51,7 +51,7 @@
       return shuffle(got);
     }
     const three = (c, was) => { const m = make(c); return door(m.w, shuffle(m.wrong).slice(0, 3), was); }, by = (k) => all.find(c => key(c) === k);
-    return { id, LEVELS, had, by, make, doors: (level, n) => { const was = []; return pick(LEVELS[level - 1], n || EACH).map(c => three(c, was)); }, size: (level) => LEVELS[level - 1].length,
+    return { id, LEVELS, had, by, make, one: (k) => { const c = by(k); return c ? three(c) : null; }, doors: (level, n) => { const was = []; return pick(LEVELS[level - 1], n || EACH).map(c => three(c, was)); }, size: (level) => LEVELS[level - 1].length,
       again: (q) => { const c = by(keyOf(q.w)); if (!c) return door(q.w, q.doors.filter(x => x !== q.w)); const o = three(c); o.doors[o.right] = o.w = q.w; return o; } };
   }
   const both = (id, s) => deck(id, rows(s), c => c.c, c => ({ w: word(id, c.name, c.name, c.c), wrong: c.wrong.map(x => word(id, NAME.get(x), NAME.get(x), x)) }));

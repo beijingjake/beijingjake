@@ -24,13 +24,14 @@
 <meta name="apple-mobile-web-app-title" content="Beijing Jake">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=93">
-<link rel="stylesheet" href="style.css?v=93">
-<script src="lang.js?v=93" data-words></script>
-<script src="fx.js?v=93"></script>
+<link rel="stylesheet" href="fonts.css?v=95">
+<link rel="stylesheet" href="style.css?v=95">
+<script src="lang.js?v=95" data-words></script>
+<script src="fx.js?v=95"></script>
 <meta name="referrer" content="same-origin">
-<link rel="stylesheet" href="dash.css?v=93">
-<style id="framed">body { display: none !important; }</style>
+<link rel="stylesheet" href="dash.css?v=95">
+<style id="framed">body { display: none !important; }
+</style>
 <script>
 /* Only show this page in its own window, so no other site can trick you into pressing its buttons */
 if (window.top === window.self) document.getElementById("framed").remove(); else window.top.location = window.self.location.href;
@@ -56,20 +57,20 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
 
   <footer class="foot">
     <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
-    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="privacy">Privacy</a></p>
+    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="privacy">Privacy</a></p>
     <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
   </footer>
 </main>
 
-<script src="drill/modules.js?v=93"></script>
+<script src="drill/modules.js?v=95"></script>
 <script>BJLang.words(window.BJ_MODULES);</script>
-<script src="dragon.js?v=93"></script>
-<script src="count.js?v=93"></script>
-<script src="account.js?v=93"></script>
-<script src="class.js?v=93"></script>
-<script src="stats.js?v=93"></script>
-<script src="match.js?v=93"></script>
-<script src="dash.js?v=93"></script>
+<script src="dragon.js?v=95"></script>
+<script src="count.js?v=95"></script>
+<script src="account.js?v=95"></script>
+<script src="class.js?v=95"></script>
+<script src="stats.js?v=95"></script>
+<script src="match.js?v=95"></script>
+<script src="dash.js?v=95"></script>
 <script>
 (function () {
   "use strict";
@@ -239,7 +240,7 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
   }
   const wordOf = (x) => { for (const m of BUILTIN) { const w = m.words.find(y => y[0] === x[0] && y[1] === x[1]); if (w) return snap(m, w); } return [x[0], x[1], x[2], "", "", ""]; };
   function invite(c, big) {
-    const s = section(big ? "Invite your students to " + c.name : "Invite another student", big ? "Send them the link, or read out the code. They sign up free, choose Join and appear here" : ""), url = site + "join#" + c.code, r = el("div", "btns"), m = status(), k = el("p"); k.append("Code: ", el("b", "", c.code)); k.lastChild.style.cssText = "font:700 30px/1 var(--font-ui);letter-spacing:.12em;margin-left:6px";
+    const s = section(big ? "Invite your students to " + c.name : "Invite another student", big ? "Send them the link, or read out the code. They sign up free, choose Join and appear here" : ""), url = site + "join#" + c.code, r = el("div", "btns"), m = status(), k = el("p"); k.append("Code: ", el("b", "", c.code)); k.lastChild.style.cssText = "font:700 30px/1 var(--font-ui);letter-spacing:.12em;margin-inline-start:6px";
     r.append(btn("Copy the link", big ? "" : "ghost", () => D.copy(url, m, "Link copied. Paste it into a message to your student"))); if (navigator.share) r.append(btn("Share", "ghost", () => navigator.share({ title: "Join my Chinese class", text: "Join " + c.name + " on Beijing Jake", url }).catch(() => {})));
     s.append(k, r, m); if (!c.open) s.appendChild(el("p", "sub", "This class is closed to new students. You can open it below")); return s;
   }
@@ -328,7 +329,7 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
   }
   function testRow(x, w) {
     const d = el("details", "nums"), s = el("summary"), box = el("div"), at = ms(x.finished_at); d.style.cssText = "border-top:1px solid var(--line);padding:11px 0;font-size:16px"; s.style.width = "auto"; s.style.color = "var(--ink)";
-    s.append(x.title || "A test", el("span", "dim", ", " + when(at) + " " + clock(at) + ", " + x.first_right + " of " + x.total + " right first time")); s.lastChild.style.cssText = "color:var(--muted);font-weight:500"; box.style.padding = "10px 0 4px 18px";
+    s.append(x.title || "A test", el("span", "dim", ", " + when(at) + " " + clock(at) + ", " + x.first_right + " of " + x.total + " right first time")); s.lastChild.style.cssText = "color:var(--muted);font-weight:500"; box.style.cssText = "padding-block:10px 4px;padding-inline-start:18px";
     box.appendChild(el("p", "sub", [DIR[x.dir] || "", plural(x.rounds, "round"), x.done ? "finished" : "not finished", x.secs ? St.minutes(x.secs) : "", x.own_marked ? (x.own_marked >= x.total ? "marked by the student" : plural(x.own_marked, "answer") + " the student counted as right") : ""].filter(Boolean).join(", ")));
     if (w == null) box.appendChild(el("p", "sub", "Older than 60 days, so the words aren't shown")); else if (!w.length) box.appendChild(el("p", "sub", /^(Their own word list|A sheet they were sent)$/.test(x.title) ? "Their own words stay private" : "Every word right first time"));
     else box.appendChild(table(["Word", "Pinyin", "English", "They put", "Missed"], w.map(o => [wordCell(o), el("span", "py", o[1]), BJLang.gloss(o[0], o[1], o[2]), theyPut(o[3]), o[4] ? String(o[4]) : "Counted as right"]), ["", "wide-only", "", "", "num"]));

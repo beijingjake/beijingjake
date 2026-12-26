@@ -1,0 +1,4379 @@
+0|basso (di statura)
+1|hobby
+2|giorno; di giorno
+3|fare; occuparsi di
+4|aiutare
+5|ufficio
+6|classe (a scuola)
+7|mezza giornata; un bel po'
+8|giornale
+9|quaderno
+10|(classificatore per le volte, dall'inizio alla fine); dappertutto
+11|diventare; trasformarsi in
+12|cambiamento
+13|appunti
+14|quaderno; computer portatile
+15|non solo
+16|non solo… ma anche
+17|poco dopo; tra poco
+18|solo; appena; solo allora
+19|partecipare a; unirsi a
+20|prato
+21|strato; piano (di un edificio)
+22|scarso; mancare
+23|supermercato
+24|risultati; voti
+25|stazione
+26|tranne; oltre a
+27|fin da piccolo
+28|prendere un taxi
+29|portare con sé; cintura
+30|pulire; fare le pulizie
+31|avere intenzione di; intenzione
+32|cinema
+33|e-mail
+34|mappa
+35|leggere
+36|corto
+37|sezione; paragrafo; tratto
+38|allenarsi; esercizio fisico
+39|leggere; studiare
+40|hotel; ristorante
+41|mettere; posare; lasciar andare
+42|stanza
+43|(piccolo) ristorante
+44|stare tranquillo; non preoccuparsi
+45|scoprire; accorgersi
+46|prendere il raffreddore; raffreddore
+47|interessarsi a
+48|scuola superiore
+49|in base a; secondo
+50|statura; corporatura
+51|autobus
+52|chilogrammo
+53|tirare vento
+54|avere a cuore; preoccuparsi per
+55|il passato; passare
+56|più tardi; in seguito
+57|restituire
+58|cambiare; scambiare
+59|ambiente
+60|rispondere; risposta
+61|riunione; conferenza
+62|oppure; forse
+63|controllare; ispezionare; visita di controllo
+64|semplice
+65|angolo; corno; jiao (un decimo di yuan)
+66|aula
+67|andare a prendere; ricevere; rispondere (al telefono)
+68|prendere in prestito; prestare
+69|strada; via
+70|risolvere
+71|programma (TV); numero
+72|presentare; introdurre; consigliare
+73|finire; concludere
+74|quasi
+75|occasione; opportunità
+76|stagione
+77|spesso
+78|hotel
+79|andare dal medico; (di un medico) visitare
+80|quarto (d'ora); momento
+81|ospite; cliente
+82|stare per; presto
+83|pallacanestro
+84|capire; informarsi su
+85|chiacchierare
+86|lasciare; andare via da
+87|soddisfatto
+88|noioso
+89|biglietto d'ingresso
+90|triste; stare male
+91|anno scolastico; classe
+92|lato; accanto
+93|sereno (tempo)
+94|moglie
+95|l'anno scorso
+96|centro commerciale; grande magazzino
+97|negozio
+98|mattina; mattinata
+99|orologio da polso
+100|zaino; cartella
+101|libreria (negozio)
+102|completare; portare a termine
+103|per
+104|(classificatore cortese per persone); posizione
+105|per; allo scopo di
+106|preside
+107|valigia; bagagliaio
+108|nome e cognome
+109|fresco (cibo, aria)
+110|scegliere; scelta
+111|farmacia
+112|richiedere; requisito
+113|generale; comune; di solito
+114|un lato; (fare due cose) allo stesso tempo
+115|in tutto
+116|nuvoloso; ombra
+117|influenzare; influenza
+118|bevanda
+119|sempre; di continuo; dritto
+120|di nuovo
+121|essere disposto a
+122|incontrare (per caso); imbattersi in
+123|crescere
+124|marito
+125|prendersi cura di
+126|preoccupato; in ansia
+127|macchina fotografica
+128|solo se… (allora)
+129|tipo; genere; specie
+130|in mezzo; centro
+131|principale
+132|fare attenzione
+133|sempre
+134|(classificatore generico)
+135|(classificatore per i membri della famiglia); bocca
+136|(classificatore per i libri)
+137|(classificatore per oggetti piatti)
+138|(classificatore per animali e uccelli)
+139|(classificatore per vestiti e cose)
+141|ciotola
+143|(classificatore per le paia)
+144|(classificatore per cose lunghe)
+145|essere
+146|avere; esserci
+147|chiedere
+148|mangiare
+149|bere
+150|sapere
+151|conoscere (qualcuno); riconoscere
+152|chiamarsi; chiamare
+153|studiare; imparare
+155|dire; parlare
+156|volere
+157|volere; pensare
+158|pensare; sentire
+159|scrivere
+160|disegnare; dipingere
+161|abitare; vivere
+162|sedersi; prendere (un mezzo)
+163|giocare; divertirsi
+164|dormire
+165|usare
+166|sperare; speranza
+167|venire
+168|andare
+169|tornare
+170|comprare
+171|vendere
+172|provare
+173|inviare; mandare
+174|spedire (per posta)
+175|dimenticare
+176|ricordare
+177|lavare
+178|cercare; trovare
+179|visitare (un luogo)
+180|indossare (vestiti)
+181|portare (accessori)
+182|buono; bene
+183|cattivo; rotto
+184|veloce
+185|lento
+186|bello
+187|brutto
+188|interessante
+189|pulito
+190|sporco
+191|occupato; impegnato
+192|stanco
+193|affamato; avere fame
+194|assetato; avere sete
+195|contento; felice
+196|buono (da mangiare); squisito
+197|forte
+198|debole
+200|nuovo
+201|caro; costoso
+202|economico; a buon mercato
+203|uguale; lo stesso
+207|confrontare; più di
+210|il migliore; faresti meglio a
+221|però; tuttavia
+222|inoltre
+225|perciò
+231|invece; ma
+232|non; no
+233|non avere; non esserci
+235|contanti
+236|kuai (yuan, nel parlato); pezzo
+237|yuan
+238|mao (un decimo di yuan)
+243|com'è?; che ne dici?
+244|che cosa?
+245|quale?
+247|dove?
+252|che ora?; a che ora?
+254|come?
+256|dove vai?; dove si va?
+261|ciao; salve
+268|grazie
+271|benvenuto; dare il benvenuto
+273|arrivederci
+274|cin cin; salute!
+275|che bello!; fantastico!
+277|piacere; amare
+280|comodo; sentirsi bene
+281|sicuramente; di certo
+283|essere d'accordo
+284|opporsi a; essere contro
+289|credere; fidarsi
+290|odiare
+291|utile
+293|sicuro; sicurezza
+294|importante
+295|primavera
+296|estate
+297|autunno
+298|inverno
+299|anno
+300|mese; luna
+302|(l'ora); un po'; punto
+303|ora (durata)
+304|minuto
+305|mezzo; metà
+306|tardi; sera
+307|presto; mattina
+316|mattina (presto)
+317|mezzogiorno
+318|pomeriggio
+319|sera
+325|oggi
+326|domani
+327|ieri
+328|l'altro ieri
+329|dopodomani
+331|di recente; ultimamente
+332|fine settimana
+333|alla fine; insomma
+334|subito
+335|adesso
+337|già
+339|qui
+340|là
+341|vicino
+342|lontano
+343|su; sopra
+344|giù; sotto
+345|verso
+346|di fronte
+347|dietro; dopo
+348|davanti; prima
+349|dentro
+350|fuori
+351|distante da; lasciare
+352|sinistra
+353|destra
+354|nei dintorni; vicino
+355|essere a; stare in
+356|jin (mezzo chilo)
+357|chilometro
+358|metro; riso (crudo)
+360|litro; salire
+361|molto; molti
+362|poco; pochi
+364|magro
+365|alto
+367|alcuni; un po' di
+368|quasi uguale; più o meno
+369|chiudere; spegnere
+370|aprire; accendere; guidare
+371|entrata; ingresso
+372|uscita
+374|gratis
+375|famiglia; casa
+376|papà
+377|padre
+378|mamma
+379|madre
+380|fratello maggiore
+381|fratello minore
+382|sorella maggiore
+383|sorella minore
+384|figlio (maschio)
+386|nonna (paterna)
+387|nonno (paterno)
+388|nipote (figlio del figlio)
+389|nipote (figlia del figlio)
+390|zia (materna); signora
+391|zio (paterno)
+392|sposarsi; sposato
+393|età
+394|anni (di età)
+395|grasso
+397|amichevole
+398|tranquillo; silenzioso
+399|cordiale; gentile
+400|bellissimo
+401|spiritoso; umorismo
+402|famoso
+403|passaporto
+405|bambino; figlio
+406|amico
+409|animale domestico
+410|gatto
+411|cane
+412|cavallo
+414|uccello
+415|io; me
+416|tu; te
+417|lui
+418|lei
+419|esso (animali e cose)
+420|noi
+421|voi
+422|loro
+431|capelli
+432|occhi
+433|bocca
+434|orecchie
+435|mano
+436|piede
+437|compleanno
+439|indirizzo
+442|sito web
+443|computer
+444|pagina web
+445|andare su internet; navigare
+446|cellulare
+447|telefonare
+450|amico di internet; utente della rete
+451|ricevere
+458|correre
+460|pescare
+461|nuotare
+472|ballare
+473|prego; invitare; per favore
+476|serie TV
+478|notizie
+481|personaggio famoso
+484|foto
+487|gara; partita
+488|membro della squadra
+490|rivista
+491|libro
+492|tè
+493|caffè
+494|latte
+495|acqua
+496|bibita gassata
+497|succo di frutta
+498|alcolici; vino
+499|zuppa; brodo
+500|riso (cotto)
+502|pane
+506|pesce
+507|frutti di mare
+508|ravioli cinesi
+509|uovo
+510|carne
+512|arrostire; alla griglia
+514|torta
+515|frutta
+516|colazione
+517|pranzo
+518|cena
+519|spuntino; dim sum
+520|menu
+523|bacchette
+525|busta rossa
+531|ringraziare
+532|invitare; invito
+534|festa; festività
+535|regalo
+537|soggiorno
+540|cucina (stanza)
+541|bagno; gabinetto
+543|giardino
+544|tavolo
+545|sedia
+546|letto
+547|televisione
+548|telefono; telefonata
+549|porta
+550|lampada; luce
+552|frigorifero
+553|lavatrice
+555|condizionatore
+557|banca
+560|parco
+561|palazzetto dello sport
+562|scuola
+564|zoo
+566|città
+568|campagna
+569|zona di montagna
+570|albero
+571|aria
+572|lago
+573|fiume
+574|mela
+576|vestiti
+579|pantaloni
+580|cravatta
+581|gonna
+582|maglione
+584|calzini
+585|scarpa
+586|cappello; berretto
+587|colore
+588|nero
+589|bianco; invano
+590|rosso
+591|giallo
+592|blu
+597|cenere; grigio
+600|sigaretta; fumo; foschia
+601|sano; salute
+602|fidanzato; ragazzo
+603|fidanzata; ragazza
+604|amare
+605|ospedale
+606|malattia; ammalarsi
+607|medicina; farmaco
+608|che fa male; dolorante
+609|giovane
+611|spazzatura; rifiuti
+612|sprecare
+614|povero
+615|ricco
+616|popolazione
+617|aumentare; aggiungere
+620|società
+621|vita; vivere
+624|traffico; trasporti
+633|fresco (temperatura)
+634|caldo
+635|tiepido; caldo piacevole; scaldare
+636|freddo
+638|stella
+639|luna
+640|clima
+642|attrezzatura; apparecchio
+647|andare in vacanza
+648|viaggiare; viaggio
+657|automobile
+660|aereo
+661|treno
+662|metropolitana
+663|nave; barca
+664|taxi
+665|bicicletta
+666|guidare
+667|autostrada; strada principale
+668|incrocio
+670|incontrarsi; vedersi
+671|aspettare; eccetera
+672|Gran Bretagna
+673|Cina
+676|America; Stati Uniti
+681|cintura di sicurezza
+687|insegnante
+689|materia; corso
+690|compiti
+691|insegnare
+692|lezione; corso
+694|lingua cinese
+697|matematica
+698|scienza; scientifico
+699|arte; belle arti
+700|storia
+701|educazione fisica
+702|musica
+703|geografia
+705|(classificatore per lezioni e sezioni); festa; giuntura; risparmiare
+707|mensa
+708|campo sportivo; cortile
+710|biblioteca
+712|riposare
+713|andare a scuola
+714|uscire da scuola; finiscono le lezioni
+715|scuola elementare
+716|scuola media (e superiore)
+718|penna; (classificatore per strumenti di scrittura)
+719|pennello da scrittura
+720|righello
+722|studente universitario
+723|università
+724|laurearsi; diplomarsi
+725|lavoro; lavorare
+727|fare domanda; richiedere
+728|credere; lettera
+729|semestre
+730|capacità; abilità
+731|biglietto da visita
+732|collega
+733|pubblicità
+734|contattare; collegare
+735|stipendio
+736|ideale; sogno
+738|obiettivo; traguardo
+740|cuoco; chef
+741|infermiere
+742|medico; dottore
+743|autista
+745|scrittore
+747|ingegnere
+748|cameriere
+749|attore; interprete
+750|parente
+752|divorziare
+753|matrimonio (cerimonia)
+755|severo; rigoroso
+757|carta d'identità
+759|adulto; diventare maggiorenne
+762|genere; sesso
+766|copiare; duplicare
+767|eliminare; cancellare
+774|sciare
+775|pattinare sul ghiaccio
+781|esibirsi; spettacolo
+782|avere successo; successo
+790|museo
+793|periferia
+795|animato; vivace
+796|rumoroso; litigare
+797|poco profondo; chiaro (colore)
+798|profondo; scuro (colore)
+801|dimagrire
+809|rischio
+810|inquinare; inquinamento
+811|inondazione; alluvione
+818|comodo; pratico
+819|seccante; disturbare; seccatura
+822|vacanze estive
+823|vacanze invernali
+825|destinazione
+826|partire; mettersi in viaggio
+827|arrivare; raggiungere
+828|perdere; buttare via
+829|Europa
+830|Asia
+831|Africa
+832|America del Nord
+833|America del Sud
+834|carta di credito
+835|perdersi; smarrire la strada
+836|esseri viventi; biologia
+838|chimica
+839|economia; economico, conveniente
+840|gaokao, l'esame di ammissione all'università
+841|pressione; stress
+842|lavoro part-time; secondo lavoro
+845|fluente; scorrevole
+846|sfondo; contesto; origini
+847|colloquio; fare un colloquio
+849|esperienza
+850|professione; mestiere
+851|polizia; poliziotto
+852|otto
+853|(particella finale: proposta, conferma o incertezza)
+854|cento
+855|panino ripieno al vapore
+856|tazza; bicchiere
+857|lato; bordo
+858|prego; non c'è di che
+859|non (fare); non volere
+860|verdura; piatto (portata)
+861|cantare
+862|veicolo; macchina
+863|grande
+864|tutti
+865|arrivare; fino a
+866|(particella di possesso o attributo)
+867|(prefisso dei numeri ordinali)
+868|negozio; locale
+869|film
+870|cosa; oggetto
+871|tutti; tutto
+872|giusto; verso, nei confronti di
+873|scusa; mi dispiace
+874|quanto?; quanti?
+875|due
+876|riso cotto; pasto
+877|estremamente; molto
+878|minuto; dividere; punto (voto)
+879|canzone
+880|dare; a, per
+881|azienda; società
+882|paese; stato
+883|ancora; anche; abbastanza
+884|carattere cinese
+885|bello (da vedere)
+886|piacevole da ascoltare
+887|divertente
+888|numero; (classificatore per persone); giorno del mese
+889|e; con
+890|molto
+891|saper fare; potere
+892|quanti?; alcuni
+893|familiare; membro della famiglia
+894|vedere; incontrare
+895|quest'anno
+896|nove
+897|guardare; leggere
+898|vedere
+899|potere; va bene
+900|(particella: azione compiuta o cambiamento)
+901|due (con i classificatori)
+902|zero
+903|sei
+904|(particella interrogativa)
+905|non importa; non fa niente
+906|non avere niente da fare; non è niente
+907|(suffisso del plurale per persone)
+908|noodles; tagliolini
+909|l'anno prossimo
+910|nome
+911|quale?; quale di questi?
+912|dove?
+913|quali?
+914|quello; allora
+915|là; da quella parte
+916|quello lì
+917|lì; in quel posto
+918|quelli
+919|maschio; uomo
+920|(particella: e…?, o azione in corso)
+921|potere; essere in grado di
+922|Lei (cortese)
+923|femmina; donna
+924|figlia
+925|signora
+926|sette
+927|alzarsi (dal letto)
+928|mille
+929|soldi
+930|scusi, posso chiedere…
+931|persona
+932|giorno (del mese); sole
+933|tre
+934|andare al lavoro
+935|andare a lezione; fare lezione
+936|chi?
+937|ammalarsi
+938|dieci
+939|momento; quando
+940|tempo
+941|faccenda; cosa
+942|dormire; addormentarsi
+943|parlare
+944|quattro
+945|essi (animali e cose)
+946|loro (donne)
+947|troppo
+948|giorno; cielo
+949|tempo (meteo)
+950|ascoltare
+951|sentire
+952|compagno di classe
+953|fuori
+954|pronto? (al telefono)
+955|domanda; problema
+956|cinque
+957|piovere
+958|finire di lavorare; uscire dal lavoro
+959|finire la lezione
+960|signore; marito
+961|piccolo
+962|bambino; piccolo amico
+963|alunno delle elementari
+964|alcuni; un po' di
+965|settimana
+966|domenica
+967|domenica (nel parlato)
+968|studente
+969|studiare; imparare
+970|neve
+971|anche
+972|uno
+973|metà
+974|un attimo; una volta
+975|un po'; un pochino
+976|alcuni; certi
+977|un po' (troppo)
+978|alcuni; piuttosto
+979|pioggia
+980|di nuovo; poi
+981|questo
+982|qui; da questa parte
+983|questo qui
+984|qui; in questo posto
+985|questi
+986|davvero; vero
+987|stare facendo; proprio adesso
+988|cinese (lingua)
+989|studente delle medie o delle superiori
+990|carattere; parola scritta
+991|fare
+992|cucinare
+993|ah; oh
+994|colore bianco
+995|classe; squadra; turno
+996|aiutare; dare una mano
+997|avvolgere; borsa; (classificatore per pacchetti)
+998|non (fare qualcosa); separarsi
+999|niente male; abbastanza buono
+1000|scusa; imbarazzato
+1001|lungo
+1002|uscire
+1003|andare all'estero
+1004|uscire (verso chi parla)
+1005|uscire di casa
+1006|uscire (allontanandosi)
+1007|parola; termine
+1008|volta; prossimo
+1009|da
+1010|sbagliato
+1011|picchiare; giocare a; fare
+1012|aprire; accendere
+1013|ma
+1014|ma; però
+1015|(particella di grado o modo)
+1016|(particella che forma gli avverbi)
+1017|capire
+1018|muoversi
+1019|volare
+1020|dire a; informare
+1021|con; e; seguire
+1022|passare; attraversare; (particella: esperienza passata)
+1023|venire qui
+1024|festeggiare il Capodanno
+1025|ancora; oppure
+1026|colore nero
+1027|tè nero
+1028|colore rosso
+1029|dietro; la parte posteriore
+1030|fiore; spendere
+1031|tornare (qui)
+1032|tornare (là)
+1033|aeroporto
+1034|biglietto aereo
+1035|(classificatore per le stanze); tra
+1036|entrare
+1037|entrare (verso chi parla)
+1038|entrare (allontanandosi)
+1039|subito; allora; proprio
+1040|iniziare; inizio
+1041|inizia la scuola
+1042|dare un esame; esaminare
+1043|esame; fare un esame
+1044|possibile; forse; possibilità
+1045|felice; gioioso
+1046|dentro; l'interno
+1047|edificio; piano
+1048|strada; cammino
+1049|per strada
+1050|fare turismo; viaggiare
+1051|tè verde
+1052|colore verde
+1053|ogni
+1054|ingresso; davanti alla porta
+1055|viso; lato; (suffisso di luogo)
+1056|nome; (classificatore per persone)
+1057|prendere; tenere (in mano)
+1058|così (tanto); allora
+1059|in quel modo
+1060|tè al latte
+1061|ragazzo; bambino
+1062|ragazza; bambina
+1063|correre
+1064|biglietto
+1065|alzarsi; (verbo +) su, cominciare a
+1066|davanti; la parte anteriore
+1067|palla; sfera
+1068|lasciare; permettere; far fare
+1069|salire (verso chi parla)
+1070|sopra; la parte superiore
+1071|salire (allontanandosi)
+1072|corpo; salute
+1073|tempo; quando
+1074|faccenda; questione
+1075|regalare; consegnare; accompagnare
+1076|sebbene; anche se
+1077|quindi; perciò
+1078|calciare; giocare (a calcio)
+1079|domanda; quesito; tema
+1080|testa; (classificatore per animali); primo
+1081|paese straniero; estero
+1082|fuori; all'esterno
+1083|finire; completo
+1084|diecimila
+1085|online; in rete
+1086|perché?
+1087|bagno; toilette
+1088|scendere (verso chi parla)
+1089|sotto; la parte inferiore
+1090|scendere; continuare
+1091|bambino piccolo
+1092|infanzia; da piccolo
+1093|ridere; sorridere
+1094|cognome; fare di cognome
+1095|un momento; tra poco
+1096|insieme
+1097|significato; idea
+1098|perché; a causa di
+1099|nuotare
+1100|a volte
+1101|lato destro; a destra
+1102|sport; fare sport
+1103|stazione; fermata; stare in piedi
+1104|così; talmente
+1105|così; in questo modo
+1106|(particella: azione o stato in corso)
+1107|proprio; giusto; diritto
+1108|settimana; giro
+1109|preparare; prepararsi
+1110|sé stesso; da solo
+1111|camminare; andare via
+1112|camminare; andare a piedi
+1113|calcio
+1114|il più; più di tutti
+1115|lato sinistro; a sinistra
+1116|coniuge; amato
+1117|(classificatore per cose con manico); (particella che anticipa l'oggetto)
+1118|spostare; trasportare
+1119|traslocare
+1120|modo; soluzione
+1121|aiuto; aiutare
+1122|sazio; pieno
+1123|nord
+1124|il nord; regione settentrionale
+1125|da (nel passivo)
+1126|confrontare; piuttosto
+1127|per esempio
+1128|dovere; è necessario
+1129|cambiare; diventare
+1130|esibirsi; recitare
+1131|altro
+1132|gli altri; altre persone
+1133|albergo
+1134|ghiaccio
+1135|gelato
+1136|paziente; malato
+1137|sparire; non vedersi
+1138|non serve; non c'è bisogno
+1139|diverso
+1140|non va bene; non si può
+1141|erba
+1142|controllare; cercare (informazioni)
+1143|assaggiare
+1144|spesso; frequente
+1145|comune; che si vede spesso
+1146|di uso comune
+1147|molto spesso; sovente
+1148|camicia
+1149|arrivare in ritardo
+1150|nascere
+1151|essere dimesso dall'ospedale
+1152|scuola media
+1153|dizionario
+1154|intelligente; sveglio
+1155|circa; probabilmente; approssimativo
+1156|adulto; grande
+1157|dimensione; misura
+1158|panda gigante
+1159|cappotto
+1160|preoccuparsi
+1161|certo; naturalmente
+1162|dappertutto; ovunque
+1163|ottenere; prendere; dovere
+1164|ottenere; ricevere
+1165|segnare (punti); punteggio
+1166|(particella: se…)
+1167|terra; suolo
+1168|luogo; località
+1169|posto
+1170|elettricità
+1171|ascensore
+1172|libro elettronico
+1173|est
+1174|nord-est
+1175|l'est; l'Oriente
+1176|sud-est
+1177|comprendere; capire
+1178|animale
+1179|pantaloncini
+1180|dialogo; conversazione
+1181|cuffie; auricolari
+1182|avere la febbre
+1183|succedere; accadere
+1184|sviluppare; sviluppo
+1185|noodles istantanei
+1186|metodo; modo
+1187|direzione
+1188|casa (edificio)
+1189|essere in vacanza; fare festa
+1190|separare; separarsi
+1191|vento
+1192|(classificatore per lettere); sigillare
+1193|marito e moglie
+1194|servire; servizio
+1195|ripassare
+1196|dovrebbe; tocca a
+1197|sentire; provare
+1198|fare; lavorare
+1199|appena
+1200|poco fa; un momento fa
+1201|proprio ora; appena adesso
+1202|treno ad alta velocità
+1203|più; ancora di più
+1204|giorno lavorativo
+1205|storia; racconto
+1206|radere; raschiare; soffiare (vento)
+1207|spegnere (un dispositivo)
+1208|relazione; rapporto
+1209|riguardo a; su
+1210|seguire; prestare attenzione a
+1211|paese; nazione
+1212|festeggiare (una festa)
+1213|mare
+1214|avere paura
+1215|tantissimi; un sacco di
+1216|molto tempo; tanto
+1217|sembrare; come se
+1218|numero (di telefono, ecc.)
+1219|adatto; giusto
+1220|lavagna
+1221|semaforo
+1222|fra due anni
+1223|pittore
+1224|colore giallo
+1225|o; oppure
+1226|pollo; gallina
+1227|estremamente
+1228|urgente; ansioso
+1229|ricordare; annotare
+1230|stagione
+1231|aggiungere; più
+1232|vacanze; periodo di vacanza
+1233|insistere; tener duro
+1234|controllare i biglietti
+1235|parlare; spiegare; raccontare
+1236|via; strada (con negozi)
+1237|sorelle
+1238|passare per; attraverso; processo
+1239|manager; direttore
+1240|a lungo; da molto
+1241|vecchio (cose); usato
+1242|(classificatore per le frasi)
+1243|frase
+1244|decidere; decisione
+1245|carta; tessera
+1246|fiorire
+1247|fare una riunione
+1248|accendere (un dispositivo)
+1249|contento; allegro
+1250|a quanto pare; sembra
+1251|ma; davvero; potere
+1252|carino; adorabile
+1253|ma; però
+1254|libro di testo
+1255|testo (della lezione)
+1256|piangere
+1257|acqua minerale
+1258|venire da; provenire da
+1259|vecchio; (prefisso davanti ai cognomi); sempre
+1260|anziano
+1261|viso; faccia
+1262|allenarsi; esercitare
+1263|esercitarsi; esercizio
+1264|(classificatore per i veicoli)
+1265|chiacchierare
+1266|fare due chiacchiere
+1267|vicino di casa
+1268|studiare all'estero
+1269|studente straniero; studente all'estero
+1270|scale
+1271|ciglio della strada
+1272|incrocio; angolo della strada
+1273|strada (per le auto)
+1274|davanti a; di fronte a
+1275|capire; chiaro
+1276|elenco di nomi
+1277|sud
+1278|difficile
+1279|il sud; regione meridionale
+1280|uomo
+1281|studente (maschio); ragazzo
+1282|problema difficile; rompicapo
+1283|sgradevole da sentire
+1284|mucca; bovino; (gergo) forte
+1285|impegnarsi; diligente
+1286|donna
+1287|studentessa; ragazza
+1288|arrampicarsi; salire
+1289|temere; aver paura di
+1290|fare foto
+1291|piatto (stoviglia)
+1292|birra
+1293|di solito; normalmente
+1294|bottiglia
+1295|cavalcare; andare in (bici)
+1296|strano
+1297|in realtà; a dire il vero
+1298|altri; altro
+1299|alzarsi; sorgere
+1300|decollare
+1301|matita
+1302|due anni fa
+1303|chiaro; nitido
+1304|chiedere un permesso; chiedere ferie
+1305|offrire (un pasto); invitare ospiti
+1306|campo da gioco
+1307|poi; dopo
+1308|caloroso; entusiasta
+1309|riconoscere
+1310|ritenere; pensare
+1311|serio; diligente
+1312|facile
+1313|se
+1314|ombrello
+1315|spazzare; scansionare
+1316|divano
+1317|montagna
+1318|giacca; capo per la parte superiore
+1319|cucchiaio
+1320|accanto a sé; al fianco
+1321|altezza (di una persona)
+1322|voce; suono
+1323|arrabbiarsi
+1324|suono; voce; rumore
+1325|città; mercato
+1326|stanza; ufficio
+1327|mondo
+1328|ricevere (qualcosa)
+1329|ricevere; subire
+1330|ricevere; essere oggetto di
+1331|spazzolare; strofinare; strisciare (la carta)
+1332|livello
+1333|le quattro stagioni
+1334|sole
+1335|zucchero; caramella
+1336|speciale; particolarmente
+1337|migliorare; aumentare
+1338|dolce
+1339|saltare
+1340|sentir dire
+1341|abbastanza; piuttosto
+1342|improvviso; all'improvviso
+1343|gamba
+1344|altra località; fuori città
+1345|cibo a domicilio
+1346|lingua straniera
+1347|essere in ritardo (treno, aereo)
+1348|festa serale; serata
+1349|tennis
+1350|dimenticare; scordare
+1351|bagno; servizi
+1352|cultura
+1353|stanza; casa
+1354|ovest
+1355|nord-ovest
+1356|l'ovest; l'Occidente
+1357|anguria
+1358|sud-ovest
+1359|abitudine; essere abituato
+1360|amare; prediligere
+1361|farsi la doccia; fare il bagno
+1362|prima; per primo
+1363|banana
+1364|scatola; valigia
+1365|verso; a
+1366|somigliare a; come
+1367|macchina fotografica
+1368|complesso residenziale; quartiere
+1369|attento; stare attento
+1370|campus
+1371|nel cuore; dentro di sé
+1372|anno nuovo; Capodanno
+1373|va bene; andare
+1374|bagagli
+1375|interesse
+1376|prendersi una vacanza; essere in ferie
+1377|avere bisogno di; bisogno
+1378|scegliere; eleggere
+1379|dente
+1380|spazzolino da denti
+1381|pecora; capra
+1382|allevare; tenere (un animale)
+1383|(classificatore per le pagine); pagina
+1384|insieme; nello stesso posto
+1385|dopo; in futuro
+1386|prima; in passato
+1387|più di; sopra
+1388|oltre a; tranne
+1389|credere (a torto)
+1390|meno di; sotto
+1391|carta bancaria
+1392|dovrebbe; bisogna
+1393|posta; e-mail
+1394|turista
+1395|gioco
+1396|cassetta postale; casella e-mail
+1397|avere a che fare con; relativo a
+1398|badminton
+1399|lingua; linguaggio
+1400|impermeabile
+1401|incontrare (per caso)
+1402|giardino; parco
+1403|(suffisso per chi fa un mestiere)
+1404|sempre più; più…
+1405|gare sportive
+1406|atleta
+1407|noi (compreso chi ascolta)
+1408|che fare?; come si fa?
+1409|come?; in che modo?
+1410|illuminare; fotografare; secondo
+1411|fare una foto
+1412|fino a (un momento)
+1413|solo; soltanto
+1414|carta
+1415|si può solo; non resta che
+1416|è solo che; soltanto
+1417|purché; basta che
+1418|solo se; soltanto
+1419|centro; in mezzo; medio
+1420|finalmente
+1421|essere ricoverato
+1422|dizionario (dei caratteri)
+1423|(suffisso dei nomi)
+1424|sempre; totale
+1425|ultimo; alla fine
+1426|essere ospite; andare a trovare
+1427|ah!; (particella esclamativa)
+1428|amore
+1429|affetto; altruismo
+1430|controllo di sicurezza
+1431|organizzare; disporre
+1432|premere; in base a
+1433|puntualmente; in orario
+1434|secondo; conformemente a
+1435|baijiu; liquore cinese
+1436|lavorare (in ufficio)
+1437|sbrigare (pratiche); gestire
+1438|sbrigare commissioni
+1439|fantastico; in gamba; bastone
+1440|proteggere
+1441|garantire; garanzia
+1442|abbracciare; tenere in braccio
+1443|iscriversi a un esame
+1444|iscriversi
+1445|dispiaciuto; scusarsi
+1446|portare sulla schiena
+1447|zaino
+1448|la parte nord
+1449|(classificatore: volte tanto)
+1450|laurea triennale; corso di laurea
+1451|originariamente; originale
+1452|stupido; goffo
+1453|naso
+1454|esame scritto
+1455|laureato; diplomato
+1456|per facilitare; comodo per
+1457|standard; criterio
+1458|orologio; contatore; modulo; tabella
+1459|modulo; tabella
+1460|esprimere; indicare
+1461|mostrare; comportarsi; prestazione
+1462|lodare; elogiare
+1463|biscotto
+1464|unire; e; affatto (con la negazione)
+1465|e inoltre; e
+1466|trasmettere; riprodurre
+1467|dottorato; dottore di ricerca
+1468|non occorre; non è necessario
+1469|scomodo; a corto di soldi
+1470|continuamente; ininterrotto
+1471|non abbastanza; insufficiente
+1472|a prescindere da; qualunque
+1473|passo
+1474|ministero; parte; (classificatore per film e macchine)
+1475|non potere non; essere costretto a
+1476|parte; porzione
+1477|non importa se; qualunque cosa
+1478|non solo (nel parlato)
+1479|non solo; non soltanto
+1480|scontento; insoddisfatto
+1481|reparto; dipartimento
+1482|non essere all'altezza di; sarebbe meglio
+1483|strofinare; asciugare; cancellare
+1484|indovinare
+1485|materiale
+1486|partecipare a una gara
+1487|ristorante; sala da pranzo
+1488|controllare; visualizzare
+1489|foglie di tè
+1490|cercare; consultare
+1491|per poco (non); quasi
+1492|produrre; generare; nascere
+1493|fabbrica
+1494|(classificatore per eventi e spettacoli)
+1495|superare; oltrepassare
+1496|velocità del veicolo
+1497|posto auto
+1498|città; mura della città
+1499|prendere (un mezzo); moltiplicare
+1500|passeggero
+1501|onesto
+1502|diventare
+1503|viaggiare su (un mezzo)
+1504|stupirsi; restare di stucco
+1505|tardi; in ritardo
+1506|di nuovo; pesante, peso
+1507|da capo; di nuovo
+1508|andare in viaggio di lavoro
+1509|apparire; comparire
+1510|uscire; spostarsi
+1511|affittare; dare in affitto
+1512|finestra (forma breve)
+1513|finestra
+1514|soffiare; suonare (a fiato); vantarsi
+1515|parole ed espressioni
+1516|questo (formale)
+1517|questa volta
+1518|inoltre; oltre a ciò
+1519|da allora; d'ora in poi
+1520|mai (con la negazione); da sempre
+1521|da ciò; tra questi
+1522|grosso; grossolano; ruvido
+1523|distratto; sbadato
+1524|villaggio
+1525|conservare; depositare
+1526|perdere (un'occasione, un treno)
+1527|errore; sbagliato
+1528|promettere; accettare; rispondere
+1529|rispondere
+1530|risposta; soluzione
+1531|raggiungere; ottenere
+1532|salutare
+1533|sconfiggere; battere
+1534|fare lavoretti; lavorare (precario)
+1535|disturbare
+1536|stampare
+1537|stampante
+1538|fare uno sconto
+1539|fare un'iniezione
+1540|pullman
+1541|notevolmente; di molto
+1542|dottore (nel parlato)
+1543|grande quantità
+1544|grande gara; torneo
+1545|salone; hall
+1546|circa; all'incirca
+1547|natura
+1548|stare; restare
+1549|sacchetto; borsa
+1550|unità; ente, posto di lavoro
+1551|fare da; diventare; quando
+1552|allora; a quel tempo
+1553|coltello
+1554|guida turistica
+1555|versare; al contrario; invece
+1556|via; dire; (classificatore per cose lunghe e domande)
+1557|arrivo; arrivare
+1558|strada; percorso
+1559|chiedere scusa
+1560|compiaciuto; fiero di sé
+1561|imbarcarsi (in aereo)
+1562|quando; aspettare finché
+1563|basso
+1564|prezzo basso
+1565|bassa temperatura
+1566|essere inferiore a
+1567|fondo; base
+1568|sotto; al di sotto
+1569|la Terra
+1570|fare l'appello
+1571|annuire
+1572|veicolo elettrico; scooter elettrico
+1573|cadere; perdere
+1574|indagare; indagine
+1575|prenotare; ordinare
+1576|fissare; stabilire
+1577|la parte est
+1578|treno veloce
+1579|movimento; azione
+1580|lettore
+1581|ingorgo; traffico bloccato
+1582|pancia
+1583|messaggio; SMS
+1584|squadra; fila
+1585|l'altra parte; controparte
+1586|riguardo a; per
+1587|capitano; caposquadra
+1588|(classificatore per pasti e rimproveri); pausa
+1589|quanto…!; come…!
+1590|maggioranza
+1591|vario; diversificato
+1592|e; ma
+1593|bambini; infanzia
+1594|emettere; mandare fuori
+1595|inviare; trasmettere
+1596|legge; metodo
+1597|legge (diritto)
+1598|tradurre; traduzione; interprete
+1599|infastidito; seccare
+1600|preoccupato; cruccio
+1601|aspetto; lato
+1602|modo; maniera
+1603|padrone di casa
+1604|affitto
+1605|rinunciare; mollare
+1606|rilassarsi
+1607|tariffa; spendere (tempo, fatica)
+1608|spese; costo
+1609|punteggio; voto
+1610|dividersi in
+1611|copia; porzione; (classificatore)
+1612|ricco; abbondante
+1613|paesaggio; panorama
+1614|altrimenti
+1615|(classificatore per quadri e foto)
+1616|corrispondere a; essere conforme a
+1617|pagare
+1618|genitori
+1619|padre e figlia
+1620|fotocopiare
+1621|complicato
+1622|essere responsabile; responsabile
+1623|responsabile (persona)
+1624|padre e figlio
+1625|modificare; correggere
+1626|cambiare; trasformare
+1627|secco; asciutto
+1628|affrettarsi; raggiungere
+1629|osare
+1630|sensazione; senso
+1631|commuovere; commosso
+1632|subito; in fretta
+1633|sensazione; sentire
+1634|presto!; di corsa
+1635|sentimento; affetto
+1636|commovente; toccante
+1637|fare in tempo a; raggiungere
+1638|impressione; provare
+1639|lavorare (fisicamente)
+1640|pianoforte
+1641|prezzo alto
+1642|alta velocità
+1643|alta temperatura
+1644|essere superiore a
+1645|braccio
+1646|canto; suono del canto
+1647|cantante
+1648|ciascuno; ogni
+1649|vari luoghi
+1650|ciascuno; uno per uno
+1651|signore e signori; tutti voi
+1652|di ogni tipo
+1653|ancora di più
+1654|stabilimento; fabbrica
+1655|kung fu; abilità; sforzo
+1656|pubblico; comune
+1657|compiti di scuola; lezioni
+1658|operaio
+1659|in tutto; insieme
+1660|comune; in comune
+1661|abbastanza
+1662|acquistare
+1663|fare compere; shopping
+1664|stimare; supporre
+1665|ragazza; signorina
+1666|incoraggiare
+1667|cliente
+1668|apposta; di proposito
+1669|appendere
+1670|punto chiave; cruciale
+1671|assistere a; guardare
+1672|pubblico; spettatori
+1673|gestire; occuparsi di; tubo
+1674|gestire; amministrare; gestione
+1675|luce; liscio; soltanto
+1676|trasmissione radio; trasmettere
+1677|passeggiare; girare per negozi
+1678|regolamento; stabilire
+1679|cittadinanza; nazionalità
+1680|internazionale
+1681|processo
+1682|oceano
+1683|timido
+1684|gelido; molto freddo
+1685|gridare; urlare
+1686|sudore
+1687|volo (aereo)
+1688|vantaggio; beneficio
+1689|per bene; con cura
+1690|buffo; ridicolo
+1691|idoneo; all'altezza
+1692|scatola
+1693|spesso (di spessore)
+1694|pentirsi; rimpiangere
+1695|improvvisamente; di colpo
+1696|internet
+1697|a vicenda; reciprocamente
+1698|teatro di prosa; dramma
+1699|sospettare; dubitare
+1700|svantaggio; danno
+1701|tutela dell'ambiente; ecologico
+1702|cambiare (treno, linea)
+1703|rispondere; risposta (a un messaggio)
+1704|rispondere a una lettera
+1705|ricordo; ricordare
+1706|membro; iscritto
+1707|vivere; vivo; lavoro (manuale)
+1708|attività; muoversi
+1709|vivace
+1710|fuoco; di gran moda
+1711|merce
+1712|ottenere; conquistare
+1713|vincere un premio
+1714|acquisire; ricavare
+1715|fondamentale; di base
+1716|in sostanza; fondamentalmente
+1717|base; fondamenta
+1718|emozionato; agitato
+1719|positivo; attivo
+1720|accumulare
+1721|in tempo; tempestivo
+1722|anche se; quand'anche
+1723|sia… (sia…); già che
+1724|piano; progettare
+1725|dato che; visto che
+1726|tecnologia; tecnica
+1727|continuare
+1728|giornalista
+1729|fare gli straordinari
+1730|mobili
+1731|accelerare
+1732|rafforzare
+1733|unirsi a; entrare in; aggiungere
+1734|aggiungere; e per di più
+1735|famiglia; nucleo familiare
+1736|paese natale
+1737|fare benzina; forza!
+1738|distributore di benzina
+1739|genitore (di un alunno)
+1740|falso; finto
+1741|prezzo
+1742|prezzo (nel parlato)
+1743|giorno festivo
+1744|sottrarre; diminuire
+1745|alleviare; alleggerire
+1746|ridurre
+1747|fare fitness; tenersi in forma
+1748|palestra
+1749|suggerire; suggerimento
+1750|fiume (grande)
+1751|(futuro formale); con (anticipa l'oggetto)
+1752|futuro; in futuro
+1753|stare per; andare a
+1754|premio; premiare
+1755|bonus; premio in denaro
+1756|borsa di studio
+1757|scendere; calare
+1758|abbassare; ridurre
+1759|abbassare il prezzo
+1760|atterrare
+1761|raffreddarsi (temperatura)
+1762|consegnare; fare (amicizia)
+1763|orgoglioso; superbo
+1764|vigile; polizia stradale
+1765|comunicare; scambio (di idee)
+1766|allenatore; istruttore
+1767|docente; insegnante
+1768|professore universitario
+1769|insegnamento
+1770|istruzione; educare
+1771|essere chiamato; dirsi
+1772|accettare
+1773|poi; continuare; prendere al volo
+1774|risultato; alla fine
+1775|festività e giorni di riposo
+1776|risparmiare
+1777|pagare il conto
+1778|spiegare; spiegazione
+1779|d'ora in avanti
+1780|solo (formale)
+1781|fare pure; benché
+1782|soltanto; appena
+1783|nervoso; teso
+1784|entrare in; accedere a
+1785|svolgere; condurre
+1786|vietare
+1787|splendido; avvincente
+1788|opera di Pechino
+1789|vivere (un'esperienza); esperienza
+1790|attrazione turistica
+1791|zona turistica
+1792|veduta; paesaggio
+1793|incredibilmente; addirittura
+1794|competere; concorrenza
+1795|specchio
+1796|in fin dei conti; insomma (nelle domande)
+1797|proprio; esattamente; anche se
+1798|alzare; sollevare; citare
+1799|organizzare (un evento)
+1800|fare un esempio
+1801|tenere (una cerimonia, una riunione)
+1802|riunirsi
+1803|mangiare insieme; cena di gruppo
+1804|festa; ritrovo; riunirsi
+1805|rifiutare
+1806|distanza; distare
+1807|teatro
+1808|scherzare
+1809|opinione; punto di vista
+1810|considerare; riflettere su
+1811|candidato (a un esame)
+1812|(classificatore per piante e alberi)
+1813|scienza e tecnologia
+1814|tossire (forma breve)
+1815|tosse; tossire
+1816|che peccato; purtroppo
+1817|grammo
+1818|corso; programma di studio
+1819|educato; fare complimenti
+1820|aula; lezione
+1821|sicuro; certamente; affermare
+1822|vuoto; tempo libero
+1823|temo che; forse
+1824|lingua parlata
+1825|amaro; duro
+1826|fast food
+1827|corriere espresso; pacco
+1828|rapido; ad alta velocità
+1829|assonnato; intrappolare
+1830|difficoltà; difficile
+1831|tirare
+1832|piccante
+1833|non fare in tempo
+1834|fare in tempo
+1835|pigro
+1836|romantico
+1837|tigre
+1838|paese d'origine; casa dei genitori
+1839|vecchiaia; anziani
+1840|sempre (con fastidio)
+1841|calmo; freddo (di mente)
+1842|tagliarsi i capelli
+1843|comprendere; comprensione
+1844|cortesia; educato
+1845|in gamba; forte; grave
+1846|forza fisica
+1847|ad esempio
+1848|esempio
+1849|due; tutti e due (nel parlato)
+1850|persino; collegare
+1851|fresco; freddo
+1852|misurare
+1853|luminoso; brillare
+1854|elencare; (classificatore per file e treni)
+1855|sotto zero
+1856|paghetta
+1857|spiccioli
+1858|spuntini; snack
+1859|un altro; altro
+1860|inoltre; altro
+1861|restare; tenere; lasciare
+1862|scorrere; fluire
+1863|lasciare (dietro di sé); restare
+1864|essere di moda; popolare
+1865|passare davanti a
+1866|locanda; albergo
+1867|viaggiatore; passeggero
+1868|avvocato
+1869|in disordine; a caso
+1870|cadere; calare
+1871|panino al vapore (senza ripieno)
+1872|pieno; riempire
+1873|asciugamano
+1874|bello
+1875|meraviglioso; felice
+1876|panorama splendido
+1877|cibo prelibato; specialità
+1878|sogno; sognare
+1879|sogno (nel cassetto); sognare
+1880|password; PIN
+1881|affrontare; trovarsi di fronte a
+1882|secondo (di tempo)
+1883|gruppo etnico; nazione
+1884|fine; ultimo
+1885|madre e figlia
+1886|madre e figlio
+1887|scopo; obiettivo
+1888|al momento; attualmente
+1889|paziente; pazienza
+1890|la parte sud
+1891|possibile che…?
+1892|signore; uomo
+1893|stare male; insopportabile
+1894|indimenticabile
+1895|sesso maschile; uomo
+1896|dentro; interno
+1897|contenuto
+1898|cuore; intimo
+1899|si può… (o no)?
+1900|potere; riuscire a
+1901|mh; sì (assenso)
+1902|fine dell'anno
+1903|età (anagrafica)
+1904|fare; maneggiare; sistemare
+1905|sesso femminile; donna
+1906|di tanto in tanto
+1907|battere; scattare (una foto)
+1908|fila; mettere in fila
+1909|carta (da gioco); marca; insegna
+1910|fare la fila
+1911|pallavolo
+1912|marca; cartello
+1913|giudicare; giudizio
+1914|fare compagnia; accompagnare
+1915|criticare; critica
+1916|pelle
+1917|carattere; temperamento
+1918|scarpe di pelle
+1919|(classificatore per testi e articoli)
+1920|fetta; pezzo; (classificatore per cose piatte)
+1921|ping pong; tennistavolo
+1922|ordinario; di solito
+1923|rotto; rompere
+1924|uva
+1925|vino
+1926|diffuso; generale
+1927|normale; comune
+1928|mandarino; cinese standard
+1929|periodo; (classificatore per numeri e corsi)
+1930|fine del semestre
+1931|metà semestre
+1932|in secondo luogo; poi
+1933|tra cui; tra questi
+1934|svolgere (un ruolo)
+1935|aria; gas; far arrabbiare
+1936|temperatura dell'aria
+1937|chilogrammo (unità ufficiale)
+1938|assolutamente (non); dieci milioni
+1939|visto
+1940|davanti; più avanti
+1941|davanti e dietro; intorno a
+1942|bussare; battere
+1943|ponte
+1944|abile; che coincidenza
+1945|cioccolato
+1946|strumento musicale; piano
+1947|leggero; delicato
+1948|giovani; gioventù
+1949|rilassato; leggero
+1950|situazione
+1951|festeggiare; celebrare
+1952|squadra (sportiva)
+1953|tifoso
+1954|distretto; zona
+1955|differenza; distinguere
+1956|prendere; ritirare
+1957|ottenere; conseguire
+1958|annullare; cancellare
+1959|tutto; intero
+1960|tutto quanto; l'intero
+1961|tutti; interamente
+1962|il mondo intero; globale
+1963|tutto il corpo
+1964|mancare; essere a corto di
+1965|difetto
+1966|mancare di; carenza
+1967|davvero; effettivamente
+1968|tuttavia; eppure
+1969|la vita (umana)
+1970|numero di persone
+1971|personale; addetti
+1972|qualsiasi
+1973|compito; missione
+1974|buttare; lanciare
+1975|ancora (formale)
+1976|ancora; tuttora
+1977|quotidiano
+1978|diario
+1979|data
+1980|giorno; vita
+1981|entrare in
+1982|iniziare la scuola; iscriversi
+1983|fare il check-in; prendere alloggio
+1984|fare una passeggiata
+1985|scansionare un codice
+1986|foresta
+1987|discutere; consultarsi
+1988|prodotto; merce
+1989|addolorato; col cuore spezzato
+1990|andare a casa di qualcuno
+1991|un po'; leggermente
+1992|leggermente; appena un po'
+1993|raro
+1994|piccola quantità
+1995|minoranza
+1996|ragazzino; adolescente
+1997|gradi Celsius
+1998|corpo; sé stesso
+1999|perfino; addirittura
+2000|partorire; crudo; crescere
+2001|vita (essere vivo)
+2002|affari; commercio
+2003|provincia
+2004|avanzare; rimanere
+2005|fallire; fallimento
+2006|maestro (artigiano); signore
+2007|perdere
+2008|insegnanti e studenti
+2009|deluso
+2010|molto; pienamente
+2011|reale; pratico; realtà
+2012|orario; tabella di marcia
+2013|in realtà; di fatto
+2014|prodotti alimentari
+2015|cibo
+2016|davvero; onesto
+2017|far (sì che); usare
+2018|ambasciata
+2019|utilizzare; impiegare
+2020|mercato
+2021|se (o no)
+2022|essere adatto a
+2023|secolo
+2024|video
+2025|centro città; area urbana
+2026|domande d'esame
+2027|adattarsi
+2028|far pagare; a pagamento
+2029|reddito; entrate
+2030|riordinare; preparare (i bagagli)
+2031|ascoltare (la radio)
+2032|(classificatore per canzoni e poesie)
+2033|capitale
+2034|innanzitutto; per prima cosa
+2035|non sopportare; non farcela più
+2036|bigliettaio
+2037|ferirsi; restare ferito
+2038|perdere (una gara); trasportare
+2039|maturo; cotto; familiare
+2040|conoscere bene; familiare
+2041|numero; alcuni
+2042|quantità
+2043|bosco
+2044|cifra; numero; digitale
+2045|bello (di un uomo)
+2046|già che ci si è
+2047|senza intoppi; ben riuscito
+2048|ordine; sequenza
+2049|modo di dire; versione
+2050|spiegare; istruzioni
+2051|libretto di istruzioni
+2052|laurea magistrale; master
+2053|morire; morto; da morire
+2054|velocità
+2055|plastica
+2056|acido; aspro
+2057|yogurt
+2058|calcolare; contare come
+2059|come ti pare; alla buona
+2060|man mano che; insieme a
+2061|tutto; possedere
+2062|(classificatore per macchine); palco
+2063|sollevare; alzare
+2064|alzare la testa
+2065|atteggiamento
+2066|suonare (pianoforte, chitarra); scattare
+2067|parlare di; discutere
+2068|sdraiarsi
+2069|(classificatore per i viaggi)
+2070|discutere; discussione
+2071|odiare; antipatico
+2072|caratteristica
+2073|portare in mano; menzionare
+2074|proporre; sollevare (una questione)
+2075|menzionare
+2076|fornire; offrire
+2077|in anticipo; anticipare
+2078|ricordare (a qualcuno); avvertire
+2079|visita medica di controllo
+2080|temperatura corporea
+2081|peso (corporeo)
+2082|compilare (un modulo)
+2083|condizione; requisito
+2084|comprensione orale; udito
+2085|ascoltatori; pubblico
+2086|fermare; fermarsi
+2087|parcheggiare; fermare l'auto
+2088|parcheggio
+2089|smettere; cessare
+2090|aperto, collegato; passare
+2091|passare; superare; tramite
+2092|avvisare; avviso
+2093|infanzia
+2094|contemporaneamente; intanto
+2095|stesso; allo stesso modo
+2096|secchio; barile
+2097|dolore; fare male
+2098|mal di testa
+2099|disegno; figura; grafico
+2100|immagine
+2101|terra; suolo; rozzo
+2102|spingere
+2103|rimandare
+2104|lanciare (un prodotto)
+2105|togliersi (un vestito)
+2106|uscire; andare fuori
+2107|cappotto; giacca
+2108|completamente; completo
+2109|buonanotte
+2110|cena (formale)
+2111|comprare online
+2112|spesso; di solito
+2113|indirizzo web
+2114|pericoloso; pericolo
+2115|fare; fungere da
+2116|sapore; odore
+2117|sapore; gusto; odore
+2118|igiene; igienico
+2119|temperatura
+2120|annusare
+2121|documento; file
+2122|articolo; saggio
+2123|scrittura; caratteri
+2124|non avere; senza
+2125|non poter; non esserci modo
+2126|annoiato; noioso
+2127|non importa (chi, cosa…)
+2128|pranzo (formale)
+2129|fraintendere; malinteso
+2130|inspirare; assorbire
+2131|la parte ovest
+2132|pomodoro
+2133|attirare; attrarre
+2134|sottile; fine
+2135|attento; scrupoloso
+2136|diminuire; calare
+2137|fresco; saporito
+2138|fiori freschi
+2139|salato
+2140|invidiare; ammirare
+2141|in linea; online
+2142|dal vivo; offline
+2143|attuale; disponibile
+2144|profumato; appetitoso
+2145|in confronto a
+2146|opposto; al contrario
+2147|reciproco; l'un l'altro
+2148|identico; stesso
+2149|dettagliato
+2150|suonare; rumoroso
+2151|idea; opinione
+2152|(classificatore per voci e progetti)
+2153|notizia; messaggio
+2154|spuntino tipico; cibo di strada
+2155|giovanotto
+2156|romanzo; narrativa
+2157|gruppo (piccolo)
+2158|effetto; risultato
+2159|barzelletta; ridere di
+2160|sangue
+2161|cuore; mente
+2162|faticoso; faticare
+2163|umore; stato d'animo
+2164|segnale
+2165|informazione; messaggio
+2166|fiducia
+2167|entusiasta; eccitato
+2168|svegliarsi
+2169|(suffisso: -ità, natura)
+2170|felicità; felice
+2171|carattere; personalità
+2172|fratelli
+2173|orso
+2174|riparare; costruire
+2175|riparare; aggiustare
+2176|molti; tanti
+2177|retta; tasse scolastiche
+2178|facoltà; istituto
+2179|premere; schiacciare
+2180|dentifricio
+2181|sale
+2182|studiare a fondo; ricerca
+2183|studente di laurea magistrale; dottorando
+2184|grave; serio
+2185|recitare; interpretare
+2186|cantare (in pubblico)
+2187|occhiali
+2188|davanti agli occhi; al momento
+2189|luce del sole
+2190|prendere (un'abitudine)
+2191|aspetto; forma
+2192|se (nel parlato)
+2193|chiave
+2194|forse; può darsi
+2195|notte
+2196|notte; sera
+2197|foglia
+2198|tutto; ogni cosa
+2199|già (formale)
+2200|entro
+2201|parere; obiezione
+2202|tutta la vita
+2203|arte
+2204|causare; suscitare
+2205|impressione
+2206|vincere
+2207|conquistare; guadagnarsi
+2208|candidarsi a un lavoro
+2209|coraggioso
+2210|per sempre
+2211|servire a; usare per
+2212|essere usato per
+2213|pregio; punto forte
+2214|eccellente
+2215|da; a cura di
+2216|olio; grasso
+2217|soprattutto; specialmente
+2218|divertirsi; visitare
+2219|a causa di; dato che
+2220|amicizia (sentimento)
+2221|divertente; curioso
+2222|efficace; valido
+2223|amicizia
+2224|avere; possedere (una qualità)
+2225|piacevole; lieto
+2226|così; e allora
+2227|e; con (formale)
+2228|grammatica
+2229|prepararsi alla lezione
+2230|in origine; ah, ecco
+2231|perdonare
+2232|causa; motivo
+2233|stare lontano da
+2234|preside di facoltà; direttore (di ospedale, istituto)
+2235|cortile
+2236|fissare un appuntamento; circa
+2237|appuntamento; uscire con
+2238|mooncake; dolce della luna
+2239|leggere; lettura
+2240|mese (dell'anno)
+2241|nuvola
+2242|permettere; consentire
+2243|ancora una volta
+2244|vedremo poi; e inoltre
+2245|temporaneo; per il momento
+2246|mettere in pausa; sospendere
+2247|colazione (formale)
+2248|mattino; prima mattina
+2249|responsabilità
+2250|crescere; aumentare
+2251|assumere; cercare personale
+2252|(dopo un verbo: riuscirci); prendere fuoco
+2253|prendere fuoco
+2254|(suffisso: chi fa qualcosa)
+2255|vero; davvero
+2256|intero; in punto
+2257|tutto; intero
+2258|mettere in ordine; sistemare
+2259|certificato; documento
+2260|normale; regolare
+2261|giusto; per l'appunto
+2262|documento d'identità
+2263|dimostrare; prova; certificato
+2264|corretto; esatto
+2265|formale; ufficiale
+2266|(particella classica: di)
+2267|sostenere; appoggiare
+2268|pagare; versare
+2269|dopo; in seguito
+2270|tra; fra
+2271|prima; prima di
+2272|conoscenza; sapere
+2273|tra; in mezzo a
+2274|valere
+2275|valere la pena; meritare
+2276|diretto; direttamente
+2277|pianta; vegetale
+2278|indicare; dito
+2279|far notare; indicare
+2280|non poter fare altro che
+2281|fazzoletto di carta; tovagliolo
+2282|qualità
+2283|almeno
+2284|cibo cinese
+2285|mezza età
+2286|piantare; coltivare
+2287|punto essenziale; soprattutto
+2288|dare importanza a
+2289|intorno; dintorni
+2290|idea; proposta
+2291|augurare
+2292|congratularsi; congratulazioni
+2293|celebre; rinomato
+2294|apposta; specializzato
+2295|specializzazione; professionale
+2296|girare; trasferire
+2297|inoltrare; ricondividere
+2298|fare scalo; cambiare aereo
+2299|guadagnare
+2300|caricare; installare; fingere
+2301|esatto; sicuramente; permettere
+2302|preciso; accurato
+2303|puntuale; in orario
+2304|materiali; dati; informazioni
+2305|attento; accurato
+2306|da; fin da; sé
+2307|natura; naturale; ovviamente
+2308|studiare per conto proprio
+2309|sicuro di sé; fiducia in sé
+2310|imparare da autodidatta
+2311|riassumere; riepilogo; bilancio
+2312|affittare; noleggiare
+2313|gruppo; organizzare
+2314|finale; alla fine
+2315|rispettare; rispetto
+2316|circa; sinistra e destra; influenzare
+2317|posto; (classificatore per montagne ed edifici)
+2318|modo di fare; pratica
+2319|sognare; fare un sogno
+2320|opera (artistica)
+2321|in quanto; fungere da
+2322|posto a sedere
+2323|tema; componimento
+2324|ehi; oh
+2325|oddio; ahi
+2326|ahimè; eh
+2327|avere cura di; trattare bene
+2328|calmo; sicuro; sistemare
+2329|consolare; confortare
+2330|installare; montare
+2331|buio; scuro
+2332|fare tardi; stare svegli la notte
+2333|afferrare; certezza
+2334|mezzanotte; notte fonda
+2335|imbrunire; verso sera
+2336|pacco; avvolgere
+2337|contenere
+2338|includere; comprendere
+2339|confezione; confezionare
+2340|sottile
+2341|tesoro; prezioso
+2342|proteggere; garantire
+2343|guardia giurata; addetto alla sicurezza
+2344|tesoro; bebè
+2345|mantenere
+2346|conservare; salvare (un file)
+2347|prezioso; di valore
+2348|conservare; mantenere; riservare
+2349|assicurazione; sicuro
+2350|data di scadenza; durata di conservazione
+2351|presentarsi; registrarsi all'arrivo
+2352|riportare (una notizia); servizio
+2353|rapporto; riferire
+2354|chiamare la polizia
+2355|temporale; pioggia torrenziale
+2356|lamentarsi
+2357|schiena; imparare a memoria
+2358|dietro; alle spalle
+2359|trapunta; coperta
+2360|locale; del posto
+2361|abilità; talento
+2362|io stesso; in persona
+2363|essenza; natura
+2364|l'un l'altro; a vicenda
+2365|punteggio (di una partita)
+2366|proporzione; percentuale
+2367|metafora; paragonare
+2368|necessariamente; di certo
+2369|dopotutto; in fondo
+2370|evitare
+2371|cerimonia di chiusura
+2372|inevitabile
+2373|indispensabile
+2374|necessario
+2375|allora; subito
+2376|variazione; cambiare
+2377|comodo; pratico; agevolare
+2378|minimarket
+2379|titolo
+2380|simbolo; segno; segnare
+2381|esprimere (idee)
+2382|superficie
+2383|indicare; dimostrare
+2384|espressione (del viso)
+2385|focaccia; torta piatta
+2386|stanza d'ospedale
+2387|condizioni del malato
+2388|comporre (un numero)
+2389|vetro
+2390|sfavorevole
+2391|sfortunato; sventura
+2392|non è grave; non importa
+2393|integrare; aggiungere
+2394|terribile; tremendamente
+2395|non corrispondere
+2396|cattivo; dannoso
+2397|altrimenti; se no
+2398|andare a piedi
+2399|insufficiente; carenza
+2400|arbitro; giudice
+2401|intervistare
+2402|adottare (misure)
+2403|a colori; colorato
+2404|adottare; usare
+2405|consultare; riferimento
+2406|ristorazione
+2407|partecipare; prendere parte
+2408|nascondere; nascondersi
+2409|azionare; manovrare
+2410|(classificatore per volumi)
+2411|misurare
+2412|testare; test
+2413|una volta; già (formale)
+2414|un tempo; in passato
+2415|inserire; infilare
+2416|differenza
+2417|divario; distanza
+2418|forchetta
+2419|smontare; demolire; aprire
+2420|produrre; partorire
+2421|produzione (quantità)
+2422|prodotto
+2423|industria; settore
+2424|punto di forza; pregio
+2425|lunghezza
+2426|duraturo
+2427|lungo termine; a lungo
+2428|buonsenso; cultura generale
+2429|provare; tentare; tentativo
+2430|a lunga distanza
+2431|a lungo termine; lungimirante
+2432|luogo; locale
+2433|superare; super
+2434|andare oltre; eccedere
+2435|super
+2436|superare i limiti di velocità
+2437|verso; essere rivolto a; dinastia
+2438|saltare in padella
+2439|incidente stradale
+2440|garage; box auto
+2441|veicoli
+2442|vagone; carrozza
+2443|proprietario dell'auto
+2444|a fondo; completo
+2445|affondare; pesante
+2446|silenzio; taciturno
+2447|chiamare; pesare
+2448|essere chiamato; definire
+2449|lodare; elogiare
+2450|costo (di produzione)
+2451|assumersi; farsi carico di
+2452|grado; livello
+2453|componente; ingrediente
+2454|risultato; frutto
+2455|successo; realizzazione
+2456|fondare; istituire
+2457|diventare maggiorenne; adulto
+2458|area urbana
+2459|ammettere; riconoscere
+2460|sopportare; reggere
+2461|maturo; maturare
+2462|assistente di bordo; capotreno
+2463|programma; procedura
+2464|membro
+2465|crescere; maturare
+2466|arancia
+2467|piscina; laghetto
+2468|durare; continuare
+2469|ala
+2470|precipitarsi; sciacquare
+2471|ricaricare (la batteria)
+2472|pieno; ampiamente
+2473|riempire; essere pieno di
+2474|ricaricare (il credito)
+2475|abbondante; sufficiente
+2476|ripetere
+2477|insetto
+2478|estrarre; fumare
+2479|brutto
+2480|puzzolente
+2481|inizio; primo; appena
+2482|pubblicare (un libro)
+2483|elementare; di base
+2484|fase iniziale
+2485|eccezionale; brillante
+2486|vendere; mettere in vendita
+2487|partecipare a; presenziare
+2488|provenire da; essere tratto da
+2489|vigilia del Capodanno cinese
+2490|luogo; ufficio; trattare
+2491|occuparsi di; gestire
+2492|trovarsi (in una situazione)
+2493|trasmettere; diffondere
+2494|diffondere; propagare
+2495|passare; trasmettere
+2496|leggenda; si dice che
+2497|tradizione; tradizionale
+2498|davanzale
+2499|lenzuolo
+2500|innovare; innovazione
+2501|avviare un'impresa
+2502|creare
+2503|creare (un'opera); creazione
+2504|vocabolario; lessico
+2505|dimettersi; dare le dimissioni
+2506|in seguito; da allora
+2507|prima di allora; in precedenza
+2508|in questo momento
+2509|stimolare; stimolo; choc
+2510|mai
+2511|così da; di conseguenza
+2512|un tempo; una volta
+2513|occuparsi di; lavorare in
+2514|promuovere; favorire
+2515|spingere a; indurre
+2516|promuovere le vendite; promozione
+2517|sollecitare; mettere fretta
+2518|riporre; depositare
+2519|depositare soldi; deposito
+2520|esistere; esistenza
+2521|misura; provvedimento
+2522|raggiungere (un accordo)
+2523|vestirsi bene; truccarsi
+2524|imballare; portare via (il cibo)
+2525|interrompere
+2526|rompere; infrangere
+2527|informarsi; chiedere in giro
+2528|audace
+2529|per lo più; quasi tutti
+2530|assemblea; congresso
+2531|con grande impegno; vigorosamente
+2532|signora (di mezza età); zia
+2533|riso (crudo)
+2534|cervello
+2535|grande quantità (di merci, persone)
+2536|grande edificio; palazzo
+2537|cosa importante; grande evento
+2538|elefante
+2539|di grandi dimensioni; su larga scala
+2540|signore anziano; zio
+2541|essere maggiore di
+2542|il grande pubblico; le masse
+2543|sostituire; generazione
+2544|rappresentare; rappresentante
+2545|trainare; stimolare
+2546|sostituire; prendere il posto di
+2547|trattamento; retribuzione
+2548|singolo; lista; conto
+2549|da solo; separatamente
+2550|ricoprire (una carica)
+2551|unico; uniforme
+2552|unità (didattica, abitativa)
+2553|pauroso; timido
+2554|leggero; insipido; tenue
+2555|posto; zona del luogo
+2556|quegli anni; allora
+2557|attuale; davanti a
+2558|in mezzo a; tra
+2559|bloccare; parare
+2560|considerare come; ritenere
+2561|prendere per; considerare
+2562|considerare; trattare come
+2563|cadere; crollare
+2564|regista; dirigere
+2565|portare a; provocare
+2566|ragione; principio
+2567|scadere
+2568|salire; imbarcarsi; pubblicare
+2569|luce (di una lampada)
+2570|registrarsi; registrare
+2571|fare il login; accedere
+2572|attendere; aspettare
+2573|aspettare (in attesa)
+2574|essere uguale a
+2575|abbassare la testa
+2576|davvero; effettivamente
+2577|nemico
+2578|passare; porgere
+2579|pavimento; terreno
+2580|regione; area
+2581|posizione; status
+2582|sottoterra; sotterraneo
+2583|terremoto
+2584|mettere mi piace
+2585|batteria; pila
+2586|elettrico; a motore
+2587|elettrodomestico; apparecchio elettrico
+2588|commercio elettronico
+2589|emittente televisiva
+2590|versione digitale
+2591|trasferire; tono; melodia
+2592|fare ricerche; indagine
+2593|regolarmente; periodico
+2594|smarrire; perdere
+2595|congelare; gelare
+2596|buco; grotta
+2597|cartone animato; animazione
+2598|commovente
+2599|mettersi all'opera; alzare le mani
+2600|tofu
+2601|latte di soia
+2602|indipendente; indipendenza
+2603|unico; originale
+2604|pronuncia (di una parola)
+2605|da solo
+2606|ostruire; bloccare; intasato
+2607|grado; volta
+2608|punto debole
+2609|breve termine
+2610|rompere; interrompere
+2611|mucchio; ammucchiare
+2612|confrontare; contrasto
+2613|trattare; comportarsi con
+2614|avversario; rivale
+2615|schiera; squadra
+2616|oggetto; partner
+2617|tonnellata
+2618|(classificatore per fiori e nuvole)
+2619|nascondersi; evitare
+2620|figli e figlie
+2621|di seconda mano; usato
+2622|codice QR
+2623|pubblicare; esprimere (un'opinione)
+2624|annunciare; diffondere
+2625|sviluppato; avanzato
+2626|mettere a frutto; far valere
+2627|inventare; invenzione
+2628|promuovere; lanciare (un'iniziativa)
+2629|prendere la parola; intervento
+2630|pronunciare; pronuncia
+2631|punire; multare
+2632|multa; multare
+2633|tribunale
+2634|girare; sfogliare; capovolgere
+2635|pomodoro (variante)
+2636|prospero
+2637|contrario; al rovescio
+2638|anzi; al contrario
+2639|ripetutamente; più volte
+2640|ritornare
+2641|reagire; reazione
+2642|riflettere; segnalare
+2643|comunque; in ogni caso
+2644|ambito; portata
+2645|quadrato; direzione; parte
+2646|piano; progetto
+2647|prevenire; difendersi da
+2648|edificio; casa
+2649|prevenire; impedire
+2650|come se; sembrare
+2651|visitare; intervistare; accedere (a un sito)
+2652|volare; volo
+2653|pilota
+2654|separarsi; rispettivamente
+2655|essere distribuito; distribuzione
+2656|uno dopo l'altro
+2657|classificare
+2658|separare; staccare
+2659|assegnare; distribuire
+2660|lasciarsi; rompere (una relazione)
+2661|analizzare; analisi
+2662|condividere
+2663|lottare; impegnarsi a fondo
+2664|ricco e vario
+2665|stile
+2666|folle; scatenato
+2667|usanze; costumi
+2668|negare; negativo
+2669|smentire; negare
+2670|marito e moglie; coniugi
+2671|sorreggere (con la mano)
+2672|fortuna; benedizione
+2673|abbigliamento
+2674|(classificatore per set e paia); vice
+2675|dare; pagare (un prezzo)
+2676|onere; peso; farsi carico
+2677|donne
+2678|ricco; essere ricco di
+2679|riforma; riformare
+2680|migliorare; perfezionare
+2681|migliorare (condizioni)
+2682|un altro giorno
+2683|correggere
+2684|coperchio; coprire; costruire
+2685|sintetizzare; sommario
+2686|concetto
+2687|avere il coraggio di
+2688|proprio giusto; per caso
+2689|alto e imponente
+2690|di fascia alta; di lusso
+2691|altezza; altamente
+2692|avanzato; di alto livello
+2693|alta tecnologia
+2694|efficiente
+2695|fare; combinare
+2696|dire addio; congedarsi
+2697|testo (di una canzone)
+2698|canzone; brano
+2699|separare; a distanza di
+2700|particolarmente; in modo speciale
+2701|singolo; pochissimi
+2702|tutti i mestieri e le professioni
+2703|individuo; personale
+2704|personalità; individualità
+2705|ciascuno per sé; rispettivo
+2706|radice; (classificatore per cose lunghe e sottili)
+2707|fondamento; per niente (con la negazione)
+2708|sostituire; cambiare
+2709|aggiornare; rinnovare
+2710|rendere pubblico; annunciare
+2711|progetto; ingegneria
+2712|attrezzo; strumento
+2713|funzione
+2714|giusto; equo
+2715|impiegato statale; funzionario
+2716|congratulazioni; congratularsi
+2717|industria (manifatturiera)
+2718|artigianato; tecnica di lavorazione
+2719|appartamento
+2720|contribuire; contributo
+2721|condividere (in comune)
+2722|comunicare; intendersi
+2723|costituire; formare
+2724|antico
+2725|tamburo; gonfio; incitare
+2726|antichità; tempi antichi
+2727|antichissimo
+2728|applaudire
+2729|fissare; fisso
+2730|terra natia
+2731|prenotare una visita (in ospedale)
+2732|strano; dare la colpa a
+2733|chiudere; spegnere
+2734|osservare; osservazione
+2735|punto di vista
+2736|idea; mentalità
+2737|campione
+2738|onorare con la propria presenza
+2739|luminoso; luce
+2740|luce; raggio di luce
+2741|ampio; vasto
+2742|piazza
+2743|vasto; numeroso
+2744|esteso; ampio
+2745|legge; regolarità; regolare
+2746|dimensioni; scala
+2747|regola; regolare
+2748|qual è il suo cognome? (cortese)
+2749|armadio; mobiletto
+2750|rotolare; vattene
+2751|pentola; wok
+2752|pittura tradizionale cinese
+2753|festa nazionale
+2754|come previsto; infatti
+2755|frutto
+2756|eccessivo; troppo
+2757|esagerato; oltre il limite
+2758|essere allergico; allergia
+2759|scadere; scaduto
+2760|troppo; eccessivamente
+2761|ah ah (risata)
+2762|dogana
+2763|oltremare; estero
+2764|contenere; tenere in bocca
+2765|contenuto (percentuale)
+2766|contenere (una sostanza)
+2767|sudore
+2768|riga; fila; settore
+2769|settore; ramo d'attività
+2770|recensione positiva; elogio
+2771|buona fortuna
+2772|migliorare (andare meglio)
+2773|essere appassionato di
+2774|curioso
+2775|chiudere; adattarsi; unire
+2776|legale; legittimo
+2777|pasto pronto in scatola
+2778|ragionevole
+2779|fiumi; corso d'acqua
+2780|contratto
+2781|foto di gruppo
+2782|collaborare; collaborazione
+2783|scimmia
+2784|spessore
+2785|conseguenza
+2786|trascurare; ignorare
+2787|respirare; respiro
+2788|farfalla
+2789|hutong; vicolo
+2790|interagire; interazione
+2791|all'aperto
+2792|spendere; spesa
+2793|scivoloso; scivolare
+2794|remare; tagliare
+2795|(suffisso: -izzare); cambiare
+2796|spese telefoniche
+2797|immagine; schermata
+2798|argomento di conversazione
+2799|passaggio; anello (di un processo)
+2800|alleviare; attenuare
+2801|lento; graduale
+2802|cetriolo
+2803|oro
+2804|agitare; brandire
+2805|riprendersi; ripristinare
+2806|colore grigio
+2807|riciclare; ritirare
+2808|tasso di cambio
+2809|(classificatore per gruppi di persone)
+2810|compagno; partner
+2811|hot pot; fonduta cinese
+2812|oppure; o
+2813|merci
+2814|forse; magari
+2815|ente; istituzione
+2816|accanito; intenso
+2817|macchina; macchinario
+2818|robot
+2819|muscolo
+2820|e; nonché
+2821|livello; grado; gradino
+2822|raccolta; episodio
+2823|malattia
+2824|essere sufficiente; superare (l'esame)
+2825|riunirsi; radunare
+2826|stare per; imminente
+2827|in tutta fretta
+2828|estremamente (formale)
+2829|collettivo; di gruppo
+2830|avere urgente bisogno di
+2831|pronto soccorso
+2832|concentrare; concentrarsi
+2833|affollato; spremere; accalcarsi
+2834|allacciare; legare
+2835|trimestre
+2836|registrare; annotazione
+2837|record; primato
+2838|documentario
+2839|competenza; tecnica
+2840|commemorare; ricordo
+2841|anniversario
+2842|calcolare; calcolo
+2843|calcolatore; computer
+2844|memoria; ricordare
+2845|registrare per iscritto
+2846|ospite d'onore
+2847|elettrodomestici
+2848|lavorare (un materiale); lavorazione
+2849|scaldare
+2850|approfondire
+2851|accelerare
+2852|faccende di casa
+2853|primo; corazza
+2854|se; nel caso
+2855|scaffale; telaio; (classificatore per aerei)
+2856|guidare; pilotare
+2857|patente di guida
+2858|valore
+2859|duro; arduo
+2860|forte (d'animo); tenace
+2861|raccogliere (da terra)
+2862|tagliare (con le forbici)
+2863|forbici
+2864|curriculum
+2865|semplicemente; proprio
+2866|costruire
+2867|tasto
+2868|a poco a poco
+2869|stabilire; creare
+2870|tastiera
+2871|costruzione; edificare
+2872|costruire; fabbricare
+2873|edificio; architettura; costruire
+2874|quasi; circa
+2875|discorso; parlare
+2876|tenere a; ricercato
+2877|premiare; premio
+2878|narrare; raccontare
+2879|conferenza; seminario
+2880|precipitazioni
+2881|innaffiare; versare
+2882|scambiare
+2883|frequentare; avere rapporti
+2884|transazione; commerciare
+2885|passo; passi
+2886|angolo; prospettiva
+2887|relativamente; rispetto a
+2888|materiale didattico
+2889|entrare in contatto con
+2890|accogliere; ricevere (ospiti)
+2891|fase; tappa
+2892|avvicinarsi a
+2893|ricevere; accettare
+2894|annodare; nodo
+2895|struttura
+2896|combinare; unire
+2897|conclusione
+2898|risparmiare; economizzare
+2899|(classificatore per edizioni e sessioni)
+2900|oggi (formale)
+2901|stretto; teso
+2902|urgente; di emergenza
+2903|il prima possibile
+2904|per quanto possibile
+2905|stretto; unito
+2906|prudente; cauto
+2907|progredire; progresso
+2908|età moderna
+2909|importare; importazione
+2910|fare del proprio meglio
+2911|negli ultimi anni
+2912|periodo recente
+2913|nei giorni scorsi
+2914|ulteriormente
+2915|classico
+2916|energia; vigore
+2917|spirito; vitalità; mentale
+2918|bella sorpresa
+2919|gestire (un'attività)
+2920|quieto; silenzioso
+2921|bar
+2922|remoto; di lunga data
+2923|salvare; soccorrere
+2924|ambulanza
+2925|trovare lavoro; occupazione
+2926|residente; abitante
+2927|addirittura; chi l'avrebbe detto
+2928|risiedere; abitare
+2929|mandarino (frutto)
+2930|secondo; in base a
+2931|distare; distanza da
+2932|possedere (i requisiti)
+2933|teatro (sala)
+2934|enorme
+2935|a quanto si dice
+2936|concreto; specifico
+2937|avere; possedere (una caratteristica)
+2938|donare; fare una donazione
+2939|assoluto; assolutamente
+2940|finale (di una gara)
+2941|ruolo; personaggio
+2942|determinazione; decidersi
+2943|sviluppare; sfruttare
+2944|aprire (al pubblico); aperto
+2945|inaugurare; alzare il sipario
+2946|cerimonia di apertura
+2947|acqua bollita
+2948|attivare (un servizio, una linea)
+2949|aprire (un'attività)
+2950|avviare; svolgere
+2951|badare a; sorvegliare
+2952|andare a trovare
+2953|considerare come
+2954|appoggiarsi a; contare su
+2955|avvicinarsi; vicino a
+2956|(classificatore per cose piccole e tonde)
+2957|ricerca scientifica
+2958|è evidente che; si vede che
+2959|affidabile
+2960|spaventoso; terribile
+2961|superare (difficoltà)
+2962|servizio clienti
+2963|oggettivo
+2964|cliente (di un'azienda)
+2965|spazio
+2966|nell'aria; in cielo
+2967|controllare; dominare
+2968|tasca; sacchetto
+2969|gusto; sapore
+2970|magazzino; deposito
+2971|largo; ampio
+2972|larghezza
+2973|rimetterci; perdere (soldi)
+2974|insetto
+2975|ampliare; allargare
+2976|origine; fonte
+2977|lavoro; lavorare (con fatica)
+2978|gente comune
+2979|capo; padrone
+2980|marito (nel parlato)
+2981|nonna (materna)
+2982|moglie (nel parlato)
+2983|nonno (materno)
+2984|ottimista
+2985|divertimento; piacere
+2986|lacrima
+2987|categoria; tipo
+2988|lacrime
+2989|simile
+2990|tipo; genere
+2991|pera
+2992|centimetro
+2993|lasciare un lavoro
+2994|teoria
+2995|dentro (nel parlato)
+2996|motivo; ragione
+2997|forza; energia
+2998|immediatamente
+2999|subito; all'istante
+3000|forza; potenza
+3001|profitto
+3002|interesse; vantaggio
+3003|sfruttare; utilizzare
+3004|unire; allearsi; congiunto
+3005|collegare
+3006|in fretta; prontamente
+3007|continuo; di seguito
+3008|colorito; espressione
+3009|storia d'amore; innamorarsi
+3010|buono; positivo
+3011|cereali; viveri
+3012|quantità
+3013|straordinario; fantastico
+3014|treno (convoglio)
+3015|temporaneo; all'ultimo momento
+3016|campanello; campana
+3017|flessibile; agile
+3018|guidare; ricevere; colletto
+3019|dirigente; dirigere
+3020|ritirare; riscuotere
+3021|essere in testa
+3022|campo; settore
+3023|far sì che; ordine
+3024|tramandarsi; circolare
+3025|influenza (malattia)
+3026|sfogliare; navigare (in rete)
+3027|lasciare un messaggio; commento
+3028|drago
+3029|perdere; gocciolare; omettere
+3030|registrare
+3031|terraferma
+3032|ammettere (a una scuola); assumere
+3033|passante
+3034|percorso; itinerario
+3035|uno dopo l'altro; via via
+3036|registrazione (audio); registrare
+3037|agenzia di viaggi
+3038|tesi; articolo scientifico
+3039|logica
+3040|insultare; sgridare
+3041|affari; compravendita
+3042|soddisfare; soddisfatto
+3043|indaffarato
+3044|difetto; guasto; acciacco
+3045|contraddizione; conflitto
+3046|non c'è modo (nel parlato)
+3047|rosa (fiore)
+3048|media; mezzi di comunicazione
+3049|delizioso; prelibatezza
+3050|fascino
+3051|ambulatorio
+3052|affascinare; fan; smarrirsi
+3053|segreto
+3054|stretto (rapporto)
+3055|segretario
+3056|superficie; area (misura)
+3057|trovarsi di fronte a (un problema)
+3058|essere rivolto a
+3059|descrivere
+3060|sensibile
+3061|denominazione; nome
+3062|grande marca; griffe
+3063|chiaro; preciso; chiarire
+3064|evidente
+3065|celebrità; star
+3066|vita; destino
+3067|destino; sorte
+3068|toccare; tastare
+3069|sfocato; vago
+3070|modello; schema
+3071|sconosciuto; estraneo
+3072|un certo; qualche
+3073|sguardo
+3074|legno
+3075|anche se; perfino se
+3076|raro; difficile da ottenere
+3077|grado di difficoltà
+3078|difficile (da fare)
+3079|uomo; maschio
+3080|fare chiasso; rumoroso
+3081|sveglia
+3082|interno
+3083|capace; in gamba
+3084|inizio dell'anno
+3085|epoca; decennio
+3086|cenone della vigilia di Capodanno
+3087|leggere ad alta voce; sentire la mancanza
+3088|jeans
+3089|denso; intenso; forte
+3090|contadino; agricoltore
+3091|agricoltura
+3092|donna
+3093|oh; ah, capisco
+3094|casuale; per caso
+3095|filmare; fotografare
+3096|disporre in ordine
+3097|inviare (qualcuno); fazione
+3098|commissariato; posto di polizia
+3099|pista
+3100|risarcire; rimetterci
+3101|fare compagnia; stare accanto
+3102|formare (personale); corso di formazione
+3103|coltivare; formare
+3104|abbinare; essere degno di
+3105|collaborare; coordinarsi
+3106|consegnare (a domicilio)
+3107|bacinella; vaso
+3108|toccare; urtare
+3109|imbattersi in; incontrare
+3110|(classificatore per partite di merce); criticare
+3111|approvare; autorizzare
+3112|(classificatore per cavalli e stoffe)
+3113|imbrogliare; ingannare
+3114|mettere insieme; darci dentro
+3115|pinyin
+3116|prodotto; qualità; assaporare
+3117|marchio; marca
+3118|qualità
+3119|varietà; razza
+3120|assumere; ingaggiare
+3121|piatto; livellato
+3122|valutare; giudicare
+3123|in base a; affidarsi a
+3124|sano e salvo; in pace
+3125|equilibrio; equilibrato
+3126|valutazione; valutare
+3127|contare su; grazie a
+3128|calmo; sereno
+3129|media; medio
+3130|schermo
+3131|piattaforma
+3132|distruggere; danneggiare
+3133|diffondere; rendere popolare
+3134|non vedere l'ora di; aspettarsi
+3135|periodo; durante
+3136|in ordine; al completo
+3137|suo; loro; quello
+3138|miracolo
+3139|il resto; gli altri
+3140|impresa; azienda
+3141|palloncino
+3142|benzina
+3143|firmare
+3144|firmare; stipulare (un contratto)
+3145|firma; firmare
+3146|apporre la firma
+3147|avanzare
+3148|venire; presentarsi
+3149|futuro; prospettive
+3150|recarsi a
+3151|dovere (dei soldi); mancare di
+3152|muro
+3153|potente
+3154|sottolineare; evidenziare
+3155|intensità
+3156|forte; intenso
+3157|strappare; rubare; fare a gara
+3158|salvare (d'urgenza)
+3159|in silenzio; di nascosto
+3160|tagliare
+3161|caro; intimo; baciare
+3162|caro; amato
+3163|parenti e amici
+3164|affetto familiare
+3165|familiare; parente stretto
+3166|di persona
+3167|laborioso; diligente
+3168|verde-azzurro; verde
+3169|con leggerezza; facilmente
+3170|importanza; peso
+3171|sentimento; emozione
+3172|scena; circostanza
+3173|emozione; umore
+3174|chiedere consiglio
+3175|richiesta; chiedere
+3176|tendenza
+3177|area; zona
+3178|morire; scomparire
+3179|potere; autorità
+3180|diritto
+3181|tutte le forze; al massimo
+3182|completo; a tutto tondo
+3183|tutti; al completo
+3184|nuovissimo
+3185|convincere; consigliare
+3186|mancare di; scarseggiare
+3187|assicurare; garantire
+3188|stabilire; certo
+3189|confermare
+3190|gruppo; folla; gregge
+3191|gruppo (sociale)
+3192|bruciare
+3193|girare intorno; aggirare
+3194|amare profondamente
+3195|calore; calorie
+3196|caloroso; animato
+3197|premuroso; disponibile
+3198|talento; persona di talento
+3199|artificiale; manodopera
+3200|interpersonale
+3201|umanità; genere umano
+3202|manodopera; risorse umane
+3203|il popolo
+3204|renminbi (valuta cinese)
+3205|folla
+3206|corpo umano
+3207|personaggio; figura
+3208|sopportare; trattenersi
+3209|riconoscere; ammettere
+3210|calendario
+3211|articoli di uso quotidiano
+3212|come; se
+3213|così; in tal modo
+3214|come (formale)
+3215|oggigiorno; ormai
+3216|come; proprio come
+3217|come segue
+3218|morbido
+3219|software
+3220|spargere; rovesciare
+3221|campo di gara
+3222|colore; tonalità
+3223|deserto
+3224|sabbia
+3225|sciocco; stupido
+3226|prendere il sole; asciugare al sole
+3227|cancellare; tagliare (dal testo)
+3228|sventolare; (classificatore per porte e finestre)
+3229|essere bravo in; eccellere in
+3230|buono; di buon cuore
+3231|essere portato per
+3232|ventaglio
+3233|ferita; ferire
+3234|fare del male; danneggiare
+3235|esercente; negoziante
+3236|uomo d'affari; commerciante
+3237|affari; commerciale
+3238|commercio
+3239|ammirare; ricompensare
+3240|caricare (online)
+3241|salire; aumentare
+3242|su e giù; circa
+3243|aumentare; rincarare
+3244|bruciare; cuocere; avere la febbre
+3245|grigliata; barbecue
+3246|serpente
+3247|non volersi separare da
+3248|essere disposto a dare via
+3249|progettare; design
+3250|istituire; fondare
+3251|comunità; quartiere
+3252|strutture; impianti
+3253|fotografia; fotografare
+3254|impostare; installare
+3255|allungare; stendere
+3256|fisico; corporatura
+3257|profondità
+3258|identità; status
+3259|profondo; solido
+3260|profondo; incisivo
+3261|approfondire; a fondo
+3262|di vasta portata
+3263|mito; mitologia
+3264|misterioso
+3265|produrre; produzione
+3266|sopravvivere
+3267|vivido; vivace
+3268|aggiornare; passare di livello
+3269|scaldarsi; salire di temperatura
+3270|segno zodiacale cinese
+3271|crescere
+3272|riva; costa
+3273|caso (di studio)
+3274|massaggio; massaggiare
+3275|alludere; suggerire
+3276|costoso
+3277|inutilmente; per niente
+3278|impiegato; colletto bianco
+3279|mettere; disporre
+3280|collocare; sistemare
+3281|punto percentuale
+3282|merci varie; grande magazzino
+3283|liberarsi di
+3284|essere sconfitto; fallire
+3285|fare visita a (con rispetto)
+3286|fare gli auguri di Capodanno
+3287|edizione; versione
+3288|versione
+3289|accompagnare; andare di pari passo
+3290|interpretare (un ruolo)
+3291|esempio; modello
+3292|baseball
+3293|custodire; conservare
+3294|cura della salute; benessere
+3295|tenere caldo
+3296|riparazione in garanzia
+3297|garantire; tutela
+3298|esplodere; scoppiare
+3299|scoppiare (guerra, crisi); eruzione
+3300|giornali e riviste
+3301|violenza
+3302|rivelare; esporre
+3303|redazione di un giornale
+3304|esplosione; esplodere
+3305|pessimista
+3306|tragedia
+3307|triste; addolorato
+3308|Polo Nord; Artico
+3309|passivo
+3310|essere costretto
+3311|canottiera; gilet
+3312|di riserva; di scorta
+3313|moltiplicarsi; raddoppiare
+3314|correre (veloce)
+3315|istinto
+3316|in sé; di per sé
+3317|territorio nazionale; locale
+3318|costringere; incalzare
+3319|paragone; per esempio
+3320|proporzione; peso relativo
+3321|chiudere (occhi, bocca)
+3322|evitare; ripararsi da
+3323|obbligatorio (corso)
+3324|intrecciare; redigere; inventare
+3325|redattore; modificare (un testo)
+3326|scrivere; redigere
+3327|dappertutto; ovunque
+3328|comodo e veloce
+3329|andare a male; deteriorarsi
+3330|soldato
+3331|virus
+3332|trasmettere; seminare
+3333|seminare
+3334|expo; fiera
+3335|debole; fragile
+3336|collo
+3337|spazientito; impaziente
+3338|senza badare a
+3339|contro ogni previsione
+3340|indisposto; malessere
+3341|non arrivare al punto di
+3342|rammendare; integrare; compensare
+3343|catturare; cacciare
+3344|risarcire; compenso
+3345|recuperare una lezione
+3346|sussidio; sovvenzionare
+3347|prendere ripetizioni
+3348|stoffa; tessuto
+3349|inquieto; ansioso
+3350|non… mai (formale)
+3351|non va; non è possibile che…?
+3352|non si deve; vietato
+3353|truppe; esercito
+3354|non poter fare a meno di
+3355|di quando in quando
+3356|parte (del corpo); posizione
+3357|proibito; non permettere
+3358|sconsigliato; non opportuno
+3359|senza fine; di continuo
+3360|decorare; disporre; assegnare
+3361|più di; non solo; senza sosta
+3362|passaggio; fase
+3363|supporre; congettura
+3364|patrimonio; beni
+3365|ricchezza
+3366|talento (artistico)
+3367|abilità; talento
+3368|finanze; contabilità
+3369|averi; oggetti di valore
+3370|materiale; consistenza
+3371|calpestare; mettere il piede su
+3372|acquistare; approvvigionamento
+3373|arcobaleno
+3374|raccogliere (campioni, dati)
+3375|accogliere (un suggerimento)
+3376|biglietto della lotteria
+3377|esporre (a una fiera)
+3378|disabilità
+3379|magazzino
+3380|prateria; steppa
+3381|lato; fianco; inclinare
+3382|pianificare; ideare
+3383|misurare; misurazione
+3384|strategia; tattica
+3385|livello; strato
+3386|livello; piano (di analisi)
+3387|forchetta; incrociare
+3388|differenza; diversità
+3389|presa (elettrica)
+3390|consultare; richiedere informazioni
+3391|demolire; rimuovere
+3392|produrre; rendimento
+3393|luogo di produzione; origine
+3394|intestino
+3395|lunghezza; pregi e difetti
+3396|routine; convenzionale
+3397|tutto l'anno
+3398|longevità; longevo
+3399|temperatura ambiente
+3400|numero di spettacoli; turno
+3401|luogo; campo
+3402|impianto sportivo; sede espositiva
+3403|occasione; circostanza
+3404|fabbricante
+3405|scena; ambientazione
+3406|scena; situazione
+3407|produttore; ditta
+3408|scorrevole; senza ostacoli
+3409|vendersi bene
+3410|copiare (a mano); scopiazzare
+3411|superare; oltrepassare
+3412|dinastia
+3413|tendenza; moda; marea
+3414|umido
+3415|deridere; prendere in giro
+3416|speculare in borsa
+3417|litigare
+3418|ritirare; annullare (un messaggio)
+3419|revocare; annullare
+3420|pesante; gravoso
+3421|approfittare di; finché
+3422|sostenere; reggere; aprire (l'ombrello)
+3423|titolo (onorifico)
+3424|modo di rivolgersi; chiamare
+3425|essere chiamato
+3426|un decimo (dieci per cento)
+3427|riempire; contenere
+3428|farsi carico di; organizzare
+3429|punire; punizione
+3430|concludere un affare
+3431|impegnarsi a; promessa
+3432|migliaia e migliaia
+3433|presentare; manifestarsi
+3434|risultato; efficacia
+3435|onestà; integrità
+3436|chengyu; modo di dire
+3437|città; cittadine
+3438|durevole; duraturo
+3439|possedere; detenere
+3440|righello; chi (un terzo di metro)
+3441|misura; taglia
+3442|impulso; impulsivo
+3443|impatto; colpire
+3444|pieno; arricchire
+3445|conflitto; scontrarsi
+3446|venerare; adorare
+3447|ricostruire
+3448|verso; in vista di
+3449|estrazione a premi
+3450|astratto
+3451|preoccuparsi; angustiarsi
+3452|preparare; organizzare
+3453|preliminare; iniziale
+3454|entrare in scena; scendere in campo
+3455|elementare; di base
+3456|uscire dal paese
+3457|dare una mano; impegnarsi
+3458|famoso; diventare famoso
+3459|entrare e uscire; discrepanza
+3460|esibire; mostrare (un documento)
+3461|andare in gita
+3462|per (via di); mosso da
+3463|togliere; dividere; tranne
+3464|a meno che
+3465|immagazzinare; conservare
+3466|punire; sanzione
+3467|risparmi; risparmiare
+3468|ovunque; dappertutto
+3469|attraversare
+3470|tramandare; portare avanti
+3471|trasmettere; comunicare
+3472|contagiare; infettare
+3473|malattia infettiva
+3474|trasmettere (un sapere); insegnare
+3475|trasmettere (dati, energia)
+3476|fax
+3477|imbarcazioni
+3478|filo; (classificatore per spiedini e grappoli)
+3479|sportello; finestra (dello schermo)
+3480|irrompere; farsi strada
+3481|fondare; avviare
+3482|creare; istituire
+3483|fondare; dare vita a
+3484|idea creativa; creatività
+3485|verticale; perpendicolare
+3486|puro; puramente
+3487|porcellana
+3488|in questo istante
+3489|spina; pungere
+3490|numero di volte
+3491|di fretta
+3492|frettoloso
+3493|mai prima d'ora
+3494|esercitare una professione
+3495|aceto
+3496|croccante; fragile
+3497|fragile; vulnerabile
+3498|villaggio
+3499|immagazzinare; memorizzare (dati)
+3500|cun (pollice cinese)
+3501|battuta d'arresto; frustrazione
+3502|montare; unirsi; prendere (un mezzo)
+3503|abbinare; accostare
+3504|rispondere (ufficialmente)
+3505|avere a che fare con
+3506|commuovere; toccare
+3507|colpire; duro colpo
+3508|picchiarsi; fare a botte
+3509|timbrare il cartellino; fare check-in
+3510|tuonare
+3511|costruire; dare forma a
+3512|fare la guerra; combattere
+3513|ministro (di corte)
+3514|restare a bocca aperta
+3515|la terra (vasta)
+3516|per la maggior parte
+3517|generoso; disinvolto
+3518|notevolmente; in larga misura
+3519|tutti quanti (nel parlato)
+3520|ambasciatore
+3521|maestro; gran maestro
+3522|Oceania
+3523|grosso modo; approssimativo
+3524|imbambolato; stare
+3525|aspettare; trattare
+3526|prezzo (da pagare)
+3527|prestito (bancario)
+3528|agire per conto di; agente
+3529|guidare; condurre
+3530|puro; semplice; ingenuo
+3531|monotono
+3532|far ritardare; far perdere tempo
+3533|preoccuparsi; stare in ansia
+3534|proteina
+3535|nascere; venire alla luce
+3536|sul posto; seduta stante
+3537|all'inizio; a quel tempo
+3538|contemporaneo; epoca attuale
+3539|oggigiorno; al presente
+3540|di persona; faccia a faccia
+3541|in questo momento; subito
+3542|essere eletto
+3543|archivio; dossier
+3544|quello stesso giorno
+3545|isola
+3546|fallire; chiudere i battenti
+3547|fare retromarcia
+3548|relatore; mentore
+3549|morale; etica
+3550|in realtà; però; anzi
+3551|basta così; va bene
+3552|poter; riuscire a
+3553|venire a sapere
+3554|lanterna
+3555|grado; livello
+3556|goccia; gocciolare
+3557|a basse emissioni di carbonio
+3558|giungere a; arrivare
+3559|resistere a
+3560|autentico; genuino
+3561|locale; regionale
+3562|rilievo; terreno
+3563|area geografica
+3564|geologia
+3565|cliccare
+3566|cerimonia
+3567|accendere; dare fuoco
+3568|tipico; caso tipico
+3569|cuociriso
+3570|energia elettrica
+3571|negozio; bottega
+3572|alimentazione elettrica; presa
+3573|appendere; sospendere
+3574|trasferire; mobilitare
+3575|cadere; calare (di prezzo)
+3576|cima; sostenere (con la testa)
+3577|ordine (d'acquisto)
+3578|fidanzarsi
+3579|fissare il prezzo; prezzo di listino
+3580|a orario; timer
+3581|localizzare; posizionamento
+3582|definizione; definire
+3583|su misura; personalizzare
+3584|(classificatore per gli edifici)
+3585|motivo; movente
+3586|forza motrice; motivazione
+3587|cartoni e fumetti; anime
+3588|andamento; sviluppi; dinamico
+3589|melodioso
+3590|stuzzicare; divertente
+3591|lottare; lotta
+3592|metropoli; città
+3593|veleno; velenoso
+3594|attraversare (un fiume, il mare)
+3595|reggere (con le mani); portare
+3596|carenza; scarseggiare
+3597|simmetrico
+3598|collegarsi; agganciarsi
+3599|contrapporsi; opporsi
+3600|essere in opposizione; contrapposto
+3601|corrispondere; corrispondente
+3602|accovacciarsi
+3603|di colpo; all'istante
+3604|versatile; dai mille talenti
+3605|per fortuna; grazie a
+3606|multimediale
+3607|superfluo; in più
+3608|pluralistico; vario
+3609|strappare; conquistare
+3610|impadronirsi di; strappare
+3611|schivare; evitare
+3612|nauseante; avere la nausea
+3613|pessimo; abietto
+3614|pediatria
+3615|orecchino
+3616|anidride carbonica
+3617|ammalarsi; avere un attacco
+3618|angustiarsi; preoccuparsi
+3619|produrre elettricità
+3620|lanciare; mettere in moto
+3621|distribuire; erogare
+3622|emettere luce; brillare
+3623|fattura; ricevuta
+3624|emettere; pubblicare
+3625|infiammarsi
+3626|svilupparsi (fisicamente); crescita
+3627|legale; previsto dalla legge
+3628|giudice
+3629|leggi e regolamenti
+3630|(classificatore per azioni); volta
+3631|affollato di impegni; intenso
+3632|tutti quelli che; ogni
+3633|riprodursi; allevare
+3634|dare un riscontro; feedback
+3635|riflettere su sé stessi; ripensare
+3636|commettere; violare
+3637|ogni aspetto
+3638|direzione; posizione
+3639|dialetto
+3640|ostacolare; intralciare
+3641|prezzo delle case
+3642|prevenire e curare
+3643|intervista
+3644|ingrandire
+3645|far volare; liberare in volo
+3646|a tutta velocità; rapidissimo
+3647|grasso; largo; concime
+3648|obeso; obesità
+3649|fertile
+3650|polmone
+3651|polmonite
+3652|divisione del lavoro
+3653|classificare per livelli
+3654|a rate
+3655|disperso; disperdere
+3656|atmosfera
+3657|polvere; rosa (colore)
+3658|indignato; furioso
+3659|sigillare; chiuso
+3660|panorama; paesaggio
+3661|forza del vento; eolico
+3662|raccolto abbondante
+3663|vento e pioggia; avversità
+3664|dedicarsi; donare
+3665|signora; moglie (formale)
+3666|obbedire; prendere (medicine); abito
+3667|galleggiare
+3668|obbedire; attenersi a
+3669|ampiezza; entità
+3670|simbolo; segno
+3671|benefici; welfare
+3672|assumere (un farmaco)
+3673|dare ripetizioni; seguire (negli studi)
+3674|assistere; ausiliario
+3675|coprire; copertura
+3676|allegato; accessorio
+3677|negativo
+3678|benestante
+3679|conferire; dotare di
+3680|adattare (un'opera)
+3681|trasformare; ristrutturare
+3682|probabilità
+3683|fegato
+3684|deciso; tanto vale
+3685|imbarazzante; a disagio
+3686|arido; siccità
+3687|interferire; disturbare
+3688|secco; arido
+3689|essere grato
+3690|affrettarsi a
+3691|contagiare; infezione
+3692|impressioni; riflessioni
+3693|penna stilografica
+3694|porto
+3695|posto di lavoro; mansione
+3696|alto livello; a molti piani
+3697|superbo; magistrale
+3698|superiore (di grado)
+3699|di alta gamma
+3700|picco; vetta; ora di punta
+3701|nobile (d'animo)
+3702|esperto; asso
+3703|alta e nuova tecnologia
+3704|altopiano
+3705|manoscritto; articolo da pubblicare
+3706|bozza; testo
+3707|tagliare; mietere
+3708|cantare (nel canto)
+3709|la porta accanto; vicini
+3710|rivoluzione; rivoluzionario
+3711|individuo; singolo
+3712|dare; concedere
+3713|vicino; accanto
+3714|seguire
+3715|pedinare; tracciare
+3716|pubblico; equo
+3717|palazzo (imperiale)
+3718|pubblica sicurezza; polizia
+3719|cantiere
+3720|tempo (libero); impegno
+3721|avviso pubblico
+3722|fornire; offerta
+3723|attaccare; attacco
+3724|pubblico; rendere pubblico
+3725|cittadino
+3726|riconosciuto da tutti
+3727|efficacia; effetto
+3728|fase di lavorazione
+3729|bene comune; beneficenza
+3730|fornire; rifornire
+3731|era volgare; dopo Cristo
+3732|imparziale; giusto
+3733|il pubblico; la collettività
+3734|principessa
+3735|consolidare; saldo
+3736|ammontare in totale a
+3737|fosso; canale
+3738|struttura; costruzione
+3739|solo; solitario
+3740|zia (sorella del padre)
+3741|classico (di antica tradizione)
+3742|sito storico; vestigia
+3743|azione (di borsa)
+3744|gli antichi
+3745|borsa; mercato azionario
+3746|osso
+3747|ispirare; incoraggiare
+3748|badare a; tener conto di
+3749|solido (stato)
+3750|consulente
+3751|guasto
+3752|girare; zoppicare; rapire
+3753|svoltare; fare una curva
+3754|funzionario; ufficiale
+3755|avere a cuore; affetto
+3756|ufficiale (del governo)
+3757|fare turismo; visitare
+3758|premura; prendersi cura
+3759|essere collegato; nesso
+3760|ammirare (fiori, opere)
+3761|funzionario (governativo)
+3762|tubatura; canale
+3763|barattolo; lattina
+3764|vasto; sconfinato
+3765|tornare; spettare a
+3766|norma; standardizzare
+3767|pianificazione; pianificare
+3768|restituire
+3769|regole; buone maniere
+3770|binario; orbita
+3771|inginocchiarsi
+3772|prezioso; di valore
+3773|bastone
+3774|tesoro nazionale
+3775|di produzione nazionale
+3776|inno nazionale
+3777|bandiera nazionale
+3778|situazione del paese
+3779|re
+3780|transizione
+3781|in seguito; dopo
+3782|passato di moda; superato
+3783|in patria e all'estero
+3784|costa; litorale
+3785|altitudine
+3786|superficie del mare
+3787|acque (marine); area di mare
+3788|danno; nuocere a
+3789|inverno rigido
+3790|significato; implicazione
+3791|rarissimo
+3792|siccità
+3793|aviazione
+3794|per niente; affatto
+3795|completamente privo di
+3796|millimetro
+3797|millilitro
+3798|quanto!; davvero molto
+3799|simpatia
+3800|a fatica; con grande sforzo
+3801|ospitale
+3802|amante dello studio
+3803|appello; esortare
+3804|fondere; unire
+3805|sintetizzare; comporre
+3806|pace
+3807|armonioso; armonia
+3808|nucleo; centrale
+3809|ehi
+3810|buio; oscuro
+3811|traccia; segno
+3812|spietato; con forza
+3813|orizzontale; attraversare
+3814|valutare; ponderare
+3815|grandioso
+3816|discendenti; generazioni future
+3817|fase finale; ultimo periodo
+3818|i posteri
+3819|indietreggiare
+3820|il secondo (dei due)
+3821|trascurare; non notare
+3822|teiera; bricco
+3823|barba; baffi
+3824|(classificatore per famiglie); nucleo
+3825|aiuto reciproco
+3826|fiore (sbocciato)
+3827|arachide
+3828|scivolare; planare
+3829|tracciare; delimitare
+3830|dividere; suddividere
+3831|fossile
+3832|microfono; cornetta
+3833|truccarsi
+3834|petto; grembo; nutrire (un sentimento)
+3835|ricordare con nostalgia
+3836|essere incinta
+3837|gioioso; allegro
+3838|anello; circondare
+3839|ripristinare; ricostruire
+3840|soffrire di; contrarre
+3841|fantasticare; illusione
+3842|paziente; malato
+3843|imperatore
+3844|polvere
+3845|scoraggiato
+3846|ricambiare; ricompensa
+3847|ripercorrere; guardare indietro
+3848|voltarsi; più tardi
+3849|fare un bonifico; confluire
+3850|fare rapporto
+3851|pittura; dipingere
+3852|incontrare (ufficialmente)
+3853|bonifico; rimessa
+3854|matrimonio (vita coniugale)
+3855|mescolare; tirare avanti
+3856|mescolare; miscelare
+3857|caotico; confusione
+3858|vitalità; energia
+3859|attivo; vivace
+3860|fiammifero
+3861|incendio
+3862|valuta; moneta
+3863|camion; vagone merci
+3864|sconfiggere
+3865|base (militare, di produzione)
+3866|veicolo a motore
+3867|fame; affamato
+3868|suscitare; stimolare
+3869|fondo (d'investimento, fondazione)
+3870|motivare; incoraggiare
+3871|passione; entusiasmo
+3872|macchinario; meccanico
+3873|gene
+3874|opportunità; occasione
+3875|meccanismo
+3876|anche se
+3877|estremo; estremamente
+3878|primo soccorso
+3879|impaziente; urgente
+3880|gruppo (aziendale)
+3881|estremamente
+3882|di buon augurio; propizio
+3883|ereditare
+3884|terzo classificato; bronzo
+3885|disciplina
+3886|solo; malinconico
+3887|tecnica; abilità
+3888|arte; maestria
+3889|stringere; prendere (con le bacchette)
+3890|raddoppiare; doppiamente
+3891|casalingo; di tutti i giorni
+3892|ogni famiglia
+3893|aggravare; inasprire
+3894|casa; arredo domestico
+3895|familiari
+3896|(applicare un'azione); inoltre
+3897|casa; patria
+3898|appesantire; aggravare
+3899|ipotesi; supporre
+3900|sposarsi (di una donna)
+3901|appuntito; punta
+3902|spalla
+3903|monitorare; monitoraggio
+3904|fermo; risoluto
+3905|supervisionare; controllo
+3906|solido; robusto
+3907|deciso; risoluto
+3908|arduo; difficile
+3909|fatica; duro
+3910|duro (materiale)
+3911|esaminare; analisi
+3912|semplificare
+3913|breve presentazione
+3914|indebolire; attenuarsi
+3915|ridurre lo stress; decomprimere
+3916|ispezionare; verificare
+3917|spada
+3918|freccia
+3919|perizia; stimare
+3920|intervallo; separare
+3921|indiretto
+3922|sano; ben strutturato
+3923|edificio; costruzione
+3924|generale (militare)
+3925|spiegare; illustrare
+3926|medaglia
+3927|premio (oggetto)
+3928|salsa; marinare
+3929|salsa di soia
+3930|nastro adesivo
+3931|punto focale; fuoco
+3932|relazioni sociali; socializzare
+3933|ansioso; ansia
+3934|colla
+3935|conversare
+3936|fuori città; dintorni
+3937|angolo; cantuccio
+3938|orma; impronta
+3939|relativamente; piuttosto
+3940|lezione (di vita); dare una lezione
+3941|dare (frutti)
+3942|fruttificare
+3943|uno dopo l'altro; di fila
+3944|robusto; resistente
+3945|strada; la via
+3946|insigne; eccezionale
+3947|risparmio energetico
+3948|finale; conclusione
+3949|fino al; alla data di
+3950|scadere; termine ultimo
+3951|ritmo
+3952|sciogliere; risolvere
+3953|rispondere; chiarire
+3954|interpretare; decifrare
+3955|liberare; liberazione
+3956|commentare; spiegare (a voce)
+3957|prendere spunto da
+3958|anello (al dito)
+3959|servirsi di; con l'aiuto di
+3960|importo; somma
+3961|medaglia d'oro
+3962|denaro
+3963|finanza; settore finanziario
+3964|metallo
+3965|oro (nel parlato)
+3966|esaurire; fino in fondo
+3967|per poi; e quindi
+3968|avanzamento; tabella di marcia
+3969|evoluzione; evolversi
+3970|di recente
+3971|miope; miopia
+3972|progressi; procedere
+3973|raffinato; squisito (di fattura)
+3974|esatto; preciso
+3975|sorprendente; sbalorditivo
+3976|essere in affari
+3977|padroneggiare
+3978|con cura; meticolosamente
+3979|stupito; sorpreso
+3980|fine; ricercato
+3981|accurato; millimetrico
+3982|pozzo
+3983|avvertire; avvertimento
+3984|scenario; veduta
+3985|scena; spettacolo
+3986|vertebre cervicali
+3987|pulito; netto; soltanto
+3988|gara; competizione
+3989|obiettivo; inquadratura
+3990|disputa; controversia
+3991|rettificare; correggere
+3992|alcol
+3993|bevande (alcoliche e non)
+3994|frequentare (una scuola)
+3995|zio (fratello della madre)
+3996|salvare la vita; aiuto!
+3997|anche ammesso che
+3998|soccorso; soccorrere
+3999|soccorrere le zone colpite
+4000|aiutare; prestare soccorso
+4001|(classificatore per partite); ufficio; situazione
+4002|crisantemo
+4003|situazione; quadro
+4004|limitare; limite
+4005|gesto; comportamento
+4006|sceneggiatura; copione
+4007|radunarsi; raccogliersi
+4008|club
+4009|violento; intenso
+4010|donare denaro; donazione
+4011|donare (beni)
+4012|arrotolare; rotolo; volume (di libro)
+4013|decidere (strategie); decisione
+4014|disperare; disperazione
+4015|esercito
+4016|militare; soldato
+4017|uniforme; omogeneo
+4018|scheda; cartoncino
+4019|dare inizio a; inaugurare (un'era)
+4020|interruttore
+4021|aprire; dare il via a
+4022|aprire (un corso, un'attività)
+4023|inizio; cominciare
+4024|tagliare con un colpo; abbattere
+4025|disprezzare; guardare dall'alto in basso
+4026|considerare; vedere
+4027|avere stima di
+4028|essere ottimista su; puntare su
+4029|sembrare; a prima vista
+4030|mettere gli occhi su; scegliere
+4031|tenere in gran conto
+4032|guarire; ristabilirsi
+4033|ispezionare; fare un sopralluogo
+4034|archeologia
+4035|valutare (il rendimento); verifica
+4036|mettere alla prova; prova
+4037|branca; reparto; materia
+4038|fantascienza
+4039|divulgazione scientifica
+4040|gustoso
+4041|povero; avere pietà di
+4042|desiderare ardentemente
+4043|fattibile; praticabile
+4044|autobus; pullman
+4045|tema di ricerca; questione
+4046|essere disposto a
+4047|paura; terrorizzato
+4048|spazio vuoto; terreno libero
+4049|libero; tempo libero
+4050|consistenza (al palato)
+4051|slogan
+4052|cavità orale
+4053|orale; a voce
+4054|trattenere; abbottonare; bottone
+4055|noioso; arido
+4056|figo; forte
+4057|elogiare; vantarsi
+4058|lodare; complimento
+4059|iperbolico; esagerato
+4060|contabile; contabilità
+4061|veloce; rapido
+4062|somma; modello; (classificatore per articoli)
+4063|stile; modello
+4064|perdita; essere in perdita
+4065|tormentare; affliggere
+4066|espandere; estendere
+4067|dimenticare (in un posto); restare indietro
+4068|peperoncino
+4069|(particella: entusiasmo o certezza)
+4070|arrivare; sopraggiungere
+4071|andare e venire; avere contatti
+4072|cattivo; dipendere da
+4073|sbarrare la strada; fermare
+4074|ringhiera; colonna (di testo)
+4075|orchidea
+4076|marcio; logoro; molle
+4077|lupo
+4078|leggere ad alta voce; declamare
+4079|prigione; saldo
+4080|forza lavoro
+4081|onesto; ubbidiente
+4082|topo; ratto
+4083|anziana signora
+4084|essere felice di; volentieri
+4085|tuono
+4086|classe; categoria
+4087|ragione; logica; gestire
+4088|gestire il denaro
+4089|materie scientifiche
+4090|idea; filosofia (di fondo)
+4091|razionale; ragione
+4092|stare in piedi; erigere
+4093|granello; (classificatore per cose minuscole)
+4094|posizione; punto di vista
+4095|forza; intensità (di un'azione)
+4096|attraversare; passare per (prove)
+4097|nel corso degli anni
+4098|eccezione; fare eccezione
+4099|interessi (bancari)
+4100|Nazioni Unite
+4101|connettersi a internet
+4102|associare (idee); far venire in mente
+4103|link; collegare
+4104|le due sponde; le due coste
+4105|i due poli; due estremi
+4106|stendere; far asciugare all'aria
+4107|materiale; prevedere
+4108|bagnare; cospargere
+4109|le prime ore del mattino
+4110|procedura; iter
+4111|scorrere; mobile
+4112|browser
+4113|traffico; dati (internet); portata
+4114|affluire; confluire in
+4115|circolare; circolazione
+4116|corridoio; pianerottolo
+4117|mostrare; svelare
+4118|falla; scappatoia
+4119|tragitto; distanza
+4120|condizioni della strada
+4121|manto stradale
+4122|video; filmare
+4123|assumere (personale)
+4124|registrare (un programma, un disco)
+4125|viaggio; percorso
+4126|durante il viaggio; tragitto
+4127|adempiere a; rispettare (un impegno)
+4128|(suffisso: tasso, percentuale)
+4129|piantare alberi; rendere verde
+4130|ruota; turno; (classificatore per giri)
+4131|nave; piroscafo
+4132|a turno; alternarsi
+4133|sedia a rotelle
+4134|ruota
+4135|forum
+4136|atterrare; toccare terra
+4137|restare indietro; arretrato
+4138|sbadato; trascurato
+4139|molo; banchina
+4140|formica
+4141|(particella: ovvietà o enfasi)
+4142|seppellire; interrare
+4143|fare un passo; avanzare
+4144|microfono
+4145|lunghissimo; interminabile
+4146|fumetto; vignetta
+4147|non vedente; cieco
+4148|emettere; rischiare
+4149|correre un rischio; avventura
+4150|scambi commerciali; commercio
+4151|carbone
+4152|fior di pruno
+4153|sopracciglio
+4154|bello da vedere; estetico
+4155|rimediare; compensare
+4156|affascinante; incantevole
+4157|fitto; stretto
+4158|densità
+4159|ape
+4160|concentrato; intensivo
+4161|cotone
+4162|esentare; evitare
+4163|a malincuore; a stento
+4164|esentasse; duty-free
+4165|immunità; immune
+4166|volto; viso (parte del corpo)
+4167|farina
+4168|reputazione; faccia
+4169|dipingere; ritrarre (a parole)
+4170|descrizione; descrivere (per iscritto)
+4171|meraviglioso; ingegnoso
+4172|spegnere; distruggere
+4173|canto popolare
+4174|popolare; tra la gente
+4175|usanze popolari; folclore
+4176|casa vacanze; bed and breakfast
+4177|la gente; la popolazione
+4178|democrazia; democratico
+4179|numero di posti; quota
+4180|luminoso; splendente
+4181|chiaramente; è ovvio che
+4182|fama; notorietà
+4183|luogo famoso; meta turistica
+4184|ordinare; ordine (comando)
+4185|dare un nome; intitolare
+4186|imitare
+4187|simulare; simulazione
+4188|modello; indossatrice
+4189|motocicletta; moto
+4190|modello; modellino
+4191|in silenzio
+4192|aspetto; sembianze
+4193|madre; femmina (di animale)
+4194|lingua madre
+4195|legname
+4196|indice; catalogo
+4197|latte in polvere
+4198|punto difficile; difficoltà
+4199|Antartide
+4200|inevitabile; è facile che
+4201|testa (nel parlato)
+4202|cervello; testa (mente)
+4203|contenuto; significato profondo
+4204|medicina interna
+4205|dentro e fuori; interno ed esterno
+4206|biancheria intima
+4207|energia (fisica)
+4208|fonti di energia
+4209|fango
+4210|anno (di bilancio); annuale
+4211|fine dell'anno
+4212|studiare; andare a scuola
+4213|torcere; girare; slogarsi
+4214|prodotti agricoli
+4215|denso; forte (interesse, atmosfera)
+4216|terreno agricolo; campi coltivati
+4217|caldo; tiepido; scaldare
+4218|riscaldamento; termosifone
+4219|idolo
+4220|escludere; eliminare
+4221|emettere; scaricare (gas, acque)
+4222|provare (uno spettacolo)
+4223|classifica; classificarsi
+4224|piatto; (classificatore per piatti e bobine)
+4225|aspettare con ansia; sperare
+4226|enorme; colossale
+4227|lanciare; gettare
+4228|bolla; mettere in infusione
+4229|risarcire; indennizzo
+4230|accompagnare (ufficialmente)
+4231|coltivare; allevare
+4232|dotare di; equipaggiamento
+4233|ammirare (una persona)
+4234|completo di tutto; coordinato
+4235|spruzzare
+4236|reggere con due mani; (manciata)
+4237|scontrarsi; urto
+4238|mettere sulle spalle
+4239|pelle; cuoio; buccia
+4240|stanco; affaticamento
+4241|un momento; un attimo
+4242|unilaterale; parziale
+4243|imbroglione; truffatore
+4244|fluttuare; svolazzare
+4245|galleggiare; andare alla deriva
+4246|canale (TV)
+4247|frequente
+4248|povero; povertà
+4249|frequenza
+4250|assaggiare; degustare
+4251|uguale; parità
+4252|ordinario; comune
+4253|Giudicare il tutto da una piccola parte
+4254|Avere sempre più vie di fuga o piani di riserva
+4255|Contraddirsi
+4256|Amare qualcuno vuol dire amare anche tutto ciò che lo circonda
+4257|Punire uno come monito per gli altri
+4258|Rovinare qualcosa forzandone i tempi
+4259|Così legati che se cade uno soffre anche l'altro
+4260|Sprecare parole con chi non può apprezzarle
+4261|Persona indegna agghindata in una carica importante
+4262|Prendere due piccioni con una fava
+4263|Ostilità dietro un volto amico. Due facce
+4264|Il tocco finale che dà vita a qualcosa
+4265|La bellezza della primavera. Tempo di nuovi inizi e opportunità
+4266|Avanzare con coraggio e grande ambizione
+4267|Talenti nascosti. Esperti che nessuno ha riconosciuto
+4268|Guardare qualcuno con occhi nuovi dopo che è migliorato
+4269|Spaventarsi per pericoli immaginari
+4270|Chiedere scusa con umiltà e sincerità
+4271|Consolarsi con le fantasie. Promesse vuote
+4272|Rovinare qualcosa aggiungendo il superfluo
+4273|Fare il prepotente grazie al potere altrui
+4274|Persona di vedute ristrette che crede che il suo piccolo mondo sia tutto
+4275|Dormire tra due guanciali, spesso fin troppo tranquilli
+4276|Chi si spaventa facilmente dopo una brutta esperienza
+4277|Castelli in aria. Un progetto senza fondamenta
+4278|Proporre un'idea modesta per farne nascere di migliori
+4279|L'esperienza è una guida affidabile
+4280|Trovarsi in una situazione da cui non si può uscire senza danni
+4281|Bruciarsi i ponti alle spalle. Andare fino in fondo, senza ritorno
+4282|Preoccuparsi inutilmente di cose immaginarie
+4283|Imparare dagli errori di chi è venuto prima
+4284|Farsi avanti per un incarico
+4285|Fuori di sé dalla rabbia
+4286|Una coppia separata che si riunisce
+4287|Nel proprio elemento. Del tutto a proprio agio
+4288|Distorcere la verità di proposito, spesso per mostrare il proprio potere
+4289|Non tutto il male viene per nuocere
+4290|Alla fine la verità viene a galla
+4291|Aspettare la fortuna invece di darsi da fare
+4292|La pratica rende perfetti
+4293|Impallidire al solo sentir nominare ciò che si teme
+4294|Con la costanza si ottiene tutto
+4295|Rimediare dopo un danno perché non si ripeta. Meglio tardi che mai
+4296|Sentirsi impotenti davanti a un compito troppo grande
+4297|Consolarsi con false speranze
+4298|Malato senza rimedio. Una situazione ormai irrecuperabile
+4299|Restare uniti nei momenti difficili
+4300|Augurio di sicurezza ogni anno, detto spesso a Capodanno
+4301|Mettersi in mostra davanti a un esperto
+4302|Colpire sempre il bersaglio. Ogni tentativo riesce
+4303|Lavorare isolati, ignorando la realtà
+4304|Seguire le regole alla lettera. Anche cercare seguendo degli indizi
+4305|Tra i due litiganti il terzo gode
+4306|Teoria senza pratica. Strategia da poltrona
+4307|Cadere nella propria trappola
+4308|Volubile, che cambia sempre idea. In origine, farsi ingannare da un cambiamento che non cambia nulla
+4309|Chiedere a qualcuno di agire contro i propri interessi. Una richiesta inutile
+4310|Una musica così bella che ti resta dentro
+4311|Spacciare un falso per autentico
+4312|Impeccabile. Fatto alla perfezione
+4313|Aiutare un malvagio a fare del male
+4314|Mettere a segno un grande inganno. Sostituire di nascosto l'originale
+4315|La perseveranza supera ogni ostacolo
+4316|Dalla fiaba del ragazzo i cui dipinti prendevano vita. Il dono di rendere reali le idee
+4317|Inattaccabile. Impossibile da criticare
+4318|Scartare le persone quando non servono più
+4319|Cercare il pelo nell'uovo. Trovare difetti di proposito
+4320|Provarle tutte
+4321|Confuso e difficile da capire
+4322|Con tutto il cuore
+4323|Mettere in allarme l'avversario agendo con imprudenza o troppo presto
+4324|Da ogni direzione. Ovunque
+4325|Così spaventati da vedere pericoli ovunque
+4326|Noto a tutti. Un nome che conoscono tutti
+4327|In tutta la città
+4328|Attirare l'avversario fuori dalla sua roccaforte
+4329|Lavorare sodo e resistere alle difficoltà
+4330|Senza volerlo. Non poterne fare a meno
+4331|Attaccare qualcuno con allusioni e insinuazioni
+4332|Imitazione goffa che ti fa sfigurare
+4333|Tra i primi. In cima alla lista
+4334|Assorbire qualcosa senza capirlo né assimilarlo
+4335|Nascere per rispondere alle esigenze del momento
+4336|Fallire a un passo dal traguardo
+4337|Fermo nelle proprie abitudini, rifiuta di andare avanti
+4338|Essere in combutta per fare del male
+4339|Nascondere la propria incapacità tra chi è bravo. Fare numero senza saperci fare
+4340|Determinazione ostinata contro ogni probabilità
+4341|Chi non sa più dove andare. Offensivo
+4342|Ridursi all'ultimo, quando è troppo tardi
+4343|Avanzata inarrestabile che travolge tutto
+4344|Voci o opinioni che dilagano rumorosamente
+4345|Non superare un esame o una selezione
+4346|Sopravvalutarsi enormemente. Tentare l'impossibile
+4347|Pieno di visitatori. Molto frequentato
+4348|Le tue azioni vanno contro il tuo obiettivo
+4349|Strettamente legati
+4350|Del tutto incompatibili
+4351|Meticoloso, curato in ogni dettaglio
+4352|Sbadato, che trascura i dettagli
+4353|Un modo garbato per dire ladro
+4354|Urgentissimo
+4355|Rimandare di continuo
+4356|Uno scandalo di cui parla tutta la città
+4357|Irrilevante, insignificante
+4358|In una posizione decisiva. Molto influente
+4359|Completamente diverso
+4360|Identico, come due gocce d'acqua
+4361|Superare gli ostacoli per aprire la strada
+4362|Dare il buon esempio
+4363|La gente segue l'esempio dei capi, di solito cattivo
+4364|Non sapere più che pesci pigliare. A corto di idee
+4365|Spettacolare e in grande stile
+4366|In silenzio, senza lasciare traccia
+4367|Preoccupazioni per la casa o per ciò che si lascia, che frenano
+4368|Conquistato a fatica
+4369|Mentalità rigida che ignora il cambiamento delle circostanze
+4370|Mercanteggiare. Contrattare sul prezzo
+4371|Avere integrità e capacità insieme
+4372|Al settimo cielo
+4373|Stabilità duratura
+4374|Aiutare la gente a uscire dai guai
+4375|Uno sguardo rapido e superficiale
+4376|Impegnarsi sempre a migliorare
+4377|Fare o pensare la stessa cosa senza essersi accordati
+4378|Vivere e lavorare sereni
+4379|Sparito del tutto
+4380|Amato da molti e spesso citato
+4381|È da tanto che non ci si vede
+4382|Pienamente degno di un onore
+4383|I bisogni essenziali della vita quotidiana
+4384|Abbassare la guardia. Essere imprudenti
+4385|Costante, incrollabile
+4386|Migliaia e migliaia
+4387|Tutto ciò che si può desiderare
+4388|Qualcosa che sembrava finito ritorna, di solito un male
+4389|Con sincerità, di tutto cuore
+4390|Avere sempre in mente
+4391|Traffico intenso e incessante
+4392|Abbattuto, a testa bassa
+4393|Un legame indissolubile
+4394|Il brusio di una folla rumorosa
+4395|A perdita d'occhio
+4396|Influenza graduale di cui non ci si accorge
+4397|Agli sgoccioli, senza più vie d'uscita
+4398|Non riuscire a trattenersi
+4399|Audace e deciso
+4400|Uno sconvolgimento totale, o il caos più assoluto
+4401|Impotente, senza altra scelta
+4402|Compiaciuto e soddisfatto dei propri successi
+4403|Un incrocio, anche un momento decisivo
+4404|Uno dopo l'altro, a ondate
+4405|Pieno di energia e di entusiasmo
+4406|Fare passi da gigante
+4407|Metterci anima e corpo
+4408|Che salta all'occhio
+4409|Molto efficace
+4410|Parlare senza fermarsi
+4411|Che esaudisce ogni richiesta
+4412|Non molto tempo fa
+4413|Fissare intensamente
+4414|Spiegare cose profonde con parole semplici
+4415|Spendaccione, che sperpera
+4416|Raggiante di felicità
+4417|grande fiume
+4418|onda
+4419|riso (la pianta)
+4420|profumo dei fiori
+4421|le due rive (di un fiume)
+4422|sulla riva
+4423|abituato
+4424|barcaiolo; timoniere
+4425|canto di lavoro (dei barcaioli)
+4426|essere abituato a vedere
+4427|vela
+4428|fiore
+4429|ragazzo; giovanotto
+4430|animo; apertura mentale
+4431|ampio; vasto
+4432|aprire; creare (una via)
+4433|un nuovo mondo; nuovi orizzonti
+4434|svegliare; risvegliare
+4435|dormire profondamente
+4436|alta montagna
+4437|patria
+4438|immenso; sconfinato
+4439|terra; territorio
+4440|radioso; luminoso (paesaggio, tempo)
+4441|strada maestra
+4442|ampio; spazioso
+4443|se
+4444|sciacalli e lupi; nemici crudeli
+4445|accogliere; dare il benvenuto
+4446|suo (di cosa o animale)
+4447|fucile da caccia
+4448|eroe
+4449|giovinezza
+4450|caldo; caloroso
+4451|splendente; radioso
+4452|OK; va bene
+4453|quanto costa?
+4454|prendo questo
+4455|dov'è il bagno?
+4456|non è niente
+4457|nessun problema
+4458|non serve
+4459|aspetta un attimo
+4460|va bene così?
+4461|mm; sì
+4462|non va bene; non si può
+4463|no, non è così
+4464|non lo voglio
+4465|esatto
+4466|non è male; così così
+4467|molto bene
+4468|ah sì?
+4469|davvero?
+4470|non c'è niente da fare
+4471|per forza; bisogna
+4472|devo per forza?
+4473|non lo so
+4474|non capisco
+4475|parla più lentamente, per favore
+4476|parli inglese?
+4477|parlo un po' di cinese
+4478|con calma; piano piano
+4479|wow, parli benissimo il cinese
+4480|che cosa (nel parlato)
+4481|che vuol dire?
+4482|che stai facendo?
+4483|lascia perdere
+4484|vorrei
+4485|volere; avere intenzione di
+4486|mi piace
+4487|dare un'occhiata
+4488|mangia!
+4489|riparlarne dopo
+4490|secondo me; penso che
+4491|non ancora
+4492|ci penso io
+4493|anche se… però…
+4494|com'è andata la settimana?
+4495|come te la passi ultimamente?
+4496|ti è cresciuta la pancia
+4497|pronto?; ehi
+4498|che bravo!; impressionante
+4499|divertente; buffo
+4500|cavolo!; accidenti!
+4501|oddio
+4502|mamma mia
+4503|sciocco; scemo
+4504|figata; da paura (volgare)
+4505|porca miseria! (volgare)
+4506|coglione; idiota (volgare)
+4507|morire dal ridere
+4508|stanco morto
+4509|avere una fame da lupi
+4510|morire di sete
+4511|morire di caldo
+4512|morire di freddo
+4513|mi annoio da morire
+4514|carino; adorabile
+4515|bravo bambino; brava bambina
+4516|che bravo che sei
+4517|signorina; bella ragazza
+4518|bambino
+4519|amico; fratello (gergo)
+4520|straniero (nel parlato)
+4521|ti amo
+4522|mi manchi
+4523|ti bacio
+4524|abbraccio; coccole
+4525|abbracciami
+4526|tenersi per mano
+4527|andare in bagno
+4528|fare pipì
+4529|cagare (volgare)
+4530|diarrea
+4531|vomitare
+4532|mal di testa
+4533|sono pieno
+4534|ce l'hai?; c'è?
+4535|una ciotola di riso
+4536|senza piccante
+4537|senza coriandolo
+4538|non mangio carne
+4539|acqua calda
+4540|lo vuoi?
+4541|vuoi…?
+4542|una bottiglia di birra
+4543|un bicchiere di vino rosso
+4544|un altro bicchiere
+4545|non posso bere
+4546|il conto
+4547|troppo caro
+4548|un po' meno caro
+4549|si può pagare con la carta?
+4550|WeChat
+4551|Alipay
+4552|scansionare il codice
+4553|finito; esaurito
+4554|andiamo
+4555|sbrigati; muoviti
+4556|vai prima tu
+4557|permesso (per passare)
+4558|dove vuoi andare?
+4559|voglio andare a Chengdu
+4560|come ci si arriva?
+4561|mi sono perso
+4562|siamo arrivati
+4563|che lontano
+4564|dov'è?
+4565|dov'è il mio telefono?
+4566|alla prossima
+4567|stazione ferroviaria
+4568|Didi (app per i taxi)
+4569|andare al lavoro
+4570|finire di lavorare
+4571|iniziare la lezione
+4572|finire la lezione
+4573|salire (su un mezzo)
+4574|scendere (da un mezzo)
+4575|quanto tempo?
+4576|il mese scorso
+4577|il mese prossimo
+4578|lunedì
+4579|domenica
+4580|grazie per il tuo impegno
+4581|sono britannico
+4582|da dove vieni?
+4583|di che nazionalità sei?
+4584|di quale paese sei?
+4585|di quale parte della Cina sei?
+4586|ti piace la Cina?
+4587|che lavoro fai?
+4588|quanti anni hai?
+4589|quanti anni hai? (a un bambino)
+4590|quanto sei alto?
+4591|sei alto un metro e quanto?
+4592|1,90 metri
+4593|Giappone
+4594|persona del sud
+4595|il Nordest
+4596|20
+4597|30
+4598|100
+4599|1.000
+4600|10.000
+4601|karaoke
+4602|vieni, vieni qui
+4603|paese che vai, usanza che trovi
+4604|va bene? (dialetto dello Henan)
+4605|scusa; mi dispiace (taiwanese)
+4606|spazzatura; rifiuti
+4607|O notte santa, le stelle splendono luminose
+4608|In questa notte nasce il nostro amato Salvatore
+4609|Il mondo languiva nel peccato, in attesa
+4610|Viene il Salvatore e porta speranza agli uomini
+4611|Gli stanchi ritrovano gioia ed esultanza
+4612|Lontano, l'alba sprigiona un fascio di luce
+4613|In ginocchio! Ascoltate gli angeli che cantano
+4614|O notte divina! Oggi è nato il mio Signore
+4615|O notte divina! Notte di pace
+4616|santo
+4617|molti; moltitudine
+4618|stella
+4619|splendere; illuminare
+4620|luminoso; luce
+4621|stanotte
+4622|ora propizia
+4623|caro; amato
+4624|Salvatore
+4625|nascere (di un essere divino)
+4626|mondo
+4627|tutti gli esseri viventi
+4628|peccato; male
+4629|in mezzo a; dentro
+4630|attendere con ansia; bramare
+4631|scendere (di cosa divina)
+4632|portare (con sé)
+4633|speranza
+4634|stanco; spossato
+4635|ottenere
+4636|gioia (uso cristiano)
+4637|esultante
+4638|luogo lontano
+4639|alba; aurora
+4640|emettere; sprigionare
+4641|una distesa di
+4642|raggi di luce; splendore
+4643|venite tutti insieme
+4644|inginocchiarsi e adorare
+4645|ascoltate
+4646|angelo
+4647|cantare
+4648|sacro; santo
+4649|mio Signore
+4650|oggi
+4651|pace; sicurezza

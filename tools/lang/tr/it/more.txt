@@ -1,0 +1,310 @@
+pig|il maiale
+rooster|il gallo
+goat|la capra
+rabbit|il coniglio
+ox|il bue
+rat|il topo
+dog|il cane
+monkey|la scimmia
+horse|il cavallo
+snake|il serpente
+tiger|la tigre
+dragon|il drago
+Dragon|Drago
+Pig {n}|Maiale {n}
+Rooster {n}|Gallo {n}
+Goat {n}|Capra {n}
+Rabbit {n}|Coniglio {n}
+Ox {n}|Bue {n}
+Rat {n}|Topo {n}
+Dog {n}|Cane {n}
+Monkey {n}|Scimmia {n}
+Horse {n}|Cavallo {n}
+Snake {n}|Serpente {n}
+Tiger {n}|Tigre {n}
+Dragon {n}|Drago {n}
+you|tu
+right|giusto
+wrong|sbagliato
+{n}st|{n}º
+{n}nd|{n}º
+{n}rd|{n}º
+{n}th|{n}º
+Hello, teacher|Buongiorno, prof
+{n} characters|{n} caratteri
+1 character|1 carattere
+{n}, word {m}|{n}, parola {m}
+Page {n}|Pagina {n}
+Preview, page {n}|Anteprima, pagina {n}
+SHEET|FOGLIO
+MODULE|MODULO
+CHUNK (ALPHABETICAL)|BLOCCO (ALFABETICO)
+LOVINGLY MADE BY|FATTO CON AMORE DA
+THE PAINSTAKING STUDY OF|LO STUDIO MINUZIOSO DI
+Question {n}|Domanda {n}
+Dragon|Drago
+and|e
+optional|facoltativo
+(optional)|(facoltativo)
+slow|lenta
+Child-friendly|Modalità bambini
+Playing…|In riproduzione…
+Saving…|Salvo…
+Checking…|Controllo…
+Looking…|Cerco…
+Joining…|Un attimo…
+Deleting…|Elimino…
+Right.|Giusto.
+instead|al suo posto
+Code:|Codice:
+Waiting for them to have their go|Aspettiamo che facciano la loro corsa
+Their score turns up here. If you've gone by then, it's on the first screen next time you're in|Il loro punteggio compare qui. Se intanto te ne vai, lo trovi nella prima schermata quando torni
+You're {x} of {y}|Sei {x} su {y}
+flags|bandiere
+capital cities|capitali
+countries by their outline|paesi dal loro contorno
+I challenge you to today's Door Run|Ti sfido al Door Run di oggi
+I challenge you to a race in Chinese|Ti sfido a una corsa in cinese
+I challenge you to a race about {x}, level {y}|Ti sfido a una corsa su {x}, livello {y}
+I challenge you to a race about {x}|Ti sfido a una corsa su {x}
+I challenge you to a race about Chinese: {x}{y}|Ti sfido a una corsa in cinese: {x}{y}
+I challenge you to a race about Chinese: {x}|Ti sfido a una corsa in cinese: {x}
+I challenge you to my quiz|Ti sfido al mio quiz
+I challenge you to beat it|Ti sfido a fare di meglio
+I got {x} in today's Door Run. I challenge you to beat it|Ho fatto {x} nel Door Run di oggi. Ti sfido a fare di meglio
+{x} went first. Can you beat them?|{x} ha corso per primo. Riesci a batterlo?
+{x} went first. Can you beat it?|{x} ha corso per primo. Riesci a fare di meglio?
+Go now|Vai adesso
+I'll show you how they did when they've had their go|Ti faccio vedere com'è andata quando hanno corso anche loro
+{x}. I'm waiting for you|{x}. Ti aspetto
+{x} has had a go|{x} ha fatto la sua corsa
+{x}. Your turn|{x}. Tocca a te
+Your turn|Tocca a te
+{x}. It starts when we're all in|{x}. Si parte quando ci siamo tutti
+I challenge you to my quiz: {x}|Ti sfido al mio quiz: {x}
+{x}: I got {y} out of 1,000 with a tiger behind me. I challenge you to beat it|{x}: ho fatto {y} su 1.000 con una tigre alle calcagna. Ti sfido a fare di meglio
+I got {x} out of {y} right first time on {z}. I challenge you to beat it|Ne ho indovinate {x} su {y} al primo colpo in {z}. Ti sfido a fare di meglio
+I challenge you to a test on {x}|Ti sfido a un test: {x}
+Enter your email and I'll send you a link to choose a new password|Scrivi la tua e-mail e ti mando un link per scegliere una nuova password
+Escape the tiger|Scappa dalla tigre
+{x} trial|Prova {x}
+1–3 trial|Prova 1–3
+Hello, {r}|Ciao, {r}
+Everyday Chinese, {x}|Cinese di tutti i giorni, {x}
+Everyday Chinese: {x}|Cinese di tutti i giorni: {x}
+typing|da scrivere
+{n} to {m}|{n}-{m}
+{r}, blue-green landscape|{r}, paesaggio verde-azzurro
+{r}, carp|{r}, carpa
+{r}, blue and white|{r}, bianco e blu
+{r}, imperial yellow|{r}, giallo imperiale
+{r}, plain line drawing|{r}, disegno al tratto
+{r}, peacock blue|{r}, blu pavone
+{r}, changed in the kiln|{r}, trasformata nel forno
+{r}, cloisonné|{r}, cloisonné
+Chinese to English, {x}|Dal cinese all'italiano, {x}
+English to Chinese, {x}|Dall'italiano al cinese, {x}
+Chinese to English|Dal cinese all'italiano
+English to Chinese|Dall'italiano al cinese
+You're {x}|Sei {x}
+that|quello
+convenient|comodo
+tomorrow|domani
+cheap|economico
+dumplings|ravioli
+blind|cieco
+often|spesso
+full|pieno
+today|oggi
+yesterday|ieri
+Your first try|Il tuo primo tentativo
+Your second try|Il tuo secondo tentativo
+Your third try|Il tuo terzo tentativo
+Your fourth try|Il tuo quarto tentativo
+Your fifth try|Il tuo quinto tentativo
+Your sixth try|Il tuo sesto tentativo
+Your seventh try|Il tuo settimo tentativo
+Your eighth try|Il tuo ottavo tentativo
+Your ninth try|Il tuo nono tentativo
+Your tenth try|Il tuo decimo tentativo
+Remind me tomorrow|Ricordamelo domani
+Remind me every day|Un promemoria ogni giorno
+It goes in your own calendar, so there's nothing to log in to|Va nel tuo calendario, quindi non serve accedere a niente
+This app can't open your calendar. Copy the link, then open it in Safari or Chrome|Questa app non può aprire il tuo calendario. Copia il link, poi aprilo in Safari o Chrome
+What time?|A che ora?
+Add to my calendar|Aggiungi al mio calendario
+A different calendar|Un altro calendario
+Add to Google Calendar|Aggiungi a Google Calendar
+Save it there and you're done. Delete it there when you've had enough|Salvalo lì e hai finito. Quando ti stufi, eliminalo da lì
+Today's Door Run|Il Door Run di oggi
+Spotted a mistake?|Hai trovato un errore?
+A wrong meaning, a wrong translation, a wrong sound|Un significato, una traduzione o un suono sbagliato
+Set homework with your own words or mine: HSK, everyday Chinese and chengyu|Assegna compiti con le tue parole o con le mie: HSK, cinese di tutti i giorni e chengyu
+When somebody tells us about a mistake, it sends us what they typed, the word it was about and the language they were using, not who they are.|Quando qualcuno ci segnala un errore, ci manda quello che ha scritto, la parola di cui parla e la lingua che stava usando, non chi è.
+Drill those words bb. Learn Chinese words ten a day: HSK, chengyu, Everyday Chinese or your own words. Free|Allena quelle parole, tesoro. Impara dieci parole cinesi al giorno: HSK, chengyu, cinese di tutti i giorni o le tue parole. Gratis
+Google Calendar|Google Calendar
+Door Run|Door Run
+Word Driller|Word Driller
+Beijing Jake|Beijing Jake
+Scribe|Scribe
+WhatsApp|WhatsApp
+Pleco|Pleco
+0 min|0 min
+{n}, {x}|{n}, {x}
+on lunedì|lunedì
+Due lunedì|Per lunedì
+Was due lunedì|Era per lunedì
+Ends lunedì|Finisce lunedì
+{n} words. It ends on lunedì|{n} parole. Finisce lunedì
+1 word. It ends on lunedì|1 parola. Finisce lunedì
+on martedì|martedì
+Due martedì|Per martedì
+Was due martedì|Era per martedì
+Ends martedì|Finisce martedì
+{n} words. It ends on martedì|{n} parole. Finisce martedì
+1 word. It ends on martedì|1 parola. Finisce martedì
+on mercoledì|mercoledì
+Due mercoledì|Per mercoledì
+Was due mercoledì|Era per mercoledì
+Ends mercoledì|Finisce mercoledì
+{n} words. It ends on mercoledì|{n} parole. Finisce mercoledì
+1 word. It ends on mercoledì|1 parola. Finisce mercoledì
+on giovedì|giovedì
+Due giovedì|Per giovedì
+Was due giovedì|Era per giovedì
+Ends giovedì|Finisce giovedì
+{n} words. It ends on giovedì|{n} parole. Finisce giovedì
+1 word. It ends on giovedì|1 parola. Finisce giovedì
+on venerdì|venerdì
+Due venerdì|Per venerdì
+Was due venerdì|Era per venerdì
+Ends venerdì|Finisce venerdì
+{n} words. It ends on venerdì|{n} parole. Finisce venerdì
+1 word. It ends on venerdì|1 parola. Finisce venerdì
+on sabato|sabato
+Due sabato|Per sabato
+Was due sabato|Era per sabato
+Ends sabato|Finisce sabato
+{n} words. It ends on sabato|{n} parole. Finisce sabato
+1 word. It ends on sabato|1 parola. Finisce sabato
+on domenica|domenica
+Due domenica|Per domenica
+Was due domenica|Era per domenica
+Ends domenica|Finisce domenica
+{n} words. It ends on domenica|{n} parole. Finisce domenica
+1 word. It ends on domenica|1 parola. Finisce domenica
+My saved collection|La mia raccolta
+One of yours|Una delle tue
+By {x}|Di {x}
+Yours|Tua
+The one you ran at|Quella che hai scelto
+That's as many as it holds. Take some off first|Di più non ce ne stanno. Prima togline qualcuna
+Save this for later|Salva per dopo
+Log in at the end to keep it|Accedi alla fine per non perderla
+You made it !|Ce l'hai fatta!
+Know one of these now? Tap its bookmark and it's off the list|Ne sai già qualcuna? Tocca il suo segnalibro e sparisce dalla lista
+{x} saved for later|Salvate per dopo: {x}
+. Log in to keep what you save, and run it all as one race|. Accedi per non perdere quello che salvi e correrlo tutto in un'unica gara
+Run them|Inizia la corsa
+Save all {x}|Salvale tutte ({x})
+The ones that caught you out|Quelle che ti hanno fatto inciampare
+Nothing saved yet. When a door catches you out, tap Save this for later|Ancora niente. Quando una porta ti fa inciampare, tocca Salva per dopo
+Whatever you've saved, from any test. Once you know one, tap its bookmark and it's off the list|Tutto quello che hai salvato, da qualsiasi test. Quando ne sai una, tocca il suo segnalibro e sparisce dalla lista
+Log in to keep the ones you save, and run them all as one race, whatever they're about|Accedi per non perdere quelle che salvi e correrle tutte in un'unica gara, di qualunque argomento siano
+Against friends, he only watches. A wrong door costs you half a second|Contro gli amici sta solo a guardare. Una porta sbagliata ti costa mezzo secondo
+The ones you save for later|Quelle che salvi per dopo
+On my own|Per conto mio
+I write all the questions|Scrivo io tutte le domande
+Share the load|Insieme agli amici
+Friends write some too, then everybody plays|Anche gli amici ne scrivono qualcuna, poi si gioca tutti
+You can send {n} questions|Puoi mandare {n} domande
+You can send 1 question|Puoi mandare 1 domanda
+You can send between {x} and {y} questions|Puoi mandare da {x} a {y} domande
+Who's inviting them? A nickname, not your full name|Chi li invita? Un soprannome, non nome e cognome
+At least|Almeno
+At most|Al massimo
+Get the link|Ottieni il link
+It has to be between 1 and 100|Dev'essere un numero tra 1 e 100
+The most can't be less than the least|Il massimo non può essere più basso del minimo
+You send a link, everybody writes a few, and you start the game when you're ready|Mandi un link, ognuno ne scrive qualcuna e tu dai il via quando vuoi
+How many questions can each person send?|Quante domande può mandare ciascuno?
+{x} has invited you to help write a quiz: {y}|{x} ti invita a scrivere un quiz insieme: {y}
+Send this link to your collaborators|Manda questo link a chi scrive con te
+Write some yourself|Scrivi le tue
+{n} writers, {m} questions|{n} autori, {m} domande
+{n} writers, 1 question|{n} autori, 1 domanda
+1 writer, {n} questions|1 autore, {n} domande
+1 writer, 1 question|1 autore, 1 domanda
+Nobody's written any yet|Nessuno ne ha ancora scritte
+They turn up here when they do|Appena lo fanno, compaiono qui
+Move {x} up|Sposta {x} in su
+Move {x} down|Sposta {x} in giù
+Look at {x}'s questions|Guarda le domande di {x}
+Take out {x}'s questions|Togli le domande di {x}
+Tap the bin again to take out {x}'s questions|Tocca di nuovo il cestino per togliere le domande di {x}
+A round for each writer, in the order above|Un giro per autore, nell'ordine qui sopra
+Everybody's questions mixed up, about eight to a round|Le domande di tutti mescolate, circa otto per giro
+Shuffled|Mescolate
+One writer at a time|Un autore alla volta
+What order?|In che ordine?
+The game's ready|La partita è pronta
+Open the game|Apri la partita
+Let people write more|Fanne scrivere altre
+Make the game|Crea la partita
+Make the game, {n} questions|Crea la partita, {n} domande
+Make the game, 1 question|Crea la partita, 1 domanda
+Two hundred questions is the most in one game. Take some out|Duecento domande è il massimo per una partita. Togline qualcuna
+Then I'll give you the link for the players. Nobody can write any more after that, unless you let them|Poi ti do il link per chi gioca. Da lì in poi nessuno può scriverne altre, a meno che tu non lo permetta
+{x} has invited you to help write this quiz|{x} ti invita a scrivere insieme questo quiz
+That's the most you can send|Di più non puoi mandarne
+Write at least one|Scrivine almeno una
+You need to send at least {x}|Devi mandarne almeno {x}
+Submit {n} questions|Invia {n} domande
+Submit 1 question|Invia 1 domanda
+Submit|Invia
+There's no more room in this quiz|In questo quiz non c'è più posto
+In the game, your own questions don't count for you|Nella partita le tue domande non contano per te
+Only {x} can see them before the game. In the game, your own don't count for you, so make them hard|Prima della partita le vede solo {x}. Nella partita le tue non contano per te, quindi falle difficili
+{x} has your {n} questions. Thank you !|{x} ha ricevuto le tue {n} domande. Grazie!
+{x} has your 1 question. Thank you !|{x} ha ricevuto la tua domanda. Grazie!
+The questions are in, so it's too late to add any|Le domande sono chiuse, è tardi per aggiungerne
+Change my questions|Modifica le mie domande
+Go to the game|Vai alla partita
+Waiting for {x} to start the game|Aspettiamo che {x} dia il via alla partita
+Keep the link. When the game's ready, it takes you there|Tieni il link. Quando la partita è pronta, ti porta lì
+Shared|Condiviso
+your questions|le tue domande
+{x}'s questions|le domande di {x}
+They're in the middle of a round. You're in the next one|Sono a metà di un giro. Tu entri nel prossimo
+{x}'s quiz. {n} questions in {y} rounds|Il quiz di {x}. {n} domande in {y} giri
+{x}'s quiz. 1 question in {y} rounds|Il quiz di {x}. 1 domanda in {y} giri
+Carry on with round {n}|Continua con il giro {n}
+Round {n} of {x}|Giro {n} di {x}
+Start round {n}|Via al giro {n}
+End of round {n}|Fine del giro {n}
+{n} rounds to go. Next, {x}|Mancano {n} giri. Prossimo giro: {x}
+{n} rounds to go|Mancano {n} giri
+1 round to go. Next, {x}|Manca 1 giro. Prossimo giro: {x}
+1 round to go|Manca 1 giro
+so far. {x} of {y} right in that round|finora. {x} giuste su {y} in questo giro
+so far. That round was all yours|finora. In questo giro le domande erano tutte tue
+{x}: I got {y} out of 1,000. I challenge you to beat it|{x}: ho fatto {y} su 1.000. Ti sfido a fare di meglio
+Round {n} in {x}|Giro {n} tra {x}
+Waiting for {n} runners to finish|Mancano ancora {n} persone
+Waiting for 1 runner to finish|Manca ancora 1 persona
+Waiting for {x} to start round {n}|Aspettiamo che {x} dia il via al giro {n}
+your saved collection|la tua raccolta
+Whatever you've saved, here and in Door Run. Once you know one, tap its bookmark and it's off the list|Tutto quello che hai salvato, qui e in Door Run. Quando ne sai una, tocca il suo segnalibro e sparisce dalla lista
+Run them in Door Run|Corrile in Door Run
+Log in to keep it|Accedi per non perderla
+The ones you've saved for later, from any test|Quelle che hai salvato per dopo, da qualsiasi test
+Nothing saved yet. Tap Save this for later on any answer, here or in Door Run, and it lands here|Ancora niente. Tocca Salva per dopo su una risposta qualsiasi, qui o in Door Run, e finisce qui
+{n} more questions in Door Run, from Geography or a quiz|Altre {n} domande in Door Run, di geografia o di un quiz
+1 more question in Door Run, from Geography or a quiz|Un'altra domanda in Door Run, di geografia o di un quiz
+Last updated 26 December 2026|Ultimo aggiornamento: 26 dicembre 2026
+If you save questions for later, those too, including any from your own lists or from somebody's quiz.|Se salvi domande per dopo, anche quelle, comprese quelle prese dalle tue liste o dal quiz di qualcuno.
+When several people write a quiz together, we keep each person's questions and the nickname they chose. Only the person who invited them can see those questions before the game. Once it's made, they're part of the quiz, with the writer's nickname on them. We delete whatever's left after 30 days.|Quando più persone scrivono un quiz insieme, conserviamo le domande di ciascuno e il soprannome scelto. Prima della partita quelle domande le vede solo chi ha invitato gli altri. Una volta creata la partita, fanno parte del quiz, con il soprannome di chi le ha scritte. Quello che resta lo cancelliamo dopo 30 giorni.
+Save for later|Salva per dopo
+Save for later: {x}|Salva per dopo: {x}
+Help me write a quiz|Aiutami a scrivere un quiz
+out of 1,000. The questions were all yours|su 1.000. Le domande erano tutte tue

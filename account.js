@@ -148,6 +148,14 @@
     const sum = (o) => Object.values(o).reduce((n, x) => n + x.reduce((p, q) => p + q, 0), 0); out.pos = out.best + sum(out.l) + sum(out.d) + count(out.s) + Object.values(out.h).reduce((n, r) => n + 1 + many(r), 0);   /* the same sum the game uses, so any improvement counts as a change */
     return entry(Math.max((A && A.t) || 0, (D && D.t) || 0), 0, out, []);
   }
+  /* Saved for later (saved.js): each question's in or out, and the latest change to it wins. If they're level, it's this device's.
+     One that was taken out half a year ago has been forgotten everywhere by now, so there's no need to keep saying so */
+  function mergeLater(A, D) {
+    const a = isKind(A, "later") && isObj(A.p.k) ? A.p.k : {}, b = isKind(D, "later") && isObj(D.p.k) ? D.p.k : {}, k = {}; let pos = 0, last = 0;
+    ids(a, b).forEach(id => { const x = Array.isArray(a[id]) ? a[id] : null, y = Array.isArray(b[id]) ? b[id] : null; if (x || y) { k[id] = !x || (y && (+y[0] || 0) >= (+x[0] || 0)) ? y : x; last = Math.max(last, +k[id][0] || 0); } });
+    Object.keys(k).forEach(id => { if (k[id][1] !== 1 && (+k[id][0] || 0) < last - 180 * 86400) delete k[id]; else pos += +k[id][0] || 0; });
+    return entry(Math.max((A && A.t) || 0, (D && D.t) || 0), 0, { v: 1, stage: "later", pos, k }, []);
+  }
   /* The history of attempts: finished tests from the side that isn't kept are history too, so they're added in.
      A test that's still open stays last, because the driller carries on from the last one. Same limit as the driller: 25 */
   function mergeLogs(p, q) {
@@ -164,6 +172,7 @@
     if (isDays(A) || isDays(D)) return mergeDays(A, D);
     if (isKind(A, "mem") || isKind(D, "mem")) return mergeMem(A, D);
     if (isKind(A, "game") || isKind(D, "game")) return mergeGame(A, D);
+    if (isKind(A, "later") || isKind(D, "later")) return mergeLater(A, D);
     const reset = Math.max((A && A.r) || 0, (D && D.r) || 0);
     const live = (x) => (x && (x.t || 0) >= reset) ? x : null;
     const a = live(A), d = live(D);
@@ -749,6 +758,6 @@
     touch, reset, start, on, init, sync, push, tellJake,
     status: () => status, hasSession, storedUser, db: loadClient, uid: uidNow, pendingEmail, clearPending: () => store.del(PENDING_KEY),
     pullLists, pushLists, signUp, signIn, resendWelcome, sendReset, verifyLink, setPassword, afterSignIn, signOut, deleteAccount, exportData, describeError,
-    _test: { mergeModule, mergeDays, mergeMem, mergeGame, localEntries, canon, meta: () => meta, readLocal }
+    _test: { mergeModule, mergeDays, mergeMem, mergeGame, mergeLater, localEntries, canon, meta: () => meta, readLocal }
   };
 })();

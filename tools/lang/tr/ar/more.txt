@@ -1,0 +1,310 @@
+pig|الخنزير
+rooster|الديك
+goat|الماعز
+rabbit|الأرنب
+ox|الثور
+rat|الفأر
+dog|الكلب
+monkey|القرد
+horse|الحصان
+snake|الأفعى
+tiger|النمر
+dragon|التنين
+Dragon|التنين
+Pig {n}|الخنزير {n}
+Rooster {n}|الديك {n}
+Goat {n}|الماعز {n}
+Rabbit {n}|الأرنب {n}
+Ox {n}|الثور {n}
+Rat {n}|الفأر {n}
+Dog {n}|الكلب {n}
+Monkey {n}|القرد {n}
+Horse {n}|الحصان {n}
+Snake {n}|الأفعى {n}
+Tiger {n}|النمر {n}
+Dragon {n}|التنين {n}
+you|أنت
+right|صحيح
+wrong|خطأ
+{n}st|{n}
+{n}nd|{n}
+{n}rd|{n}
+{n}th|{n}
+Hello, teacher|مرحبًا أيها المعلّم
+{n} characters|[n:رمز واحد/رمزان/# رموز/# رمزًا/# رمز]
+1 character|رمز واحد
+{n}, word {m}|{n}، الكلمة {m}
+Page {n}|الصفحة {n}
+Preview, page {n}|معاينة، الصفحة {n}
+SHEET|الورقة
+MODULE|الوحدة
+CHUNK (ALPHABETICAL)|دفعة (أبجديًا)
+LOVINGLY MADE BY|صنعه بحب
+THE PAINSTAKING STUDY OF|الدراسة الدؤوبة لـ
+Question {n}|السؤال {n}
+Dragon|التنين
+and|و
+optional|اختياري
+(optional)|(اختياري)
+slow|ببطء
+Child-friendly|وضع الأطفال
+Playing…|جارٍ التشغيل…
+Saving…|جارٍ الحفظ…
+Checking…|جارٍ التحقق…
+Looking…|جارٍ البحث…
+Joining…|جارٍ الانضمام…
+Deleting…|جارٍ الحذف…
+Right.|صحيح.
+instead|بدلًا من ذلك
+Code:|الرمز:
+Waiting for them to have their go|في انتظار أن يركض الطرف الآخر
+Their score turns up here. If you've gone by then, it's on the first screen next time you're in|ستظهر النتيجة الأخرى هنا. وإن غادرت قبل ذلك فستجدها في الشاشة الأولى عند عودتك
+You're {x} of {y}|ترتيبك {x} من {y}
+flags|أعلام
+capital cities|عواصم
+countries by their outline|بلدان من شكلها
+I challenge you to today's Door Run|أتحداك في Door Run اليوم
+I challenge you to a race in Chinese|أتحداك في سباق بالصينية
+I challenge you to a race about {x}, level {y}|أتحداك في سباق عن {x}، المستوى {y}
+I challenge you to a race about {x}|أتحداك في سباق عن {x}
+I challenge you to a race about Chinese: {x}{y}|أتحداك في سباق بالصينية: {x}{y}
+I challenge you to a race about Chinese: {x}|أتحداك في سباق بالصينية: {x}
+I challenge you to my quiz|أتحداك في مسابقتي
+I challenge you to beat it|أتحداك أن تتفوق عليها
+I got {x} in today's Door Run. I challenge you to beat it|حصلت على {x} في Door Run اليوم. أتحداك أن تتفوق عليّ
+{x} went first. Can you beat them?|ركض {x} أولًا. هل تتفوق عليه؟
+{x} went first. Can you beat it?|ركض {x} أولًا. هل تحقق نتيجة أفضل؟
+Go now|ابدأ الآن
+I'll show you how they did when they've had their go|سأريك نتيجة الطرف الآخر بعد أن يركض
+{x}. I'm waiting for you|{x}. أنا في انتظارك
+{x} has had a go|انتهى دور {x}
+{x}. Your turn|{x}. دورك
+Your turn|دورك
+{x}. It starts when we're all in|{x}. يبدأ عندما نجتمع كلنا
+I challenge you to my quiz: {x}|أتحداك في مسابقتي: {x}
+{x}: I got {y} out of 1,000 with a tiger behind me. I challenge you to beat it|{x}: حصلت على {y} من 1,000 والنمر خلفي. أتحداك أن تتفوق عليّ
+I got {x} out of {y} right first time on {z}. I challenge you to beat it|أصبت في {x} من {y} من أول مرة في {z}. أتحداك أن تتفوق عليّ
+I challenge you to a test on {x}|أتحداك في اختبار: {x}
+Enter your email and I'll send you a link to choose a new password|اكتب بريدك وسأرسل إليك رابطًا لاختيار كلمة مرور جديدة
+Escape the tiger|اهرب من النمر
+{x} trial|تجربة {x}
+1–3 trial|تجربة 1–3
+Hello, {r}|مرحبًا، {r}
+Everyday Chinese, {x}|الصينية اليومية، {x}
+Everyday Chinese: {x}|الصينية اليومية: {x}
+typing|كتابة
+{n} to {m}|من {n} إلى {m}
+{r}, blue-green landscape|{r}، منظر طبيعي بالأخضر والأزرق
+{r}, carp|{r}، سمكة الشبوط
+{r}, blue and white|{r}، أزرق وأبيض
+{r}, imperial yellow|{r}، الأصفر الإمبراطوري
+{r}, plain line drawing|{r}، رسم بالخطوط
+{r}, peacock blue|{r}، أزرق طاووسي
+{r}, changed in the kiln|{r}، تحوّل في الفرن
+{r}, cloisonné|{r}، مينا مقسّمة
+Chinese to English, {x}|من الصينية إلى العربية، {x}
+English to Chinese, {x}|من العربية إلى الصينية، {x}
+Chinese to English|من الصينية إلى العربية
+English to Chinese|من العربية إلى الصينية
+You're {x}|أنت {x}
+that|ذلك
+convenient|مريح
+tomorrow|غدًا
+cheap|رخيص
+dumplings|زلابية
+blind|أعمى
+often|غالبًا
+full|ممتلئ
+today|اليوم
+yesterday|أمس
+Your first try|محاولتك الأولى
+Your second try|محاولتك الثانية
+Your third try|محاولتك الثالثة
+Your fourth try|محاولتك الرابعة
+Your fifth try|محاولتك الخامسة
+Your sixth try|محاولتك السادسة
+Your seventh try|محاولتك السابعة
+Your eighth try|محاولتك الثامنة
+Your ninth try|محاولتك التاسعة
+Your tenth try|محاولتك العاشرة
+Remind me tomorrow|ذكّرني غدًا
+Remind me every day|ذكّرني كل يوم
+It goes in your own calendar, so there's nothing to log in to|يُضاف إلى تقويمك أنت، فلا حاجة إلى تسجيل الدخول
+This app can't open your calendar. Copy the link, then open it in Safari or Chrome|لا يستطيع هذا التطبيق فتح تقويمك. انسخ الرابط، ثم افتحه في Safari أو Chrome
+What time?|في أي ساعة؟
+Add to my calendar|إضافة إلى تقويمي
+A different calendar|تقويم آخر
+Add to Google Calendar|إضافة إلى تقويم Google
+Save it there and you're done. Delete it there when you've had enough|احفظه هناك وينتهي الأمر. واحذفه من هناك متى اكتفيت
+Today's Door Run|Door Run اليوم
+Spotted a mistake?|هل وجدت خطأ؟
+A wrong meaning, a wrong translation, a wrong sound|معنى خاطئ أو ترجمة خاطئة أو صوت خاطئ
+Set homework with your own words or mine: HSK, everyday Chinese and chengyu|كلّف بالواجبات بكلماتك أو بكلماتي: HSK والصينية اليومية والتشنغيو
+When somebody tells us about a mistake, it sends us what they typed, the word it was about and the language they were using, not who they are.|عندما يخبرنا أحدهم بخطأ ترسل إلينا ما كتبه والكلمة المقصودة واللغة التي كان يستخدمها، لا من هو.
+Drill those words bb. Learn Chinese words ten a day: HSK, chengyu, Everyday Chinese or your own words. Free|راجع كلماتك يا عسل. تعلّم عشر كلمات صينية كل يوم: HSK والتشنغيو والصينية اليومية أو كلماتك أنت. مجانًا
+Google Calendar|تقويم Google
+Door Run|Door Run
+Word Driller|Word Driller
+Beijing Jake|Beijing Jake
+Scribe|Scribe
+WhatsApp|WhatsApp
+Pleco|Pleco
+0 min|0 د
+{n}, {x}|{n}، {x}
+on lunedì|lunedì
+Due lunedì|الموعد: lunedì
+Was due lunedì|كان موعده: lunedì
+Ends lunedì|تنتهي: lunedì
+{n} words. It ends on lunedì|الكلمات: {n}. تنتهي في lunedì
+1 word. It ends on lunedì|كلمة واحدة. تنتهي في lunedì
+on martedì|martedì
+Due martedì|الموعد: martedì
+Was due martedì|كان موعده: martedì
+Ends martedì|تنتهي: martedì
+{n} words. It ends on martedì|الكلمات: {n}. تنتهي في martedì
+1 word. It ends on martedì|كلمة واحدة. تنتهي في martedì
+on mercoledì|mercoledì
+Due mercoledì|الموعد: mercoledì
+Was due mercoledì|كان موعده: mercoledì
+Ends mercoledì|تنتهي: mercoledì
+{n} words. It ends on mercoledì|الكلمات: {n}. تنتهي في mercoledì
+1 word. It ends on mercoledì|كلمة واحدة. تنتهي في mercoledì
+on giovedì|giovedì
+Due giovedì|الموعد: giovedì
+Was due giovedì|كان موعده: giovedì
+Ends giovedì|تنتهي: giovedì
+{n} words. It ends on giovedì|الكلمات: {n}. تنتهي في giovedì
+1 word. It ends on giovedì|كلمة واحدة. تنتهي في giovedì
+on venerdì|venerdì
+Due venerdì|الموعد: venerdì
+Was due venerdì|كان موعده: venerdì
+Ends venerdì|تنتهي: venerdì
+{n} words. It ends on venerdì|الكلمات: {n}. تنتهي في venerdì
+1 word. It ends on venerdì|كلمة واحدة. تنتهي في venerdì
+on sabato|sabato
+Due sabato|الموعد: sabato
+Was due sabato|كان موعده: sabato
+Ends sabato|تنتهي: sabato
+{n} words. It ends on sabato|الكلمات: {n}. تنتهي في sabato
+1 word. It ends on sabato|كلمة واحدة. تنتهي في sabato
+on domenica|domenica
+Due domenica|الموعد: domenica
+Was due domenica|كان موعده: domenica
+Ends domenica|تنتهي: domenica
+{n} words. It ends on domenica|الكلمات: {n}. تنتهي في domenica
+1 word. It ends on domenica|كلمة واحدة. تنتهي في domenica
+My saved collection|مجموعتي
+One of yours|واحد من أسئلتك
+By {x}|من {x}
+Yours|سؤالك
+The one you ran at|الباب الذي اخترته
+That's as many as it holds. Take some off first|لا تتسع لأكثر من هذا. أزل بعضها أولًا
+Save this for later|احفظ هذا لوقت لاحق
+Log in at the end to keep it|سجّل الدخول في النهاية كي لا تفقده
+You made it !|وصلت!
+Know one of these now? Tap its bookmark and it's off the list|أصبحت تعرف أحدها؟ المس إشارته المرجعية ليخرج من القائمة
+{x} saved for later|المحفوظ لوقت لاحق: {x}
+. Log in to keep what you save, and run it all as one race|. سجّل الدخول كي لا تفقد ما تحفظه، وتركضه كله في سباق واحد
+Run them|ابدأ السباق
+Save all {x}|احفظها كلها ({x})
+The ones that caught you out|ما أوقعك في الخطأ
+Nothing saved yet. When a door catches you out, tap Save this for later|لا شيء محفوظ بعد. عندما يوقعك باب في الخطأ، المس «احفظ هذا لوقت لاحق»
+Whatever you've saved, from any test. Once you know one, tap its bookmark and it's off the list|كل ما حفظته من أي اختبار. عندما تتقن أحدها، المس إشارته المرجعية ليخرج من القائمة
+Log in to keep the ones you save, and run them all as one race, whatever they're about|سجّل الدخول كي لا تفقد ما تحفظه، وتركضه كله في سباق واحد مهما كان موضوعه
+Against friends, he only watches. A wrong door costs you half a second|مع الأصدقاء يكتفي بالمشاهدة. الباب الخاطئ يكلفك نصف ثانية
+The ones you save for later|ما تحفظه لوقت لاحق
+On my own|وحدي
+I write all the questions|أكتب كل الأسئلة بنفسي
+Share the load|نتقاسم المهمة
+Friends write some too, then everybody plays|يكتب الأصدقاء بعضها أيضًا، ثم يلعب الجميع
+You can send {n} questions|يمكنك إرسال [n:سؤال واحد/سؤالين/# أسئلة/# سؤالًا/# سؤال]
+You can send 1 question|يمكنك إرسال سؤال واحد
+You can send between {x} and {y} questions|يمكنك إرسال ما بين {x} و{y} من الأسئلة
+Who's inviting them? A nickname, not your full name|من صاحب الدعوة؟ لقب، وليس اسمك الكامل
+At least|الحد الأدنى
+At most|الحد الأقصى
+Get the link|احصل على الرابط
+It has to be between 1 and 100|يجب أن يكون بين 1 و100
+The most can't be less than the least|لا يمكن أن يكون الحد الأقصى أقل من الحد الأدنى
+You send a link, everybody writes a few, and you start the game when you're ready|ترسل رابطًا، ويكتب كل شخص بضعة أسئلة، ثم تبدأ اللعبة عندما تكون مستعدًا
+How many questions can each person send?|كم سؤالًا يمكن لكل شخص أن يرسل؟
+{x} has invited you to help write a quiz: {y}|يدعوك {x} إلى المشاركة في كتابة مسابقة: {y}
+Send this link to your collaborators|أرسل هذا الرابط إلى من سيكتب معك
+Write some yourself|اكتب أسئلتك أنت
+{n} writers, {m} questions|الكتّاب: {n}، الأسئلة: {m}
+{n} writers, 1 question|الكتّاب: {n}، الأسئلة: 1
+1 writer, {n} questions|الكتّاب: 1، الأسئلة: {n}
+1 writer, 1 question|الكتّاب: 1، الأسئلة: 1
+Nobody's written any yet|لم يكتب أحد شيئًا بعد
+They turn up here when they do|ستظهر الأسئلة هنا عند وصولها
+Move {x} up|ارفع {x}
+Move {x} down|أنزل {x}
+Look at {x}'s questions|اعرض أسئلة {x}
+Take out {x}'s questions|احذف أسئلة {x}
+Tap the bin again to take out {x}'s questions|المس سلة المهملات مرة أخرى لحذف أسئلة {x}
+A round for each writer, in the order above|جولة لكل كاتب، بالترتيب أعلاه
+Everybody's questions mixed up, about eight to a round|أسئلة الجميع مختلطة، نحو ثمانية في كل جولة
+Shuffled|مختلطة
+One writer at a time|كاتب بعد آخر
+What order?|بأي ترتيب؟
+The game's ready|اللعبة جاهزة
+Open the game|افتح اللعبة
+Let people write more|اسمح بكتابة المزيد
+Make the game|أنشئ اللعبة
+Make the game, {n} questions|أنشئ اللعبة، [n:سؤال واحد/سؤالان/# أسئلة/# سؤالًا/# سؤال]
+Make the game, 1 question|أنشئ اللعبة، سؤال واحد
+Two hundred questions is the most in one game. Take some out|أقصى عدد في اللعبة الواحدة مئتا سؤال. احذف بعضها
+Then I'll give you the link for the players. Nobody can write any more after that, unless you let them|بعد ذلك أعطيك رابط اللاعبين. ولن يستطيع أحد كتابة المزيد إلا إذا سمحت له
+{x} has invited you to help write this quiz|يدعوك {x} إلى المشاركة في كتابة هذه المسابقة
+That's the most you can send|هذا أقصى ما يمكنك إرساله
+Write at least one|اكتب سؤالًا واحدًا على الأقل
+You need to send at least {x}|عليك إرسال {x} على الأقل
+Submit {n} questions|أرسل [n:سؤالًا واحدًا/سؤالين/# أسئلة/# سؤالًا/# سؤال]
+Submit 1 question|أرسل سؤالًا واحدًا
+Submit|أرسل
+There's no more room in this quiz|لم يبق مكان في هذه المسابقة
+In the game, your own questions don't count for you|في اللعبة، لا تُحسب لك أسئلتك أنت
+Only {x} can see them before the game. In the game, your own don't count for you, so make them hard|قبل اللعبة لا يراها إلا {x}. وفي اللعبة لا تُحسب لك أسئلتك، فاجعلها صعبة
+{x} has your {n} questions. Thank you !|وصلت أسئلتك إلى {x}، وعددها {n}. شكرًا!
+{x} has your 1 question. Thank you !|وصل سؤالك إلى {x}. شكرًا!
+The questions are in, so it's too late to add any|اكتملت الأسئلة، وفات أوان الإضافة
+Change my questions|تعديل أسئلتي
+Go to the game|انتقل إلى اللعبة
+Waiting for {x} to start the game|في انتظار أن يبدأ {x} اللعبة
+Keep the link. When the game's ready, it takes you there|احتفظ بالرابط. عندما تجهز اللعبة، سيأخذك إليها
+Shared|مشتركة
+your questions|أسئلتك
+{x}'s questions|أسئلة {x}
+They're in the middle of a round. You're in the next one|هناك جولة جارية الآن. ستنضم في الجولة التالية
+{x}'s quiz. {n} questions in {y} rounds|مسابقة {x}. عدد الأسئلة: {n}، عدد الجولات: {y}
+{x}'s quiz. 1 question in {y} rounds|مسابقة {x}. عدد الأسئلة: 1، عدد الجولات: {y}
+Carry on with round {n}|تابع من الجولة {n}
+Round {n} of {x}|الجولة {n} من {x}
+Start round {n}|ابدأ الجولة {n}
+End of round {n}|نهاية الجولة {n}
+{n} rounds to go. Next, {x}|[n:بقيت جولة واحدة/بقيت جولتان/بقيت # جولات/بقيت # جولة]. التالي: {x}
+{n} rounds to go|[n:بقيت جولة واحدة/بقيت جولتان/بقيت # جولات/بقيت # جولة]
+1 round to go. Next, {x}|بقيت جولة واحدة. التالي: {x}
+1 round to go|بقيت جولة واحدة
+so far. {x} of {y} right in that round|حتى الآن. {x} من {y} صحيحة في تلك الجولة
+so far. That round was all yours|حتى الآن. كانت أسئلة تلك الجولة كلها لك
+{x}: I got {y} out of 1,000. I challenge you to beat it|{x}: حصلت على {y} من 1,000. أتحداك أن تتفوق عليّ
+Round {n} in {x}|الجولة {n} بعد {x}
+Waiting for {n} runners to finish|في انتظار وصول [n:مشارك واحد/مشاركين اثنين/# مشاركين/# مشاركًا/# مشارك]
+Waiting for 1 runner to finish|في انتظار وصول مشارك واحد
+Waiting for {x} to start round {n}|في انتظار أن يبدأ {x} الجولة {n}
+your saved collection|مجموعتك
+Whatever you've saved, here and in Door Run. Once you know one, tap its bookmark and it's off the list|كل ما حفظته هنا وفي Door Run. عندما تتقن أحدها، المس إشارته المرجعية ليخرج من القائمة
+Run them in Door Run|اركضها في Door Run
+Log in to keep it|سجّل الدخول كي لا تفقده
+The ones you've saved for later, from any test|ما حفظته لوقت لاحق من أي اختبار
+Nothing saved yet. Tap Save this for later on any answer, here or in Door Run, and it lands here|لا شيء محفوظ بعد. المس «احفظ هذا لوقت لاحق» عند أي إجابة، هنا أو في Door Run، فتظهر هنا
+{n} more questions in Door Run, from Geography or a quiz|[n:سؤال واحد آخر/سؤالان آخران/# أسئلة أخرى/# سؤالًا آخر/# سؤال آخر] في Door Run، من الجغرافيا أو من مسابقة
+1 more question in Door Run, from Geography or a quiz|سؤال واحد آخر في Door Run، من الجغرافيا أو من مسابقة
+Last updated 26 December 2026|آخر تحديث 26 ديسمبر 2026
+If you save questions for later, those too, including any from your own lists or from somebody's quiz.|وإن حفظت أسئلة لوقت لاحق فنحتفظ بها أيضًا، ومنها ما جاء من قوائمك أو من مسابقة شخص آخر.
+When several people write a quiz together, we keep each person's questions and the nickname they chose. Only the person who invited them can see those questions before the game. Once it's made, they're part of the quiz, with the writer's nickname on them. We delete whatever's left after 30 days.|عندما يكتب عدة أشخاص مسابقة معًا نحتفظ بأسئلة كل واحد منهم وباللقب الذي اختاره. قبل اللعبة لا يرى تلك الأسئلة إلا صاحب الدعوة. وبعد إنشائها تصبح جزءًا من المسابقة ومعها لقب كاتبها. ونحذف ما يتبقى بعد 30 يومًا.
+Save for later|احفظ لوقت لاحق
+Save for later: {x}|احفظ لوقت لاحق: {x}
+Help me write a quiz|ساعدني في كتابة مسابقة
+out of 1,000. The questions were all yours|من 1,000. كانت الأسئلة كلها لك

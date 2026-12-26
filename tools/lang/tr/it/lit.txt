@@ -1,0 +1,173 @@
+0|Dei ciechi toccano un elefante
+1|Il coniglio astuto ha tre tane
+2|La propria lancia e il proprio scudo si contraddicono
+3|Amare la casa, e anche i corvi sul suo tetto
+4|Uccidere il pollo per avvertire la scimmia
+5|Tirare i germogli per aiutarli a crescere
+6|Senza labbra, i denti hanno freddo
+7|Suonare la cetra a una mucca
+8|Un macaco con il cappello da funzionario
+9|Una freccia, due aquile
+10|Un coltello nascosto in un sorriso
+11|Dipingere un drago e poi aggiungere le pupille
+12|La primavera è tiepida, i fiori sbocciano
+13|Cavalcare il vento, fendere le onde
+14|Una tigre accovacciata, un drago nascosto
+15|Stropicciarsi gli occhi e guardare di nuovo
+16|Un arco riflesso in una coppa sembra un serpente
+17|Portare rami spinosi sulla schiena e chiedere di essere puniti
+18|Disegnare una focaccia per calmare la fame
+19|Disegnare un serpente e aggiungergli le zampe
+20|La volpe si fa forte della tigre
+21|Una rana in fondo al pozzo
+22|Un cuscino alto, nessun pensiero
+23|Un uccello spaventato dall'arco
+24|Un padiglione sospeso in aria
+25|Lanciare un mattone per attirare la giada
+26|Il vecchio cavallo conosce la strada
+27|Chi cavalca la tigre fatica a scendere
+28|Rompere le pentole, affondare le barche
+29|Un uomo di Qi teme che il cielo crolli
+30|La lezione del carro davanti che si è rovesciato
+31|Mao Sui raccomanda sé stesso
+32|Capelli così furiosi da sollevare il cappello
+33|Uno specchio rotto di nuovo intero
+34|Come un pesce che ha trovato l'acqua
+35|Indicare un cervo e chiamarlo cavallo
+36|Il vecchio della frontiera perde il cavallo
+37|L'acqua cala e affiorano le rocce
+38|Fare la guardia a un ceppo aspettando i conigli
+39|Dalla familiarità nasce l'abilità
+40|Si parla di tigri e i volti cambiano colore
+41|Una sbarra di ferro limata fino a diventare un ago
+42|Perse le pecore, riparare l'ovile
+43|Guardare l'oceano e sospirare
+44|Pensare alle prugne per placare la sete
+45|La malattia è arrivata tra cuore e diaframma, dove nessuna medicina agisce
+46|Sulla stessa barca, attraversando il fiume insieme
+47|Anno dopo anno, pace e sicurezza
+48|Sfoggiare l'ascia davanti alla porta di Lu Ban, il maestro falegname
+49|Cento tiri, cento centri
+50|Costruire un carro a porte chiuse
+51|Cercare un cavallo di razza basandosi solo sul ritratto
+52|Il beccaccino e la vongola litigano
+53|Discutere di guerra sulla carta
+54|Tessere un bozzolo e restarci imprigionati
+55|Tre al mattino, quattro alla sera
+56|Chiedere alla tigre la sua pelle
+57|Le note si attardano tra le travi del tetto
+58|Spacciare occhi di pesce per perle
+59|Le vesti celesti non hanno cuciture
+60|Fare da spettro al servizio della tigre, attirando nuove vittime
+61|Rubare il cielo e scambiare il sole
+62|Il Vecchio Sciocco sposta le montagne
+63|Il pennello magico di Ma Liang
+64|Nessun punto debole da attaccare
+65|Finiti gli uccelli, si ripone l'arco
+66|Soffiare sul pelo per cercare difetti
+67|Mille modi, cento piani
+68|Zampe che scalciano, occhi socchiusi (dalla Ballata di Mulan: non si distingue la lepre maschio dalla femmina)
+69|Tutto il cuore, tutta la mente
+70|Battere l'erba e spaventare il serpente
+71|Quattro lati, otto direzioni
+72|Ogni pianta e ogni albero sembra un soldato nemico
+73|Ogni famiglia lo capisce, ogni casa lo sa
+74|Grandi strade, piccoli vicoli
+75|Attirare la tigre lontano dalla montagna
+76|Stenti e amarezza, impegno e lotta
+77|Non sotto il proprio controllo
+78|Tenere la sabbia in bocca e sputarla su un'ombra (come faceva una creatura leggendaria per far ammalare la gente)
+79|Dong Shi imita il cipiglio della bella Xi Shi
+80|Il nome iscritto con l'avanguardia (che portava insegne di canna in testa all'esercito)
+81|Inghiottire un dattero intero
+82|Nato in risposta ai tempi
+83|L'opera fallisce per una sola cesta di terra
+84|Restare sui vecchi passi e chiudersi in sé
+85|Il lupo e il bei (bestia leggendaria dalle zampe corte che cavalca il lupo) si alleano per fare del male
+86|Un finto suonatore di flauto di canne fa numero
+87|L'uccello Jingwei prova a riempire il mare
+88|Un cane che ha perso la casa
+89|Scavare il pozzo solo quando si ha già sete
+90|Slancio come di bambù che si spacca
+91|Gran clamore, polvere che si alza
+92|Il tuo nome viene dopo quello di Sun Shan (l'ultimo nella lista dei promossi)
+93|Una formica prova a scuotere un grande albero
+94|Il portone e il cortile sembrano un mercato
+95|Le stanghe del carro puntano a sud, i solchi vanno a nord
+96|Respiro legato a respiro
+97|Acqua e fuoco non possono convivere
+98|Nemmeno un filo di trascuratezza
+99|Rami grossi, foglie grandi
+100|Il gentiluomo sulla trave
+101|Neanche un attimo ammette ritardi
+102|Rimandare una volta, rimandare ancora
+103|Vento e pioggia in tutta la città
+104|Così piccolo che non vale la pena parlarne
+105|Basta alzare un piede e la bilancia pende
+106|Tagliati di netto, non uguali
+107|Uno stampo, una forma
+108|Farsi strada tra i rovi, tagliare le spine
+109|Usare sé stessi come modello
+110|Chi sta sopra agisce, chi sta sotto imita
+111|L'asino del Guizhou ha esaurito i suoi trucchi
+112|Rimbombante e fiammeggiante
+113|Nessun suono, nessun respiro
+114|Preoccupazioni guardandosi indietro
+115|Il suo arrivo non è stato facile
+116|Incidere la barca per ritrovare la spada (caduta nel fiume)
+117|Chiedere un prezzo, rispondere con un prezzo
+118|Virtù e talento, entrambi presenti
+119|Umore alto, animo ardente
+120|Ordine duraturo, pace durevole
+121|Scacciare le preoccupazioni, risolvere le difficoltà
+122|Guardare i fiori da un cavallo al galoppo
+123|Rafforzarsi senza sosta
+124|Non concordato, eppure uguale
+125|Vivere in pace, amare il proprio lavoro
+126|Spazzato via, non resta nulla
+127|Carne affettata sottile e arrostita, gradita a ogni palato
+128|Molto tempo, senza vedersi
+129|Accettarlo senza vergogna
+130|Vestiti, cibo, casa, viaggi
+131|Affrontarlo con leggerezza
+132|Dall'inizio alla fine, senza mai cambiare
+133|Arrivare a migliaia, salire a decine di migliaia
+134|Tutto ciò che deve esserci c'è
+135|Le ceneri spente tornano ad ardere
+136|Cuore vero, intenzione sincera
+137|Pensare e ripensare, senza mai dimenticare
+138|Carri come acqua che scorre, cavalli come un drago
+139|Testa bassa, animo perduto
+140|Un legame che non si può sciogliere
+141|Voci che ribollono come un calderone
+142|Uno sguardo, nessun confine
+143|Spostamento nascosto, cambiamento silenzioso
+144|Il sole tramonta e la strada è finita
+145|Sentimenti che non si possono trattenere
+146|Grandi lame, asce larghe
+147|Il cielo si capovolge, la terra si ribalta
+148|Non ci si può fare niente
+149|Contenti di sé, ambizioni appagate
+150|Un incrocio a forma del carattere che vuol dire dieci
+151|Questo sale, quello scende
+152|Animo e volontà che si alzano come il vento
+153|Volo improvviso, avanzata impetuosa
+154|Sputare il cuore, versare il sangue a gocce
+155|Attira gli occhi della gente
+156|Eccezionalmente ricco di risultati
+157|Scorrere impetuoso senza fermarsi
+158|Dove c'è una richiesta, c'è sempre una risposta
+159|Quanto tempo è passato da allora?
+160|Gli occhi non si muovono, le pupille fisse
+161|Entrare in profondità, uscire con semplicità
+162|Mani grandi, piedi grandi
+163|Un'aria di gioia che trabocca
+164|Oh, notte santa! Tutte le stelle brillano di luce splendente
+165|Stanotte è un'ora benedetta: è nato il nostro caro Salvatore!
+166|Tutti i popoli del mondo, nel peccato, attendono e sperano
+167|Il Salvatore discende e porta agli uomini la speranza
+168|Gli stanchi hanno trovato gioia e letizia
+169|Lontano, l'alba diffonde una distesa di luce
+170|Venite insieme a inginocchiarvi! Ascoltate, gli angeli cantano!
+171|Santa notte! Oggi è nato il nostro Signore!
+172|Santa notte! Notte di pace!

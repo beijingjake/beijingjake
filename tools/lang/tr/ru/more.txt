@@ -1,0 +1,310 @@
+pig|свинья
+rooster|петух
+goat|коза
+rabbit|кролик
+ox|бык
+rat|крыса
+dog|собака
+monkey|обезьяна
+horse|лошадь
+snake|змея
+tiger|тигр
+dragon|дракон
+Dragon|Дракон
+Pig {n}|Свинья {n}
+Rooster {n}|Петух {n}
+Goat {n}|Коза {n}
+Rabbit {n}|Кролик {n}
+Ox {n}|Бык {n}
+Rat {n}|Крыса {n}
+Dog {n}|Собака {n}
+Monkey {n}|Обезьяна {n}
+Horse {n}|Лошадь {n}
+Snake {n}|Змея {n}
+Tiger {n}|Тигр {n}
+Dragon {n}|Дракон {n}
+you|ты
+right|верно
+wrong|неверно
+{n}st|{n}-е
+{n}nd|{n}-е
+{n}rd|{n}-е
+{n}th|{n}-е
+Hello, teacher|Здравствуйте, учитель
+{n} characters|{n} [n:иероглиф/иероглифа/иероглифов]
+1 character|1 иероглиф
+{n}, word {m}|{n}, слово {m}
+Page {n}|Страница {n}
+Preview, page {n}|Просмотр, страница {n}
+SHEET|ЛИСТ
+MODULE|МОДУЛЬ
+CHUNK (ALPHABETICAL)|ПОРЦИЯ (ПО АЛФАВИТУ)
+LOVINGLY MADE BY|С ЛЮБОВЬЮ СДЕЛАЛ
+THE PAINSTAKING STUDY OF|КРОПОТЛИВОЕ ИЗУЧЕНИЕ:
+Question {n}|Вопрос {n}
+Dragon|Дракон
+and|и
+optional|необязательно
+(optional)|(необязательно)
+slow|медленно
+Child-friendly|Детский режим
+Playing…|Воспроизвожу…
+Saving…|Сохраняю…
+Checking…|Проверяю…
+Looking…|Ищу…
+Joining…|Вхожу…
+Deleting…|Удаляю…
+Right.|Верно.
+instead|вместо этого
+Code:|Код:
+Waiting for them to have their go|Ждём, когда соперник пробежит
+Their score turns up here. If you've gone by then, it's on the first screen next time you're in|Его результат появится здесь. Если уйдёшь раньше, увидишь его на первом экране в следующий раз
+You're {x} of {y}|У тебя {x} место из {y}
+flags|флаги
+capital cities|столицы
+countries by their outline|страны по контуру
+I challenge you to today's Door Run|Вызываю тебя на сегодняшний Door Run
+I challenge you to a race in Chinese|Вызываю тебя на забег по-китайски
+I challenge you to a race about {x}, level {y}|Вызываю тебя на забег: {x}, уровень {y}
+I challenge you to a race about {x}|Вызываю тебя на забег: {x}
+I challenge you to a race about Chinese: {x}{y}|Вызываю тебя на забег по-китайски: {x}{y}
+I challenge you to a race about Chinese: {x}|Вызываю тебя на забег по-китайски: {x}
+I challenge you to my quiz|Вызываю тебя на мой квиз
+I challenge you to beat it|Попробуй обойти меня
+I got {x} in today's Door Run. I challenge you to beat it|У меня {x} в сегодняшнем Door Run. Попробуй обойти
+{x} went first. Can you beat them?|Первым бежал {x}. Обгонишь?
+{x} went first. Can you beat it?|Первым бежал {x}. Сможешь лучше?
+Go now|Бежать сейчас
+I'll show you how they did when they've had their go|Покажу, как получилось у соперника, когда он пробежит
+{x}. I'm waiting for you|{x}. Жду тебя
+{x} has had a go|{x}: забег завершён
+{x}. Your turn|{x}. Твоя очередь
+Your turn|Твоя очередь
+{x}. It starts when we're all in|{x}. Начнём, когда все соберутся
+I challenge you to my quiz: {x}|Вызываю тебя на мой квиз: {x}
+{x}: I got {y} out of 1,000 with a tiger behind me. I challenge you to beat it|{x}: у меня {y} из 1 000, и это с тигром за спиной. Попробуй обойти
+I got {x} out of {y} right first time on {z}. I challenge you to beat it|У меня {x} из {y} с первого раза, список {z}. Попробуй обойти
+I challenge you to a test on {x}|Вызываю тебя на тест: {x}
+Enter your email and I'll send you a link to choose a new password|Введи почту, и я пришлю ссылку, чтобы придумать новый пароль
+Escape the tiger|Убеги от тигра
+{x} trial|Пробный {x}
+1–3 trial|Пробный 1–3
+Hello, {r}|Привет, {r}
+Everyday Chinese, {x}|Повседневный китайский, {x}
+Everyday Chinese: {x}|Повседневный китайский: {x}
+typing|ввод с клавиатуры
+{n} to {m}|{n}–{m}
+{r}, blue-green landscape|{r}, сине-зелёный пейзаж
+{r}, carp|{r}, карп
+{r}, blue and white|{r}, синий с белым
+{r}, imperial yellow|{r}, императорский жёлтый
+{r}, plain line drawing|{r}, рисунок тушью в линию
+{r}, peacock blue|{r}, павлиний синий
+{r}, changed in the kiln|{r}, превращение в печи
+{r}, cloisonné|{r}, перегородчатая эмаль
+Chinese to English, {x}|С китайского на русский, {x}
+English to Chinese, {x}|С русского на китайский, {x}
+Chinese to English|С китайского на русский
+English to Chinese|С русского на китайский
+You're {x}|Ты {x}
+that|то
+convenient|удобный
+tomorrow|завтра
+cheap|дешёвый
+dumplings|пельмени
+blind|слепой
+often|часто
+full|полный
+today|сегодня
+yesterday|вчера
+Your first try|Твоя первая попытка
+Your second try|Твоя вторая попытка
+Your third try|Твоя третья попытка
+Your fourth try|Твоя четвёртая попытка
+Your fifth try|Твоя пятая попытка
+Your sixth try|Твоя шестая попытка
+Your seventh try|Твоя седьмая попытка
+Your eighth try|Твоя восьмая попытка
+Your ninth try|Твоя девятая попытка
+Your tenth try|Твоя десятая попытка
+Remind me tomorrow|Напомнить завтра
+Remind me every day|Напоминать каждый день
+It goes in your own calendar, so there's nothing to log in to|Напоминание будет в твоём календаре, входить никуда не нужно
+This app can't open your calendar. Copy the link, then open it in Safari or Chrome|Это приложение не может открыть календарь. Скопируй ссылку и открой её в Safari или Chrome
+What time?|Во сколько?
+Add to my calendar|Добавить в мой календарь
+A different calendar|Другой календарь
+Add to Google Calendar|Добавить в Google Календарь
+Save it there and you're done. Delete it there when you've had enough|Сохрани его там, и готово. Надоест, удали там же
+Today's Door Run|Сегодняшний Door Run
+Spotted a mistake?|Нашлась ошибка?
+A wrong meaning, a wrong translation, a wrong sound|Неверное значение, перевод или звук
+Set homework with your own words or mine: HSK, everyday Chinese and chengyu|Задавай задания со своими словами или с моими: HSK, повседневный китайский и чэнъюй
+When somebody tells us about a mistake, it sends us what they typed, the word it was about and the language they were using, not who they are.|Когда кто-то сообщает нам об ошибке, сервис присылает, что он написал, о каком слове речь и какой был язык, но не кто это.
+Drill those words bb. Learn Chinese words ten a day: HSK, chengyu, Everyday Chinese or your own words. Free|Учи слова, детка. Десять китайских слов в день: HSK, чэнъюй, повседневный китайский или свои слова. Бесплатно
+Google Calendar|Google Календарь
+Door Run|Door Run
+Word Driller|Word Driller
+Beijing Jake|Beijing Jake
+Scribe|Scribe
+WhatsApp|WhatsApp
+Pleco|Pleco
+0 min|0 мин
+{n}, {x}|{n}, {x}
+on lunedì|lunedì
+Due lunedì|Срок: lunedì
+Was due lunedì|Срок был: lunedì
+Ends lunedì|Заканчивается: lunedì
+{n} words. It ends on lunedì|Слов: {n}. Закончится: lunedì
+1 word. It ends on lunedì|1 слово. Закончится: lunedì
+on martedì|martedì
+Due martedì|Срок: martedì
+Was due martedì|Срок был: martedì
+Ends martedì|Заканчивается: martedì
+{n} words. It ends on martedì|Слов: {n}. Закончится: martedì
+1 word. It ends on martedì|1 слово. Закончится: martedì
+on mercoledì|mercoledì
+Due mercoledì|Срок: mercoledì
+Was due mercoledì|Срок был: mercoledì
+Ends mercoledì|Заканчивается: mercoledì
+{n} words. It ends on mercoledì|Слов: {n}. Закончится: mercoledì
+1 word. It ends on mercoledì|1 слово. Закончится: mercoledì
+on giovedì|giovedì
+Due giovedì|Срок: giovedì
+Was due giovedì|Срок был: giovedì
+Ends giovedì|Заканчивается: giovedì
+{n} words. It ends on giovedì|Слов: {n}. Закончится: giovedì
+1 word. It ends on giovedì|1 слово. Закончится: giovedì
+on venerdì|venerdì
+Due venerdì|Срок: venerdì
+Was due venerdì|Срок был: venerdì
+Ends venerdì|Заканчивается: venerdì
+{n} words. It ends on venerdì|Слов: {n}. Закончится: venerdì
+1 word. It ends on venerdì|1 слово. Закончится: venerdì
+on sabato|sabato
+Due sabato|Срок: sabato
+Was due sabato|Срок был: sabato
+Ends sabato|Заканчивается: sabato
+{n} words. It ends on sabato|Слов: {n}. Закончится: sabato
+1 word. It ends on sabato|1 слово. Закончится: sabato
+on domenica|domenica
+Due domenica|Срок: domenica
+Was due domenica|Срок был: domenica
+Ends domenica|Заканчивается: domenica
+{n} words. It ends on domenica|Слов: {n}. Закончится: domenica
+1 word. It ends on domenica|1 слово. Закончится: domenica
+My saved collection|Моя подборка
+One of yours|Твой вопрос
+By {x}|Автор: {x}
+Yours|Твой
+The one you ran at|Твой выбор
+That's as many as it holds. Take some off first|Больше не поместится. Сначала убери что-нибудь
+Save this for later|Сохранить на потом
+Log in at the end to keep it|Войди в конце, чтобы не потерять
+You made it !|Ты на финише!
+Know one of these now? Tap its bookmark and it's off the list|Уже знаешь что-то из этого? Нажми на закладку, и оно уйдёт из списка
+{x} saved for later|Сохранено на потом: {x}
+. Log in to keep what you save, and run it all as one race|. Войди, чтобы ничего не потерять и пробежать всё одним забегом
+Run them|Начать забег
+Save all {x}|Сохранить все ({x})
+The ones that caught you out|Ловушки этого забега
+Nothing saved yet. When a door catches you out, tap Save this for later|Пока пусто. Если дверь окажется не та, нажми «Сохранить на потом»
+Whatever you've saved, from any test. Once you know one, tap its bookmark and it's off the list|Всё, что сохранено на потом, из любых тестов. Когда запомнишь, нажми на закладку, и вопрос уйдёт из списка
+Log in to keep the ones you save, and run them all as one race, whatever they're about|Войди, чтобы не потерять сохранённое и пробежать всё одним забегом, о чём бы ни были вопросы
+Against friends, he only watches. A wrong door costs you half a second|Когда бежишь с друзьями, он только смотрит. Неверная дверь стоит полсекунды
+The ones you save for later|То, что сохраняешь на потом
+On my own|В одиночку
+I write all the questions|Все вопросы пишу я
+Share the load|Вместе с друзьями
+Friends write some too, then everybody plays|Друзья тоже пишут вопросы, а потом играют все
+You can send {n} questions|Можно отправить {n} [n:вопрос/вопроса/вопросов]
+You can send 1 question|Можно отправить 1 вопрос
+You can send between {x} and {y} questions|Можно отправить от {x} до {y} [y:вопроса/вопросов/вопросов]
+Who's inviting them? A nickname, not your full name|Кто приглашает? Прозвище, а не полное имя
+At least|Минимум
+At most|Максимум
+Get the link|Получить ссылку
+It has to be between 1 and 100|Нужно число от 1 до 100
+The most can't be less than the least|Максимум не может быть меньше минимума
+You send a link, everybody writes a few, and you start the game when you're ready|Ты отправляешь ссылку, каждый пишет по нескольку вопросов, и ты начинаешь игру, когда всё готово
+How many questions can each person send?|Сколько вопросов может прислать каждый?
+{x} has invited you to help write a quiz: {y}|{x} приглашает тебя вместе написать квиз: {y}
+Send this link to your collaborators|Отправь эту ссылку тем, кто пишет вместе с тобой
+Write some yourself|Написать свои вопросы
+{n} writers, {m} questions|Авторов: {n}, вопросов: {m}
+{n} writers, 1 question|Авторов: {n}, вопросов: 1
+1 writer, {n} questions|Авторов: 1, вопросов: {n}
+1 writer, 1 question|Авторов: 1, вопросов: 1
+Nobody's written any yet|Пока никто ничего не написал
+They turn up here when they do|Вопросы появятся здесь
+Move {x} up|Поднять: {x}
+Move {x} down|Опустить: {x}
+Look at {x}'s questions|Посмотреть вопросы, автор {x}
+Take out {x}'s questions|Убрать вопросы, автор {x}
+Tap the bin again to take out {x}'s questions|Нажми на корзину ещё раз, чтобы убрать вопросы, автор {x}
+A round for each writer, in the order above|По раунду на каждого автора, в порядке списка выше
+Everybody's questions mixed up, about eight to a round|Все вопросы вперемешку, примерно по восемь на раунд
+Shuffled|Вперемешку
+One writer at a time|Автор за автором
+What order?|В каком порядке?
+The game's ready|Игра готова
+Open the game|Открыть игру
+Let people write more|Пусть пишут ещё
+Make the game|Создать игру
+Make the game, {n} questions|Создать игру, {n} [n:вопрос/вопроса/вопросов]
+Make the game, 1 question|Создать игру, 1 вопрос
+Two hundred questions is the most in one game. Take some out|В одной игре не больше двухсот вопросов. Убери лишние
+Then I'll give you the link for the players. Nobody can write any more after that, unless you let them|Потом я дам тебе ссылку для игроков. После этого писать уже нельзя, если только ты не разрешишь
+{x} has invited you to help write this quiz|{x} приглашает тебя вместе написать этот квиз
+That's the most you can send|Больше отправить нельзя
+Write at least one|Напиши хотя бы один
+You need to send at least {x}|Нужно отправить хотя бы {x}
+Submit {n} questions|Отправить {n} [n:вопрос/вопроса/вопросов]
+Submit 1 question|Отправить 1 вопрос
+Submit|Отправить
+There's no more room in this quiz|В этом квизе больше нет места
+In the game, your own questions don't count for you|В игре твои собственные вопросы тебе не засчитываются
+Only {x} can see them before the game. In the game, your own don't count for you, so make them hard|До игры их видит только {x}. В игре твои вопросы тебе не засчитываются, так что пиши посложнее
+{x} has your {n} questions. Thank you !|{x} уже видит твои вопросы: {n}. Спасибо!
+{x} has your 1 question. Thank you !|{x} уже видит твой вопрос. Спасибо!
+The questions are in, so it's too late to add any|Вопросы уже собраны, добавить новые нельзя
+Change my questions|Изменить мои вопросы
+Go to the game|Перейти к игре
+Waiting for {x} to start the game|Ждём, когда {x} начнёт игру
+Keep the link. When the game's ready, it takes you there|Сохрани ссылку. Когда игра будет готова, она приведёт тебя туда
+Shared|Общий
+your questions|твои вопросы
+{x}'s questions|вопросы, автор {x}
+They're in the middle of a round. You're in the next one|Сейчас идёт раунд. Ты вступишь в следующем
+{x}'s quiz. {n} questions in {y} rounds|Квиз, автор {x}. Вопросов: {n}, раундов: {y}
+{x}'s quiz. 1 question in {y} rounds|Квиз, автор {x}. Вопросов: 1, раундов: {y}
+Carry on with round {n}|Продолжить с раунда {n}
+Round {n} of {x}|Раунд {n} из {x}
+Start round {n}|Начать раунд {n}
+End of round {n}|Конец раунда {n}
+{n} rounds to go. Next, {x}|[n:Остался # раунд/Осталось # раунда/Осталось # раундов]. Дальше: {x}
+{n} rounds to go|[n:Остался # раунд/Осталось # раунда/Осталось # раундов]
+1 round to go. Next, {x}|Остался 1 раунд. Дальше: {x}
+1 round to go|Остался 1 раунд
+so far. {x} of {y} right in that round|пока что. {x} из {y} верно в этом раунде
+so far. That round was all yours|пока что. В этом раунде все вопросы были твои
+{x}: I got {y} out of 1,000. I challenge you to beat it|{x}: у меня {y} из 1 000. Попробуй обойти
+Round {n} in {x}|Раунд {n} через {x}
+Waiting for {n} runners to finish|Ждём, пока добегут ещё {n}
+Waiting for 1 runner to finish|Ждём, пока добежит ещё 1
+Waiting for {x} to start round {n}|Ждём, когда {x} начнёт раунд {n}
+your saved collection|свою подборку
+Whatever you've saved, here and in Door Run. Once you know one, tap its bookmark and it's off the list|Всё, что сохранено на потом, здесь и в Door Run. Когда запомнишь, нажми на закладку, и слово уйдёт из списка
+Run them in Door Run|Пробежать их в Door Run
+Log in to keep it|Войди, чтобы не потерять
+The ones you've saved for later, from any test|То, что сохранено на потом, из любых тестов
+Nothing saved yet. Tap Save this for later on any answer, here or in Door Run, and it lands here|Пока пусто. Нажми «Сохранить на потом» под любым ответом, здесь или в Door Run, и он появится тут
+{n} more questions in Door Run, from Geography or a quiz|Ещё {n} [n:вопрос/вопроса/вопросов] в Door Run, по географии или из квиза
+1 more question in Door Run, from Geography or a quiz|Ещё 1 вопрос в Door Run, по географии или из квиза
+Last updated 26 December 2026|Обновлено 26 декабря 2026 года
+If you save questions for later, those too, including any from your own lists or from somebody's quiz.|Если ты сохраняешь вопросы на потом, то и их, в том числе из своих списков или из чужого квиза.
+When several people write a quiz together, we keep each person's questions and the nickname they chose. Only the person who invited them can see those questions before the game. Once it's made, they're part of the quiz, with the writer's nickname on them. We delete whatever's left after 30 days.|Когда несколько человек пишут квиз вместе, мы храним вопросы каждого и выбранное им прозвище. До игры эти вопросы видит только тот, кто пригласил остальных. Когда игра создана, они становятся частью квиза, и рядом с ними стоит прозвище автора. Всё, что осталось, мы удаляем через 30 дней.
+Save for later|Сохранить на потом
+Save for later: {x}|Сохранить на потом: {x}
+Help me write a quiz|Помоги мне написать квиз
+out of 1,000. The questions were all yours|из 1 000. Все вопросы были твои

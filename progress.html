@@ -15,13 +15,14 @@
 <meta name="apple-mobile-web-app-title" content="Beijing Jake">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=93">
-<link rel="stylesheet" href="style.css?v=93">
-<script src="lang.js?v=93" data-words></script>
-<script src="fx.js?v=93"></script>
+<link rel="stylesheet" href="fonts.css?v=95">
+<link rel="stylesheet" href="style.css?v=95">
+<script src="lang.js?v=95" data-words></script>
+<script src="fx.js?v=95"></script>
 <meta name="referrer" content="same-origin">
-<link rel="stylesheet" href="dash.css?v=93">
-<style id="framed">body { display: none !important; }</style>
+<link rel="stylesheet" href="dash.css?v=95">
+<style id="framed">body { display: none !important; }
+</style>
 <script>
 /* Only show this page in its own window, so no other site can trick you into pressing its buttons */
 if (window.top === window.self) document.getElementById("framed").remove(); else window.top.location = window.self.location.href;
@@ -86,6 +87,27 @@ details.attempt { border-top: 1.5px solid var(--grid); } details.attempt > summa
 @keyframes ds-bounce { 0%, 40%, 100% { transform: translateY(0) scale(1, 1); } 8% { transform: scale(1.06, .92); } 20% { transform: translateY(-16%) scale(.97, 1.04); } 32% { transform: translateY(0) scale(1.03, .97); } }
 @keyframes ds-jump { 0%, 100% { transform: translateY(0) rotate(0) scale(1, 1); } 15% { transform: scale(1.1, .86); } 45% { transform: translateY(-34%) rotate(-8deg) scale(.95, 1.07); } 60% { transform: translateY(-34%) rotate(8deg); } 85% { transform: translateY(0) scale(1.06, .94); } }
 @media (max-width: 480px) { .ds-body .bjd { width: 104px; } .dragon-say .say { font-size: 18px; } }
+/* right to left: made by tools/lang/rtl.js, so change it there */
+[dir="rtl"] .stats { padding-right: 0; padding-left: 1.5px }
+[dir="rtl"] .stat { margin-right: 0; margin-left: -1.5px }
+[dir="rtl"] .pill { margin-left: 0; margin-right: 12px }
+[dir="rtl"] .chips { padding-right: 0; padding-left: 1.5px }
+[dir="rtl"] .chip { margin-right: 0; margin-left: -1.5px }
+[dir="rtl"] .info-btn { margin-left: 0; margin-right: 6px }
+[dir="rtl"] .chunk-ways { padding-right: 0; padding-left: 1.5px }
+[dir="rtl"] .chunk-ways span { margin-right: 0; margin-left: -1.5px }
+[dir="rtl"] .badge.got:hover svg { transform: rotate(-45deg) }
+[dir="rtl"] .tally { padding-right: 0; padding-left: 1.5px }
+[dir="rtl"] .tally .t { margin-right: 0; margin-left: -1.5px }
+[dir="rtl"] #cert .c-mark { margin-right: 0; margin-left: -.22em }
+[dir="rtl"] #cert .c-flower { right: auto; left: 8% }
+[dir="rtl"] .dragon-say .say { transform-origin: 100% 100% }
+[dir="rtl"] .dragon-say .say::before { left: auto; right: -8px; border-left: 0; border-right: inherit; transform: rotate(-45deg) }
+[dir="rtl"] .dragon-say.typing .say > span:first-child::after { margin-left: 0; margin-right: 1px }
+[dir="rtl"] .dragon-say.lvl4.go .ds-body::before { left: auto; right: -6px }
+[dir="rtl"] .dragon-say.lvl4.go .ds-body::after { right: auto; left: -4px }
+[dir="rtl"] .ds-hat { left: auto; right: 39%; transform-origin: 90% 100% }
+/* end of right to left */
 </style>
 </head>
 <body>
@@ -108,7 +130,7 @@ details.attempt { border-top: 1.5px solid var(--grid); } details.attempt > summa
 
   <footer class="foot">
     <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
-    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="privacy">Privacy</a></p>
+    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="privacy">Privacy</a></p>
     <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
   </footer>
 </main>
@@ -138,11 +160,11 @@ details.attempt { border-top: 1.5px solid var(--grid); } details.attempt > summa
   </div>
 </div>
 
-<script src="drill/modules.js?v=93"></script>
+<script src="drill/modules.js?v=95"></script>
 <script>BJLang.words(window.BJ_MODULES);</script>
-<script src="dragon.js?v=93"></script>
-<script src="count.js?v=93"></script>
-<script src="account.js?v=93"></script>
+<script src="dragon.js?v=95"></script>
+<script src="count.js?v=95"></script>
+<script src="account.js?v=95"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -349,7 +371,7 @@ details.attempt { border-top: 1.5px solid var(--grid); } details.attempt > summa
   const reducedMotion = () => !BJFx.moves();
   const dragonSeen = new Set();   /* each message types itself out once per page view; a re-render after syncing shows it straight away */
   function dragonBox(n, total, key) {
-    const [lvl, pose, line] = DRAGON[dragonStep(n, total)];
+    const [lvl, pose, en] = DRAGON[dragonStep(n, total)], line = window.BJLang ? BJLang.t(en) : en;   /* put into the reader's language first, so he types it out in that */
     const box = el("div", "dragon-say lvl" + lvl);
     const body = el("span", "ds-body");
     let d = null;
@@ -357,7 +379,7 @@ details.attempt { border-top: 1.5px solid var(--grid); } details.attempt > summa
     if (lvl === 5) { const hat = el("span", "ds-hat"); hat.setAttribute("aria-hidden", "true"); hat.innerHTML = '<svg viewBox="0 0 60 44"><ellipse cx="30" cy="38" rx="28" ry="5" fill="#1b2433"/><path d="M13 38V8q0-5 5-5h24q5 0 5 5v30z" fill="#1b2433"/><rect x="13" y="27" width="34" height="6" fill="#c8372d"/></svg>'; body.appendChild(hat); }
     box.appendChild(body);
     const say = el("div", "say"), shown = el("span", "", ""), full = el("span", "vh", line);
-    shown.setAttribute("aria-hidden", "true");
+    shown.setAttribute("aria-hidden", "true"); shown.setAttribute("translate", "no");
     say.append(shown, full); box.appendChild(say);
     const finish = () => {
       shown.textContent = line;

@@ -24,11 +24,11 @@
 <meta name="apple-mobile-web-app-title" content="Word Driller">
 <link rel="preload" href="../fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts.css?v=93">
-<link rel="stylesheet" href="../style.css?v=93">
-<script src="../lang.js?v=93" data-words></script>
-<script src="../fx.js?v=93"></script>
-<link rel="stylesheet" href="drill.css?v=93">
+<link rel="stylesheet" href="../fonts.css?v=95">
+<link rel="stylesheet" href="../style.css?v=95">
+<script src="../lang.js?v=95" data-words></script>
+<script src="../fx.js?v=95"></script>
+<link rel="stylesheet" href="drill.css?v=95">
 </head>
 <body>
 
@@ -222,7 +222,7 @@
           <section class="sc-step" aria-labelledby="sc-l3">
             <h2 class="sc-lab" id="sc-l3">Words</h2>
             <p class="sc-tip">Before you start, get to know the tones. Tap the speaker on each word</p>
-            <div class="sc-meta"><span id="sc-count" aria-live="polite"></span><span><button type="button" class="linkish" id="sc-all">All</button> <button type="button" class="linkish" id="sc-none" style="margin-left:14px">None</button></span></div>
+            <div class="sc-meta"><span id="sc-count" aria-live="polite"></span><span><button type="button" class="linkish" id="sc-all">All</button> <button type="button" class="linkish" id="sc-none" style="margin-inline-start:14px">None</button></span></div>
             <div class="sc-words" id="sc-words"></div>
           </section>
           <section class="sc-step" aria-labelledby="sc-l4">
@@ -524,6 +524,7 @@
         <button class="linkish" id="v-write" type="button">Write it</button>
         <button class="btn ghost small" id="mean-override" type="button"></button>
       </div>
+      <div id="v-later"></div>
       <div id="v-oops"></div>
     </div>
   </section>
@@ -568,7 +569,7 @@
   </div>
   <footer class="foot">
     <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
-    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="../privacy">Privacy</a></p>
+    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="../services">Work with me</a><a href="../resources">Useful links</a><a href="../privacy">Privacy</a></p>
     <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
   </footer>
 </main>
@@ -647,7 +648,7 @@
     </div></details>
     </div>
     <div><label class="toggle" for="set-clean"><input type="checkbox" id="set-clean"><span>Child-friendly</span></label>
-      <p class="hint" id="clean-note" style="margin-left:33px">Hides the rude slang, the drinking chapter and the donation asks on this device</p></div>
+      <p class="hint" id="clean-note" style="margin-inline-start:33px">Hides the rude slang, the drinking chapter and the donation asks on this device</p></div>
     <fieldset id="fs-account" hidden>
       <legend>Account</legend>
       <p class="hint" id="acct-set-note"></p>
@@ -731,23 +732,24 @@
   </form>
 </dialog>
 
-<script src="../count.js?v=93"></script>
-<script src="../ink.js?v=93"></script>
-<script src="../carp.js?v=93"></script>
-<script src="../sound.js?v=93"></script>
-<script src="../dragon.js?v=93"></script>
-<script src="../account.js?v=93"></script>
-<script src="../class.js?v=93"></script>
-<script src="../stats.js?v=93"></script>
-<script src="../habit.js?v=93"></script>
-<script src="../share.js?v=93"></script>
-<script src="../oops.js?v=93"></script>
-<script src="modules.js?v=93"></script>
+<script src="../count.js?v=95"></script>
+<script src="../ink.js?v=95"></script>
+<script src="../carp.js?v=95"></script>
+<script src="../sound.js?v=95"></script>
+<script src="../dragon.js?v=95"></script>
+<script src="../account.js?v=95"></script>
+<script src="../class.js?v=95"></script>
+<script src="../stats.js?v=95"></script>
+<script src="../habit.js?v=95"></script>
+<script src="../share.js?v=95"></script>
+<script src="../oops.js?v=95"></script>
+<script src="../saved.js?v=95"></script>
+<script src="modules.js?v=95"></script>
 <script>BJLang.words(window.BJ_MODULES);</script>
-<script src="today.js?v=93"></script>
-<script src="tree.js?v=93"></script>
-<script src="write.js?v=93"></script>
-<script src="sheet.js?v=93"></script>
+<script src="today.js?v=95"></script>
+<script src="tree.js?v=95"></script>
+<script src="write.js?v=95"></script>
+<script src="sheet.js?v=95"></script>
 <script>
 "use strict";
 /* ================= basics ================= */
@@ -1949,7 +1951,7 @@ function showModuleScreen() {
   $("m-scribe").href = "#scribe/" + href(m.id).slice(1); $("m-scribe").hidden = m.id === "today";
   const wl = $("m-words"), sig = m.id + "|" + m.words.length + "|" + settings.script; if (wl.dataset.sig !== sig) { wl.dataset.sig = sig; wl.textContent = ""; wl.append(BJTree.seeWords(m)); } wl.hidden = m.id === "today" || m.id === "tricky" && !m.words.length;
   $("m-edit").hidden = !m.mine;
-  $("m-run").href = "../run#" + (m.id === "tricky" ? "tricky" : "m=" + encodeURIComponent(m.id)); $("m-run").hidden = m.id === "today" || !!m.hw || m.words.length < 4;
+  $("m-run").href = "../run#" + (m.id === "tricky" || m.id === "saved" ? m.id : "m=" + encodeURIComponent(m.id)); $("m-run").hidden = m.id === "today" || !!m.hw || m.words.length < 4 && m.id !== "saved";
   $("m-sethw").hidden = !isTutor() || !!m.hw || !!m.free || !!m.dyn; $("m-sethw").href = "../teach#set/" + href(m.id).slice(1);
   if (m.mine) { $("m-edit").href = "#lists/edit/" + encodeURIComponent(m.id); $("m-back").href = "#lists"; $("m-back").textContent = "Your own words"; }
   $("m-desc").textContent = m.blurb || ""; $("m-desc").hidden = !m.blurb;
@@ -2337,13 +2339,14 @@ function route() {
   let id = location.hash.replace(/^#/, "").split("/").map(s => { try { return decodeURIComponent(s); } catch (e) { return s; } }).join("/");
   arrivedNow = arrived; arrived = false;
   const few = /^tricky\/(\d+)$/.exec(id); if (few) { areaPick = { id: "tricky", n: few[1] }; id = "tricky"; }
-  if (id === "tricky" || id === "today" || id === "modules" || !id) BJDaily.build();
+  if (id === "tricky" || id === "saved" || id === "today" || id === "modules" || !id) BJDaily.build();
   if (id === "today/go") {   /* from the dashboard: straight in */
     BJDaily.build(); const s = progress.today; history.replaceState(null, "", "#today"); id = "today";
     if (!s || !modById("today") || !(s.stage === "round" || s.stage === "summary")) { arrived = false; BJDaily.start(); if (M && M.id === "today") return; } else resumeFromCode = "today";
   }
   if (id === "today" && (!modById("today") || !progress.today || progress.today.stage === "fresh")) id = "";
   if (few && arrivedNow && progress.tricky && progress.tricky.stage !== "round") progress.tricky = cleanTest(progress.tricky);
+  if (id === "saved" && !loggedIn()) { showLocked({ id, title: "My saved collection" }); return; }
   const m = id ? modById(id) : null;
   const g = !m && id ? groupById(id) : null, A = !m && !g ? BJTree.areaOf(id) : null;
   if (/^code=/i.test(id)) { if (!useCode(id.slice(5), null)) { showIntro(); const msg = document.querySelector("#code-form-intro .code-msg"); if (msg) msg.textContent = decodeCode(id.slice(5)).error; } return; }
@@ -2367,7 +2370,7 @@ function route() {
   else if (m) openModule(m);
   else if (g && g.direct && !g.soon && groupModules(g.id)[0]) openModule(groupModules(g.id)[0]);
   else if (A) openArea(A);
-  else if (id === "tricky") showModules("tricky");   /* nothing on the list yet */
+  else if (id === "tricky" || id === "saved") showModules(id);   /* nothing on the list yet */
   else if (g && g.id === "homework") showGroup(g);
   else if (g && !g.soon) showModules(g.id);
   else showModules();
@@ -2533,10 +2536,14 @@ const WAYS = {
   fr: { stop: "le la les l un une des du de d au aux a en se s etre est sont on qqn qqch quelqu quelque chose mon ma mes ton ta tes son sa ses ce cette", lead: /^(?:(?:le|la|les|un|une|des|du|se|etre) |(?:l|s|d)')/, end: /(?:ees|ee|es|er|e|s|x)$/ },
   es: { stop: "el la los las un una unos unas de del al a en se ser estar es algo alguien mi tu su lo", lead: /^(el|la|los|las|un|una|unos|unas|ser|estar) /, end: /(?:arse|erse|irse|os|as|es|o|a|s)$/ },
   de: { stop: "der die das den dem ein eine einen einem zu zum zur sich sein ist sind etw etwas jmd jemand jemanden mein dein von im in am an", lead: /^(der|die|das|den|dem|ein|eine|einen|sich|zu) /, end: /(?:en|er|es|em|e|n|s)$/ },
+  it: { stop: "il lo la i gli le l un uno una di del della dello dei degli delle d a al alla in da per e si essere stare qn qc qualcuno qualcosa mio mia tuo tua suo sua che", lead: /^(?:(?:il|lo|la|i|gli|le|un|uno|una|essere|stare) |(?:l|un|d)')/, end: /(?:arsi|ersi|irsi|are|ere|ire|hi|he|i|e|o|a)$/ },
+  ru: { stop: "в на и с со к о об у а быть это кто что чеи мои твои свои его ее их", lead: /^(?:быть) /, end: /(?:ться|тся|ыми|ими|ого|его|ому|ему|ами|ями|ить|ать|ять|еть|уть|ыть|ыи|ии|ои|еи|ая|яя|ое|ее|ые|ие|ым|им|ых|их|ую|юю|ам|ям|ах|ях|ом|ем|ов|ев|ть|ти|а|я|ы|и|о|е|у|ю|ь)$/ },
+  ar: { stop: "في من علي الي عن مع او و شيء شخص ما ان هو هي", lead: /^(?:ان |[يتا](?=\p{L}{3}))/u, end: /(?:ات|ون|ين|وا|ها)$/ },
   ko: { stop: "하다 것 좀", lead: /^$/, end: /(?:을|를|은|는|의|에)$/ }
-}, WAY = WAYS[BJLang.id] || WAYS.en, FOREIGN = BJLang.id !== "en", KO = BJLang.id === "ko";
+}, WAY = WAYS[BJLang.id] || WAYS.en, FOREIGN = BJLang.id !== "en", KO = BJLang.id === "ko", AR = BJLang.id === "ar";
 const STOP = new Set(WAY.stop.split(" ").filter(Boolean));
-const plainer = (s) => KO ? s : s.replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+/* Arabic: the marks over and under, the little hamzas, ة and ه, ى and ي, and "the" on the front, none of them matter */
+const plainer = (s) => KO ? s : AR ? s.normalize("NFD").replace(/[\u0610-\u061a\u064b-\u065f\u0670\u0640]/g, "").replace(/ٱ/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/(^|[^\p{L}])ال(?=\p{L}{2})/gu, "$1") : s.replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const norm = (s) => FOREIGN ? plainer(s.toLowerCase().normalize("NFC").replace(/[’‘]/g, "'")).replace(/[^\p{L}\p{N}' ]+/gu, " ").replace(/\s+/g, " ").trim() : s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
 const stripLead = (s) => s.replace(WAY.lead, "");
 const stem = (w) => { const s = FOREIGN ? w.replace(WAY.end, "") : w.replace(/'s$/, "").replace(/(ing|ed|es|s)$/, ""); return s.length >= (KO ? 1 : 3) ? s : w; };
@@ -2574,16 +2581,17 @@ function close(a, b) {
   if (a === b) return true;
   if (KO) return koBits(a).some(x => koBits(b).some(y => koOne(x, y)));
   const L = Math.max(a.length, b.length);
+  if (AR) return lev(a, b) <= (L <= 5 ? 0 : L <= 9 ? 1 : 2);   // Arabic words are short, and one letter makes another word: مكتب an office, مكتبة a library
   return lev(a, b) <= (L <= 4 ? 0 : L <= 6 ? 1 : L <= 10 ? 2 : 3);
 }
 function glosses(en) {
   const out = [];
   /* split on ; and / and also on commas outside brackets: "college, academy, institute" accepts each one */
   const pieces = [];
-  en.split(/;|\//).map(s => s.trim()).filter(Boolean).forEach(p => {
+  en.split(/;|؛|\//).map(s => s.trim()).filter(Boolean).forEach(p => {
     pieces.push(p);
-    if (/measure word|particle|used (after|before|to|for|in|with)|indicating|prefix|suffix|unit of|classificateur|particule|préfixe|suffixe|clasificador|partícula|prefijo|sufijo|Zählwort|Partikel|Vorsilbe|Nachsilbe|양사|조사\)|접두사|접미사/i.test(p)) return;   // "measure word for paintings, photos" stays whole
-    const bits = p.split(/,(?![^(]*\))/).map(x => x.trim()).filter(Boolean);
+    if (/measure word|particle|used (after|before|to|for|in|with)|indicating|prefix|suffix|unit of|classificateur|particule|préfixe|suffixe|clasificador|partícula|prefijo|sufijo|Zählwort|Partikel|Vorsilbe|Nachsilbe|양사|조사\)|접두사|접미사|classificatore|particella|prefisso|suffisso|счётное слово|частица|приставка|суффикс|كلمة عدّ|أداة|بادئة|لاحقة/i.test(p)) return;   // "measure word for paintings, photos" stays whole
+    const bits = p.split(/[,،](?![^(]*\))/).map(x => x.trim()).filter(Boolean);
     if (bits.length > 1) pieces.push(...bits);
   });
   pieces.forEach(p => {
@@ -2597,7 +2605,7 @@ function glosses(en) {
 }
 const contentWords = (s) => s.split(" ").filter(w => w && !STOP.has(w)).map(stem);
 function judgeEnglish(typed, en) {
-  const parts = typed.split(/[;,\/]| or /i).map(x => stripLead(norm(x))).filter(Boolean);
+  const parts = typed.split(/[;,\/،؛]| or /i).map(x => stripLead(norm(x))).filter(Boolean);
   const gs = glosses(en);
   for (const tp of parts) {
     for (const g of gs) {
@@ -2618,7 +2626,7 @@ try { if (!FOREIGN) fetch("meanings.json").then(r => r.ok ? r.json() : null).the
 const LIGHT = new Set("to a an the be sth sb someone something one one's oneself".split(" "));
 const lightWords = (x) => x.split(" ").filter(w => w && !LIGHT.has(w)).map(stem);
 function judgeStrict(typed, en) {   // dictionary meanings: the whole meaning must match, word for word, not just part of it
-  const parts = typed.split(/[;,\/]| or /i).map(x => stripLead(norm(x))).filter(Boolean);
+  const parts = typed.split(/[;,\/،؛]| or /i).map(x => stripLead(norm(x))).filter(Boolean);
   const gs = glosses(en);
   return parts.some(tp => gs.some(g => {
     if (close(tp, g)) return true;
@@ -2642,7 +2650,7 @@ function judgeMore(typed, w) {
   if (x[0] && judgeStrict(typed, x[0])) return "dict";
   if (x[2] && judgeStrict(typed, x[2])) return "also";
   if (x[1]) {
-    const parts = typed.split(/[;,\/]| or /i).map(t => stripLead(norm(t))).filter(Boolean);
+    const parts = typed.split(/[;,\/،؛]| or /i).map(t => stripLead(norm(t))).filter(Boolean);
     if (parts.some(tp => x[1].some(sy => close(tp, sy)))) return "close";
   }
   return null;
@@ -3097,6 +3105,7 @@ function showVerdict(note, waiting) {
   $("v-zh").hidden = !needZh; if (needZh) setZh($("v-zh"), zhOf(cur));
   $("v-py").hidden = !needPy; $("v-py").textContent = cur[1];
   $("v-meaning").textContent = cur[2];
+  $("v-later").replaceChildren(...(waiting ? [] : [BJDaily.later(cur)]));
   { const own = !M || M.mine || (M.hw && !M.src), w = cur; $("v-oops").replaceChildren(...(own || !window.BJOops || waiting ? [] : [window.BJOops(() => ({ Where: "Word Driller, " + fullTitle(M), Word: w[0] + " " + w[1], Says: w[2] }))])); }   /* not on somebody's own list: they can put that right themselves */
   const from = (M.dyn && BJDaily.homeOf(cur[0])) || M;
   $("v-src").textContent = srcLabel(from);
@@ -3292,20 +3301,21 @@ async function tablePdf(o) {
     const c = cv.getContext("2d");
     c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
     c.textBaseline = "alphabetic";
+    const put = (t, x, y) => { if (AR) { c.textAlign = "right"; x = W - x; } c.fillText(t, x, y); };   // Arabic: the whole page the other way round
     let yy;
     if (p === 0) {
-      c.fillStyle = cobalt; c.font = "400 30px " + HEAD; c.fillText("Beijing Jake's Word Driller", MX, MTOP);
-      c.fillStyle = ink; c.font = "400 72px " + HEAD; c.fillText(o.heading, MX, MTOP + 88);
-      c.fillStyle = muted; c.font = "400 32px " + UI; subLines.forEach((t, i) => c.fillText(t, MX, MTOP + 145 + i * 42));
+      c.fillStyle = cobalt; c.font = "400 30px " + HEAD; put("Beijing Jake's Word Driller", MX, MTOP);
+      c.fillStyle = ink; c.font = "400 72px " + HEAD; put(o.heading, MX, MTOP + 88);
+      c.fillStyle = muted; c.font = "400 32px " + UI; subLines.forEach((t, i) => put(t, MX, MTOP + 145 + i * 42));
       if (o.score) {
         const top = MTOP + 145 + (subLines.length - 1) * 42 + 40;
-        c.fillStyle = ink; c.font = "400 100px " + HEAD; c.fillText(o.score.big, MX, top + 92);
-        c.fillStyle = cobalt; c.font = "600 32px " + UI; c.fillText(o.score.line, MX, top + 142);
-        if (o.score.after) { c.fillStyle = muted; c.font = "400 30px " + UI; c.fillText(o.score.after, MX, top + 186); }
+        c.fillStyle = ink; c.font = "400 100px " + HEAD; put(o.score.big, MX, top + 92);
+        c.fillStyle = cobalt; c.font = "600 32px " + UI; put(o.score.line, MX, top + 142);
+        if (o.score.after) { c.fillStyle = muted; c.font = "400 30px " + UI; put(o.score.after, MX, top + 186); }
       }
       yy = firstTop;
     } else {
-      c.fillStyle = muted; c.font = "600 26px " + UI; c.fillText(wrap(o.running, "600 26px " + UI, cw)[0], MX, MTOP);
+      c.fillStyle = muted; c.font = "600 26px " + UI; put(wrap(o.running, "600 26px " + UI, cw)[0], MX, MTOP);
       yy = otherTop;
     }
     pages[p].forEach(b => {
@@ -3313,39 +3323,39 @@ async function tablePdf(o) {
         let labelsY = yy + 16;
         if (b.title) {
           const ty = yy + b.h - 74;
-          c.fillStyle = /^Wrong/.test(b.title) ? bad : /^Right/.test(b.title) ? good : ink; c.font = "400 42px " + HEAD; c.fillText(b.title, MX, ty);
+          c.fillStyle = /^Wrong/.test(b.title) ? bad : /^Right/.test(b.title) ? good : ink; c.font = "400 42px " + HEAD; put(b.title, MX, ty);
           labelsY = yy + b.h - 24;
         }
         c.fillStyle = muted; c.font = "700 22px " + UI;
-        c.fillText("Chinese", MX, labelsY); c.fillText("Pinyin", MX + colZh, labelsY); c.fillText("English", MX + colZh + colPy, labelsY);
+        put("Chinese", MX, labelsY); put("Pinyin", MX + colZh, labelsY); put("English", MX + colZh + colPy, labelsY);
         c.fillStyle = ink; c.fillRect(MX, labelsY + 13, cw, 3);
       } else if (b.type === "code") {
         /* the heading and words are drawn here; the code and link go in as real text so they can be copied */
         c.fillStyle = "#eef6f1"; c.fillRect(MX, yy + 40, cw, b.h - 60);
-        c.fillStyle = ink; c.font = "700 34px " + UI; c.fillText("Your code for " + o.codeWhat, MX + 36, yy + 100);
+        c.fillStyle = ink; c.font = "700 34px " + UI; put("Your code for " + o.codeWhat, MX + 36, yy + 100);
         c.fillStyle = muted; c.font = "400 26px " + UI;
-        c.fillText("Paste it into Got a code on the Word Driller's first screen, on any device, or open the link", MX + 36, yy + 290);
+        put("Paste it into Got a code on the Word Driller's first screen, on any device, or open the link", MX + 36, yy + 290);
         const toPt = (v) => v / S;
-        const url = codeLink(o.code);
+        const url = codeLink(o.code), from = (t, f) => { if (!AR) return toPt(MX + 36); meas.font = f; return toPt(W - MX - 36) - meas.measureText(t).width; };
         overlays.push({ page: p, items: [
-          { x: toPt(MX + 36), y: PH - toPt(yy + 175), size: 22, bold: true, text: o.code, color: "0.075 0.129 0.247" },
-          { x: toPt(MX + 36), y: PH - toPt(yy + 232), size: 9.5, bold: false, text: url, color: "0.114 0.310 0.639", link: url }
+          { x: from(o.code, "700 22px Helvetica, Arial, sans-serif"), y: PH - toPt(yy + 175), size: 22, bold: true, text: o.code, color: "0.075 0.129 0.247" },
+          { x: from(url, "400 9.5px Helvetica, Arial, sans-serif"), y: PH - toPt(yy + 232), size: 9.5, bold: false, text: url, color: "0.114 0.310 0.639", link: url }
         ] });
       } else if (b.type === "empty") {
-        c.fillStyle = muted; c.font = "400 30px " + UI; c.fillText(b.text, MX, yy + 50);
+        c.fillStyle = muted; c.font = "400 30px " + UI; put(b.text, MX, yy + 50);
         c.fillStyle = line; c.fillRect(MX, yy + b.h - 1, cw, 2);
       } else {
-        c.fillStyle = ink; c.font = F.zh; b.zh.forEach((t, i) => c.fillText(t, MX, yy + PAD + 44 + i * LH.zh));
-        c.fillStyle = cobalt; c.font = F.py; b.py.forEach((t, i) => c.fillText(t, MX + colZh, yy + PAD + 38 + i * LH.py));
-        c.fillStyle = ink; c.font = F.en; b.en.forEach((t, i) => c.fillText(t, MX + colZh + colPy, yy + PAD + 38 + i * LH.en));
+        c.fillStyle = ink; c.font = F.zh; b.zh.forEach((t, i) => put(t, MX, yy + PAD + 44 + i * LH.zh));
+        c.fillStyle = cobalt; c.font = F.py; b.py.forEach((t, i) => put(t, MX + colZh, yy + PAD + 38 + i * LH.py));
+        c.fillStyle = ink; c.font = F.en; b.en.forEach((t, i) => put(t, MX + colZh + colPy, yy + PAD + 38 + i * LH.en));
         c.fillStyle = line; c.fillRect(MX, yy + b.h - 1, cw, 2);
       }
       yy += b.h;
     });
     c.fillStyle = muted; c.font = "400 24px " + UI;
-    c.fillText("© 2026 Beijing Jake, beijingjake.co.uk", MX, H - 80);
+    put("© 2026 Beijing Jake, beijingjake.co.uk", MX, H - 80);
     const pn = "Page " + (p + 1) + " of " + pages.length;
-    c.fillText(pn, W - MX - c.measureText(pn).width, H - 80);
+    put(pn, W - MX - c.measureText(pn).width, H - 80);
     const blob = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error("toBlob")), "image/jpeg", 0.9));
     images.push(new Uint8Array(await blob.arrayBuffer()));
     cv.width = cv.height = 0;
@@ -3765,7 +3775,7 @@ function scPages() {   /* split into pages: 50 words at 9 a page makes five page
   return out;
 }
 function scGloss(en) {   /* "to like; to be fond of" → "like" */
-  let s = String(en || "").split(/[;；,，/]/)[0].replace(/\([^)]*\)|（[^）]*）|\[[^\]]*\]/g, "").trim();
+  let s = String(en || "").split(/^(it|ru|ar)$/.test(BJLang.id) ? /[;；؛/]/ : /[;；,，/]/)[0].replace(/\([^)]*\)|（[^）]*）|\[[^\]]*\]/g, "").trim();   // in Italian, Russian and Arabic a comma is part of the sentence
   s = s.replace(/^to\s+/i, "").replace(/^(a|an)\s+/i, "").trim();
   if (s.length > 14) s = s.replace(/\s+(for|indicating|used|expressing|denoting|marking|showing|of|that|which)\b.*$/i, "").trim() || s;   // "measure word for books" → "measure word"
   return s || String(en || "").trim();
@@ -3784,7 +3794,7 @@ function scType() {
 const scZh = (s) => { const t = SC_TPL[SC.tpl]; return t.wt + " " + s.toFixed(2) + "px " + (settings.script === "trad" && t.zhT ? t.zhT : t.zh); };
 const scMeas = document.createElement("canvas").getContext("2d");
 function scW(text, font, tr) { scMeas.font = font; return scMeas.measureText(text).width + (tr || 0) * Math.max(0, [...text].length - 1); }
-function scSpaced(c, text, x, y, tr) { if (!tr) { c.fillText(text, x, y); return; } for (const ch of text) { c.fillText(ch, x, y); x += c.measureText(ch).width + tr; } }
+function scSpaced(c, text, x, y, tr) { if (!tr || /[\u0600-\u06ff]/.test(text)) {   /* Arabic letters join up, so they can't be spaced out one by one */ c.fillText(text, x, y); return; } for (const ch of text) { c.fillText(ch, x, y); x += c.measureText(ch).width + tr; } }
 function scFit(text, font, tr, max) {   /* cut at a whole word if possible */
   if (scW(text, font, tr) <= max) return text;
   const parts = text.split(" ");
@@ -4364,11 +4374,11 @@ function scFmtNote() {
 }
 function scFillModules() {
   const sel = $("sc-mod"), groups = new Map(); sel.textContent = "";
-  if (modById("tricky")) groups.set("Just for you", []);
+  if (modById("tricky") || modById("saved")) groups.set("Just for you", []);
   if (MODULES.some(m => m.mine)) groups.set("Your own words", []);
   MODULES.forEach(m => {
-    if (m.id === "today") return;
-    const root = m.group ? groupById(m.group.split("/")[0]) : null, key = m.id === "tricky" ? "Just for you" : m.mine ? "Your own words" : root ? root.title : "More lists";
+    if (m.id === "today" || m.id === "saved" && !loggedIn()) return;
+    const root = m.group ? groupById(m.group.split("/")[0]) : null, key = m.id === "tricky" || m.id === "saved" ? "Just for you" : m.mine ? "Your own words" : root ? root.title : "More lists";
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(m);
   });

@@ -1,0 +1,72 @@
+0|disegnare/serpente/aggiungere/piedi
+1|a/mucca/suonare/cetra
+2|cieco/persona/tastare/elefante
+3|sorriso/dentro/nascondere/coltello
+4|pozzo/fondo/di/rana
+5|vecchio/cavallo/conoscere/strada
+6|grandi/mani/grandi/piedi
+7|lanciare/mattone/attirare/giada
+8|disegnare/focaccia/placare/fame
+9|astuto/coniglio/tre/tane
+10|cavalcare/tigre/difficile/scendere
+11|pesce/occhi/mescolare a/perle
+12|amare/casa/estendersi a/corvo
+13|sorvegliare/ceppo/aspettare/coniglio
+14|acqua/cala/rocce/affiorano
+15|uccidere/pollo/ammonire/scimmia
+16|alto/cuscino/senza/preoccupazioni
+17|tirare su/germogli/aiutare/crescere
+18|come/pesce/ottenere/acqua
+19|indicare/cervo/chiamarlo/cavallo
+20|volpe/prendere in prestito/tigre/potenza
+21|labbra/perdute/denti/freddo
+22|primavera/tiepida/fiori/sbocciare
+23|battere/erba/spaventare/serpente
+24|cielo/vesti/senza/cuciture
+25|perdere/pecore/riparare/ovile
+26|dipingere/drago/segnare/pupille
+27|chiudere/porta/costruire/carro
+28|carri/acqua/cavalli/drago
+29|guardare/prugne/placare/sete
+30|rubare/cielo/scambiare/sole
+31|coppa/arco/serpente/riflesso
+32|accovacciata/tigre/nascosto/drago
+33|carta/su/parlare di/guerra
+34|rotto/specchio/di nuovo/rotondo
+35|attirare/tigre/lasciare/montagna
+36|rompere/pentole/affondare/barche
+37|di fronte a/sete/scavare/pozzo
+38|incidere/barca/cercare/spada
+39|stessa/barca/insieme/attraversare
+40|soffiare/pelo/cercare/difetti
+41|mattina/tre/sera/quattro
+42|erba/alberi/tutti/soldati
+43|aria/in mezzo a/torre/padiglione
+44|uccelli/finiti/arco/riporre
+45|galoppare/cavallo/guardare/fiori
+46|parlare di/tigre/volto/cambia
+47|acqua/fuoco/non/tollerare
+48|spaventato/arco/di/uccello
+49|morte/ceneri/di nuovo/ardere
+50|grossi/rami/grandi/foglie
+51|sud/stanghe del carro/nord/solchi
+52|furioso/capelli/sollevare/cappello
+53|una/freccia/due/aquile
+54|frontiera/vecchio/perde/cavallo
+55|grandi/strade/piccoli/vicoli
+56|con/tigre/trattare per/pelle
+57|cielo/si capovolge/terra/si ribalta
+58|mille/modi/cento/piani
+59|intera/città/vento/pioggia
+60|a fondo/entrare/in superficie/uscire
+61|quattro/lati/otto/direzioni
+62|familiare/può/generare/abilità
+63|cento/tiri/cento/centri
+64|sole/tramonta/strada/finisce
+65|gente/voci/calderone/bollire
+66|cavalcare/vento/rompere/onde
+67|dieci/carattere/strada/bocca
+68|tutto/cuore/tutta/mente
+69|uno/sguardo/senza/confine
+70|davanti/carro/di/avvertimento
+71|improvviso/volo/impetuoso/avanzata

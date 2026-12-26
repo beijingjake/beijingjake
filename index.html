@@ -24,10 +24,10 @@
 <meta name="apple-mobile-web-app-title" content="Beijing Jake">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=93">
-<link rel="stylesheet" href="style.css?v=93">
-<script src="lang.js?v=93"></script>
-<script src="fx.js?v=93"></script>
+<link rel="stylesheet" href="fonts.css?v=95">
+<link rel="stylesheet" href="style.css?v=95">
+<script src="lang.js?v=95"></script>
+<script src="fx.js?v=95"></script>
 <script>
 /* Show the 成 chéng intro whenever someone arrives from outside (typed address, bookmark, link from TikTok etc.).
    Skip it when they come from another page of this site or press Back, and unless graphics are on High */
@@ -61,6 +61,15 @@ try { var bjInside = false; try { bjInside = !!document.referrer && new URL(docu
 .carp-tail { animation: wag .7s ease-in-out infinite alternate; } @keyframes wag { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } } html[data-fx="medium"] .carp-tail { animation: none; }
 .vids { display: flex; flex-wrap: wrap; gap: 8px 34px; align-items: baseline; } .vids a { font: 400 clamp(27px, 5vw, 36px)/1.1 var(--font-head); }
 .today-strip { display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; align-items: center; padding: 16px 20px; background: var(--sheet); text-decoration: none; color: var(--ink); } .today-strip b { font: 400 25px/1.1 var(--font-head); } .today-strip small { grid-column: 1; font-size: 18px; color: var(--ink-2); } .today-strip .btn { grid-row: 1 / 3; grid-column: 2; align-self: center; }
+/* right to left: made by tools/lang/rtl.js, so change it there */
+[dir="rtl"] .intro-char { left: auto; right: 50%; transform: translate(50%, -50%) }
+[dir="rtl"] .intro-skip { right: auto; left: 18px }
+[dir="rtl"] .four { border-width: 2px 2px 1px 1px }
+[dir="rtl"] .four button { border-width: 0 0 1px 1px }
+[dir="rtl"] .guess button { text-align: right; margin-right: 0; margin-left: -2px; padding-right: 18px; padding-left: 56px }
+[dir="rtl"] .guess .pen-tick { right: auto; left: 6px }
+[dir="rtl"] .guess .pen-cross { right: auto; left: 12px }
+/* end of right to left */
 </style>
 </head>
 <body>
@@ -130,14 +139,14 @@ try { var bjInside = false; try { bjInside = !!document.referrer && new URL(docu
 
   <footer class="foot">
     <div class="foot-fx"><span>Graphics</span><span data-fx-control></span></div>
-    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="privacy">Privacy</a></p>
+    <p class="foot-links"><a class="foot-support" href="https://ko-fi.com/T6T11KY97I" target="_blank" rel="noopener">♥ Support Beijing Jake</a><a href="https://www.tiktok.com/@beijing.jake" rel="me noopener">TikTok</a><a href="https://www.instagram.com/beijingjakee" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@beijingjake" rel="me noopener">YouTube</a><a href="services">Work with me</a><a href="resources">Useful links</a><a href="privacy">Privacy</a></p>
     <p>Copyright © 2026 Beijing Jake. All rights reserved</p>
   </footer>
 </main>
 
-<script src="count.js?v=93"></script>
-<script src="ink.js?v=93"></script>
-<script src="dragon.js?v=93"></script>
+<script src="count.js?v=95"></script>
+<script src="ink.js?v=95"></script>
+<script src="dragon.js?v=95"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(() => {});
 </script>

@@ -13,9 +13,10 @@
   /* the lists keep the traditional form fourth, or eighth in the long HSK rows */
   const tradOf = (w) => w.length >= 10 ? w[7] : w[3];
   /* short enough to read at a run: the first meaning, or two if they're short. The whole of it is in full */
-  const strip = (en) => { const all = String(en || ""), tidy = (x) => x.replace(/\s+/g, " ").replace(/\s+([,;])/g, "$1").replace(/^[\s,;/]+|[\s,;/]+$/g, "").trim(); let g = tidy(all.replace(/\s*\([^)]*\)\s*/g, " ")) || tidy(all); if (g.length > 24) { const c = g.split(/\s*;\s*/).filter(Boolean); g = c[0]; if (g.length > 24) { const k = g.split(/\s*,\s*/).filter(Boolean); if (k.length > 1 && k[0].length > 2) g = k[1] && (k[0] + ", " + k[1]).length <= 24 ? k[0] + ", " + k[1] : k[0]; } } return g || all; };
+  const NOCOMMA = /^(it|ru|ar)$/.test((window.BJLang || {}).id || "");   /* there a comma is part of the sentence ("Тот, кто..."), and ; keeps meanings apart */
+  const strip = (en) => { const all = String(en || ""), tidy = (x) => x.replace(/\s+/g, " ").replace(/\s+([,;،؛])/g, "$1").replace(/^[\s,;،؛/]+|[\s,;،؛/]+$/g, "").trim(); let g = tidy(all.replace(/\s*\([^)]*\)\s*/g, " ")) || tidy(all); if (g.length > 24) { const c = g.split(/\s*[;؛]\s*/).filter(Boolean); g = c[0]; if (g.length > 24 && !NOCOMMA) { const k = g.split(/\s*,\s*/).filter(Boolean); if (k.length > 1 && k[0].length > 2) g = k[1] && (k[0] + ", " + k[1]).length <= 24 ? k[0] + ", " + k[1] : k[0]; } } return g || all; };
   /* what the Word Driller calls the same answer: "to look" and "look" shouldn't be two different doors */
-  const senses = (en) => String(en || "").toLowerCase().replace(/\([^)]*\)/g, " ").split(/[;,/]/).map(x => x.replace(/^\s*(?:(?:to|a|an|the|be|le|la|les|un|une|des|se|el|los|las|una|der|die|das|ein|eine|sich)\s+|l['’])/, "").replace(/[^\p{L}\p{N}' ]/gu, "").trim()).filter(Boolean), L = window.BJLang;
+  const senses = (en) => String(en || "").toLowerCase().replace(/\([^)]*\)/g, " ").split(/[;,/؛،]/).map(x => x.replace(/^\s*(?:(?:to|a|an|the|be|le|la|les|un|une|des|se|el|los|las|una|der|die|das|ein|eine|sich|il|lo|gli|uno)\s+|l['’])/, "").replace(/[^\p{L}\p{N}' ]/gu, "").trim()).filter(Boolean), L = window.BJLang;
   function W(zh, py, en, v, own, tr) { const z = String(zh).split("/")[0].trim(), t = String(tr || "").split("/")[0].trim(), p = String(py || "").split(/\s*\/\s*/)[0].trim(), han = [...z].filter(c => HAN.test(c)), syl = han.length ? syllables(z, p) : null, en0 = L && !own ? L.english(zh, py, en) : en; if (L && !own) en = L.gloss(zh, py, en); return { key: zh, zh: z, tr: t && t !== z && [...t].length === [...z].length ? t : "", han, py: p, syl, en: strip(en), full: en, en0, sen: senses(en0), loc: en === en0 ? null : senses(en), v, own: !!own }; }   /* en: the meaning, in whatever language it's in. en0 and sen: the English, so the same doors come up for everybody */
 
   /* ================= the lists. They're big, so they're only fetched when they're wanted ================= */
@@ -34,6 +35,12 @@
 
   /* the words you get wrong, in every test and every game, worst first */
   function tripping() { const book = new Map(); window.BJ_MODULES.filter(x => !x.all && allowed(x)).forEach(x => words(x).forEach(w => { if (!book.has(w[0])) book.set(w[0], [w, 1]); })); mine().forEach(x => words(x).forEach(w => { if (!book.has(w[0])) book.set(w[0], [w, 0]); })); return window.BJStats.stuck(readAll(), 100, k => book.has(k)).map(o => { const [w, v] = book.get(o.zh); return Object.assign(W(w[0], w[1], w[2], v, !v, tradOf(w)), { times: o.times }); }); }
+  /* the words somebody's saved for later (saved.js), as they are in the lists today, each with other words from its own list for the wrong doors. One that isn't in any list any more comes back from what was kept with it: [English, their own, traditional] */
+  async function kept(items) {
+    await load(); const S = window.BJSaved, want = new Set(items.map(o => o.id)), book = new Map(), pools = new Map(); const look = (m, v) => words(m).forEach(w => { const id = S.zh(w[0], w[1]); if (want.has(id) && !book.has(id)) book.set(id, [w, m, v]); });
+    window.BJ_MODULES.filter(m => Array.isArray(m.words) && !m.all && allowed(m)).forEach(m => look(m, 1)); mine().forEach(m => look(m, 0)); const pool = (m) => { if (!pools.has(m)) pools.set(m, K.shuffle(words(m)).slice(0, 90).map(w => W(w[0], w[1], w[2], 0, !!m.mine, tradOf(w)))); return pools.get(m); };
+    return items.map(o => { const hit = book.get(o.id); if (hit) { const [w, m, v] = hit; return Object.assign(W(w[0], w[1], w[2], m.novoice && m.novoice.includes(w[0]) ? -1 : v, !v, tradOf(w)), { id: o.id, pool: pool(m) }); } const [z, py] = o.key.split("|"), [en, own, tr] = o.facts; return z && py && en && (own || !kid()) ? Object.assign(W(z, py, en, own ? 0 : 1, !!own, tr), { id: o.id, pool: [] }) : null; }).filter(Boolean);
+  }
   async function get(src) {
     await load(); let m;
     if (src === "everyday") { const seen = new Set(), ws = []; window.BJ_MODULES.filter(x => x.group === "everyday" && usable2(x)).forEach(x => fromModule(x).words.forEach(w => { if (!seen.has(w.zh)) { seen.add(w.zh); ws.push(w); } })); return { title: "Everyday Chinese", words: ws, pool: ws }; }
@@ -63,5 +70,5 @@
   }
   /* the two ways in, at the top of each game. How far a beginner's got goes in small letters underneath */
   function doors(a, b, where) { const two = (n, t, s) => { n.textContent = ""; n.append(el("b", "", t), el("small", "", s)); }; two(a, "I'm a complete beginner", where); const c = last(); two(b, "Not my first rodeo", c.src && c.title ? "Choose my own words. Last time: " + c.title : "Choose my own words"); }
-  window.BJWords = { tradOf, W, load, get, tripping, src, last, set, route, choose, doors, usable, loggedIn, mine, free, title, count: (m) => words(m).length };
+  window.BJWords = { tradOf, W, load, get, tripping, kept, src, last, set, route, choose, doors, usable, loggedIn, mine, free, title, count: (m) => words(m).length };
 })();

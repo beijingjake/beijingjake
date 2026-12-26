@@ -45,7 +45,8 @@ if LOGIN:
     nav='<a href="./">Door Run</a><a href="'+HOME+'drill/">Word Driller</a><a href="'+HOME+'">Beijing Jake</a>'
     a=sub(r'<nav class="top-nav"[\s\S]*?</nav>','<nav class="top-nav" aria-label="Site">'+nav+'</nav>',a); a=sub(r'<details class="top-menu">[\s\S]*?</details>','<details class="top-menu"><summary>Menu</summary><nav aria-label="Site">'+nav+'</nav></details>',a)
     a=sub(r'<a class="btn" href="dashboard" id="in-dash">My dashboard</a>','<a class="btn" href="./" id="in-dash">Play Door Run</a>',a); a=sub(r'function home\(u\) \{[^\n]*\}','function home() { return "./"; }',a); a=a.replace("Opening your dashboard…","Back to the game…").replace("This device has Word Driller progress","This device has progress")
-    a=a.replace('href="drill/"','href="'+HOME+'drill/"').replace('href="privacy"','href="'+HOME+'privacy"').replace('href="rules"','href="'+HOME+'rules"').replace('href="teach"','href="'+HOME+'teach"').replace("</head>","<style>.who { display: none; }</style>\n</head>",1)
+    a=re.sub(r'(<a\b[^>]*?href=")(?!account")([a-z][a-z0-9/-]*")',lambda m:m[1]+HOME+m[2],a) # everything else on the page is on the main site
+    a=a.replace("</head>","<style>.who { display: none; }</style>\n</head>",1)
     a=sub(r'  s\.src = "https://static\.cloudflareinsights\.com/[\s\S]*?document\.head\.appendChild\(s\);\n',"",a); a=sub(r'  window\.addEventListener\("load", function \(\) \{\n    var m = document[\s\S]*?\n  \}\);\n',"",a)
     for f in re.findall(r'(?:src|href)="([^":?#]+\.(?:js|css))(?:\?v=\d+)?"',a):
         if not os.path.exists(os.path.join(O,f)): take(f)

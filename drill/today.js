@@ -30,6 +30,13 @@
   /* off the list of words that trip you up, or back on it */
   function forget(k, undo) { St.forget(progress, k, undo); build(); saveProgress(); }
 
+  /* Save this for later: the same collection as in Door Run (../saved.js). Anybody can put a word by. Keeping it, and drilling it, takes a login */
+  if (window.BJSaved) window.BJSaved.use({ read: () => progress, write: () => saveProgress() });
+  function later(w) {
+    const S = window.BJSaved, box = el("div", "later"); if (!S || !w[1]) return box; const id = S.zh(w[0], w[1]), own = !!(homeOf(w[0]) || {}).mine, t = el("span"), say = el("small"), b = S.button("later-b", id, [String(w[2]).slice(0, 120), own ? 1 : 0, ""], "", (yes) => { if (yes == null) say.textContent = "That's as many as it holds. Take some off first"; else draw(); });
+    const draw = () => { const yes = S.has(id); t.textContent = yes ? "Saved" : "Save this for later"; say.textContent = loggedIn() ? "" : yes ? "Log in to keep it" : "Log in, it's free"; }; draw(); b.append(t); box.append(b, say); return box;
+  }
+
   /* ================= the two lists that change every day ================= */
   const home = new Map();   /* word → the module it's from (its examples, tips and exceptions come along) */
   const fixed = (m) => !m.dyn && !m.hw;
@@ -58,6 +65,7 @@
     const list = stuckNow(); stuckInfo = new Map(list.map(o => [o.zh, o]));
     const s = progress.tricky, going = s && (s.stage === "round" || s.stage === "summary") ? inPlay(s) : [];
     make("tricky", list.map(o => o.zh).concat(going), { title: "Words that trip you up", blurb: "The words you've got wrong, from every module, worst first" });
+    const S = window.BJSaved, sv = progress.saved, on = sv && (sv.stage === "round" || sv.stage === "summary") ? inPlay(sv) : []; if (S) make("saved", S.list().filter(o => o.kind === "zh").map(o => o.key.split("|")).filter(([z, py]) => { const m = MODULES.find(x => fixed(x) && !x.all && wmap(x).has(z) && S.zh(z, wmap(x).get(z)[1]) === S.zh(z, py)); if (m) home.set(z, m); return !!m; }).map(([z]) => z).concat(on), { title: "My saved collection", blurb: "The ones you've saved for later, from any test" });
     const t = progress.today; make("today", (t && Array.isArray(t.keys) ? t.keys : []).concat(inPlay(t)), { title: "Today's ten", blurb: "" });
   }
 
@@ -183,5 +191,5 @@
   }
   function endMeet() { $("phase-meet").hidden = true; queue = []; saveProgress(); const f = afterMeet; afterMeet = null; if (f) f(); }
 
-  window.BJDaily = { DAILY, STUCK, remember, forget, build, homeOf, info: (k) => stuckInfo.get(k), pick, start, render, numbers, weekRow, weekNote, rankBox, mark, answered, finished, notice, meet, RANKS, dateText, due, known };
+  window.BJDaily = { DAILY, STUCK, remember, forget, later, build, homeOf, info: (k) => stuckInfo.get(k), pick, start, render, numbers, weekRow, weekNote, rankBox, mark, answered, finished, notice, meet, RANKS, dateText, due, known };
 })();

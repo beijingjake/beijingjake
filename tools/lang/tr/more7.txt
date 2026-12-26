@@ -1,0 +1,115 @@
+My saved collection|Ma collection|Mi colección|Meine Sammlung
+One of yours|Une des tiennes|Una de las tuyas|Eine von deinen
+By {x}|Par {x}|De {x}|Von {x}
+Yours|La tienne|Tuya|Deine
+The one you ran at|Celle que tu as choisie|La que elegiste|Die hast du genommen
+That's as many as it holds. Take some off first|La collection est pleine. Fais d'abord un peu de place|No cabe ninguna más. Quita alguna primero|Mehr passt nicht hinein. Nimm erst ein paar heraus
+Save this for later|Garder pour plus tard|Guardar para luego|Für später merken
+Log in at the end to keep it|Connecte-toi à la fin pour le garder|Inicia sesión al final para no perderla|Melde dich am Ende an, um es zu behalten
+You made it !|Te voilà au bout !|¡Lo lograste!|Geschafft!
+Know one of these now? Tap its bookmark and it's off the list|Tu en connais un, maintenant ? Touche son marque-page et il quitte la liste|¿Ya te sabes alguna? Toca su marcador y sale de la lista|Sitzt eins davon jetzt? Tipp auf das Lesezeichen, und es ist von der Liste
+{x} saved for later|Mis de côté : {x}|Para luego: {x}|{x} für später gemerkt
+. Log in to keep what you save, and run it all as one race|. Connecte-toi pour garder ta collection et tout refaire en une seule course|. Inicia sesión para no perder lo que guardas y correrlo todo en una sola carrera|. Melde dich an, damit nichts verloren geht und du alles in einem Rennen laufen kannst
+Run them|Lancer la course|Empezar la carrera|Loslaufen
+Save all {x}|Tout garder ({x})|Guardar todas ({x})|Alle {x} merken
+The ones that caught you out|Celles qui t'ont fait trébucher|Las que te han pillado|Daran bist du hängen geblieben
+Nothing saved yet. When a door catches you out, tap Save this for later|Rien pour l'instant. Quand une porte te fait trébucher, touche Garder pour plus tard|Aún no hay nada guardado. Cuando una puerta te pille, toca Guardar para luego|Noch nichts gemerkt. Wenn dich eine Tür erwischt, tipp auf Für später merken
+Whatever you've saved, from any test. Once you know one, tap its bookmark and it's off the list|Tout ce que tu as gardé, tous tests confondus. Quand tu en connais un, touche son marque-page et il quitte la liste|Todo lo que has guardado, de cualquier test. Cuando te sepas una, toca su marcador y sale de la lista|Alles, was du dir gemerkt hast, aus allen Tests. Sobald eins sitzt, tipp auf sein Lesezeichen, und es ist von der Liste
+Log in to keep the ones you save, and run them all as one race, whatever they're about|Connecte-toi pour garder ce que tu mets de côté et tout refaire en une seule course, quel que soit le sujet|Inicia sesión para no perder las que guardas y correrlas todas en una sola carrera, sean del tema que sean|Melde dich an, um zu behalten, was du dir merkst, und alles in einem Rennen zu laufen, egal zu welchem Thema
+Against friends, he only watches. A wrong door costs you half a second|Entre amis, il ne fait que regarder. Une mauvaise porte te coûte une demi-seconde|Contra amigos, solo mira. Una puerta equivocada te cuesta medio segundo|Gegen Freunde schaut er nur zu. Eine falsche Tür kostet dich eine halbe Sekunde
+The ones you save for later|Ce que tu gardes pour plus tard|Las que guardas para luego|Was du dir für später merkst
+On my own|En solo|Por mi cuenta|Allein
+I write all the questions|J'écris toutes les questions|Escribo yo todas las preguntas|Ich schreibe alle Fragen
+Share the load|À plusieurs|Entre varios|Gemeinsam
+Friends write some too, then everybody plays|Tes amis en écrivent aussi, puis tout le monde joue|Tus amigos también escriben algunas y luego juega todo el mundo|Freunde schreiben auch welche, dann spielen alle
+You can send {n} questions|Tu peux envoyer {n} questions|Puedes mandar {n} preguntas|Du kannst {n} Fragen schicken
+You can send 1 question|Tu peux envoyer 1 question|Puedes mandar 1 pregunta|Du kannst 1 Frage schicken
+You can send between {x} and {y} questions|Tu peux envoyer entre {x} et {y} questions|Puedes mandar entre {x} y {y} preguntas|Du kannst zwischen {x} und {y} Fragen schicken
+Who's inviting them? A nickname, not your full name|Qui les invite ? Un surnom, pas ton nom complet|¿Quién invita? Un apodo, no tu nombre completo|Wer lädt ein? Ein Spitzname, nicht dein voller Name
+At least|Au moins|Mínimo|Mindestens
+At most|Au plus|Máximo|Höchstens
+Get the link|Obtenir le lien|Conseguir el enlace|Link holen
+It has to be between 1 and 100|Il faut un nombre entre 1 et 100|Tiene que ser entre 1 y 100|Es muss zwischen 1 und 100 liegen
+The most can't be less than the least|Le maximum ne peut pas être plus petit que le minimum|El máximo no puede ser menor que el mínimo|Die Obergrenze kann nicht unter der Untergrenze liegen
+You send a link, everybody writes a few, and you start the game when you're ready|Tu envoies un lien, chacun en écrit quelques-unes, et tu lances la partie quand tu veux|Mandas un enlace, cada uno escribe unas cuantas y tú empiezas la partida cuando quieras|Du verschickst einen Link, alle schreiben ein paar, und du startest das Spiel, wann du willst
+How many questions can each person send?|Combien de questions chacun peut-il envoyer ?|¿Cuántas preguntas puede mandar cada persona?|Wie viele Fragen darf jeder schicken?
+{x} has invited you to help write a quiz: {y}|{x} t'invite à participer à l'écriture d'un quiz : {y}|{x} te invita a escribir un quiz entre varios: {y}|{x} lädt dich ein, an einem Quiz mitzuschreiben: {y}
+Send this link to your collaborators|Envoie ce lien à ceux qui écrivent avec toi|Manda este enlace a quienes van a escribir contigo|Schick diesen Link allen, die mitschreiben
+Write some yourself|Écrire mes questions|Escribir las mías|Selbst welche schreiben
+{n} writers, {m} questions|{n} auteurs, {m} questions|{n} autores, {m} preguntas|{n} schreiben mit, {m} Fragen
+{n} writers, 1 question|{n} auteurs, 1 question|{n} autores, 1 pregunta|{n} schreiben mit, 1 Frage
+1 writer, {n} questions|1 auteur, {n} questions|1 autor, {n} preguntas|1 schreibt mit, {n} Fragen
+1 writer, 1 question|1 auteur, 1 question|1 autor, 1 pregunta|1 schreibt mit, 1 Frage
+Nobody's written any yet|Personne n'en a encore écrit|Todavía nadie ha escrito ninguna|Noch hat niemand welche geschrieben
+They turn up here when they do|Elles arrivent ici dès qu'il y en a|Cuando lo hagan, aparecerán aquí|Sobald es so weit ist, stehen sie hier
+Move {x} up|Monter {x}|Subir a {x}|{x} nach oben
+Move {x} down|Descendre {x}|Bajar a {x}|{x} nach unten
+Look at {x}'s questions|Voir les questions de {x}|Ver las preguntas de {x}|Fragen von {x} ansehen
+Take out {x}'s questions|Retirer les questions de {x}|Quitar las preguntas de {x}|Fragen von {x} herausnehmen
+Tap the bin again to take out {x}'s questions|Touche encore la corbeille pour retirer les questions de {x}|Toca otra vez la papelera para quitar las preguntas de {x}|Tipp noch mal auf den Papierkorb, um die Fragen von {x} herauszunehmen
+A round for each writer, in the order above|Une manche par auteur, dans l'ordre ci-dessus|Una ronda por autor, en el orden de arriba|Eine Runde pro Person, in der Reihenfolge oben
+Everybody's questions mixed up, about eight to a round|Les questions de tout le monde mélangées, environ huit par manche|Las preguntas de todos mezcladas, unas ocho por ronda|Die Fragen von allen gemischt, etwa acht pro Runde
+Shuffled|Mélangées|Mezcladas|Gemischt
+One writer at a time|Auteur par auteur|Autor por autor|Eine Person nach der anderen
+What order?|Dans quel ordre ?|¿En qué orden?|Welche Reihenfolge?
+The game's ready|La partie est prête|La partida está lista|Das Spiel steht bereit
+Open the game|Ouvrir la partie|Abrir la partida|Spiel öffnen
+Let people write more|Laisser les autres en ajouter|Dejar que escriban más|Noch mehr schreiben lassen
+Make the game|Créer la partie|Crear la partida|Spiel erstellen
+Make the game, {n} questions|Créer la partie, {n} questions|Crear la partida, {n} preguntas|Spiel erstellen, {n} Fragen
+Make the game, 1 question|Créer la partie, 1 question|Crear la partida, 1 pregunta|Spiel erstellen, 1 Frage
+Two hundred questions is the most in one game. Take some out|Deux cents questions, c'est le maximum pour une partie. Retires-en quelques-unes|Doscientas preguntas es el máximo por partida. Quita algunas|Mehr als zweihundert Fragen gehen nicht in ein Spiel. Nimm ein paar heraus
+Then I'll give you the link for the players. Nobody can write any more after that, unless you let them|Ensuite, je te donne le lien pour les joueurs. À partir de là, plus personne ne peut en écrire, sauf si tu l'autorises|Después te doy el enlace para los jugadores. A partir de ahí nadie puede escribir más, a no ser que tú les dejes|Dann bekommst du den Link für alle, die mitspielen. Danach kann niemand mehr etwas schreiben, außer du lässt es zu
+{x} has invited you to help write this quiz|{x} t'invite à participer à l'écriture de ce quiz|{x} te invita a ayudar a escribir este quiz|{x} lädt dich ein, an diesem Quiz mitzuschreiben
+That's the most you can send|C'est le maximum que tu peux envoyer|Es el máximo que puedes mandar|Mehr kannst du nicht schicken
+Write at least one|Écris-en au moins une|Escribe al menos una|Schreib mindestens eine
+You need to send at least {x}|Il faut en envoyer au moins {x}|Tienes que mandar al menos {x}|Du musst mindestens {x} schicken
+Submit {n} questions|Envoyer {n} questions|Enviar {n} preguntas|{n} Fragen abschicken
+Submit 1 question|Envoyer 1 question|Enviar 1 pregunta|1 Frage abschicken
+Submit|Envoyer|Enviar|Abschicken
+There's no more room in this quiz|Il n'y a plus de place dans ce quiz|Ya no queda sitio en este quiz|In diesem Quiz ist kein Platz mehr
+In the game, your own questions don't count for you|Dans la partie, tes propres questions ne comptent pas pour toi|En la partida, tus propias preguntas no cuentan para ti|Im Spiel zählen deine eigenen Fragen für dich nicht
+Only {x} can see them before the game. In the game, your own don't count for you, so make them hard|Avant la partie, {x} est la seule personne à les voir. Tes propres questions ne comptent pas pour toi, alors fais-les difficiles|Antes de la partida solo las ve {x}. Las tuyas no cuentan para ti en la partida, así que hazlas difíciles|Vor dem Spiel sieht sie nur {x}. Im Spiel zählen deine eigenen für dich nicht, also mach sie schwer
+{x} has your {n} questions. Thank you !|{x} a bien reçu tes {n} questions. Merci !|{x} ya tiene tus {n} preguntas. ¡Gracias!|{x} hat deine {n} Fragen. Danke!
+{x} has your 1 question. Thank you !|{x} a bien reçu ta question. Merci !|{x} ya tiene tu pregunta. ¡Gracias!|{x} hat deine Frage. Danke!
+The questions are in, so it's too late to add any|Les questions sont bouclées, c'est trop tard pour en ajouter|Las preguntas ya están cerradas, es tarde para añadir más|Die Fragen stehen fest, neue gehen jetzt nicht mehr
+Change my questions|Modifier mes questions|Cambiar mis preguntas|Meine Fragen ändern
+Go to the game|Aller à la partie|Ir a la partida|Zum Spiel
+Waiting for {x} to start the game|On attend que {x} lance la partie|Esperando a que {x} empiece la partida|Warten, bis {x} das Spiel startet
+Keep the link. When the game's ready, it takes you there|Garde le lien. Quand la partie sera prête, il t'y emmènera|Guarda el enlace. Cuando la partida esté lista, te llevará allí|Heb den Link auf. Sobald das Spiel bereitsteht, bringt er dich hin
+Shared|Partagé|Compartido|Gemeinsam
+your questions|tes questions|tus preguntas|deine Fragen
+{x}'s questions|les questions de {x}|las preguntas de {x}|die Fragen von {x}
+They're in the middle of a round. You're in the next one|Une manche est en cours. Tu seras dans la suivante|Están en mitad de una ronda. Entras en la siguiente|Gerade läuft eine Runde. Bei der nächsten bist du dabei
+{x}'s quiz. {n} questions in {y} rounds|Le quiz de {x}. {n} questions en {y} manches|El quiz de {x}. {n} preguntas en {y} rondas|Quiz von {x}. {n} Fragen in {y} Runden
+{x}'s quiz. 1 question in {y} rounds|Le quiz de {x}. 1 question en {y} manches|El quiz de {x}. 1 pregunta en {y} rondas|Quiz von {x}. 1 Frage in {y} Runden
+Carry on with round {n}|Continuer avec la manche {n}|Seguir con la ronda {n}|Weiter mit Runde {n}
+Round {n} of {x}|Manche {n} sur {x}|Ronda {n} de {x}|Runde {n} von {x}
+Start round {n}|Lancer la manche {n}|Empezar la ronda {n}|Runde {n} starten
+End of round {n}|Fin de la manche {n}|Fin de la ronda {n}|Ende von Runde {n}
+{n} rounds to go. Next, {x}|Encore {n} manches. Ensuite, {x}|Quedan {n} rondas. Lo siguiente, {x}|Noch {n} Runden. Als Nächstes {x}
+{n} rounds to go|Encore {n} manches|Quedan {n} rondas|Noch {n} Runden
+1 round to go. Next, {x}|Encore 1 manche. Ensuite, {x}|Queda 1 ronda. Lo siguiente, {x}|Noch 1 Runde. Als Nächstes {x}
+1 round to go|Encore 1 manche|Queda 1 ronda|Noch 1 Runde
+so far. {x} of {y} right in that round|jusqu'ici. {x} sur {y} dans cette manche|por ahora. {x} de {y} bien en esa ronda|bis jetzt. {x} von {y} richtig in dieser Runde
+so far. That round was all yours|jusqu'ici. Dans cette manche, toutes les questions étaient de toi|por ahora. Esa ronda era toda tuya|bis jetzt. Die Fragen in dieser Runde waren alle von dir
+{x}: I got {y} out of 1,000. I challenge you to beat it|{x} : j'ai fait {y} sur 1 000. Je te défie de faire mieux|{x}: he sacado {y} de 1000. Te reto a superarlo|{x}: {y} von 1.000. Versuch, das zu schlagen
+Round {n} in {x}|Manche {n} dans {x}|Ronda {n} en {x}|Runde {n} in {x}
+Waiting for {n} runners to finish|On attend encore {n} coureurs|Esperando a que terminen {n} corredores|Noch {n} Läufer unterwegs
+Waiting for 1 runner to finish|On attend encore 1 coureur|Esperando a que termine 1 corredor|Noch 1 Läufer unterwegs
+Waiting for {x} to start round {n}|On attend que {x} lance la manche {n}|Esperando a que {x} empiece la ronda {n}|Warten, bis {x} Runde {n} startet
+your saved collection|ta collection|tu colección|deine Sammlung
+Whatever you've saved, here and in Door Run. Once you know one, tap its bookmark and it's off the list|Tout ce que tu as gardé, ici et dans Door Run. Quand tu en connais un, touche son marque-page et il quitte la liste|Todo lo que has guardado, aquí y en Door Run. Cuando te sepas una, toca su marcador y sale de la lista|Alles, was du dir gemerkt hast, hier und in Door Run. Sobald eins sitzt, tipp auf sein Lesezeichen, und es ist von der Liste
+Run them in Door Run|Les retrouver dans Door Run|Correrlas en Door Run|In Door Run laufen
+Log in to keep it|Connecte-toi pour le garder|Inicia sesión para no perderla|Melde dich an, um es zu behalten
+The ones you've saved for later, from any test|Ceux que tu as gardés pour plus tard, tous tests confondus|Las que has guardado para luego, de cualquier test|Was du dir für später gemerkt hast, aus allen Tests
+Nothing saved yet. Tap Save this for later on any answer, here or in Door Run, and it lands here|Rien pour l'instant. Touche Garder pour plus tard sur n'importe quelle réponse, ici ou dans Door Run, et elle arrive ici|Aún no hay nada guardado. Toca Guardar para luego en cualquier respuesta, aquí o en Door Run, y aparecerá aquí|Noch nichts gemerkt. Tipp bei einer Antwort auf Für später merken, hier oder in Door Run, und sie landet hier
+{n} more questions in Door Run, from Geography or a quiz|Encore {n} questions dans Door Run, de géographie ou d'un quiz|{n} preguntas más en Door Run, de geografía o de un quiz|{n} weitere Fragen in Door Run, aus Geografie oder einem Quiz
+1 more question in Door Run, from Geography or a quiz|Encore 1 question dans Door Run, de géographie ou d'un quiz|1 pregunta más en Door Run, de geografía o de un quiz|1 weitere Frage in Door Run, aus Geografie oder einem Quiz
+Last updated 26 December 2026|Mis à jour le 26 décembre 2026|Actualizado el 26 de diciembre de 2026|Zuletzt geändert am 26. Dezember 2026
+If you save questions for later, those too, including any from your own lists or from somebody's quiz.|Si tu gardes des questions pour plus tard, elles aussi, y compris celles qui viennent de tes propres listes ou du quiz de quelqu'un.|Si guardas preguntas para luego, también, incluidas las de tus propias listas o del quiz de alguien.|Wenn du dir Fragen für später merkst, auch die, einschließlich solcher aus deinen eigenen Listen oder aus dem Quiz von jemand anderem.
+When several people write a quiz together, we keep each person's questions and the nickname they chose. Only the person who invited them can see those questions before the game. Once it's made, they're part of the quiz, with the writer's nickname on them. We delete whatever's left after 30 days.|Quand plusieurs personnes écrivent un quiz ensemble, nous gardons les questions de chacun et le pseudo qu'il a choisi. Avant la partie, seule la personne qui a lancé l'invitation peut voir ces questions. Une fois la partie créée, elles font partie du quiz et portent le pseudo de leur auteur. Nous supprimons ce qui reste au bout de 30 jours.|Cuando varias personas escriben un quiz juntas, guardamos las preguntas de cada una y el apodo que eligió. Antes de la partida, solo quien invitó puede ver esas preguntas. Una vez creada, forman parte del quiz, con el apodo de quien las escribió. Borramos lo que quede a los 30 días.|Wenn mehrere zusammen ein Quiz schreiben, speichern wir die Fragen von jeder Person und den Spitznamen, den sie gewählt hat. Vor dem Spiel kann nur die Person, die eingeladen hat, diese Fragen sehen. Ist das Spiel erstellt, gehören sie zum Quiz und tragen den Spitznamen von der Person, die sie geschrieben hat. Was übrig bleibt, löschen wir nach 30 Tagen.
+Save for later|Garder pour plus tard|Guardar para luego|Für später merken
+Save for later: {x}|Garder pour plus tard : {x}|Guardar para luego: {x}|Für später merken: {x}
+Help me write a quiz|Aide-moi à écrire un quiz|Ayúdame a escribir un quiz|Hilf mir, ein Quiz zu schreiben
+out of 1,000. The questions were all yours|sur 1 000. Toutes les questions étaient de toi|de 1000. Todas las preguntas eran tuyas|von 1.000. Die Fragen waren alle von dir

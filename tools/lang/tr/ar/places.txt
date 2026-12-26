@@ -1,0 +1,851 @@
+Paris|باريس
+Lyon|ليون
+Marseille|مارسيليا
+Nice|نيس
+Bordeaux|بوردو
+Toulouse|تولوز
+Strasbourg|ستراسبورغ
+London|لندن
+Edinburgh|إدنبرة
+Cardiff|كارديف
+Manchester|مانشستر
+Birmingham|برمينغهام
+Liverpool|ليفربول
+Rome|روما
+Milan|ميلانو
+Venice|البندقية
+Florence|فلورنسا
+Naples|نابولي
+Turin|تورينو
+Berlin|برلين
+Munich|ميونخ
+Hamburg|هامبورغ
+Frankfurt|فرانكفورت
+Cologne|كولونيا
+Bonn|بون
+Madrid|مدريد
+Barcelona|برشلونة
+Seville|إشبيلية
+Valencia|فالنسيا
+Bilbao|بلباو
+Malaga|مالقة
+Moscow|موسكو
+St Petersburg|سانت بطرسبرغ
+Vladivostok|فلاديفوستوك
+Kazan|قازان
+Novosibirsk|نوفوسيبيرسك
+Sochi|سوتشي
+Washington DC|واشنطن
+New York|نيويورك
+Philadelphia|فيلادلفيا
+Los Angeles|لوس أنجلوس
+Boston|بوسطن
+Chicago|شيكاغو
+Seattle|سياتل
+Athens|أثينا
+Thessaloniki|سالونيك
+Sparta|إسبرطة
+Patras|باتراس
+Heraklion|هيراكليون
+Corinth|كورنث
+Dublin|دبلن
+Cork|كورك
+Galway|غالواي
+Limerick|ليمريك
+Waterford|وترفورد
+Belfast|بلفاست
+Tokyo|طوكيو
+Kyoto|كيوتو
+Osaka|أوساكا
+Yokohama|يوكوهاما
+Nagoya|ناغويا
+Hiroshima|هيروشيما
+Sapporo|سابورو
+Amsterdam|أمستردام
+The Hague|لاهاي
+Rotterdam|روتردام
+Utrecht|أوترخت
+Eindhoven|آيندهوفن
+Maastricht|ماستريخت
+Lisbon|لشبونة
+Porto|بورتو
+Faro|فارو
+Braga|براغا
+Coimbra|كويمبرا
+Sintra|سينترا
+Oslo|أوسلو
+Bergen|برغن
+Trondheim|تروندهايم
+Stavanger|ستافانغر
+Tromso|ترومسو
+Lillehammer|ليلهامر
+Brussels|بروكسل
+Antwerp|أنتويرب
+Bruges|بروج
+Ghent|غنت
+Liege|لييج
+Leuven|لوفان
+Vienna|فيينا
+Salzburg|سالزبورغ
+Graz|غراتس
+Innsbruck|إنسبروك
+Linz|لينتس
+Klagenfurt|كلاغنفورت
+Kyiv|كييف
+Odesa|أوديسا
+Lviv|لفيف
+Kharkiv|خاركيف
+Dnipro|دنيبرو
+Poltava|بولتافا
+Beijing|بكين
+Shanghai|شانغهاي
+Guangzhou|قوانغتشو
+Nanjing|نانجينغ
+Xi'an|شيان
+Shenzhen|شنتشن
+Chengdu|تشنغدو
+Copenhagen|كوبنهاغن
+Aarhus|آرهوس
+Odense|أودنسه
+Aalborg|آلبورغ
+Roskilde|روسكيلدا
+Malmo|مالمو
+New Delhi|نيودلهي
+Mumbai|مومباي
+Kolkata|كلكتا
+Bangalore|بنغالور
+Chennai|تشيناي
+Hyderabad|حيدر آباد
+Jaipur|جايبور
+Warsaw|وارسو
+Krakow|كراكوف
+Gdansk|غدانسك
+Wroclaw|فروتسواف
+Poznan|بوزنان
+Lodz|وودج
+Budapest|بودابست
+Bucharest|بوخارست
+Debrecen|دبرتسن
+Szeged|سيجد
+Pecs|بيتش
+Miskolc|ميشكولتس
+Helsinki|هلسنكي
+Turku|توركو
+Tampere|تامبيري
+Espoo|إسبو
+Oulu|أولو
+Rovaniemi|روفانييمي
+Prague|براغ
+Brno|برنو
+Ostrava|أوسترافا
+Pilsen|بلزن
+Olomouc|أولوموتس
+Bratislava|براتيسلافا
+Stockholm|ستوكهولم
+Gothenburg|غوتنبرغ
+Uppsala|أوبسالا
+Lund|لوند
+Linkoping|لينشوبينغ
+Brasilia|برازيليا
+Rio de Janeiro|ريو دي جانيرو
+Sao Paulo|ساو باولو
+Salvador|سالفادور
+Recife|ريسيفي
+Fortaleza|فورتاليزا
+Seoul|سول
+Busan|بوسان
+Incheon|إنتشون
+Daegu|دايغو
+Gwangju|غوانغجو
+Pyongyang|بيونغيانغ
+Ottawa|أوتاوا
+Toronto|تورونتو
+Montreal|مونتريال
+Vancouver|فانكوفر
+Quebec City|مدينة كيبك
+Calgary|كالغاري
+Winnipeg|وينيبيغ
+Sofia|صوفيا
+Plovdiv|بلوفديف
+Varna|فارنا
+Burgas|بورغاس
+Veliko Tarnovo|فيليكو ترنوفو
+Skopje|سكوبيه
+Bern|برن
+Zurich|زيورخ
+Geneva|جنيف
+Basel|بازل
+Lausanne|لوزان
+Lucerne|لوسرن
+Canberra|كانبرا
+Sydney|سيدني
+Melbourne|ملبورن
+Perth|برث
+Brisbane|بريزبان
+Adelaide|أديلايد
+Wellington|ويلينغتون
+Reykjavik|ريكيافيك
+Akureyri|أكوريري
+Keflavik|كيفلافيك
+Kopavogur|كوبافوغور
+Torshavn|تورشافن
+Nuuk|نوك
+Buenos Aires|بوينس آيرس
+Cordoba|كوردوبا
+Rosario|روساريو
+Mendoza|ميندوزا
+Montevideo|مونتيفيديو
+Mar del Plata|مار دل بلاتا
+Cairo|القاهرة
+Alexandria|الإسكندرية
+Giza|الجيزة
+Luxor|الأقصر
+Aswan|أسوان
+Port Said|بورسعيد
+Zagreb|زغرب
+Split|سبليت
+Dubrovnik|دوبروفنيك
+Zadar|زادار
+Rijeka|رييكا
+Pula|بولا
+Bangkok|بانكوك
+Chiang Mai|تشيانغ مي
+Phuket|بوكيت
+Pattaya|باتايا
+Ayutthaya|أيوتثايا
+Hat Yai|هات ياي
+Cluj-Napoca|كلوج نابوكا
+Brasov|براشوف
+Timisoara|تيميشوارا
+Constanta|كونستانتسا
+Ankara|أنقرة
+Istanbul|إسطنبول
+Izmir|إزمير
+Antalya|أنطاليا
+Bursa|بورصة
+Adana|أضنة
+Minsk|مينسك
+Brest|بريست
+Vitebsk|فيتيبسك
+Gomel|غوميل
+Grodno|غرودنو
+Vilnius|فيلنيوس
+Jakarta|جاكرتا
+Surabaya|سورابايا
+Bandung|باندونغ
+Denpasar|دنباسار
+Yogyakarta|يوغياكارتا
+Medan|ميدان
+Lima|ليما
+Cusco|كوسكو
+Arequipa|أريكيبا
+Trujillo|تروخيلو
+Iquitos|إكيتوس
+Quito|كيتو
+Tirana|تيرانا
+Durres|دراس
+Vlore|فلوره
+Shkoder|إشقودرة
+Podgorica|بودغوريتسا
+Havana|هافانا
+Santiago de Cuba|سانتياغو دي كوبا
+Santa Clara|سانتا كلارا
+Trinidad|ترينيداد
+Camaguey|كاماغواي
+Cienfuegos|سينفويغوس
+Tehran|طهران
+Isfahan|أصفهان
+Shiraz|شيراز
+Tabriz|تبريز
+Mashhad|مشهد
+Baghdad|بغداد
+Hamhung|هامهونغ
+Kaesong|كايسونغ
+Wonsan|وونسان
+Chongjin|تشونغجين
+Riga|ريغا
+Tallinn|تالين
+Daugavpils|داوغافبيلس
+Jurmala|يورمالا
+Liepaja|ليباجا
+Abu Dhabi|أبو ظبي
+Dubai|دبي
+Sharjah|الشارقة
+Ajman|عجمان
+Doha|الدوحة
+Muscat|مسقط
+Basra|البصرة
+Mosul|الموصل
+Erbil|أربيل
+Kirkuk|كركوك
+Kabul|كابل
+Kandahar|قندهار
+Herat|هراة
+Mazar-i-Sharif|مزار شريف
+Jalalabad|جلال آباد
+Islamabad|إسلام آباد
+Sarajevo|سراييفو
+Mostar|موستار
+Banja Luka|بانيا لوكا
+Tuzla|توزلا
+Belgrade|بلغراد
+Manila|مانيلا
+Cebu City|مدينة سيبو
+Quezon City|مدينة كيزون
+Davao|دافاو
+Baguio|باغويو
+Makati|ماكاتي
+Pretoria|بريتوريا
+Johannesburg|جوهانسبرغ
+Durban|ديربان
+Stellenbosch|ستيلينبوش
+Soweto|سويتو
+Kimberley|كيمبرلي
+Santiago|سانتياغو
+Valparaiso|فالبارايسو
+Concepcion|كونسبسيون
+Antofagasta|أنتوفاغاستا
+Punta Arenas|بونتا أريناس
+Tartu|تارتو
+Narva|نارفا
+Novi Sad|نوفي ساد
+Nis|نيش
+Kragujevac|كراغوييفاتس
+Auckland|أوكلاند
+Christchurch|كرايستشرش
+Queenstown|كوينزتاون
+Dunedin|دنيدن
+Hamilton|هاملتون
+Hanoi|هانوي
+Ho Chi Minh City|مدينة هو تشي منه
+Da Nang|دا نانغ
+Hue|هوي
+Hoi An|هوي آن
+Haiphong|هايفونغ
+Bogota|بوغوتا
+Medellin|ميديلين
+Cali|كالي
+Cartagena|كارتاهينا
+Barranquilla|بارانكيا
+Kingston|كينغستون
+Montego Bay|مونتيغو باي
+Spanish Town|سبانيش تاون
+Ocho Rios|أوتشو ريوس
+Kingstown|كينغستاون
+Negril|نيغريل
+Karachi|كراتشي
+Lahore|لاهور
+Peshawar|بيشاور
+Rawalpindi|راولبندي
+Faisalabad|فيصل آباد
+Kosice|كوشيتسه
+Zilina|جيلينا
+Nitra|نيترا
+Ljubljana|ليوبليانا
+Kuala Lumpur|كوالالمبور
+George Town|جورج تاون
+Johor Bahru|جوهر بهرو
+Malacca|ملقا
+Ipoh|إيبوه
+Kota Kinabalu|كوتا كينابالو
+Baku|باكو
+Ganja|كنجه
+Sumqayit|سومقاييت
+Tbilisi|تبليسي
+Yerevan|يريفان
+Lankaran|لنكران
+Al Rayyan|الريان
+Al Wakrah|الوكرة
+Manama|المنامة
+Riyadh|الرياض
+Maribor|ماريبور
+Koper|كوبر
+Celje|تسيليه
+Valletta|فاليتا
+Sliema|سليما
+Mdina|إمدينا
+St Julian's|سان جوليان
+Birkirkara|بيركيركارا
+Marsaxlokk|مرسى شلوق
+Kaunas|كاوناس
+Klaipeda|كلايبيدا
+Siauliai|شياولياي
+Beirut|بيروت
+Tripoli|طرابلس
+Sidon|صيدا
+Tyre|صور
+Zahle|زحلة
+Damascus|دمشق
+Caracas|كاراكاس
+Maracaibo|ماراكايبو
+Barquisimeto|باركيسيميتو
+Maracay|ماراكاي
+Aleppo|حلب
+Homs|حمص
+Latakia|اللاذقية
+Hama|حماة
+Punta del Este|بونتا دل إيستي
+Salto|سالتو
+Paysandu|بايساندو
+Maldonado|مالدونادو
+Asuncion|أسونسيون
+Jeddah|جدة
+Mecca|مكة
+Medina|المدينة المنورة
+Dammam|الدمام
+Taif|الطائف
+Dhaka|دكا
+Chittagong|شيتاغونغ
+Sylhet|سلهت
+Khulna|خولنا
+Rajshahi|راجشاهي
+Sucre|سوكري
+Santa Cruz|سانتا كروز
+Cochabamba|كوتشابامبا
+Potosi|بوتوسي
+Oruro|أورورو
+Tarija|تاريخا
+Ulaanbaatar|أولان باتور
+Erdenet|إردنيت
+Darkhan|دارخان
+Kharkhorin|خرخورين
+Choibalsan|تشويبالسان
+Astana|أستانا
+Nairobi|نيروبي
+Mombasa|مومباسا
+Kisumu|كيزيمو
+Nakuru|ناكورو
+Eldoret|إلدوريت
+Kampala|كامبالا
+Ohrid|أوهريد
+Bitola|بيتولا
+Tetovo|تيتوفو
+Prilep|بريليب
+Vaduz|فادوتس
+Schaan|شان
+Balzers|بالزرس
+Triesen|تريزن
+Eschen|إيشن
+Mauren|ماورن
+Kathmandu|كاتماندو
+Pokhara|بوخارا
+Bhaktapur|بهاكتابور
+Biratnagar|بيراتناغار
+Thimphu|تيمفو
+Lalitpur|لاليتبور
+Guayaquil|غواياكيل
+Cuenca|كوينكا
+Manta|مانتا
+Loja|لوخا
+Batumi|باتومي
+Kutaisi|كوتايسي
+Gori|غوري
+Atlanta|أتلانتا
+Amman|عمان
+Aqaba|العقبة
+Irbid|إربد
+Zarqa|الزرقاء
+Petra|البتراء
+Chisinau|كيشيناو
+Tiraspol|تيراسبول
+Balti|بالتسي
+Cahul|كاهول
+Orhei|أورهي
+Nicosia|نيقوسيا
+Limassol|ليماسول
+Larnaca|لارنكا
+Paphos|بافوس
+Famagusta|فاماغوستا
+Kyrenia|كيرينيا
+Rabat|الرباط
+Casablanca|الدار البيضاء
+Marrakesh|مراكش
+Fez|فاس
+Tangier|طنجة
+Agadir|أكادير
+Almaty|ألماتي
+Shymkent|شيمكنت
+Karaganda|قراغندي
+Tashkent|طشقند
+Aktau|أكتاو
+Port-au-Prince|بورت أو برانس
+Port of Spain|بورت أوف سبين
+Cap-Haitien|كاب هايتيان
+Jacmel|جاكميل
+Gonaives|غوناييف
+Santo Domingo|سانتو دومينغو
+Kotor|كوتور
+Budva|بودفا
+Cetinje|سيتينيي
+Niksic|نيكشيتش
+San Jose|سان خوسيه
+San Juan|سان خوان
+San Salvador|سان سلفادور
+Cartago|كارتاغو
+Alajuela|ألاخويلا
+Gyumri|غيومري
+Vanadzor|فانادزور
+Kapan|كابان
+Addis Ababa|أديس أبابا
+Gondar|غوندر
+Axum|أكسوم
+Dire Dawa|ديرة داوا
+Bahir Dar|بحر دار
+Asmara|أسمرة
+Georgetown|جورج تاون
+Bridgetown|بريدج تاون
+Linden|ليندن
+New Amsterdam|نيو أمستردام
+Paramaribo|باراماريبو
+Salalah|صلالة
+Nizwa|نزوى
+Sohar|صحار
+Sur|صور
+Phnom Penh|بنوم بنه
+Siem Reap|سيام ريب
+Battambang|باتامبانغ
+Sihanoukville|سيهانوكفيل
+Vientiane|فيينتيان
+Kampot|كامبوت
+Sana'a|صنعاء
+Taiz|تعز
+Hodeidah|الحديدة
+Mukalla|المكلا
+Ibb|إب
+Accra|أكرا
+Kumasi|كوماسي
+Cape Coast|كيب كوست
+Tamale|تامالي
+Tema|تيما
+Lome|لومي
+Samarkand|سمرقند
+Bukhara|بخارى
+Khiva|خيوة
+Namangan|نمنكان
+Bishkek|بيشكك
+Democratic Republic of the Congo|جمهورية الكونغو الديمقراطية
+Kinshasa|كينشاسا
+Brazzaville|برازافيل
+Lubumbashi|لوبومباشي
+Goma|غوما
+Kisangani|كيسانغاني
+Bukavu|بوكافو
+Ciudad del Este|سيوداد ديل استي
+Encarnacion|انكارناسيون
+Luque|لوكي
+Dakar|داكار
+Saint-Louis|سانت لويس
+Touba|طوبى
+Thies|تييس
+Banjul|بانجول
+Bamako|باماكو
+Malé|ماليه
+Addu City|مدينة أدو
+Port Louis|بورت لويس
+Victoria|فيكتوريا
+Moroni|موروني
+Colombo|كولمبو
+Nassau|ناساو
+Freeport|فريبورت
+Marsh Harbour|مارش هاربور
+Punta Cana|بونتا كانا
+Puerto Plata|بويرتو بلاتا
+Roseau|روسو
+Benghazi|بنغازي
+Misrata|مصراتة
+Tobruk|طبرق
+Sirte|سرت
+Tunis|تونس العاصمة
+Dili|ديلي
+Baucau|باوكاو
+Maliana|ماليانا
+Suai|سواي
+Port Moresby|بورت مورسبي
+Kupang|كوبانغ
+Managua|ماناغوا
+Granada|غرانادا
+Leon|ليون
+Masaya|مسايا
+Matagalpa|ماتاغلبا
+Tegucigalpa|تيغوسيغالبا
+Muharraq|المحرق
+Riffa|الرفاع
+Kuwait City|مدينة الكويت
+Luang Prabang|لوانغ برابانغ
+Pakse|باكسي
+Savannakhet|سافانخت
+Vang Vieng|فانغ فيينغ
+Abuja|أبوجا
+Lagos|لاغوس
+Kano|كانو
+Ibadan|إبادان
+Port Harcourt|بورت هاركورت
+Kaduna|كادونا
+Freetown|فريتاون
+Bo|بو
+Kenema|كينيما
+Makeni|ماكيني
+Monrovia|مونروفيا
+Conakry|كوناكري
+San Fernando|سان فرناندو
+Chaguanas|تشاغواناس
+Scarborough|سكاربورو
+Osh|أوش
+Karakol|كاراكول
+Dushanbe|دوشنبه
+Pointe-Noire|بوانت-نوار
+Dolisie|دوليسي
+Libreville|ليبرفيل
+Bangui|بانغي
+Luanda|لواندا
+Lobito|لوبيتو
+Benguela|بنغيلا
+Huambo|هوامبو
+Lubango|لوبانغو
+Lusaka|لوساكا
+Mogadishu|مقديشو
+Kismayo|كيسمايو
+Bosaso|بوصاصو
+Baidoa|بيدوا
+Cayenne|كايين
+Nieuw Nickerie|نيو نيكيري
+Lelydorp|ليليدورب
+San Pedro Sula|سان بيدرو سولا
+La Ceiba|لا سيبا
+Comayagua|كوماياغوا
+Choluteca|تشولوتيكا
+Paro|بارو
+Punakha|بونخا
+Phuntsholing|فونتشولينغ
+Trongsa|ترونغسا
+Antananarivo|أنتاناناريفو
+Toamasina|تواماسينا
+Antsirabe|أنتسيرابي
+Mahajanga|ماهاجانجا
+Fianarantsoa|فيانارانتسوا
+Antsiranana|أنتسيرانانا
+Ashgabat|عشق آباد
+Mary|ماري
+Turkmenabat|تركمان أباد
+Dashoguz|داشوغوز
+Belmopan|بلموبان
+Belize City|مدينة بليز
+San Ignacio|سان إغناسيو
+Orange Walk|أورانج ووك
+Dangriga|دانغريغا
+San Pedro|سان بيدرو
+Lae|لاي
+Madang|مادانغ
+Mount Hagen|ماونت هاغن
+Port Vila|بورت فيلا
+Honiara|هونيارا
+Speightstown|سبايتستاون
+Oistins|أويستينز
+Holetown|هولتاون
+Khartoum|الخرطوم
+Port Sudan|بورتسودان
+Kassala|كسلا
+Wad Madani|ود مدني
+El Obeid|الأبيض
+Juba|جوبا
+Bandar Seri Begawan|بندر سري بكاوان
+Kuala Belait|كوالا بلايت
+Seria|سيريا
+Banda Aceh|باندا آتشيه
+Bandar Lampung|باندار لامبونغ
+Khujand|خجندة
+Kulob|كولاب
+Harare|هراري
+Bulawayo|بولاوايو
+Mutare|موتاري
+Gweru|غويرو
+Victoria Falls|شلالات فيكتوريا
+Ouagadougou|واغادوغو
+Bobo-Dioulasso|بوبوديولاسو
+Koudougou|كودوغو
+Ouahigouya|واهيغويا
+Niamey|نيامي
+St John's|سانت جونز
+St George's|سانت جورجز
+Codrington|كودرينغتون
+Basseterre|باستير
+Castries|كاستريس
+Suva|سوفا
+Nadi|نادي
+Lautoka|لاوتوكا
+Levuka|ليفوكا
+Labasa|لاباسا
+Apia|أبيا
+Anse Boileau|آنس بوالو
+Mamoudzou|مامودزو
+Windhoek|ويندهوك
+Swakopmund|سواكوبموند
+Walvis Bay|ولفس بي
+Luderitz|لودريتز
+Rundu|روندو
+Gaborone|غابورون
+Naypyidaw|نايبيداو
+Yangon|يانغون
+Mandalay|ماندالاي
+Bago|باغو
+Mawlamyine|ماولاميين
+Entebbe|إنتيبي
+Jinja|جينجا
+Gulu|غولو
+Mbarara|مبارارا
+Kigali|كيغالي
+Gouyave|غوياف
+Grenville|غرينفيل
+Yaounde|ياوندي
+Douala|دوالا
+Bamenda|بامندا
+Buea|بويا
+Garoua|غاروا
+Malakal|ملكال
+Wau|واو
+Bor|بور
+Gisenyi|غيسيني
+Butare|بوتاري
+Musanze|موسانزي
+Gitega|غيتغا
+Port-Gentil|بورت جنتيل
+Franceville|فرانسفيل
+Lambarene|لامباريني
+Buchanan|بوكانان
+Gbarnga|غبارنغا
+Harper|هاربر
+N'Djamena|انجمينا
+Moundou|موندو
+Sarh|سار
+Abeche|أبشي
+Massawa|مصوع
+Keren|كرن
+Assab|عصب
+Francistown|فرانسيستاون
+Maun|ماون
+Kasane|كاسان
+Lobatse|لوباتس
+Portsmouth|بورتسموث
+Marigot|ماريغو
+Soufriere|سوفريير
+Vieux Fort|فيو فور
+Gros Islet|غروس آيليت
+Sokode|سوكودي
+Kara|كارا
+Atakpame|اتكابامي
+Porto-Novo|بورتو نوفو
+Livingstone|ليفينغستون
+Ndola|ندولا
+Kitwe|كيتوي
+Lilongwe|ليلونغوي
+Maputo|مابوتو
+Beira|بيرا
+Nampula|نامبولا
+Matola|ماتولا
+Quelimane|كيليماني
+Mbabane|مبابان
+Cotonou|كوتونو
+Abomey|أبوميه
+Ouidah|أويدا
+Parakou|باراكو
+Benin City|مدينة بنين
+Praia|برايا
+Mindelo|منديلو
+Santa Maria|سانتا ماريا
+Assomada|أسومادا
+St Vincent and the Grenadines|سانت فنسنت والغرينادين
+Pago Pago|باغو باغو
+Nuku'alofa|نوكو ألوفا
+Funafuti|فونافوتي
+Timbuktu|تمبكتو
+Gao|جاو
+Mopti|موبتي
+Segou|سيغو
+Kankan|كانكان
+Kindia|كنديا
+Nzerekore|نزيريكوري
+Bissau|بيساو
+Dodoma|دودوما
+Dar es Salaam|دار السلام
+Arusha|أروشا
+Zanzibar City|مدينة زنجبار
+Mwanza|موانزا
+Moshi|موشي
+Curepipe|كيوربيب
+Quatre Bornes|كاتر بورن
+Mahebourg|ماهيبورغ
+Bimbo|بيمبو
+Berberati|بربراتي
+Bambari|بامباري
+Bangassou|بانغاسو
+Charlestown|تشارلزتاون
+Sandy Point Town|ساندي بوينت تاون
+Zinder|زندر
+Agadez|أغاديس
+Maradi|مرادي
+Tahoua|تاهوا
+Luganville|لوغانفيل
+Noumea|نوميا
+Yamoussoukro|ياموسوكرو
+Abidjan|أبيدجان
+Bouake|بواكي
+Grand-Bassam|غراند بسام
+San-Pedro|سان بيدرو
+Korhogo|كورهوغو
+Serekunda|سيريكوندا
+Brikama|بريكاما
+Bakau|باكاو
+Blantyre|بلانتاير
+Zomba|زومبا
+Mzuzu|مزوزو
+Mangochi|مانغوتشي
+South Tarawa|جنوب تاراوا
+Majuro|ماجورو
+Yaren|يارين
+Palikir|باليكير
+Mutsamudu|موتسامودو
+Domoni|دوموني
+Fomboni|فومبوني
+Manzini|منزيني
+Big Bend|بيغ بند
+Siteki|سيتيكي
+Nhlangano|نهلانغانو
+Maseru|ماسيرو
+Nouakchott|نواكشوط
+Nouadhibou|نواذيبو
+Atar|أطار
+Rosso|روصو
+Kiffa|كيفة
+Aiwo|آيوو
+Boe|بوي
+Bujumbura|بوجومبورا
+Ngozi|نغوزي
+Rumonge|رومونغي
+Muyinga|موينغا
+Teyateyaneng|تياتيانينغ
+Mafeteng|مافيتنغ
+Maputsoe|مابوتسوي
+Neiafu|نيافو
+Pangai|بانغاي
+Gizo|جيزو
+Auki|أوكي
+Tulagi|تولاغي
+Ebeye|إيبي
+Ngerulmud|نغيرولمود
+Hagatna|هاغاتنيا
+Koror|كورور
+Airai|آيراي
+Kolonia|كولونيا
+Weno|وينو
+Tofol|توفول
+Ciudad de la Paz|سيوداد دي لا باز
+Malabo|مالابو
+Bata|باتا
+Ebebiyin|إيبيبين
+Mongomo|مونغومو
+Kotte|كوتي
+Kandy|كاندي
+Galle|غالي
+Jaffna|جافنا
+Trincomalee|ترينكومالي
+Anuradhapura|أنورادابورا

@@ -1,0 +1,143 @@
+0|Mio fratello minore è un po' più basso di me.
+1|I miei hobby sono suonare la chitarra e leggere.
+2|Di giorno lavoro e la sera studio cinese.
+3|Di questo mi occupo io.
+4|Puoi farmi un favore?
+5|Il preside è in riunione nel suo ufficio.
+6|Nella nostra classe ci sono venti studenti.
+7|Ti aspetto da una vita!
+8|Mio nonno legge il giornale ogni mattina.
+9|Scrivi le parole nuove sul quaderno, per favore.
+10|Ripeti, per favore.
+11|L'acqua è diventata ghiaccio.
+12|Pechino è cambiata molto negli ultimi anni.
+13|A lezione prendo appunti.
+14|Il mio portatile è troppo vecchio.
+15|Non parla solo cinese, parla anche giapponese.
+16|Questo posto non è solo economico, si mangia anche bene.
+17|Poco dopo è tornato nel suo paese.
+18|Si è alzato solo alle dieci.
+19|Mi sono unito a un coro.
+20|Facciamo un picnic sull'erba.
+21|Abito al quarto piano (in Cina, il quinto).
+22|Il suo cinese non è male.
+23|Vado al supermercato a comprare della frutta.
+24|Ha ottenuto un buon risultato in questo esame.
+25|La stazione non è lontana da qui.
+26|Ci sono andati tutti tranne me.
+27|Ama la musica fin da piccolo.
+28|È tardi, torniamo a casa in taxi.
+29|Non dimenticare di portare l'ombrello.
+30|Nel fine settimana pulirò la mia stanza.
+31|Che programmi hai per l'anno prossimo?
+32|Il cinema è dentro il centro commerciale.
+33|Ti ho mandato un'email.
+34|Segui la mappa e non ti perderai.
+35|Come si pronuncia questo carattere?
+36|Il tempo è troppo poco.
+37|Leggi il secondo paragrafo, per favore.
+38|Mi alleno ogni mattina.
+39|Le piace molto leggere.
+40|Il nostro hotel è vicino al mare.
+41|Metti il libro sul tavolo.
+42|Questa stanza è grande e pulita.
+43|In questo ristorante si mangia bene e si spende poco.
+44|Non preoccuparti, avrò cura di me.
+45|Ho scoperto che il mio portafoglio era sparito.
+46|Ho il raffreddore e un po' di febbre.
+47|Mi interessa molto la storia cinese.
+48|Alle superiori ho studiato francese.
+49|Secondo le previsioni, domani pioverà.
+50|È molto alto.
+51|Vado al lavoro in autobus ogni giorno.
+52|Questa valigia pesa venti chili.
+53|Fuori c'è vento, copriti bene.
+54|Grazie per la premura.
+55|Non rimuginare sul passato.
+56|L'abbiamo saputo solo dopo.
+57|Ricordati di restituirlo quando hai finito.
+58|Voglio cambiare lavoro.
+59|Qui l'ambiente è ottimo e l'aria è pulita.
+60|Rispondi alla mia domanda, per favore.
+61|A che ora inizia la riunione?
+62|Puoi prendere tè o caffè.
+63|Il medico mi ha visitato.
+64|Questa domanda è molto semplice.
+65|Uno yuan sono dieci jiao.
+66|Ho lasciato la borsa in classe.
+67|Vengo a prenderti all'aeroporto.
+68|Posso prendere in prestito la tua penna un attimo?
+69|Di notte questa strada è molto tranquilla.
+70|Questo problema è difficile da risolvere.
+71|Quali programmi TV ti piacciono?
+72|Lascia che ti presenti il mio amico.
+73|A che ora finisce la riunione?
+74|Bevo caffè quasi ogni giorno.
+75|È un'ottima occasione.
+76|Quale stagione ti piace di più?
+77|Vado spesso in palestra.
+78|Abbiamo prenotato un hotel.
+79|Non mi sento bene, devo andare dal medico.
+80|Sono le tre e un quarto.
+81|Stasera abbiamo ospiti a casa.
+82|Sta per piovere.
+83|Gli piace giocare a basket fin da piccolo.
+84|Non conosco ancora bene questa città.
+85|Abbiamo chiacchierato a lungo.
+86|Ha lasciato la Cina due anni fa.
+87|Questo risultato mi soddisfa molto.
+88|Questo film è proprio noioso.
+89|Quanto costa un biglietto?
+90|Quando ha sentito la notizia si è rattristata molto.
+91|Fa la terza elementare.
+92|La banca è proprio accanto al supermercato.
+93|Oggi c'è il sole.
+94|A mia moglie piace molto leggere.
+95|L'anno scorso sono andato a Harbin.
+96|Nel fine settimana il centro commerciale è pieno di gente.
+97|A che ora chiude questo negozio?
+98|La mattina sono a casa, il pomeriggio vado al lavoro.
+99|Il mio orologio è indietro di cinque minuti.
+100|Il suo zaino è molto pesante.
+101|Ho comprato questo libro in libreria.
+102|Hai finito i compiti?
+103|Sono felice per te.
+104|Scusate, in quanti siete?
+105|Per imparare bene il cinese mi esercito ogni giorno.
+106|Il preside è in ufficio.
+107|Vorrei imbarcare questa valigia.
+108|Scrivi nome e cognome, per favore.
+109|Questa frutta è freschissima.
+110|Non ho ancora deciso quale scegliere.
+111|Ho comprato in farmacia una medicina per il raffreddore.
+112|Questa azienda è molto esigente con i dipendenti.
+113|Di solito mi alzo alle sette.
+114|Ascolto la musica mentre cucino.
+115|In tutto abbiamo speso 300 kuai.
+116|Oggi è nuvoloso, potrebbe piovere.
+117|Questo ha avuto una grande influenza su di me.
+118|Cosa vuoi da bere?
+119|Vai sempre dritto e ci sei.
+120|È di nuovo in ritardo!
+121|Vuoi venire con me?
+122|Al supermercato ho incontrato il mio insegnante.
+123|Come sei cresciuto!
+124|Suo marito è medico.
+125|Puoi badare al mio gatto?
+126|Non preoccuparti, fai con calma.
+127|La mia macchina fotografica è rotta.
+128|Solo con tanta pratica si arriva a parlare bene.
+129|Questo tipo di frutta è buonissimo.
+130|La persona seduta al centro è il mio insegnante.
+131|Il suo problema principale è che non è abbastanza sicuro di sé.
+132|Fai attenzione quando attraversi la strada.
+133|Si preoccupa sempre per gli altri.
+134|O notte santa, le stelle splendono luminose
+135|In questa notte nasce il nostro amato Salvatore
+136|Il mondo languiva nel peccato, in attesa
+137|Viene il Salvatore e porta speranza agli uomini
+138|Gli stanchi ritrovano gioia ed esultanza
+139|Lontano, l'alba sprigiona un fascio di luce
+140|In ginocchio! Ascoltate gli angeli che cantano
+141|O notte divina! Oggi è nato il mio Signore
+142|O notte divina! Notte di pace
