@@ -193,3 +193,111 @@ Was due domenica|Срок был: domenica
 Ends domenica|Заканчивается: domenica
 {n} words. It ends on domenica|Слов: {n}. Закончится: domenica
 1 word. It ends on domenica|1 слово. Закончится: domenica
+My saved collection|Моя подборка
+One of yours|Твой вопрос
+By {x}|Автор: {x}
+Yours|Твой
+The one you ran at|Твой выбор
+That's as many as it holds. Take some off first|Больше не поместится. Сначала убери что-нибудь
+Save this for later|Сохранить на потом
+Log in at the end to keep it|Войди в конце, чтобы не потерять
+You made it !|Ты на финише!
+Know one of these now? Tap its bookmark and it's off the list|Уже знаешь что-то из этого? Нажми на закладку, и оно уйдёт из списка
+{x} saved for later|Сохранено на потом: {x}
+. Log in to keep what you save, and run it all as one race|. Войди, чтобы ничего не потерять и пробежать всё одним забегом
+Run them|Начать забег
+Save all {x}|Сохранить все ({x})
+The ones that caught you out|Ловушки этого забега
+Nothing saved yet. When a door catches you out, tap Save this for later|Пока пусто. Если дверь окажется не та, нажми «Сохранить на потом»
+Whatever you've saved, from any test. Once you know one, tap its bookmark and it's off the list|Всё, что сохранено на потом, из любых тестов. Когда запомнишь, нажми на закладку, и вопрос уйдёт из списка
+Log in to keep the ones you save, and run them all as one race, whatever they're about|Войди, чтобы не потерять сохранённое и пробежать всё одним забегом, о чём бы ни были вопросы
+Against friends, he only watches. A wrong door costs you half a second|Когда бежишь с друзьями, он только смотрит. Неверная дверь стоит полсекунды
+The ones you save for later|То, что сохраняешь на потом
+On my own|В одиночку
+I write all the questions|Все вопросы пишу я
+Share the load|Вместе с друзьями
+Friends write some too, then everybody plays|Друзья тоже пишут вопросы, а потом играют все
+You can send {n} questions|Можно отправить {n} [n:вопрос/вопроса/вопросов]
+You can send 1 question|Можно отправить 1 вопрос
+You can send between {x} and {y} questions|Можно отправить от {x} до {y} [y:вопроса/вопросов/вопросов]
+Who's inviting them? A nickname, not your full name|Кто приглашает? Прозвище, а не полное имя
+At least|Минимум
+At most|Максимум
+Get the link|Получить ссылку
+It has to be between 1 and 100|Нужно число от 1 до 100
+The most can't be less than the least|Максимум не может быть меньше минимума
+You send a link, everybody writes a few, and you start the game when you're ready|Ты отправляешь ссылку, каждый пишет по нескольку вопросов, и ты начинаешь игру, когда всё готово
+How many questions can each person send?|Сколько вопросов может прислать каждый?
+{x} has invited you to help write a quiz: {y}|{x} приглашает тебя вместе написать квиз: {y}
+Send this link to your collaborators|Отправь эту ссылку тем, кто пишет вместе с тобой
+Write some yourself|Написать свои вопросы
+{n} writers, {m} questions|Авторов: {n}, вопросов: {m}
+{n} writers, 1 question|Авторов: {n}, вопросов: 1
+1 writer, {n} questions|Авторов: 1, вопросов: {n}
+1 writer, 1 question|Авторов: 1, вопросов: 1
+Nobody's written any yet|Пока никто ничего не написал
+They turn up here when they do|Вопросы появятся здесь
+Move {x} up|Поднять: {x}
+Move {x} down|Опустить: {x}
+Look at {x}'s questions|Посмотреть вопросы, автор {x}
+Take out {x}'s questions|Убрать вопросы, автор {x}
+Tap the bin again to take out {x}'s questions|Нажми на корзину ещё раз, чтобы убрать вопросы, автор {x}
+A round for each writer, in the order above|По раунду на каждого автора, в порядке списка выше
+Everybody's questions mixed up, about eight to a round|Все вопросы вперемешку, примерно по восемь на раунд
+Shuffled|Вперемешку
+One writer at a time|Автор за автором
+What order?|В каком порядке?
+The game's ready|Игра готова
+Open the game|Открыть игру
+Let people write more|Пусть пишут ещё
+Make the game|Создать игру
+Make the game, {n} questions|Создать игру, {n} [n:вопрос/вопроса/вопросов]
+Make the game, 1 question|Создать игру, 1 вопрос
+Two hundred questions is the most in one game. Take some out|В одной игре не больше двухсот вопросов. Убери лишние
+Then I'll give you the link for the players. Nobody can write any more after that, unless you let them|Потом я дам тебе ссылку для игроков. После этого писать уже нельзя, если только ты не разрешишь
+{x} has invited you to help write this quiz|{x} приглашает тебя вместе написать этот квиз
+That's the most you can send|Больше отправить нельзя
+Write at least one|Напиши хотя бы один
+You need to send at least {x}|Нужно отправить хотя бы {x}
+Submit {n} questions|Отправить {n} [n:вопрос/вопроса/вопросов]
+Submit 1 question|Отправить 1 вопрос
+Submit|Отправить
+There's no more room in this quiz|В этом квизе больше нет места
+In the game, your own questions don't count for you|В игре твои собственные вопросы тебе не засчитываются
+Only {x} can see them before the game. In the game, your own don't count for you, so make them hard|До игры их видит только {x}. В игре твои вопросы тебе не засчитываются, так что пиши посложнее
+{x} has your {n} questions. Thank you !|{x} уже видит твои вопросы: {n}. Спасибо!
+{x} has your 1 question. Thank you !|{x} уже видит твой вопрос. Спасибо!
+The questions are in, so it's too late to add any|Вопросы уже собраны, добавить новые нельзя
+Change my questions|Изменить мои вопросы
+Go to the game|Перейти к игре
+Waiting for {x} to start the game|Ждём, когда {x} начнёт игру
+Keep the link. When the game's ready, it takes you there|Сохрани ссылку. Когда игра будет готова, она приведёт тебя туда
+Shared|Общий
+your questions|твои вопросы
+{x}'s questions|вопросы, автор {x}
+They're in the middle of a round. You're in the next one|Сейчас идёт раунд. Ты вступишь в следующем
+{x}'s quiz. {n} questions in {y} rounds|Квиз, автор {x}. Вопросов: {n}, раундов: {y}
+{x}'s quiz. 1 question in {y} rounds|Квиз, автор {x}. Вопросов: 1, раундов: {y}
+Carry on with round {n}|Продолжить с раунда {n}
+Round {n} of {x}|Раунд {n} из {x}
+Start round {n}|Начать раунд {n}
+End of round {n}|Конец раунда {n}
+{n} rounds to go. Next, {x}|[n:Остался # раунд/Осталось # раунда/Осталось # раундов]. Дальше: {x}
+{n} rounds to go|[n:Остался # раунд/Осталось # раунда/Осталось # раундов]
+1 round to go. Next, {x}|Остался 1 раунд. Дальше: {x}
+1 round to go|Остался 1 раунд
+so far. {x} of {y} right in that round|пока что. {x} из {y} верно в этом раунде
+so far. That round was all yours|пока что. В этом раунде все вопросы были твои
+{x}: I got {y} out of 1,000. I challenge you to beat it|{x}: у меня {y} из 1 000. Попробуй обойти
+Round {n} in {x}|Раунд {n} через {x}
+Waiting for {n} runners to finish|Ждём, пока добегут ещё {n}
+Waiting for 1 runner to finish|Ждём, пока добежит ещё 1
+Waiting for {x} to start round {n}|Ждём, когда {x} начнёт раунд {n}
+your saved collection|свою подборку
+Whatever you've saved, here and in Door Run. Once you know one, tap its bookmark and it's off the list|Всё, что сохранено на потом, здесь и в Door Run. Когда запомнишь, нажми на закладку, и слово уйдёт из списка
+Run them in Door Run|Пробежать их в Door Run
+Log in to keep it|Войди, чтобы не потерять
+The ones you've saved for later, from any test|То, что сохранено на потом, из любых тестов
+Nothing saved yet. Tap Save this for later on any answer, here or in Door Run, and it lands here|Пока пусто. Нажми «Сохранить на потом» под любым ответом, здесь или в Door Run, и он появится тут
+{n} more questions in Door Run, from Geography or a quiz|Ещё {n} [n:вопрос/вопроса/вопросов] в Door Run, по географии или из квиза
+1 more question in Door Run, from Geography or a quiz|Ещё 1 вопрос в Door Run, по географии или из квиза

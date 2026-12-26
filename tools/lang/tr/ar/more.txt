@@ -193,3 +193,111 @@ Was due domenica|كان موعده: domenica
 Ends domenica|تنتهي: domenica
 {n} words. It ends on domenica|الكلمات: {n}. تنتهي في domenica
 1 word. It ends on domenica|كلمة واحدة. تنتهي في domenica
+My saved collection|مجموعتي المحفوظة
+One of yours|واحد من أسئلتك
+By {x}|من {x}
+Yours|سؤالك
+The one you ran at|الباب الذي اخترته
+That's as many as it holds. Take some off first|لا تتسع لأكثر من هذا. أزل بعضها أولًا
+Save this for later|احفظ هذا لوقت لاحق
+Log in at the end to keep it|سجّل الدخول في النهاية كي لا تفقده
+You made it !|وصلت!
+Know one of these now? Tap its bookmark and it's off the list|أصبحت تعرف أحدها؟ المس إشارته المرجعية ليخرج من القائمة
+{x} saved for later|المحفوظ لوقت لاحق: {x}
+. Log in to keep what you save, and run it all as one race|. سجّل الدخول كي لا تفقد ما تحفظه، وتركضه كله في سباق واحد
+Run them|ابدأ السباق
+Save all {x}|احفظها كلها ({x})
+The ones that caught you out|ما أوقعك في الخطأ
+Nothing saved yet. When a door catches you out, tap Save this for later|لا شيء محفوظ بعد. عندما يوقعك باب في الخطأ، المس «احفظ هذا لوقت لاحق»
+Whatever you've saved, from any test. Once you know one, tap its bookmark and it's off the list|كل ما حفظته من أي اختبار. عندما تتقن أحدها، المس إشارته المرجعية ليخرج من القائمة
+Log in to keep the ones you save, and run them all as one race, whatever they're about|سجّل الدخول كي لا تفقد ما تحفظه، وتركضه كله في سباق واحد مهما كان موضوعه
+Against friends, he only watches. A wrong door costs you half a second|مع الأصدقاء يكتفي بالمشاهدة. الباب الخاطئ يكلفك نصف ثانية
+The ones you save for later|ما تحفظه لوقت لاحق
+On my own|وحدي
+I write all the questions|أكتب كل الأسئلة بنفسي
+Share the load|نتقاسم المهمة
+Friends write some too, then everybody plays|يكتب الأصدقاء بعضها أيضًا، ثم يلعب الجميع
+You can send {n} questions|يمكنك إرسال [n:سؤال واحد/سؤالين/# أسئلة/# سؤالًا/# سؤال]
+You can send 1 question|يمكنك إرسال سؤال واحد
+You can send between {x} and {y} questions|يمكنك إرسال ما بين {x} و{y} من الأسئلة
+Who's inviting them? A nickname, not your full name|من صاحب الدعوة؟ لقب، وليس اسمك الكامل
+At least|الحد الأدنى
+At most|الحد الأقصى
+Get the link|احصل على الرابط
+It has to be between 1 and 100|يجب أن يكون بين 1 و100
+The most can't be less than the least|لا يمكن أن يكون الحد الأقصى أقل من الحد الأدنى
+You send a link, everybody writes a few, and you start the game when you're ready|ترسل رابطًا، ويكتب كل شخص بضعة أسئلة، ثم تبدأ اللعبة عندما تكون مستعدًا
+How many questions can each person send?|كم سؤالًا يمكن لكل شخص أن يرسل؟
+{x} has invited you to help write a quiz: {y}|يدعوك {x} إلى المشاركة في كتابة مسابقة: {y}
+Send this link to your collaborators|أرسل هذا الرابط إلى من سيكتب معك
+Write some yourself|اكتب أسئلتك أنت
+{n} writers, {m} questions|الكتّاب: {n}، الأسئلة: {m}
+{n} writers, 1 question|الكتّاب: {n}، الأسئلة: 1
+1 writer, {n} questions|الكتّاب: 1، الأسئلة: {n}
+1 writer, 1 question|الكتّاب: 1، الأسئلة: 1
+Nobody's written any yet|لم يكتب أحد شيئًا بعد
+They turn up here when they do|ستظهر الأسئلة هنا عند وصولها
+Move {x} up|ارفع {x}
+Move {x} down|أنزل {x}
+Look at {x}'s questions|اعرض أسئلة {x}
+Take out {x}'s questions|احذف أسئلة {x}
+Tap the bin again to take out {x}'s questions|المس سلة المهملات مرة أخرى لحذف أسئلة {x}
+A round for each writer, in the order above|جولة لكل كاتب، بالترتيب أعلاه
+Everybody's questions mixed up, about eight to a round|أسئلة الجميع مختلطة، نحو ثمانية في كل جولة
+Shuffled|مختلطة
+One writer at a time|كاتب بعد آخر
+What order?|بأي ترتيب؟
+The game's ready|اللعبة جاهزة
+Open the game|افتح اللعبة
+Let people write more|اسمح بكتابة المزيد
+Make the game|أنشئ اللعبة
+Make the game, {n} questions|أنشئ اللعبة، [n:سؤال واحد/سؤالان/# أسئلة/# سؤالًا/# سؤال]
+Make the game, 1 question|أنشئ اللعبة، سؤال واحد
+Two hundred questions is the most in one game. Take some out|أقصى عدد في اللعبة الواحدة مئتا سؤال. احذف بعضها
+Then I'll give you the link for the players. Nobody can write any more after that, unless you let them|بعد ذلك أعطيك رابط اللاعبين. ولن يستطيع أحد كتابة المزيد إلا إذا سمحت له
+{x} has invited you to help write this quiz|يدعوك {x} إلى المشاركة في كتابة هذه المسابقة
+That's the most you can send|هذا أقصى ما يمكنك إرساله
+Write at least one|اكتب سؤالًا واحدًا على الأقل
+You need to send at least {x}|عليك إرسال {x} على الأقل
+Submit {n} questions|أرسل [n:سؤالًا واحدًا/سؤالين/# أسئلة/# سؤالًا/# سؤال]
+Submit 1 question|أرسل سؤالًا واحدًا
+Submit|أرسل
+There's no more room in this quiz|لم يبق مكان في هذه المسابقة
+In the game, your own questions don't count for you|في اللعبة، لا تُحسب لك أسئلتك أنت
+Only {x} can see them before the game. In the game, your own don't count for you, so make them hard|قبل اللعبة لا يراها إلا {x}. وفي اللعبة لا تُحسب لك أسئلتك، فاجعلها صعبة
+{x} has your {n} questions. Thank you !|وصلت أسئلتك إلى {x}، وعددها {n}. شكرًا!
+{x} has your 1 question. Thank you !|وصل سؤالك إلى {x}. شكرًا!
+The questions are in, so it's too late to add any|اكتملت الأسئلة، وفات أوان الإضافة
+Change my questions|تعديل أسئلتي
+Go to the game|انتقل إلى اللعبة
+Waiting for {x} to start the game|في انتظار أن يبدأ {x} اللعبة
+Keep the link. When the game's ready, it takes you there|احتفظ بالرابط. عندما تجهز اللعبة، سيأخذك إليها
+Shared|مشتركة
+your questions|أسئلتك
+{x}'s questions|أسئلة {x}
+They're in the middle of a round. You're in the next one|هناك جولة جارية الآن. ستنضم في الجولة التالية
+{x}'s quiz. {n} questions in {y} rounds|مسابقة {x}. عدد الأسئلة: {n}، عدد الجولات: {y}
+{x}'s quiz. 1 question in {y} rounds|مسابقة {x}. عدد الأسئلة: 1، عدد الجولات: {y}
+Carry on with round {n}|تابع من الجولة {n}
+Round {n} of {x}|الجولة {n} من {x}
+Start round {n}|ابدأ الجولة {n}
+End of round {n}|نهاية الجولة {n}
+{n} rounds to go. Next, {x}|[n:بقيت جولة واحدة/بقيت جولتان/بقيت # جولات/بقيت # جولة]. التالي: {x}
+{n} rounds to go|[n:بقيت جولة واحدة/بقيت جولتان/بقيت # جولات/بقيت # جولة]
+1 round to go. Next, {x}|بقيت جولة واحدة. التالي: {x}
+1 round to go|بقيت جولة واحدة
+so far. {x} of {y} right in that round|حتى الآن. {x} من {y} صحيحة في تلك الجولة
+so far. That round was all yours|حتى الآن. كانت أسئلة تلك الجولة كلها لك
+{x}: I got {y} out of 1,000. I challenge you to beat it|{x}: حصلت على {y} من 1,000. أتحداك أن تتفوق عليّ
+Round {n} in {x}|الجولة {n} بعد {x}
+Waiting for {n} runners to finish|في انتظار وصول [n:مشارك واحد/مشاركين اثنين/# مشاركين/# مشاركًا/# مشارك]
+Waiting for 1 runner to finish|في انتظار وصول مشارك واحد
+Waiting for {x} to start round {n}|في انتظار أن يبدأ {x} الجولة {n}
+your saved collection|مجموعتك المحفوظة
+Whatever you've saved, here and in Door Run. Once you know one, tap its bookmark and it's off the list|كل ما حفظته هنا وفي Door Run. عندما تتقن أحدها، المس إشارته المرجعية ليخرج من القائمة
+Run them in Door Run|اركضها في Door Run
+Log in to keep it|سجّل الدخول كي لا تفقده
+The ones you've saved for later, from any test|ما حفظته لوقت لاحق من أي اختبار
+Nothing saved yet. Tap Save this for later on any answer, here or in Door Run, and it lands here|لا شيء محفوظ بعد. المس «احفظ هذا لوقت لاحق» عند أي إجابة، هنا أو في Door Run، فتظهر هنا
+{n} more questions in Door Run, from Geography or a quiz|وفي Door Run [n:سؤال واحد آخر/سؤالان آخران/# أسئلة أخرى/# سؤالًا آخر/# سؤال آخر]، من الجغرافيا أو من مسابقة
+1 more question in Door Run, from Geography or a quiz|وفي Door Run سؤال واحد آخر، من الجغرافيا أو من مسابقة

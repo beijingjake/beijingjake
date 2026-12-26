@@ -153,3 +153,111 @@ HSK 1|HSK 1급
 HSK {n}|HSK {n}급
 HSK {n}: {x}|HSK {n}급: {x}
 pinyin|병음
+My saved collection|내 저장 모음
+One of yours|내가 낸 문제
+By {x}|{x}님이 낸 문제
+Yours|내 문제
+The one you ran at|달려간 문
+That's as many as it holds. Take some off first|더는 담을 수 없어요. 먼저 몇 개를 빼 주세요
+Save this for later|나중에 보게 저장하기
+Log in at the end to keep it|끝나고 로그인하면 사라지지 않아요
+You made it !|완주했어요!
+Know one of these now? Tap its bookmark and it's off the list|이제 아는 게 있나요? 책갈피를 누르면 목록에서 빠져요
+{x} saved for later|나중에 볼 문제 {x}개
+. Log in to keep what you save, and run it all as one race|. 로그인하면 저장한 것이 사라지지 않고, 한 번의 경주로 모두 달릴 수 있어요
+Run them|달리기
+Save all {x}|{x}개 모두 저장
+The ones that caught you out|발목을 잡은 문제들
+Nothing saved yet. When a door catches you out, tap Save this for later|아직 저장한 게 없어요. 문에서 틀리면 나중에 보게 저장하기를 누르세요
+Whatever you've saved, from any test. Once you know one, tap its bookmark and it's off the list|어느 시험에서든 저장한 문제가 여기 모여요. 알게 된 건 책갈피를 누르면 목록에서 빠져요
+Log in to keep the ones you save, and run them all as one race, whatever they're about|로그인하면 저장한 문제가 사라지지 않고, 주제와 상관없이 한 번의 경주로 모두 달릴 수 있어요
+Against friends, he only watches. A wrong door costs you half a second|친구와 달릴 때는 구경만 해요. 틀린 문은 0.5초 손해예요
+The ones you save for later|나중에 보려고 저장한 것
+On my own|혼자 만들기
+I write all the questions|문제를 모두 내가 써요
+Share the load|함께 만들기
+Friends write some too, then everybody plays|친구들도 문제를 쓰고, 다 같이 즐겨요
+You can send {n} questions|문제 {n}개를 보낼 수 있어요
+You can send 1 question|문제 1개를 보낼 수 있어요
+You can send between {x} and {y} questions|문제를 {x}개에서 {y}개까지 보낼 수 있어요
+Who's inviting them? A nickname, not your full name|누가 초대하나요? 실명 말고 별명으로 정하세요
+At least|최소
+At most|최대
+Get the link|링크 받기
+It has to be between 1 and 100|1에서 100 사이여야 해요
+The most can't be less than the least|최대가 최소보다 작을 수 없어요
+You send a link, everybody writes a few, and you start the game when you're ready|링크를 보내면 모두가 몇 개씩 쓰고, 준비되면 내가 게임을 시작해요
+How many questions can each person send?|한 사람당 문제를 몇 개 보낼 수 있나요?
+{x} has invited you to help write a quiz: {y}|{x}님이 퀴즈를 함께 만들자고 초대했어요: {y}
+Send this link to your collaborators|함께 만들 사람들에게 이 링크를 보내세요
+Write some yourself|나도 문제 쓰기
+{n} writers, {m} questions|{n}명이 낸 문제 {m}개
+{n} writers, 1 question|{n}명이 낸 문제 1개
+1 writer, {n} questions|1명이 낸 문제 {n}개
+1 writer, 1 question|1명이 낸 문제 1개
+Nobody's written any yet|아직 아무도 문제를 쓰지 않았어요
+They turn up here when they do|쓰면 여기에 나타나요
+Move {x} up|{x}님 위로 옮기기
+Move {x} down|{x}님 아래로 옮기기
+Look at {x}'s questions|{x}님의 문제 보기
+Take out {x}'s questions|{x}님의 문제 빼기
+Tap the bin again to take out {x}'s questions|{x}님의 문제를 빼려면 휴지통을 한 번 더 누르세요
+A round for each writer, in the order above|위 순서대로 한 사람에 한 라운드씩
+Everybody's questions mixed up, about eight to a round|모두의 문제를 섞어서 한 라운드에 여덟 개쯤
+Shuffled|섞어서
+One writer at a time|한 사람씩
+What order?|어떤 순서로 할까요?
+The game's ready|게임이 준비됐어요
+Open the game|게임 열기
+Let people write more|문제 더 받기
+Make the game|게임 만들기
+Make the game, {n} questions|게임 만들기, 문제 {n}개
+Make the game, 1 question|게임 만들기, 문제 1개
+Two hundred questions is the most in one game. Take some out|한 게임에 문제는 최대 이백 개예요. 몇 개를 빼 주세요
+Then I'll give you the link for the players. Nobody can write any more after that, unless you let them|그다음 참가자에게 보낼 링크를 드려요. 그 뒤로는 허락하지 않으면 아무도 문제를 더 쓸 수 없어요
+{x} has invited you to help write this quiz|{x}님이 이 퀴즈를 함께 만들자고 초대했어요
+That's the most you can send|보낼 수 있는 최대 개수예요
+Write at least one|적어도 하나는 써 주세요
+You need to send at least {x}|적어도 {x}개는 보내야 해요
+Submit {n} questions|문제 {n}개 보내기
+Submit 1 question|문제 1개 보내기
+Submit|보내기
+There's no more room in this quiz|이 퀴즈에는 더 넣을 자리가 없어요
+In the game, your own questions don't count for you|게임에서 내가 낸 문제는 내 점수에 들어가지 않아요
+Only {x} can see them before the game. In the game, your own don't count for you, so make them hard|게임 전에는 {x}님만 볼 수 있어요. 내가 낸 문제는 내 점수에 들어가지 않으니 어렵게 내 보세요
+{x} has your {n} questions. Thank you !|{x}님이 문제 {n}개를 받았어요. 고마워요!
+{x} has your 1 question. Thank you !|{x}님이 문제 1개를 받았어요. 고마워요!
+The questions are in, so it's too late to add any|문제가 다 정해져서 이제 더 넣을 수 없어요
+Change my questions|내 문제 고치기
+Go to the game|게임으로 가기
+Waiting for {x} to start the game|{x}님이 게임을 시작하기를 기다리는 중
+Keep the link. When the game's ready, it takes you there|링크를 잘 두세요. 게임이 준비되면 그 링크로 들어갈 수 있어요
+Shared|함께 만드는 중
+your questions|내 문제
+{x}'s questions|{x}님의 문제
+They're in the middle of a round. You're in the next one|지금 라운드가 진행 중이에요. 다음 라운드부터 함께해요
+{x}'s quiz. {n} questions in {y} rounds|{x}님의 퀴즈. 문제 {n}개, {y}라운드
+{x}'s quiz. 1 question in {y} rounds|{x}님의 퀴즈. 문제 1개, {y}라운드
+Carry on with round {n}|{n}라운드 이어서 하기
+Round {n} of {x}|{x}라운드 중 {n}라운드
+Start round {n}|{n}라운드 시작
+End of round {n}|{n}라운드 끝
+{n} rounds to go. Next, {x}|{n}라운드 남음. 다음은 {x}
+{n} rounds to go|{n}라운드 남음
+1 round to go. Next, {x}|1라운드 남음. 다음은 {x}
+1 round to go|1라운드 남음
+so far. {x} of {y} right in that round|현재 점수. 이번 라운드 {y}개 중 {x}개 정답
+so far. That round was all yours|현재 점수. 이번 라운드는 모두 내가 낸 문제였어요
+{x}: I got {y} out of 1,000. I challenge you to beat it|{x}: 1,000점 만점에 {y}점 받았어요. 이 기록에 도전해 보세요
+Round {n} in {x}|{x} 뒤에 {n}라운드
+Waiting for {n} runners to finish|{n}명이 아직 달리는 중
+Waiting for 1 runner to finish|1명이 아직 달리는 중
+Waiting for {x} to start round {n}|{x}님이 {n}라운드를 시작하기를 기다리는 중
+your saved collection|저장한 모음
+Whatever you've saved, here and in Door Run. Once you know one, tap its bookmark and it's off the list|여기와 Door Run에서 저장한 문제가 모두 있어요. 알게 된 건 책갈피를 누르면 목록에서 빠져요
+Run them in Door Run|Door Run에서 달리기
+Log in to keep it|로그인하면 사라지지 않아요
+The ones you've saved for later, from any test|어느 시험에서든 나중에 보려고 저장한 것
+Nothing saved yet. Tap Save this for later on any answer, here or in Door Run, and it lands here|아직 저장한 게 없어요. 여기나 Door Run에서 답이 나오면 나중에 보게 저장하기를 누르세요. 여기에 모여요
+{n} more questions in Door Run, from Geography or a quiz|Door Run에 지리나 퀴즈 문제 {n}개가 더 있어요
+1 more question in Door Run, from Geography or a quiz|Door Run에 지리나 퀴즈 문제 1개가 더 있어요
