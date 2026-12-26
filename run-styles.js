@@ -276,7 +276,7 @@
     /* what's on a door: a sheet of white, a strip of colour at the top and at the bottom, and black writing */
     function door(c, w, h, L) { const t = .055, s = .105, on = (k, x, y, a, b) => { c.fillStyle = k; c.fillRect(x, y, a, b); }; on("#fffefa", 0, 0, w, h); on(L.a, 0, 0, w * .34, s); on(L.b, w * .8, 0, w * .2, s); on(L.c, w * .58, h - s, w * .42, s); on(K, 0, s, w, t * .6); on(K, 0, h - s - t * .6, w, t * .6); [[.34, 0], [.8, 0], [.58, h - s]].forEach(([x, y]) => on(K, w * x - t * .3, y, t * .6, s)); c.strokeStyle = K; c.lineWidth = t; c.strokeRect(t / 2, t / 2, w - t, h - t); }
     const SQ = [[-.05, -.05], [.05, -.05], [.05, .05], [-.05, .05]];
-    return { id: "simple", LOOKS, sky, sheet, ART, KIND, SIZE: 2048, side, hills, way, gate, door, crisp: true, pen: 1.300, glaze: 0, shows: { ink: K, py: BLU, mark: RED, bib: ["#ffffff", K, RED], board: ["#ffffff", K, K, RED] }, bits: { petal: SQ, colours: [RED, "#ffffff", BLU, YEL], bloom: [RED, YEL, BLU, "#ffffff"], heap: ["#ffffff", GREY], star: YEL } };
+    return { id: "simple", LOOKS, sky, sheet, ART, KIND, SIZE: 2048, side, hills, way, gate, door, crisp: true, pen: 1.300, glaze: 0, shows: { ink: K, py: BLU, mark: BLU, bib: ["#ffffff", K, RED], board: ["#ffffff", K, K, RED] }, bits: { petal: SQ, colours: [RED, "#ffffff", BLU, YEL], bloom: [RED, YEL, BLU, "#ffffff"], heap: ["#ffffff", GREY], star: YEL } };
   }
 
   /* ================= how it went: a picture round his face at the end, one piece for each door =================
