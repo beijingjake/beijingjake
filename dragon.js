@@ -57,7 +57,7 @@
 .bjd-say { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 4px; border: 1.5px solid var(--grid); background: none; color: var(--ink); cursor: pointer; padding: 0; }
 .bjd-say svg { width: 22px; height: 22px; }
 .bjd-lines { display: grid; gap: 8px; margin: 14px 0 0; }
-.bjd-lines p { margin: 0; } .bjd-lines b { font-weight: 800; }
+.bjd-lines p { margin: 0; } .bjd-lines b { font-weight: 800; } .bjd-lines .bjd-mean { font-size: 1.22em; font-weight: 700; line-height: 1.25; }
 .bjd-foot { display: flex; align-items: flex-end; gap: 14px; margin-top: 18px; }
 .bjd-foot .bjd { width: 118px; margin: -6px 0 -6px -8px; }
 .bjd-acts { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-left: auto; justify-content: flex-end; }
@@ -215,8 +215,8 @@ html[data-fx="medium"] .bjd.idle > i { animation: none; }
     const say = el("button", "bjd-say"); say.type = "button"; say.innerHTML = SPEAKER; say.setAttribute("aria-label", "Hear it"); say.addEventListener("click", () => sayZh(w.zh, vDragon));
     py.appendChild(say);
     const lines = el("div", "bjd-lines");
+    if (w.en) { const p = el("p", "bjd-mean", w.en); lines.appendChild(p); }   /* what it means first, then what the characters say */
     if (w.lit) { const p = el("p"); p.append(el("b", "", "Literally"), w.lit); lines.appendChild(p); }
-    if (w.en) { const p = el("p"); p.append(el("b", "", "Meaning"), w.en); lines.appendChild(p); }
     body.append(kick, zh, py);
     if (lines.children.length) body.appendChild(lines);
     veil.setAttribute("aria-labelledby", "bjd-zh");

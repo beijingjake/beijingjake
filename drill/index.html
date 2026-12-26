@@ -24,11 +24,11 @@
 <meta name="apple-mobile-web-app-title" content="Word Driller">
 <link rel="preload" href="../fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts.css?v=96">
-<link rel="stylesheet" href="../style.css?v=96">
-<script src="../lang.js?v=96" data-words></script>
-<script src="../fx.js?v=96"></script>
-<link rel="stylesheet" href="drill.css?v=96">
+<link rel="stylesheet" href="../fonts.css?v=97">
+<link rel="stylesheet" href="../style.css?v=97">
+<script src="../lang.js?v=97" data-words></script>
+<script src="../fx.js?v=97"></script>
+<link rel="stylesheet" href="drill.css?v=97">
 </head>
 <body>
 
@@ -732,24 +732,24 @@
   </form>
 </dialog>
 
-<script src="../count.js?v=96"></script>
-<script src="../ink.js?v=96"></script>
-<script src="../carp.js?v=96"></script>
-<script src="../sound.js?v=96"></script>
-<script src="../dragon.js?v=96"></script>
-<script src="../account.js?v=96"></script>
-<script src="../class.js?v=96"></script>
-<script src="../stats.js?v=96"></script>
-<script src="../habit.js?v=96"></script>
-<script src="../share.js?v=96"></script>
-<script src="../oops.js?v=96"></script>
-<script src="../saved.js?v=96"></script>
-<script src="modules.js?v=96"></script>
+<script src="../count.js?v=97"></script>
+<script src="../ink.js?v=97"></script>
+<script src="../carp.js?v=97"></script>
+<script src="../sound.js?v=97"></script>
+<script src="../dragon.js?v=97"></script>
+<script src="../account.js?v=97"></script>
+<script src="../class.js?v=97"></script>
+<script src="../stats.js?v=97"></script>
+<script src="../habit.js?v=97"></script>
+<script src="../share.js?v=97"></script>
+<script src="../oops.js?v=97"></script>
+<script src="../saved.js?v=97"></script>
+<script src="modules.js?v=97"></script>
 <script>BJLang.words(window.BJ_MODULES);</script>
-<script src="today.js?v=96"></script>
-<script src="tree.js?v=96"></script>
-<script src="write.js?v=96"></script>
-<script src="sheet.js?v=96"></script>
+<script src="today.js?v=97"></script>
+<script src="tree.js?v=97"></script>
+<script src="write.js?v=97"></script>
+<script src="sheet.js?v=97"></script>
 <script>
 "use strict";
 /* ================= basics ================= */
@@ -3004,7 +3004,7 @@ function showCard() {
     if (cardPy === "show") { $("d-py-text").textContent = cur[1]; $("d-py-shown").hidden = false; if (settings.audio) speak(cur[0]); }
   } else if (cardDir === "ec") {
     /* an idiom's asked by what it says, word for word, and then by what it means */
-    const d = $("d-en"), lit = litOf(cur); d.className = "en-prompt" + (lit ? " idiom" : ""); d.textContent = lit ? "" : cur[2]; if (lit) [["lit.", lit], ["meaning", cur[2]]].forEach(([k, t], i) => { const s = el("span", i ? "q-m" : "q-l"); s.append(el("small", "", k), " " + t + (i ? "" : " ")); d.appendChild(s); });
+    const d = $("d-en"), lit = litOf(cur); d.className = "en-prompt" + (lit ? " idiom" : ""); d.textContent = lit ? "" : cur[2]; if (lit) { const l = el("span", "q-l"); l.append(el("small", "", "lit."), " " + lit); d.append(el("span", "q-m", cur[2] + " "), l); }
     arrive(d);
   } else {
     arrive($("d-listen")); $("listen-fallback").hidden = false;
