@@ -240,7 +240,7 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
   }
   const wordOf = (x) => { for (const m of BUILTIN) { const w = m.words.find(y => y[0] === x[0] && y[1] === x[1]); if (w) return snap(m, w); } return [x[0], x[1], x[2], "", "", ""]; };
   function invite(c, big) {
-    const s = section(big ? "Invite your students to " + c.name : "Invite another student", big ? "Send them the link, or read out the code. They sign up free, choose Join and appear here" : ""), url = site + "join#" + c.code, r = el("div", "btns"), m = status(), k = el("p"); k.append("Code: ", el("b", "", c.code)); k.lastChild.style.cssText = "font:700 30px/1 var(--font-ui);letter-spacing:.12em;margin-left:6px";
+    const s = section(big ? "Invite your students to " + c.name : "Invite another student", big ? "Send them the link, or read out the code. They sign up free, choose Join and appear here" : ""), url = site + "join#" + c.code, r = el("div", "btns"), m = status(), k = el("p"); k.append("Code: ", el("b", "", c.code)); k.lastChild.style.cssText = "font:700 30px/1 var(--font-ui);letter-spacing:.12em;margin-inline-start:6px";
     r.append(btn("Copy the link", big ? "" : "ghost", () => D.copy(url, m, "Link copied. Paste it into a message to your student"))); if (navigator.share) r.append(btn("Share", "ghost", () => navigator.share({ title: "Join my Chinese class", text: "Join " + c.name + " on Beijing Jake", url }).catch(() => {})));
     s.append(k, r, m); if (!c.open) s.appendChild(el("p", "sub", "This class is closed to new students. You can open it below")); return s;
   }
@@ -329,7 +329,7 @@ if (window.top === window.self) document.getElementById("framed").remove(); else
   }
   function testRow(x, w) {
     const d = el("details", "nums"), s = el("summary"), box = el("div"), at = ms(x.finished_at); d.style.cssText = "border-top:1px solid var(--line);padding:11px 0;font-size:16px"; s.style.width = "auto"; s.style.color = "var(--ink)";
-    s.append(x.title || "A test", el("span", "dim", ", " + when(at) + " " + clock(at) + ", " + x.first_right + " of " + x.total + " right first time")); s.lastChild.style.cssText = "color:var(--muted);font-weight:500"; box.style.padding = "10px 0 4px 18px";
+    s.append(x.title || "A test", el("span", "dim", ", " + when(at) + " " + clock(at) + ", " + x.first_right + " of " + x.total + " right first time")); s.lastChild.style.cssText = "color:var(--muted);font-weight:500"; box.style.cssText = "padding-block:10px 4px;padding-inline-start:18px";
     box.appendChild(el("p", "sub", [DIR[x.dir] || "", plural(x.rounds, "round"), x.done ? "finished" : "not finished", x.secs ? St.minutes(x.secs) : "", x.own_marked ? (x.own_marked >= x.total ? "marked by the student" : plural(x.own_marked, "answer") + " the student counted as right") : ""].filter(Boolean).join(", ")));
     if (w == null) box.appendChild(el("p", "sub", "Older than 60 days, so the words aren't shown")); else if (!w.length) box.appendChild(el("p", "sub", /^(Their own word list|A sheet they were sent)$/.test(x.title) ? "Their own words stay private" : "Every word right first time"));
     else box.appendChild(table(["Word", "Pinyin", "English", "They put", "Missed"], w.map(o => [wordCell(o), el("span", "py", o[1]), BJLang.gloss(o[0], o[1], o[2]), theyPut(o[3]), o[4] ? String(o[4]) : "Counted as right"]), ["", "wide-only", "", "", "num"]));

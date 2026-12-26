@@ -258,13 +258,12 @@ html[dir="rtl"] :is(canvas, svg, .river, .racers, .rrs, .hud, .tzg, .zh, .py, .z
 @media (max-width: 359px) { [dir="rtl"] .logo { margin-right: 0; margin-left: auto } }
 [dir="rtl"] .linkish { text-align: right }
 [dir="rtl"] .card ul { padding-left: 0; padding-right: 22px }
-[dir="rtl"] .seg { padding: 0 0 1.5px 1.5px }
-[dir="rtl"] .seg label { margin: 0 0 -1.5px -1.5px }
+[dir="rtl"] .seg { padding-right: 0; padding-left: 1.5px }
+[dir="rtl"] .seg label { margin-right: 0; margin-left: -1.5px }
 [dir="rtl"] .chev { border-right: 0; border-left: 3px solid currentColor; transform: translateY(-3px) rotate(-45deg) }
 [dir="rtl"] details[open]:not(.closing) > summary .chev { transform: translateY(3px) rotate(-225deg) }
 [dir="rtl"] .back::before { border-left: 0; border-right: 3px solid currentColor; transform: rotate(-45deg) }
-[dir="rtl"] .label { margin: 9% calc(8% + 13px) 0 8% }
-[dir="rtl"] .send-url { padding: 9px 14px 9px 9px }
-[dir="rtl"] .lang-offer { padding: 10px 14px 10px 52px }
+[dir="rtl"] .send-url { padding-right: 14px; padding-left: 9px }
+[dir="rtl"] .lang-offer { padding-right: 14px; padding-left: 52px }
 [dir="rtl"] .lang-offer .x { right: auto; left: 6px }
 /* end of right to left */
