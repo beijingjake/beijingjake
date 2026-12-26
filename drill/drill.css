@@ -107,7 +107,7 @@ body.drilling #appbar, body.drilling .foot, body.drilling .ask-bar { display: no
 .char.boxed { display: flex; justify-content: center; line-height: 1; } .char.boxed .tzg { width: min(var(--bw, 190px), 100%); aspect-ratio: 1; margin-right: -1.5px; font-size: calc(var(--bs, 190px) * .74); } .char.boxed.n1 { --bw: 176px; --bs: 176px; } .char.boxed.n2 { --bw: 160px; --bs: 160px; } .char.boxed.n3 { --bw: 140px; --bs: 140px; } .char.boxed.n4 { --bw: 128px; --bs: 128px; }
 .card-in { animation: card-in .3s var(--ease); } @keyframes card-in { from { opacity: 0; transform: translateX(38px) rotate(.6deg); } }
 .en-prompt { text-align: center; font: 400 clamp(29px, 7vw, 44px)/1.16 var(--font-head); padding-block: 20px 6px; text-wrap: balance; }
-.en-prompt.idiom { display: grid; gap: 8px; font-size: clamp(23px, 5.6vw, 33px); } .en-prompt small { font: italic 500 .72em/1 var(--font-ui); color: var(--ink-2); margin-right: .15em; } .en-prompt .q-m { font: 600 .84em/1.24 var(--font-ui); }
+.en-prompt.idiom { display: grid; gap: 9px; font-size: clamp(25px, 6.2vw, 37px); } .en-prompt small { font: italic 500 .94em/1 var(--font-ui); margin-right: .15em; } .en-prompt .q-l { font: 500 clamp(16px, .54em, 20px)/1.3 var(--font-ui); color: var(--ink-2); }
 .listen-prompt { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-block: 12px 2px; } .listen-prompt .icon-btn.big { width: 96px; height: 96px; } .icon-btn.big svg { width: 44px; height: 44px; } .icon-btn.sm { width: 40px; height: 40px; }
 .slow-btn { font-size: 16px; font-family: var(--font-ui); font-weight: 700; width: auto; min-width: 44px; padding: 0 9px; } .slow-btn.big { font-size: 22px; padding: 0 16px; }
 .step-label { font: 400 23px/1.15 var(--font-head); display: block; }

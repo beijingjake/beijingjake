@@ -85,7 +85,7 @@ window.BJ_IDIOMS = {
   "囫囵吞枣": ["Swallow a date whole","Take something in without understanding or digesting it"],
   "应运而生": ["Born in answer to the times","Emerge to meet the needs of the moment"],
   "功亏一篑": ["The work falls short by one basket of earth","Fail at the very last step"],
-  "固步自封": ["Keep to old steps and wall yourself in","Stuck in your ways, refusing to move forward"],
+  "故步自封": ["Keep to old steps and wall yourself in","Stuck in your ways, refusing to move forward"],
   "狼狈为奸": ["The wolf and the bei (a legendary short-legged beast that rides on the wolf) team up for villainy","Collude in wrongdoing"],
   "滥竽充数": ["A fake reed pipe player makes up the numbers","Hide your incompetence among the skilled. Make up numbers without real ability"],
   "精卫填海": ["The Jingwei bird tries to fill the sea","Dogged determination against impossible odds"],
