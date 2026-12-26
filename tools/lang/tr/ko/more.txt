@@ -261,3 +261,8 @@ The ones you've saved for later, from any test|어느 시험에서든 나중에 
 Nothing saved yet. Tap Save this for later on any answer, here or in Door Run, and it lands here|아직 저장한 게 없어요. 여기나 Door Run에서 답이 나오면 나중에 보게 저장하기를 누르세요. 여기에 모여요
 {n} more questions in Door Run, from Geography or a quiz|Door Run에 지리나 퀴즈 문제 {n}개가 더 있어요
 1 more question in Door Run, from Geography or a quiz|Door Run에 지리나 퀴즈 문제 1개가 더 있어요
+Last updated 26 December 2026|2026년 12월 26일에 마지막으로 고침
+If you save questions for later, those too, including any from your own lists or from somebody's quiz.|나중에 보려고 문제를 저장하면 그것도 보관해요. 직접 만든 목록이나 다른 사람의 퀴즈에서 저장한 것도 포함돼요.
+When several people write a quiz together, we keep each person's questions and the nickname they chose. Only the person who invited them can see those questions before the game. Once it's made, they're part of the quiz, with the writer's nickname on them. We delete whatever's left after 30 days.|여러 사람이 퀴즈를 함께 쓰면 각자가 낸 문제와 고른 별명을 보관해요. 게임 전에는 초대한 사람만 그 문제를 볼 수 있어요. 게임이 만들어지면 퀴즈의 일부가 되고, 문제에 쓴 사람의 별명이 붙어요. 남은 것은 30일 뒤에 지워요.
+Save for later|나중에 보게 저장
+Save for later: {x}|나중에 보게 저장: {x}

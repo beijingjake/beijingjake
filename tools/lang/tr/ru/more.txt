@@ -301,3 +301,8 @@ The ones you've saved for later, from any test|То, что сохранено �
 Nothing saved yet. Tap Save this for later on any answer, here or in Door Run, and it lands here|Пока пусто. Нажми «Сохранить на потом» под любым ответом, здесь или в Door Run, и он появится тут
 {n} more questions in Door Run, from Geography or a quiz|Ещё {n} [n:вопрос/вопроса/вопросов] в Door Run, по географии или из квиза
 1 more question in Door Run, from Geography or a quiz|Ещё 1 вопрос в Door Run, по географии или из квиза
+Last updated 26 December 2026|Обновлено 26 декабря 2026 года
+If you save questions for later, those too, including any from your own lists or from somebody's quiz.|Если ты сохраняешь вопросы на потом, то и их, в том числе из своих списков или из чужого квиза.
+When several people write a quiz together, we keep each person's questions and the nickname they chose. Only the person who invited them can see those questions before the game. Once it's made, they're part of the quiz, with the writer's nickname on them. We delete whatever's left after 30 days.|Когда несколько человек пишут квиз вместе, мы храним вопросы каждого и выбранное им прозвище. До игры эти вопросы видит только тот, кто пригласил остальных. Когда игра создана, они становятся частью квиза, и рядом с ними стоит прозвище автора. Всё, что осталось, мы удаляем через 30 дней.
+Save for later|Сохранить на потом
+Save for later: {x}|Сохранить на потом: {x}

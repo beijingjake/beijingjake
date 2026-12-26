@@ -310,4 +310,5 @@ html.clean .foot-support, html.clean .support-nudge { display: none; }
 [dir="rtl"] .st-score .pen-double { left: auto; right: 12% }
 [dir="rtl"] .picked button { margin-left: 0; margin-right: auto }
 [dir="rtl"] .card ul:is(.words, .week-f, .sv-rows, .share-rows) { padding-left: 0; padding-right: 0 }
+[dir="rtl"] .later-b { padding: 9px 13px 9px 17px }
 /* end of right to left */

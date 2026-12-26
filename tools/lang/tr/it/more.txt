@@ -301,3 +301,8 @@ The ones you've saved for later, from any test|Quelle che hai salvato per dopo, 
 Nothing saved yet. Tap Save this for later on any answer, here or in Door Run, and it lands here|Ancora niente. Tocca Salva per dopo su una risposta qualsiasi, qui o in Door Run, e finisce qui
 {n} more questions in Door Run, from Geography or a quiz|Altre {n} domande in Door Run, di geografia o di un quiz
 1 more question in Door Run, from Geography or a quiz|Un'altra domanda in Door Run, di geografia o di un quiz
+Last updated 26 December 2026|Ultimo aggiornamento: 26 dicembre 2026
+If you save questions for later, those too, including any from your own lists or from somebody's quiz.|Se salvi domande per dopo, anche quelle, comprese quelle prese dalle tue liste o dal quiz di qualcuno.
+When several people write a quiz together, we keep each person's questions and the nickname they chose. Only the person who invited them can see those questions before the game. Once it's made, they're part of the quiz, with the writer's nickname on them. We delete whatever's left after 30 days.|Quando più persone scrivono un quiz insieme, conserviamo le domande di ciascuno e il soprannome scelto. Prima della partita quelle domande le vede solo chi ha invitato gli altri. Una volta creata la partita, fanno parte del quiz, con il soprannome di chi le ha scritte. Quello che resta lo cancelliamo dopo 30 giorni.
+Save for later|Salva per dopo
+Save for later: {x}|Salva per dopo: {x}
