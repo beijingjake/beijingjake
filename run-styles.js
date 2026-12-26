@@ -44,7 +44,7 @@
       jar: neon(["深海", "shēnhǎi", "deep sea"], "#3f9dff", "#3dffd9", "#ff7ad9", "#04091f", "#0d3f66", { sky: ["#020514", "#06153d", "#0b3a63"], is: "rays", warm: "#bff6ff" }),
       dish: neon(["日落", "rìluò", "sunset"], "#ff9a2e", "#ff3fa4", "#6fe7ff", "#170722", "#7d2a55", { sky: ["#12061f", "#3b0f4d", "#7a2350"], is: "sun" }),
       riders: neon(["电路", "diànlù", "circuit"], "#86ff3d", "#2cf5b0", "#f3ff6b", "#040c08", "#0f3a24", { sky: ["#020604", "#051a10", "#0c3321"], is: "traces", warm: "#c9ffb0" }),
-      night: neon(["极光", "jíguāng", "northern lights"], "#4dffb4", "#a374ff", "#ff9be8", "#060a20", "#1c3b63", { sky: ["#040618", "#0b1540", "#173a5c"], is: "aurora", warm: "#d9fff0" }),
+      night: neon(["极光", "jíguāng", "aurora"], "#4dffb4", "#a374ff", "#ff9be8", "#060a20", "#1c3b63", { sky: ["#040618", "#0b1540", "#173a5c"], is: "aurora", warm: "#d9fff0" }),
       flambe: neon(["火星", "Huǒxīng", "Mars"], "#ff4b45", "#ffb13d", "#7de3ff", "#16060a", "#7a2c22", { sky: ["#0e0408", "#3a0f12", "#702a1f"], is: "moons" }),
       enamel: neon(["太空", "tàikōng", "outer space"], "#b18cff", "#66e0ff", "#ff7fc8", "#070616", "#2d2560", { sky: ["#030209", "#0c0a26", "#251d55"], is: "planet", warm: "#e9ddff" })
     };
@@ -279,5 +279,29 @@
     return { id: "simple", LOOKS, sky, sheet, ART, KIND, SIZE: 2048, side, hills, way, gate, door, crisp: true, pen: 1.300, glaze: 0, shows: { ink: K, py: BLU, mark: RED, bib: ["#ffffff", K, RED], board: ["#ffffff", K, K, RED] }, bits: { petal: SQ, colours: [RED, "#ffffff", BLU, YEL], bloom: [RED, YEL, BLU, "#ffffff"], heap: ["#ffffff", GREY], star: YEL } };
   }
 
-  window.BJStyles = { LEVELS, futuristic, simple };
+  /* ================= how it went: a picture round his face at the end, one piece for each door =================
+     door is right, slow is right but slow, wrong is wrong, and nothing's a door he never got to. Classic has a porcelain dish, in run.js */
+  const pet = (i, s) => '<g class="pet" style="--i:' + i + '">' + s + "</g>", svg = (s) => '<svg viewBox="0 0 200 200" aria-hidden="true" fill="none">' + s + "</svg>";
+  /* futuristic: a dial that lights up */
+  function dial(log, N) {
+    const at = (a, r) => (100 + Math.cos(a) * r).toFixed(1) + " " + (100 + Math.sin(a) * r).toFixed(1), step = Math.PI * 2 / N, gap = Math.min(.05, step * .12), big = step - gap * 2 > Math.PI ? 1 : 0, band = (a, b, p, q) => "M" + at(a, p) + "L" + at(a, q) + "A" + q + " " + q + " 0 " + big + " 1 " + at(b, q) + "L" + at(b, p) + "A" + p + " " + p + " 0 " + big + " 0 " + at(a, p) + "Z", out = [];
+    for (let i = 0; i < N; i++) {
+      const k = log[i], a = -Math.PI / 2 + i * step + gap, b = a + step - gap * 2, m = (a + b) / 2, c = { door: "#3dffa5", slow: "#ffe14d", wrong: "#ff3f7e" }[k];
+      out.push(pet(i, '<path d="' + band(a, b, 67, 90) + '" fill="' + (c || "#101d47") + '" fill-opacity="' + (c ? .24 : .7) + '" stroke="' + (c || "#2f66c4") + '" stroke-width="' + (c ? 2.4 : 1.6) + '"' + (c ? "" : ' stroke-dasharray="4 4"') + "/>" + (k === "door" ? '<path d="' + band(a, b, 82, 90) + '" fill="' + c + '"/>' : k === "slow" ? '<path d="' + band(a, m, 82, 90) + '" fill="' + c + '"/>' : k ? '<path d="M' + at(m - .09, 89) + "L" + at(m + .06, 82) + "L" + at(m - .06, 76) + "L" + at(m + .05, 68) + '" stroke="#ffc4da" stroke-width="2.6" stroke-linejoin="round"/>' : "")));
+    }
+    return svg('<circle cx="100" cy="100" r="96.500" stroke="#35d6ff" stroke-width="4.500" stroke-opacity=".6" stroke-dasharray="1.500 6.080"/>' + out.join("") + '<circle cx="100" cy="100" r="60" fill="#0a1230" stroke="#35d6ff" stroke-width="2.400"/><circle cx="100" cy="100" r="55" stroke="#ff3fa4" stroke-width="1.500" stroke-dasharray="22 7"/><circle cx="100" cy="100" r="50" fill="#16275c"/>');
+  }
+  /* simple: a frame of coloured planes, half of one for a slow door, and a black one where it went wrong */
+  function planes(log, N) {
+    const C = ["#d92b1e", "#f8cd17", "#1f52ad"], K = "#151515", box = (x, y, w, h, f, line) => line === "in" ? '<rect x="' + (x + 7).toFixed(1) + '" y="' + (y + 7).toFixed(1) + '" width="' + Math.max(1, w - 14).toFixed(1) + '" height="' + Math.max(1, h - 14).toFixed(1) + '" stroke="#ffffff" stroke-width="2"/>' : '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + f + '" stroke="' + K + '" stroke-width="5"/>', sides = [[], [], [], []], out = [];
+    for (let i = 0; i < N; i++) sides[Math.floor(i * 4 / N)].push(i);
+    sides.forEach((s, q) => {
+      /* each side starts where the last one stopped, so they go round like the sails of a windmill */
+      const put = (from, len, f, line) => { const a = 3 + from * 1.44, l = len * 1.44; return q === 0 ? box(a, 3, l, 49, f, line) : q === 1 ? box(148, a, 49, l, f, line) : q === 2 ? box(200 - a - l, 148, l, 49, f, line) : box(3, 200 - a - l, 49, l, f, line); }, w = s.map((i, j) => (j + q) % 2 ? 1 : 1.5), all = w.reduce((a, b) => a + b, 0) || 1; let from = 0;
+      if (!s.length) out.push(put(0, 100, "#ffffff")); s.forEach((i, j) => { const len = w[j] / all * 100, k = log[i], c = C[N % 3 === 1 && i === N - 1 && N > 1 ? 1 : i % 3]; out.push(pet(i, put(from, len, k === "door" ? c : k === "wrong" ? K : k ? "#ffffff" : "#e6e3d9") + (k === "slow" ? put(from, len / 2, c) : k === "wrong" ? put(from, len, "none", "in") : ""))); from += len; });
+    });
+    return svg(out.join("") + box(52, 52, 96, 96, "#ffffff"));
+  }
+
+  window.BJStyles = { LEVELS, futuristic: (t) => Object.assign(futuristic(t), { plate: dial }), simple: (t) => Object.assign(simple(t), { plate: planes }) };
 })();

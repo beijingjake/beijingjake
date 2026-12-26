@@ -12,7 +12,7 @@ def take(rel):
     if not os.path.exists(a): return False
     os.makedirs(os.path.dirname(b) or O,exist_ok=True); (shutil.copytree if os.path.isdir(a) else shutil.copyfile)(a,b); return True
 page=open(S+"/run.html",encoding="utf8").read(); files=[f for f in re.findall(r'(?:src|href)="([^":?#]+\.(?:js|css))(?:\?v=\d+)?"',page)]
-later=["stats.js","supabase.js","drill/modules.js","drill/vendor/qrcode.min.js","quiz.js","files.js","capitals.js","geo.js","outlines.js","money.js"]; got=[f for f in dict.fromkeys(files+later) if take(f)]
+later=["stats.js","supabase.js","drill/modules.js","drill/vendor/qrcode.min.js","quiz.js","files.js","capitals.js","geo.js","outlines.js","money.js","run-styles.js","look-futuristic.css","look-simple.css"]; got=[f for f in dict.fromkeys(files+later) if take(f)]
 for d in ("img/run","img/who","img/flags","fonts","quiz","drill/vendor/pdfjs","lang","remind"): take(d)
 for f in ("img/dragon.png","img/og-door-run.jpg","drill/vendor/qrcode.LICENSE.txt"): take(f)
 v=re.search(r"\?v=(\d+)",page).group(1)

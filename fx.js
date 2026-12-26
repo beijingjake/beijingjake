@@ -52,12 +52,26 @@ if (window.BJ_OPEN === undefined) window.BJ_OPEN = true;
   try { matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", apply); } catch (e) {}
   window.addEventListener("storage", (e) => { if (e.key === KEY) { apply(); document.querySelectorAll(".fx-pick input").forEach(i => { i.checked = i.value === level(); }); listeners.forEach(fn => fn(level())); } });
 
-  /* ---------- how Door Run looks: classic, futuristic or simple. Kept on this device too ---------- */
-  const LOOK = "bj-look", LOOKS = { classic: "Classic", futuristic: "Futuristic", simple: "Simple" }, tellLook = new Set();
-  const lookOf = () => { try { const v = localStorage.getItem(LOOK); return LOOKS[v] ? v : "classic"; } catch (e) { return "classic"; } }; let worn = lookOf();
-  const dress = () => { if (worn === "classic") delete root.dataset.look; else root.dataset.look = worn; };
-  function lookTo(v, only) { if (!LOOKS[v]) return; const was = worn; worn = v; if (!only) try { v === "classic" ? localStorage.removeItem(LOOK) : localStorage.setItem(LOOK, v); } catch (e) {} dress(); if (was !== v) tellLook.forEach(fn => { try { fn(v); } catch (e) { setTimeout(() => { throw e; }); } }); }
-  dress(); window.addEventListener("storage", (e) => { if (e.key === LOOK) lookTo(lookOf(), true); });
+  /* ---------- how Door Run looks: classic, futuristic or simple. Kept on this device too ----------
+     Classic is what run.css says. The others each have a stylesheet that goes on after it, and drawings in run-styles.js, and nobody fetches those until they want them.
+       wear()      run.html calls this straight after its own stylesheet, while the page is still loading
+       lookTo(v)   changes it there and then. A promise: false if the files didn't come */
+  const LOOK = "bj-look", LOOKS = { classic: "Classic", futuristic: "Futuristic", simple: "Simple" }, tellLook = new Set(), SELF = (document.currentScript || {}).src || "", AT = SELF.replace(/fx\.js.*$/, ""), VER = (/\?v=\d+$/.exec(SELF) || [""])[0], sheetAt = (v) => AT + "look-" + v + ".css" + VER, drawingsAt = AT + "run-styles.js" + VER;
+  const lookOf = () => { try { const v = localStorage.getItem(LOOK); return Object.prototype.hasOwnProperty.call(LOOKS, v) ? v : "classic"; } catch (e) { return "classic"; } }; let worn = "classic", wearing = false, asked = 0;
+  const dress = (v) => { worn = v; if (v === "classic") delete root.dataset.look; else root.dataset.look = v; };
+  function wear() {
+    wearing = true; const v = lookOf(); if (v === "classic") return; dress(v);
+    document.write('<link rel="stylesheet" data-look-sheet href="' + sheetAt(v) + '"><script src="' + drawingsAt + '"><\/script>'); const l = document.querySelector("[data-look-sheet]"); if (l) l.addEventListener("error", () => { if (worn === v) { l.remove(); dress("classic"); told("classic"); } });
+  }
+  const told = (v) => tellLook.forEach(fn => { try { fn(v); } catch (e) { setTimeout(() => { throw e; }); } }), fetched = (e) => new Promise((ok, no) => { e.addEventListener("load", () => ok(e)); e.addEventListener("error", () => { e.remove(); no(new Error("offline")); }); document.head.appendChild(e); });
+  let drawings = null; const drawn = () => window.BJStyles ? Promise.resolve() : drawings || (drawings = fetched(Object.assign(document.createElement("script"), { src: drawingsAt })).catch((e) => { drawings = null; throw e; }));
+  async function lookTo(v, only) {
+    if (!wearing || !Object.prototype.hasOwnProperty.call(LOOKS, v)) return false; const me = ++asked; let l = null;
+    if (v !== "classic" && v !== worn) { try { l = Object.assign(document.createElement("link"), { rel: "stylesheet", href: sheetAt(v), media: "not all" }); l.dataset.lookSheet = ""; await Promise.all([fetched(l), drawn()]); } catch (e) { l.remove(); return false; } if (me !== asked) { l.remove(); return true; } }
+    if (!only) try { v === "classic" ? localStorage.removeItem(LOOK) : localStorage.setItem(LOOK, v); } catch (e) {}
+    if (v === worn) return true; if (l) l.media = "all"; document.querySelectorAll("[data-look-sheet]").forEach(x => { if (x !== l) x.remove(); }); dress(v); told(v); return true;
+  }
+  window.addEventListener("storage", (e) => { if (e.key === LOOK) lookTo(lookOf(), true); });
 
   /* ---------- the choice itself: three buttons, wherever there's a data-fx-control ---------- */
   const NAMES = { low: ["Low", "Grainy, like a photocopy. Nothing moves"], medium: ["Medium", "In colour, moving only when it helps"], high: ["High", "Everything moves"] };
@@ -157,5 +171,5 @@ if (window.BJ_OPEN === undefined) window.BJ_OPEN = true;
   }
   try { speechSynthesis.getVoices(); } catch (e) {}   /* the list takes a moment to arrive, so it's asked for early */
 
-  window.BJFx = { look: () => worn, lookTo, LOOKS, onLook: (fn) => { tellLook.add(fn); return () => tellLook.delete(fn); }, voice, level, set, moves, rich, on: (fn) => { listeners.add(fn); return () => listeners.delete(fn); }, control, mount, fold, mark, flower, stick, petals, count, NAMES };
+  window.BJFx = { look: () => worn, wear, lookTo, LOOKS, onLook: (fn) => { tellLook.add(fn); return () => tellLook.delete(fn); }, voice, level, set, moves, rich, on: (fn) => { listeners.add(fn); return () => listeners.delete(fn); }, control, mount, fold, mark, flower, stick, petals, count, NAMES };
 })();

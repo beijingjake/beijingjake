@@ -48,7 +48,7 @@
   const setting = (k, d) => { try { const s = JSON.parse(localStorage.getItem(SETS) || "{}"); return s && s[k] != null ? s[k] : d; } catch (e) { return d; } };
   const setTo = (k, v) => { try { const s = JSON.parse(localStorage.getItem(SETS) || "{}") || {}; s[k] = v; localStorage.setItem(SETS, JSON.stringify(s)); } catch (e) {} };
   /* simplified or traditional: the same setting as in the Word Driller. w.zh is always the simplified form, because that's what recordings and progress go by; shown(w) is what's put on the screen */
-  const trad = () => setting("script", "simp") === "trad", shown = (w) => trad() && w.tr ? w.tr : w.zh, langOf = () => trad() ? "zh-Hant" : "zh-CN", FEW = { "猪": "豬", "鸡": "雞", "马": "馬", "龙": "龍", "终点": "終點", "谢谢": "謝謝", "再见": "再見", "猫": "貓", "青绿山水": "青綠山水", "鲤鱼": "鯉魚", "明黄": "明黃", "孔雀蓝": "孔雀藍", "窑变": "窯變", "景泰蓝": "景泰藍" }, fixed = (zh) => trad() && FEW[zh] || zh;
+  const trad = () => setting("script", "simp") === "trad", shown = (w) => trad() && w.tr ? w.tr : w.zh, langOf = () => trad() ? "zh-Hant" : "zh-CN", FEW = { "猪": "豬", "鸡": "雞", "马": "馬", "龙": "龍", "终点": "終點", "谢谢": "謝謝", "再见": "再見", "猫": "貓", "青绿山水": "青綠山水", "鲤鱼": "鯉魚", "明黄": "明黃", "孔雀蓝": "孔雀藍", "窑变": "窯變", "景泰蓝": "景泰藍", "电路": "電路", "极光": "極光", "红色": "紅色", "蓝色": "藍色", "黄色": "黃色" }, fixed = (zh) => trad() && FEW[zh] || zh;
   let mute = false; try { mute = localStorage.getItem(MUTE) === "1"; } catch (e) {}
   /* how loud the games are, 0 to 1: one slider for everything, and one for each of three parts, which start all the way up. What you hear is one times the other.
      Until somebody moves it, everything's as loud as they've set in the Word Driller, and the answers are off if they've turned them off there.
@@ -94,7 +94,7 @@
   }
   function sliders(moved) {
     const box = el("div", "vols"), rows = Object.keys(NAMES).map(p => { const row = el("div", "vol-r" + (p ? "" : " all")), b = btn("icon-btn", null, () => { muteTo(!!volume(null, p), p); go(); if (S && volume(null, p)) { S.wake(); TRY[p](); } }), l = slider(() => go(), p); row.append(b, l); box.appendChild(row); return { p, b, l }; });
-    const show = () => { rows.forEach(({ p, b, l }) => { const on = volume(null, p) > 0; l.show(); b.innerHTML = on ? SPEAKER : OFF; b.setAttribute("aria-label", NAMES[p] + (on ? " is on. Turn it off" : " is off. Turn it on")); }); box.classList.toggle("off", !volume()); }, go = () => { show(); if (moved) moved(); }; box.show = show; show(); return box;
+    const show = () => { rows.forEach(({ p, b, l }) => { const on = volume(null, p) > 0; l.show(); b.innerHTML = on ? SPEAKER : OFF; const many = /s$/.test(NAMES[p]); b.setAttribute("aria-label", NAMES[p] + (many ? " are " : " is ") + (on ? "on" : "off") + ". Turn " + (many ? "them " : "it ") + (on ? "off" : "on")); }); box.classList.toggle("off", !volume()); }, go = () => { show(); if (moved) moved(); }; box.show = show; show(); return box;
   }
 
   /* ================= pinyin ================= */

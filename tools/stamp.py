@@ -8,4 +8,5 @@ for r,d,fs in os.walk(S):
         if not f.endswith(".html"): continue
         p=os.path.join(r,f); s=open(p,encoding="utf8",newline="").read(); t,k=re.subn(r"((?:src|href)=\"[^\"?]+\.(?:js|css)\?v=)\d+",r"\g<1>"+N,s)
         if k: open(p,"w",encoding="utf8",newline="").write(t); n+=k
+print(subprocess.run([sys.executable,"-I",os.path.join(S,"tools","looks.py"),S],check=True,capture_output=True,text=True).stdout.strip())  # Door Run's futuristic and simple looks, made again from run.css
 p=os.path.join(S,"sw.js"); s=open(p,encoding="utf8",newline="").read(); s,k=re.subn(r'"bj-v\d+"','"bj-v'+N+'"',s); assert k==1,k; open(p,"w",encoding="utf8",newline="").write(s); print(n,"addresses stamped, sw.js says bj-v"+N)

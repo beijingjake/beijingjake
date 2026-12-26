@@ -3,6 +3,8 @@ The fonts in this folder are free to use under the SIL Open Font License, printe
 text-*.woff2   Alegreya Sans. Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
 display.woff2  "BJ Display", a changed version of a font by Sorkin Type Co. (www.sorkintype.com). Copyright (c) 2011, with Reserved Font Name "Hammersmith".
                The changes: the pinyin vowels it didn't have were made from its own letters and accents, and it was renamed
+tek.woff2      Tektur. Copyright 2023 The Tektur Project Authors (https://www.github.com/hyvyys/Tektur)
+span.woff2     League Spartan. Copyright 2020 The League Spartan Project Authors (https://github.com/theleagueof/league-spartan)
 cyr-*.woff2    Alegreya Sans, the Cyrillic letters. Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
 ar-*.woff2     Tajawal. Copyright 2018 Boutros International. (http://www.boutrosfonts.com)
 ar-head.woff2  El Messiri. Copyright 2015 The El Messiri Project Authors (https://github.com/Gue3bara/El-Messiri)
