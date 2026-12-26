@@ -229,6 +229,9 @@ html.clean .foot-support, html.clean .support-nudge { display: none; }
 .tucked { display: none !important; }
 .card ul:is(.words, .week-f, .sv-rows, .share-rows) { padding-left: 0; }
 .dlg-head .icon-btn { font: 400 32px/1 var(--font-ui); } .wr { width: 100%; } @media (max-width: 480px) { .dlg { padding-inline: 18px; } }
+/* save this for later, on the answer card */
+.later { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 14px 0 -6px; } .later:empty { display: none; } .later-b { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 9px 17px 9px 13px; font: 700 18px/1.15 var(--font-ui); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 3px; cursor: pointer; -webkit-tap-highlight-color: transparent; } .later-b:hover { background: var(--sheet); } .later-b:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; } .later-b[aria-pressed="true"] { background: var(--yolk-soft, #ffe9b0); } .later small { font-size: 16px; color: var(--ink-2); } .later small:empty { display: none; }
+.bm { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; } [aria-pressed="true"] > .bm { fill: var(--red); } .words .off :is(.z, .w) { opacity: .4; }
 /* right to left: made by tools/lang/rtl.js, so change it there */
 @media (max-width: 640px) { [dir="rtl"] #scr-intro .intro-dragon { text-align: right } }
 [dir="rtl"] .ten { padding: 0 0 1.5px 1.5px }

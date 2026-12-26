@@ -524,6 +524,7 @@
         <button class="linkish" id="v-write" type="button">Write it</button>
         <button class="btn ghost small" id="mean-override" type="button"></button>
       </div>
+      <div id="v-later"></div>
       <div id="v-oops"></div>
     </div>
   </section>
@@ -742,6 +743,7 @@
 <script src="../habit.js?v=94"></script>
 <script src="../share.js?v=94"></script>
 <script src="../oops.js?v=94"></script>
+<script src="../saved.js?v=94"></script>
 <script src="modules.js?v=94"></script>
 <script>BJLang.words(window.BJ_MODULES);</script>
 <script src="today.js?v=94"></script>
@@ -1949,7 +1951,7 @@ function showModuleScreen() {
   $("m-scribe").href = "#scribe/" + href(m.id).slice(1); $("m-scribe").hidden = m.id === "today";
   const wl = $("m-words"), sig = m.id + "|" + m.words.length + "|" + settings.script; if (wl.dataset.sig !== sig) { wl.dataset.sig = sig; wl.textContent = ""; wl.append(BJTree.seeWords(m)); } wl.hidden = m.id === "today" || m.id === "tricky" && !m.words.length;
   $("m-edit").hidden = !m.mine;
-  $("m-run").href = "../run#" + (m.id === "tricky" ? "tricky" : "m=" + encodeURIComponent(m.id)); $("m-run").hidden = m.id === "today" || !!m.hw || m.words.length < 4;
+  $("m-run").href = "../run#" + (m.id === "tricky" || m.id === "saved" ? m.id : "m=" + encodeURIComponent(m.id)); $("m-run").hidden = m.id === "today" || !!m.hw || m.words.length < 4 && m.id !== "saved";
   $("m-sethw").hidden = !isTutor() || !!m.hw || !!m.free || !!m.dyn; $("m-sethw").href = "../teach#set/" + href(m.id).slice(1);
   if (m.mine) { $("m-edit").href = "#lists/edit/" + encodeURIComponent(m.id); $("m-back").href = "#lists"; $("m-back").textContent = "Your own words"; }
   $("m-desc").textContent = m.blurb || ""; $("m-desc").hidden = !m.blurb;
@@ -2337,13 +2339,14 @@ function route() {
   let id = location.hash.replace(/^#/, "").split("/").map(s => { try { return decodeURIComponent(s); } catch (e) { return s; } }).join("/");
   arrivedNow = arrived; arrived = false;
   const few = /^tricky\/(\d+)$/.exec(id); if (few) { areaPick = { id: "tricky", n: few[1] }; id = "tricky"; }
-  if (id === "tricky" || id === "today" || id === "modules" || !id) BJDaily.build();
+  if (id === "tricky" || id === "saved" || id === "today" || id === "modules" || !id) BJDaily.build();
   if (id === "today/go") {   /* from the dashboard: straight in */
     BJDaily.build(); const s = progress.today; history.replaceState(null, "", "#today"); id = "today";
     if (!s || !modById("today") || !(s.stage === "round" || s.stage === "summary")) { arrived = false; BJDaily.start(); if (M && M.id === "today") return; } else resumeFromCode = "today";
   }
   if (id === "today" && (!modById("today") || !progress.today || progress.today.stage === "fresh")) id = "";
   if (few && arrivedNow && progress.tricky && progress.tricky.stage !== "round") progress.tricky = cleanTest(progress.tricky);
+  if (id === "saved" && !loggedIn()) { showLocked({ id, title: "My saved collection" }); return; }
   const m = id ? modById(id) : null;
   const g = !m && id ? groupById(id) : null, A = !m && !g ? BJTree.areaOf(id) : null;
   if (/^code=/i.test(id)) { if (!useCode(id.slice(5), null)) { showIntro(); const msg = document.querySelector("#code-form-intro .code-msg"); if (msg) msg.textContent = decodeCode(id.slice(5)).error; } return; }
@@ -2367,7 +2370,7 @@ function route() {
   else if (m) openModule(m);
   else if (g && g.direct && !g.soon && groupModules(g.id)[0]) openModule(groupModules(g.id)[0]);
   else if (A) openArea(A);
-  else if (id === "tricky") showModules("tricky");   /* nothing on the list yet */
+  else if (id === "tricky" || id === "saved") showModules(id);   /* nothing on the list yet */
   else if (g && g.id === "homework") showGroup(g);
   else if (g && !g.soon) showModules(g.id);
   else showModules();
@@ -3102,6 +3105,7 @@ function showVerdict(note, waiting) {
   $("v-zh").hidden = !needZh; if (needZh) setZh($("v-zh"), zhOf(cur));
   $("v-py").hidden = !needPy; $("v-py").textContent = cur[1];
   $("v-meaning").textContent = cur[2];
+  $("v-later").replaceChildren(...(waiting ? [] : [BJDaily.later(cur)]));
   { const own = !M || M.mine || (M.hw && !M.src), w = cur; $("v-oops").replaceChildren(...(own || !window.BJOops || waiting ? [] : [window.BJOops(() => ({ Where: "Word Driller, " + fullTitle(M), Word: w[0] + " " + w[1], Says: w[2] }))])); }   /* not on somebody's own list: they can put that right themselves */
   const from = (M.dyn && BJDaily.homeOf(cur[0])) || M;
   $("v-src").textContent = srcLabel(from);
@@ -4370,11 +4374,11 @@ function scFmtNote() {
 }
 function scFillModules() {
   const sel = $("sc-mod"), groups = new Map(); sel.textContent = "";
-  if (modById("tricky")) groups.set("Just for you", []);
+  if (modById("tricky") || modById("saved")) groups.set("Just for you", []);
   if (MODULES.some(m => m.mine)) groups.set("Your own words", []);
   MODULES.forEach(m => {
-    if (m.id === "today") return;
-    const root = m.group ? groupById(m.group.split("/")[0]) : null, key = m.id === "tricky" ? "Just for you" : m.mine ? "Your own words" : root ? root.title : "More lists";
+    if (m.id === "today" || m.id === "saved" && !loggedIn()) return;
+    const root = m.group ? groupById(m.group.split("/")[0]) : null, key = m.id === "tricky" || m.id === "saved" ? "Just for you" : m.mine ? "Your own words" : root ? root.title : "More lists";
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(m);
   });
