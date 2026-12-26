@@ -5,7 +5,7 @@ window.BJ_IDIOMS = {
   "盲人摸象": ["Blind men feel an elephant","Judging the whole from one small part"],
   "狡兔三窟": ["A cunning rabbit has three burrows","Always having several escape routes or backup plans"],
   "自相矛盾": ["One's own spear and shield clash","To contradict yourself"],
-  "爱屋及乌": ["Love the house and its crows","Love everything connected with somebody. Love me, love my dog"],
+  "爱屋及乌": ["Love the house and its crows","Love everything about somebody"],
   "杀鸡儆猴": ["Kill the chicken to warn the monkey","Punish one person as a warning to others"],
   "拔苗助长": ["Pull up seedlings to help them grow","Ruin something by forcing progress too fast"],
   "唇亡齿寒": ["When the lips are gone, the teeth go cold","So closely linked that when one falls, the other suffers"],
