@@ -13,12 +13,16 @@
      BJLang.picker()              the menu, for Settings and the foot of each page
    lang/fr.js holds the lines: BJ_LINES = { "Start": "C'est parti", "{x} is here": "{x} est là" }. {x} {y} {z} are filled in as they come and put into the language too, {r} is left as it is (a name), {n} {m} are numbers.
    Anything inside translate="no" is left alone, and so is anything it doesn't know, which stays in English.
-   ?lang=fr on any address opens it in French */
+   ?lang=fr on any address opens it in French
+   THEY'RE ALL HIDDEN FOR NOW (Jake, 26 Dec 2026): see ENGLISH_ONLY just below */
 (function () {
   "use strict";
   if (window.BJLang) return;
   const ALL = { en: "English", fr: "Français", es: "Español", de: "Deutsch", it: "Italiano", ru: "Русский", ar: "العربية", ko: "한국어" }, LOCALE = { en: "en-GB", fr: "fr-FR", es: "es-ES", de: "de-DE", it: "it-IT", ru: "ru-RU", ar: "ar-u-nu-latn", ko: "ko-KR" }, KEY = "bj-lang", me = document.currentScript, SRC = (me && me.src) || "", ROOT = SRC.replace(/[^/]*$/, ""), VER = (/\?v=\d+$/.exec(SRC) || [""])[0];
-  const keep = (id) => { try { localStorage.setItem(KEY, id); } catch (e) {} }, asked = /[?&]lang=([a-z]{2})\b/.exec(location.search); let id = "en", chose = false; try { const s = localStorage.getItem(KEY); if (ALL[s]) { id = s; chose = true; } } catch (e) {} if (asked && ALL[asked[1]]) { id = asked[1]; keep(id); chose = true; }
+  /* The switch. true: everybody gets English, there's no menu, and links in other languages open in English. false: they're all back, and anybody who'd picked one still has it.
+     ?languages on any address brings them back on that phone or laptop only, for somebody who's reading them through. ?languages=off hides them again */
+  const ENGLISH_ONLY = true, PEEK = "bj-langs"; let on = !ENGLISH_ONLY; try { const q = /[?&]languages(=off)?(?:&|$)/.exec(location.search); if (q) q[1] ? localStorage.removeItem(PEEK) : localStorage.setItem(PEEK, "1"); on = on || localStorage.getItem(PEEK) === "1"; } catch (e) {}
+  const keep = (id) => { try { localStorage.setItem(KEY, id); } catch (e) {} }, asked = on && /[?&]lang=([a-z]{2})\b/.exec(location.search); let id = "en", chose = false; try { const s = localStorage.getItem(KEY); if (on && ALL[s]) { id = s; chose = true; } } catch (e) {} if (asked && ALL[asked[1]]) { id = asked[1]; keep(id); chose = true; }
   const H = document.documentElement; H.lang = id === "en" ? "en-GB" : id; H.dataset.lang = id; if (id === "ar") H.dir = "rtl";   /* the other way round: the styles for it are made by tools/lang/rtl.js */
 
   /* ================= one line ================= */
@@ -76,7 +80,7 @@
 
   /* ================= choosing ================= */
   function set(l) { if (!ALL[l]) return; keep(l); if (l === id) return; const u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.delete("lang"); history.replaceState(null, "", u.pathname + u.search + u.hash); } location.reload(); }
-  function picker() { const l = document.createElement("label"), s = document.createElement("span"), p = document.createElement("select"); l.className = "lang-pick"; l.setAttribute("translate", "no"); s.textContent = { en: "Language", fr: "Langue", es: "Idioma", de: "Sprache", it: "Lingua", ru: "Язык", ar: "اللغة", ko: "언어" }[id]; p.setAttribute("aria-label", s.textContent + ", Language"); Object.keys(ALL).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = ALL[k]; o.lang = k; p.appendChild(o); }); p.value = id; p.addEventListener("change", () => set(p.value)); l.append(s, p); return l; }
+  function picker() { if (!on) return document.createDocumentFragment(); const l = document.createElement("label"), s = document.createElement("span"), p = document.createElement("select"); l.className = "lang-pick"; l.setAttribute("translate", "no"); s.textContent = { en: "Language", fr: "Langue", es: "Idioma", de: "Sprache", it: "Lingua", ru: "Язык", ar: "اللغة", ko: "언어" }[id]; p.setAttribute("aria-label", s.textContent + ", Language"); Object.keys(ALL).forEach(k => { const o = document.createElement("option"); o.value = k; o.textContent = ALL[k]; o.lang = k; p.appendChild(o); }); p.value = id; p.addEventListener("change", () => set(p.value)); l.append(s, p); return l; }
   /* links from here to the other site take the language with them, because each site remembers for itself */
   const OURS = /^(www\.)?(beijingjake\.co\.uk|doorrun\.io)$/; document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href]"); if (!a || !OURS.test(a.hostname) || a.hostname === location.hostname) return; const u = new URL(a.href); if (id !== "en" || chose) { u.searchParams.set("lang", id); a.href = u.href; } }, true);
   /* a link to send. Every test has a page in each language, with its own title and picture (tools/cards): doorrun.io/fr/flags-3 and beijingjake.co.uk/test/fr/hsk-2. Whoever opens it still gets their own language. Anything else just says which one it was sent in */
@@ -84,7 +88,7 @@
   /* the first time, if the phone's in a language we've got: one line that offers it, in that language */
   const OFFER = { fr: ["Ce site existe aussi en français", "Passer en français"], es: ["Esta web también está en español", "Verla en español"], de: ["Diese Seite gibt es auch auf Deutsch", "Auf Deutsch ansehen"], it: ["Questo sito c'è anche in italiano", "Vedilo in italiano"], ru: ["Этот сайт есть и на русском", "Открыть на русском"], ar: ["هذا الموقع متاح بالعربية أيضًا", "افتحه بالعربية"], ko: ["이 사이트는 한국어로도 볼 수 있어요", "한국어로 보기"] };
   function offer() { if (chose || id !== "en") return; const l = (navigator.languages || [navigator.language || ""]).map(x => String(x).slice(0, 2).toLowerCase())[0]; if (!OFFER[l]) return; const b = document.createElement("div"), s = document.createElement("span"), y = document.createElement("button"), n = document.createElement("button"); b.className = "lang-offer"; b.lang = l; if (l === "ar") b.dir = "rtl"; b.setAttribute("translate", "no"); s.textContent = OFFER[l][0]; y.type = n.type = "button"; y.textContent = OFFER[l][1]; n.textContent = "×"; n.className = "x"; n.setAttribute("aria-label", "English"); y.addEventListener("click", () => set(l)); n.addEventListener("click", () => { keep("en"); b.remove(); }); b.append(s, y, n); document.body.prepend(b); }
-  function foot() { const f = document.querySelector("footer.foot, footer.dr-foot"); if (f && !f.querySelector(".lang-pick")) f.appendChild(picker()); offer(); }
+  function foot() { if (!on) return; const f = document.querySelector("footer.foot, footer.dr-foot"); if (f && !f.querySelector(".lang-pick")) f.appendChild(picker()); offer(); }
 
   window.BJLang = { id, ALL, locale: LOCALE[id], set, t, leave, words, gloss, english, idioms, places, picker, link, missed, find: (s) => { if (!exact) load(); return find(tidy(s), 0); } };
   if (id !== "en") { document.write('<script src="' + ROOT + "lang/" + id + ".js" + VER + '"><\/script>'); if (me && me.hasAttribute("data-words")) document.write('<script src="' + ROOT + "lang/" + id + "-words.js" + VER + '"><\/script>'); local(); const go = () => { load(); watch(); drawn(); }; document.write("<script>BJLang.go && BJLang.go()<\/script>"); window.BJLang.go = go; }
