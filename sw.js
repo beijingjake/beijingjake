@@ -27,6 +27,7 @@ const ASSETS = [
   "./friends.js",
   "./share.js",
   "./oops.js",
+  "./saved.js",
   "./rivals.js",
   "./quiz.js",
   "./geo.js",
