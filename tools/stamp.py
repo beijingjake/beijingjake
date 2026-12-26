@@ -1,6 +1,7 @@
 """stamp.py: puts ?v=N on every style and script address, and bj-vN in sw.js.   python3 -I stamp.py <number> <the site's folder>"""
-import sys,re,os
+import sys,re,os,subprocess
 N,S=sys.argv[1],os.path.abspath(sys.argv[2]); n=0
+print(subprocess.run(["node",os.path.join(S,"tools","idioms.js"),S],check=True,capture_output=True,text=True).stdout.strip())  # the idioms Door Run asks, straight from the word lists
 for r,d,fs in os.walk(S):
     d[:]=[x for x in d if x!=".git"]
     for f in fs:

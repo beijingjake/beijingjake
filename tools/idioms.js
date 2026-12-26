@@ -1,0 +1,8 @@
+/* Makes idioms.js, the small table Door Run asks its idioms from: what each one says word for word, and what it means.
+     node tools/idioms.js <the site's folder>      tools/stamp.py runs it before every release, so it's never out of date
+   The answers themselves are in drill/modules.js, under "chengyu-videos" and "everyday-chengyu": change them there. This also checks that the ones on the home page (idioms/*.json) say the same */
+const fs = require("fs"), vm = require("vm"), path = require("path"), D = path.resolve(process.argv[2] || "."), w = {}; vm.runInContext(fs.readFileSync(D + "/drill/modules.js", "utf8"), vm.createContext({ window: w }));
+const t = {}, wrong = []; ["everyday-chengyu", "chengyu-videos"].forEach(id => { const m = w.BJ_MODULES.find(x => x.id === id); m.words.forEach(x => { const lit = m.lit && m.lit[x[0]]; if (!lit) wrong.push(x[0] + " has no literal meaning"); else t[x[0]] = [lit, x[2].charAt(0).toUpperCase() + x[2].slice(1)]; }); });
+fs.readdirSync(D + "/idioms").forEach(f => JSON.parse(fs.readFileSync(D + "/idioms/" + f, "utf8")).rows.forEach(r => { const q = t[r.zh]; if (q && (q[0] !== r.lit || q[1] !== r.en)) wrong.push(r.zh + " is different on the home page: " + f); }));
+if (wrong.length) { console.error(wrong.join("\n")); process.exit(1); }
+fs.writeFileSync(D + "/idioms.js", "/* The idioms, for Door Run: what each one says word for word, and what it means. Made from drill/modules.js by tools/idioms.js, so change them there */\nwindow.BJ_IDIOMS = {\n" + Object.keys(t).map(k => "  " + JSON.stringify(k) + ": " + JSON.stringify(t[k])).join(",\n") + "\n};\n"); console.log(Object.keys(t).length + " idioms");
