@@ -52,6 +52,13 @@ if (window.BJ_OPEN === undefined) window.BJ_OPEN = true;
   try { matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", apply); } catch (e) {}
   window.addEventListener("storage", (e) => { if (e.key === KEY) { apply(); document.querySelectorAll(".fx-pick input").forEach(i => { i.checked = i.value === level(); }); listeners.forEach(fn => fn(level())); } });
 
+  /* ---------- how Door Run looks: classic, futuristic or simple. Kept on this device too ---------- */
+  const LOOK = "bj-look", LOOKS = { classic: "Classic", futuristic: "Futuristic", simple: "Simple" }, tellLook = new Set();
+  const lookOf = () => { try { const v = localStorage.getItem(LOOK); return LOOKS[v] ? v : "classic"; } catch (e) { return "classic"; } }; let worn = lookOf();
+  const dress = () => { if (worn === "classic") delete root.dataset.look; else root.dataset.look = worn; };
+  function lookTo(v, only) { if (!LOOKS[v]) return; const was = worn; worn = v; if (!only) try { v === "classic" ? localStorage.removeItem(LOOK) : localStorage.setItem(LOOK, v); } catch (e) {} dress(); if (was !== v) tellLook.forEach(fn => { try { fn(v); } catch (e) { setTimeout(() => { throw e; }); } }); }
+  dress(); window.addEventListener("storage", (e) => { if (e.key === LOOK) lookTo(lookOf(), true); });
+
   /* ---------- the choice itself: three buttons, wherever there's a data-fx-control ---------- */
   const NAMES = { low: ["Low", "Grainy, like a photocopy. Nothing moves"], medium: ["Medium", "In colour, moving only when it helps"], high: ["High", "Everything moves"] };
   let nth = 0;
@@ -150,5 +157,5 @@ if (window.BJ_OPEN === undefined) window.BJ_OPEN = true;
   }
   try { speechSynthesis.getVoices(); } catch (e) {}   /* the list takes a moment to arrive, so it's asked for early */
 
-  window.BJFx = { voice, level, set, moves, rich, on: (fn) => { listeners.add(fn); return () => listeners.delete(fn); }, control, mount, fold, mark, flower, stick, petals, count, NAMES };
+  window.BJFx = { look: () => worn, lookTo, LOOKS, onLook: (fn) => { tellLook.add(fn); return () => tellLook.delete(fn); }, voice, level, set, moves, rich, on: (fn) => { listeners.add(fn); return () => listeners.delete(fn); }, control, mount, fold, mark, flower, stick, petals, count, NAMES };
 })();
