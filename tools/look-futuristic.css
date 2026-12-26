@@ -1,0 +1,43 @@
+/* what the futuristic look has of its own, on top of the colours tools/looks.py works out */
+@font-face { font-family: "BJ Tek"; src: url("fonts/tek.woff2") format("woff2"); font-weight: 400 800; font-display: swap; size-adjust: 91%; ascent-override: 98%; descent-override: 38%; line-gap-override: 0%; }
+html[data-look] { color-scheme: dark; }
+.dr { --line: #35d6ff; --slip: #0c1634; --gold: #ffe14d; --tiger: #ff8a1f; --heart: #ff3f7e; --paper: #0a1230; --ink: #eaf6ff; --ink-2: #a3bbe0; --grid: #2f66c4; --grid-2: #1f3a78; --sheet: #101d47; --sheet-2: #16275c; --trace: #24407c; --jade: #6fe4ff; --jade-fill: #17c98a; --red: #ff7b9c; --red-soft: #451029; --yolk: #ffe14d; --yolk-soft: #1d2f70; --amber: #ffe14d; --sky: #ffe14d; --sky-soft: #142350; --coral: #ff8fb0; --good-soft: #0b3a2a; --on-ink: #050a1c; --press: #050a1c; --shade: rgba(0, 0, 0, .45); --focus: #ffe14d; --font-head: "BJ Tek", "BJ Display", "BJ Kai", "Gill Sans", "Gill Sans MT", sans-serif; --font-pen: var(--font-head); }
+/* the ground the menus stand on: a lit grid */
+#home { background: repeating-linear-gradient(90deg, rgba(53, 214, 255, .13) 0 1px, transparent 1px 46px) 50% 0 / 46px 100%, repeating-linear-gradient(0deg, rgba(53, 214, 255, .13) 0 1px, transparent 1px 46px), linear-gradient(#0c1745, #050818 70%); }
+.hero, .stage, .game { background: #070c22; }
+.stage::after { background: repeating-linear-gradient(0deg, rgba(4, 7, 22, .2) 0 1px, transparent 1px 3px), radial-gradient(ellipse 78% 74% at 50% 46%, transparent 62%, rgba(4, 7, 26, .42)); }
+.hero::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(4, 7, 22, .2) 0 1px, transparent 1px 3px), linear-gradient(transparent 72%, rgba(5, 8, 26, .7)); }
+html[data-fx="low"] .hero::after { content: none; }
+#home .tops { color: #eaf6ff; } #home .tops small { color: #a3bbe0; } #home .tp i { color: #ffe14d; } #home .tops > svg { stroke: #ffe14d; } #home .under { color: #a3bbe0; } #home .under b { color: #fff; } #home #page-note { color: #ffb3c6; } .codeb { color: #6fe4ff; }
+/* the sign over the gate is a neon one */
+.plaque { letter-spacing: .02em; } .plaque span { background: linear-gradient(#fff 14%, #ffb9e0 38%, #ff4fb0 80%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 .11em rgba(255, 63, 164, .8)); }
+.wd, .tagl, .coach { color: #ffe14d; } .wd { transform: none; padding-block: 6px 7px; font-size: clamp(17px, 4.5vw, 23px); } .tagl { transform: none; background: none; }
+.copy { background: none; } .copy p { color: #cfe6ff; }
+.st { text-shadow: 0 0 16px currentColor; } .st.new { color: #dcfff0; text-shadow: 0 0 14px rgba(61, 255, 165, .9); } .st.own { color: #fffbe0; text-shadow: 0 0 14px rgba(255, 225, 77, .85); } .st.day { color: #fff; text-shadow: 0 0 14px rgba(255, 214, 236, .8); } .st.caps { color: #e4f8ff; text-shadow: 0 0 14px rgba(53, 214, 255, .9); }
+.st.new { --p: #3dffa5; } .st.own { --p: #ffe14d; } .st.day { --p: #ff7cc0; }
+.dr .btn { text-shadow: 0 0 10px rgba(127, 233, 255, .55); } .dr .btn.go { text-shadow: 0 0 12px rgba(255, 214, 236, .8); } .cr.wide { text-shadow: 0 0 14px rgba(255, 214, 236, .8); }
+/* hearts, the eight doors and the time left */
+.ht path { stroke: #ffc4da; } .ht .off { fill: rgba(10, 18, 48, .8); stroke: #ff6fa0; }
+.pips i, .trail i { border: 1.5px solid #35d6ff; border-radius: 0; background: rgba(10, 18, 48, .8); transform: skewX(-22deg); } .pips .now { background: #ffe14d; border-color: #fff6c4; animation: none; box-shadow: 0 0 9px #ffe14d; } .pips .door, .pips .mended, .ds .door { background: #3dffa5; border-color: #c3ffe3; } .pips .slow, .ds .slow { background: linear-gradient(90deg, #3dffa5 50%, #ffe14d 50%); } .pips .wrong, .ds .wrong { background: #ff3f7e; border-color: #ffb3c6; } .ds i { border-radius: 0; }
+.clock { height: 6px; border-radius: 0; background: rgba(5, 10, 28, .7); } .clock i { border-radius: 0; background: linear-gradient(90deg, #35d6ff, #d3f8ff); } .late .clock i { background: linear-gradient(90deg, #ff3f7e, #ffb3c6); }
+.banner { text-shadow: 0 0 16px rgba(255, 63, 164, .75); } .banner.yes { text-shadow: 0 0 16px rgba(61, 255, 165, .75); } .banner.no { text-shadow: 0 0 16px rgba(255, 90, 125, .75); } .banner .q-l { color: #d9e6ff; } .q-by, .banner .q-l small { color: #ffe14d; }
+.pts { color: #ffe14d; text-shadow: 0 0 12px rgba(255, 225, 77, .7); }
+.sg-py { color: #6fe4ff; } .sign.on .sg-py { color: #fff0a6; } .sign.right .sg-py { color: #a8ffd4; } .sign kbd { color: #6f8cc4; } #ropes path { stroke: #35d6ff; stroke-width: 1.5; stroke-dasharray: 3 4; }
+.pen-tick { stroke: #3dffa5; } .pen-cross { stroke: #ff3f7e; } .pen { filter: drop-shadow(0 0 3px rgba(0, 0, 0, .8)); }
+.claw path { stroke: #ff3f7e; filter: drop-shadow(0 0 5px #ff9cc0); } .flash { color: #fff; text-shadow: 0 0 .18em #ff3fa4, 0 0 .5em #ff3fa4; transform: translate(-50%, -50%); } .coach { transform: translate(-50%, 0); font-size: clamp(18px, 4.900vw, 25px); padding-block: 11px 12px; }
+.pop { color: #5dffb0; text-shadow: 0 0 12px rgba(61, 255, 165, .8); } .pop.slow { color: #ffe14d; text-shadow: 0 0 12px rgba(255, 225, 77, .7); } .pop.pen { color: #ffe14d; font-size: clamp(22px, 5.600vw, 31px); padding-block: 10px 11px; }
+/* two dark doors slide shut over the picture, and open on the next one */
+.wipe::before { background: linear-gradient(#070c22, #070c22) 0 0 / calc(100% - 79px) 100% no-repeat, var(--x-cl) 100% 0 / 80px auto repeat-y; } .wipe::after { background: linear-gradient(#070c22, #070c22) 100% 0 / calc(100% - 79px) 100% no-repeat, var(--x-cr) 0 40px / 80px auto repeat-y; }
+.panel { background: var(--x-collar-p) 50% 0 / 60px auto repeat-x, linear-gradient(#0c1640, #080e26); } .sh::backdrop { background: rgba(3, 6, 20, .74); }
+/* switches, sliders and the two halves of a choice */
+.sw i { border: 2px solid #4a6fc0; border-radius: 3px; background: #0a1230; } .sw i::after { border-radius: 1px; background: #a3bbe0; } .sw[aria-checked="true"] i { background: #0d5a48; border-color: #3dffa5; } .sw[aria-checked="true"] i::after { background: #d8ffee; box-shadow: 0 0 10px #3dffa5; }
+.volume input::-webkit-slider-runnable-track { border: 2px solid #35d6ff; border-radius: 0; background: linear-gradient(90deg, #35d6ff var(--at, 50%), #0a1230 var(--at, 50%)); } .volume input::-moz-range-track { border: 2px solid #35d6ff; border-radius: 0; background: #0a1230; } .volume input::-moz-range-progress { border-radius: 0; background: #35d6ff; } .volume input::-webkit-slider-thumb { width: 20px; border: 2px solid #fff; border-radius: 0; background: #ff3fa4; box-shadow: 0 0 12px #ff3fa4; } .volume input::-moz-range-thumb { width: 16px; border: 2px solid #fff; border-radius: 0; background: #ff3fa4; box-shadow: 0 0 12px #ff3fa4; }
+.dr .in::placeholder { color: #8ba4d0; } .lang-pick select { color: #eaf6ff; background: #0c1634; border-color: #35d6ff; border-radius: 0; } .send-qr canvas { outline: 6px solid #fff; }
+/* people */
+.rn[aria-pressed="true"] { outline: 0; }
+.pens .ring, .pod .ring { border: 2px solid #35d6ff; background: #142350; } .pens .me .ring { background: #ff3fa4; border-color: #ffd0e8; } .pens li:nth-child(4n + 2):not(.me, .none) .ring { background: #14419c; } .pens li:nth-child(4n + 3):not(.me, .none) .ring { background: #0d5a48; } .pens li:nth-child(4n):not(.me, .none) .ring { background: #6b124a; } .pens li:nth-child(4n + 1):not(.me, .none) .ring { background: #41208c; } .pens .none .ring { background: none; }
+.rr { border-radius: 0; } .rr.me { background: #33307a; } .plc { border-radius: 0; color: #050a1c; background: #6fe4ff; } .plc.first { background: #ffe14d; } .plc.wait { background: repeating-conic-gradient(#35d6ff 0 25%, #0a1230 0 50%) 50% 50% / 14px 14px; } .rrs { border-radius: 0; } .tags span { border-radius: 0; background: rgba(10, 18, 48, .86); border-color: #35d6ff; } .racers .r.me { background: #ffe14d; box-shadow: 0 0 0 2.5px #ff3fa4; } .racers::after { background: repeating-conic-gradient(#fff 0 25%, #ff3fa4 0 50%) 0 0 / 6px 6px; }
+.bd .me, .stand .bd .me { background: #1d2f70; } .pod i { color: #fffbe0; }
+/* maps and flags */
+.gp path, .shape path { fill: #1f6fd6; stroke: #a9f1ff; } .gp .star { fill: #ffe14d; } .gt.geo .gp path { fill: #17c98a; } .gt.geo .gp .sea { fill: #10245c; } .sd-pic .shape path { fill: #1f6fd6; stroke: #a9f1ff; } .q-pic { border-radius: 0; background: #0a1230; box-shadow: inset 0 0 0 1.5px rgba(53, 214, 255, .5); } .q-pic .flag, .flag, .gp img { box-shadow: 0 0 0 1.5px #a9f1ff; } .flag.odd, .q-pic .flag.odd { box-shadow: none; }
+.dish-c { background: none; } .strk .bar { border-radius: 0; } .strk .bar i { border-radius: 0; background: linear-gradient(90deg, #ff3fa4, #ffe14d); }
