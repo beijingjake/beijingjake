@@ -306,3 +306,5 @@ If you save questions for later, those too, including any from your own lists or
 When several people write a quiz together, we keep each person's questions and the nickname they chose. Only the person who invited them can see those questions before the game. Once it's made, they're part of the quiz, with the writer's nickname on them. We delete whatever's left after 30 days.|Quando più persone scrivono un quiz insieme, conserviamo le domande di ciascuno e il soprannome scelto. Prima della partita quelle domande le vede solo chi ha invitato gli altri. Una volta creata la partita, fanno parte del quiz, con il soprannome di chi le ha scritte. Quello che resta lo cancelliamo dopo 30 giorni.
 Save for later|Salva per dopo
 Save for later: {x}|Salva per dopo: {x}
+Help me write a quiz|Aiutami a scrivere un quiz
+out of 1,000. The questions were all yours|su 1.000. Le domande erano tutte tue

@@ -266,3 +266,5 @@ If you save questions for later, those too, including any from your own lists or
 When several people write a quiz together, we keep each person's questions and the nickname they chose. Only the person who invited them can see those questions before the game. Once it's made, they're part of the quiz, with the writer's nickname on them. We delete whatever's left after 30 days.|여러 사람이 퀴즈를 함께 쓰면 각자가 낸 문제와 고른 별명을 보관해요. 게임 전에는 초대한 사람만 그 문제를 볼 수 있어요. 게임이 만들어지면 퀴즈의 일부가 되고, 문제에 쓴 사람의 별명이 붙어요. 남은 것은 30일 뒤에 지워요.
 Save for later|나중에 보게 저장
 Save for later: {x}|나중에 보게 저장: {x}
+Help me write a quiz|퀴즈를 함께 만들어요
+out of 1,000. The questions were all yours|1,000점 만점. 모두 내가 낸 문제였어요

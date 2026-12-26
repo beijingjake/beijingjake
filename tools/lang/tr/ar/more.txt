@@ -306,3 +306,5 @@ If you save questions for later, those too, including any from your own lists or
 When several people write a quiz together, we keep each person's questions and the nickname they chose. Only the person who invited them can see those questions before the game. Once it's made, they're part of the quiz, with the writer's nickname on them. We delete whatever's left after 30 days.|عندما يكتب عدة أشخاص مسابقة معًا نحتفظ بأسئلة كل واحد منهم وباللقب الذي اختاره. قبل اللعبة لا يرى تلك الأسئلة إلا صاحب الدعوة. وبعد إنشائها تصبح جزءًا من المسابقة ومعها لقب كاتبها. ونحذف ما يتبقى بعد 30 يومًا.
 Save for later|احفظ لوقت لاحق
 Save for later: {x}|احفظ لوقت لاحق: {x}
+Help me write a quiz|ساعدني في كتابة مسابقة
+out of 1,000. The questions were all yours|من 1,000. كانت الأسئلة كلها لك

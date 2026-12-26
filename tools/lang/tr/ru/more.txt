@@ -306,3 +306,5 @@ If you save questions for later, those too, including any from your own lists or
 When several people write a quiz together, we keep each person's questions and the nickname they chose. Only the person who invited them can see those questions before the game. Once it's made, they're part of the quiz, with the writer's nickname on them. We delete whatever's left after 30 days.|Когда несколько человек пишут квиз вместе, мы храним вопросы каждого и выбранное им прозвище. До игры эти вопросы видит только тот, кто пригласил остальных. Когда игра создана, они становятся частью квиза, и рядом с ними стоит прозвище автора. Всё, что осталось, мы удаляем через 30 дней.
 Save for later|Сохранить на потом
 Save for later: {x}|Сохранить на потом: {x}
+Help me write a quiz|Помоги мне написать квиз
+out of 1,000. The questions were all yours|из 1 000. Все вопросы были твои
